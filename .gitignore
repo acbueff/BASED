@@ -1,0 +1,15 @@
+# artifacts (regenerate; never committed)
+checkpoints/
+*.pt
+*.pth
+paper_results_*.json
+*_corpus*.json
+*_labels_*.json
+*_train_s*.json
+logs/
+scratchpad/
+__pycache__/
+*.pyc
+.haste_gpu.lock
+# paper (nested repo / gitignored like HASTE)
+paper/
