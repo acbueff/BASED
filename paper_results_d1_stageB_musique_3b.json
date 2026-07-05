@@ -1,0 +1,157 @@
+{
+  "summary": {
+    "two_pass_oracle": {
+      "ans_hop": 0.16,
+      "all_golds": 0.43,
+      "em": 0.19
+    },
+    "two_pass_attn": {
+      "ans_hop": 0.07,
+      "all_golds": 0.19,
+      "em": 0.1
+    },
+    "two_pass_wrong": {
+      "ans_hop": 0.1,
+      "all_golds": 0.25,
+      "em": 0.13
+    },
+    "sp_qattn": {
+      "ans_hop": 0.11,
+      "all_golds": 0.315,
+      "em": 0.16
+    },
+    "bm25": {
+      "ans_hop": 0.19,
+      "all_golds": 0.415,
+      "em": 0.13
+    },
+    "dense": {
+      "ans_hop": 0.3,
+      "all_golds": 0.61,
+      "em": 0.2
+    },
+    "rerank": {
+      "ans_hop": 0.49,
+      "all_golds": 0.69,
+      "em": 0.26
+    }
+  },
+  "verdict": {
+    "MECHANISM_oracle_bridge": {
+      "stat": "two_pass_oracle ans_hop - best single-pass retrieval",
+      "delta": -0.32999999999999996,
+      "ci_lo": -0.43000000000000005,
+      "ci_hi": -0.23999999999999996,
+      "n": 100,
+      "n_discordant": 35,
+      "vs_arm": "rerank",
+      "PASS": false,
+      "meaning": "does re-querying with the GOLD bridge surface the hidden answer passage? (core hypothesis; if FAIL -> D1 DEAD)"
+    },
+    "clause2_extraction_attn_bridge": {
+      "stat": "two_pass_attn ans_hop - best single-pass retrieval",
+      "delta": -0.42,
+      "ci_lo": -0.52,
+      "ci_hi": -0.32,
+      "n": 100,
+      "n_discordant": 42,
+      "vs_arm": "rerank",
+      "PASS": false,
+      "meaning": "does the ATTENTION-EXTRACTED bridge recover it? (deployable; MECHANISM pass + this FAIL -> extraction is an engineering gap, try draft-as-query)"
+    },
+    "clause3_end_to_end_EM": {
+      "stat": "EM[two_pass_oracle] - best EM[single-pass retrieval]",
+      "delta": -0.07,
+      "ci_lo": -0.15999999999999998,
+      "ci_hi": 0.010000000000000009,
+      "n": 100,
+      "n_discordant": 19,
+      "vs_arm": "rerank",
+      "PASS": false
+    },
+    "clause4_bridge_is_mechanism": {
+      "stat": "two_pass_oracle ans_hop - wrong_bridge ans_hop",
+      "delta": 0.06,
+      "ci_lo": 0.01999999999999999,
+      "ci_hi": 0.11000000000000001,
+      "n": 100,
+      "n_discordant": 6,
+      "PASS": false,
+      "meaning": "the BRIDGE CONTENT (not generic re-scoring) drives the lift (F36 control)"
+    },
+    "OUTCOME": "D1_DEAD (re-query does not surface the answer passage even with the gold bridge)"
+  },
+  "_meta": {
+    "base": "Qwen/Qwen2.5-3B",
+    "heads": "retrieval_heads_qwen25_3b.json",
+    "n": 100,
+    "excluded_golds_over_budget": 42,
+    "bridge_L": 8,
+    "seed": 42,
+    "target_ctx": 16384,
+    "commit": "4be84f5",
+    "note": "d1_frozen_meta.json clauses; clause 1 cleared in Stage A. ADDED DIAGNOSTIC (documented pre-run deviation, motivated by the smoke showing attn-bridge extraction landing on structural tokens): the MECHANISM/oracle-bridge arm isolates 'does re-query work' from 'can we extract the bridge'."
+  },
+  "sample_bridges": [
+    {
+      "q": "Who is the spouse of the Green performer?",
+      "extracted": ", Consul of France, was the",
+      "gold": "Steve Hillage"
+    },
+    {
+      "q": "Who founded the company that distributed the film UHF?",
+      "extracted": "ed Bill, with a certain grim",
+      "gold": "Orion Pictures"
+    },
+    {
+      "q": "Where is Ulrich Walter's employer headquartered?",
+      "extracted": "money, but I haven't\na",
+      "gold": "German Aerospace Center"
+    },
+    {
+      "q": "Which company owns the manufacturer of Learjet 60?",
+      "extracted": "shipping in the Canal. From the",
+      "gold": "Bombardier Aerospace"
+    },
+    {
+      "q": "What is the goal of the group that European Movement Germany is a member of?",
+      "extracted": "Sahara.--\nRevolting Acts.",
+      "gold": "European Movement International"
+    },
+    {
+      "q": "What company succeeded the owner of Empire Sports Network?",
+      "extracted": "settled in Mogador, are\ninde",
+      "gold": "Adelphia Communications Corporation"
+    },
+    {
+      "q": "What province shares a border with the province where Lago District is located?",
+      "extracted": "have fun anymore--she doesn't care",
+      "gold": "Niassa Province"
+    },
+    {
+      "q": "What league does the team that plays in Stadio Ciro Vigorito play for?",
+      "extracted": "ed by me.\nWhen I was a",
+      "gold": "Benevento Calcio"
+    },
+    {
+      "q": "In which borough was Callum McManaman born?",
+      "extracted": "of this study in our Normal Schools",
+      "gold": "Whiston"
+    },
+    {
+      "q": "What other county does the county where Imperial is located share a border with?",
+      "extracted": "ger\n\n\n\n\nODD CRAFT\n\nBy",
+      "gold": "Pecos County"
+    },
+    {
+      "q": "In what county is William W. Blair's birthplace located?",
+      "extracted": "expensive hash choppers that the",
+      "gold": "Holley"
+    },
+    {
+      "q": "What award did the author of The Red Tree receive?",
+      "extracted": "awkwardness among crowds, he made",
+      "gold": "Shaun Tan"
+    }
+  ]
+}
