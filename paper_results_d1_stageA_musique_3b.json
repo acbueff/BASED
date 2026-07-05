@@ -1,0 +1,10 @@
+{
+  "oracle_multi_256": 0.54,
+  "oracle_answer_only_256": 0.63,
+  "rerank_256": 0.26,
+  "full": 0.18,
+  "noctx_0": 0.06,
+  "_n": 100,
+  "hop_necessity": -0.08999999999999997,
+  "oracle_multi_gate_pass": true
+}
