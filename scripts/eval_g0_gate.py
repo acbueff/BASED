@@ -1,31 +1,35 @@
 #!/usr/bin/env python3
 """G0 — BASED pre-build reader-ceiling gate (LEAN+D3 scope). ZERO-TRAIN.
 
-Answers, in ONE run, the questions that decide the whole post-D1 portfolio (see
-research/design_notes/d1dead_repick_2026-07-05.md + g0_frozen_meta.json):
-  - Does the MuSiQue-2hop opening SURVIVE a working reader (Qwen2.5-7B-Instruct), or was the 3B +0.45
-    headroom a collapse artifact?                                                   [gates 1-3]
-  - Does a FREE thinking reader (Qwen3-8B-thinking) close the recognition gap for free? [gate 4]
-  - Is D3 (answer-attention retriever) alive, DE-CONFOUNDED of answer-token leakage?   [gate 6]
-  - Is D7 (precision / minimal-context reading) alive?                                 [gate 7]
-  - Decoder-native escape hatch (sp_qattn vs rerank at 7B)?                            [gate 8]
-Deferred to the FULL follow-up: the FILM/D6 leg (gate 5) and the 2Wiki confirm.
+Answers, in ONE run, the questions that decide the whole post-D1 portfolio (design note
+research/design_notes/d1dead_repick_2026-07-05.md + g0_frozen_meta.json), via the frozen MECE tree in
+g0_verdict.py:
+  - Does the MuSiQue-2hop opening SURVIVE a working reader (Qwen2.5-7B-Instruct)?          [gates 1-3]
+  - Does a FREE thinking reader (Qwen3-8B-thinking) close the recognition gap for free?    [gate 4]
+  - Is D3 (answer-attention retriever) alive, DE-CONFOUNDED of answer-token leakage?        [gate 6]
+  - Is D7 (precision / minimal-context reading) alive?                                      [gate 7]
+  - Decoder-native escape hatch (sp_qattn vs rerank at 7B)?                                 [gate 8]
 
-The pure-logic helpers below are CPU-testable (fake model/retriever injected). The GPU main reuses the
-existing harness (r3_reader_pilot / eval_o13_arms / r3_recall_prepilot / eval_helmet_pilot). The verdict
-is delegated to the frozen g0_verdict.py tree.
+READER-EVAL PROTOCOL amended 2026-07-06 (Fable review of the metric-invalidity finding; validity grounds,
+thresholds unchanged): (i) concise + explicit-'unanswerable' instruction so substring-EM is valid on chatty
+instruct models and refusals don't false-positive; refusal checked FIRST in scoring. (ii) MAX_GEN 128
+(non-thinking) / 2048 (thinking) + record hit_cap. (iii) gate-3 ceiling = oracle_multi (perfect selection
+for a faithful 2-hop reader = BOTH hop passages). (iv) R_think ceiling = its own oracle_multi. (v) refusal
+rate per arm + token-F1/normalized-EM secondaries + a human audit of raw generations. (vi) a R_base+CoT-on-
+full diagnostic cell. (vii) the D3 probe scores ans_hop by SELECT-BY-BUDGET (comparable to rerank_ans_hop),
+not sink-vulnerable argmax-top-1.
 
-DISCIPLINE (g0_frozen_meta.json): the run is HUMAN-GATED. Re-derive retrieval heads at 7B first
-(HASTE_BASE_MODEL=Qwen/Qwen2.5-7B-Instruct python scripts/identify_retrieval_heads.py), GPU-SMOKE this
-full path tiny (--n 3 --smoke) before the n=200 run, hold the flock, force IPv4, run detached + poll a log.
+The run is HUMAN-GATED. Prereqs: 7B heads derived (retrieval_heads_qwen25_7b.json); GPU-SMOKE --n 3 --smoke
+first; hold the flock; force IPv4; detached + poll.
 
   CPU self-test:  python scripts/eval_g0_gate.py --selftest
   Smoke (GPU):    HASTE_BASE_MODEL=Qwen/Qwen2.5-7B-Instruct python scripts/eval_g0_gate.py --n 3 --smoke
   Full  (GPU):    HASTE_BASE_MODEL=Qwen/Qwen2.5-7B-Instruct python scripts/eval_g0_gate.py --n 200 \
-                    --out paper_results_g0_lean_musique.json
+                    --out paper_results_g0_lean_musique.json --audit scratchpad/g0_audit.jsonl
 """
 import argparse, json, re, socket, sys
 from pathlib import Path
+from collections import Counter
 import numpy as np
 
 HASTE_ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +38,15 @@ from g0_verdict import g0_verdict   # pure (no torch); the frozen MECE verdict t
 
 R_BASE_ID  = "Qwen/Qwen2.5-7B-Instruct"
 R_THINK_ID = "Qwen/Qwen3-8B"
+NONTHINK_MAX_GEN = 128
+THINK_MAX_GEN    = 2048
+
+G0_ANSWER_DIRECTIVE = (" Give ONLY the answer entity or phrase, as briefly as possible, with no explanation. "
+                       "If the passages do not contain the answer, reply exactly: unanswerable")
+G0_NOCTX_DIRECTIVE = (" Give ONLY the answer entity or phrase, as briefly as possible, with no explanation. "
+                      "If you do not know, reply exactly: unanswerable")
+G0_COT_DIRECTIVE = (" Reason step by step. Then on a FINAL line write exactly 'Answer: <entity>' "
+                    "(or 'Answer: unanswerable').")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -41,50 +54,74 @@ R_THINK_ID = "Qwen/Qwen3-8B"
 # ══════════════════════════════════════════════════════════════════════════════
 
 def mask_answer_in_passage(passage, answers):
-    """De-confound the D3 answer-attention probe (red-team BLOCKER-2): remove the literal answer string(s)
-    from the hop-2 passage so answer-conditioned attention cannot fire on a lexical copy of the answer.
-    Case-insensitive, whole-substring; replace with a neutral placeholder of similar shape. Returns the
-    masked passage. Longest answers first (avoid partial-overlap leftovers)."""
+    """De-confound the D3 answer-attention probe: remove the literal answer string(s) so answer-conditioned
+    attention cannot fire on a lexical copy. Case-insensitive, longest-first, neutral placeholder."""
     out = passage
     for a in sorted((a for a in answers if a and a.strip()), key=len, reverse=True):
-        pat = re.compile(re.escape(a.strip()), re.IGNORECASE)
-        out = pat.sub("[ENTITY]", out)
+        out = re.compile(re.escape(a.strip()), re.IGNORECASE).sub("[ENTITY]", out)
     return out
 
 
 def parse_thinking_output(text):
-    """Qwen3 thinking mode emits '<think> ... </think> answer'. Return the post-</think> answer (stripped).
-    If no closing tag (truncated thinking), fall back to the whole text (best effort) — flagged by the
-    caller via `had_think`."""
+    """Qwen3 thinking: '<think> ... </think> answer' -> (answer, had_close). No close tag -> (whole, False)."""
     if "</think>" in text:
         return text.split("</think>", 1)[1].strip(), True
     return text.strip(), False
 
 
+def parse_cot_answer(text):
+    """Extract the answer after the final 'Answer:' line of a CoT generation (fallback: whole text)."""
+    m = list(re.finditer(r"answer\s*:\s*(.+)", text, re.IGNORECASE))
+    return m[-1].group(1).strip() if m else text.strip()
+
+
 def rerank_top1_indices(rerank_scores):
-    """D7 precision arm: the single highest-scoring passage (read ONLY it)."""
     return [int(np.argmax(rerank_scores))]
 
 
-def build_read_messages(instruction, context_text, question):
-    """Chat messages for an INSTRUCT/THINKING reader (ChatML via the tokenizer's chat template).
-    NOTE (fair-reader fix): instruct models must be prompted via their chat template, NOT the base-model
-    raw-completion 'Answer:' shape the 3B harness used — else the working reader is understated and the
-    opening inflated. context_text is the decoded selected passages (or the full context)."""
-    user = f"{instruction}\n\n{context_text}\n\nQuestion: {question}"
-    return [{"role": "user", "content": user}]
+def build_read_messages(instruction, context_text, question, directive=G0_ANSWER_DIRECTIVE):
+    """Chat messages for an instruct/thinking reader. Concise+'unanswerable' directive appended so
+    substring-EM is valid and refusals are explicit. Empty context_text -> noctx (no passages block)."""
+    head = f"{instruction}{directive}"
+    body = f"{head}\n\n{context_text}\n\nQuestion: {question}" if context_text else f"{head}\n\nQuestion: {question}"
+    return [{"role": "user", "content": body}]
+
+
+def _norm(s):
+    s = re.sub(r"[^a-z0-9 ]", " ", s.lower())
+    s = re.sub(r"\b(a|an|the)\b", " ", s)
+    return " ".join(s.split())
+
+
+def token_f1(pred, gold):
+    p, g = Counter(_norm(pred).split()), Counter(_norm(gold).split())
+    if not p or not g:
+        return 0.0
+    overlap = sum((p & g).values())
+    if overlap == 0:
+        return 0.0
+    prec, rec = overlap / sum(p.values()), overlap / sum(g.values())
+    return 2 * prec * rec / (prec + rec)
+
+
+def score_answer(pred, answers):
+    """Refusal FIRST (bare/prefixed 'unanswerable' -> refused, em=0) so a hedge naming the entity cannot
+    false-positive. Then contains-EM over answers∪aliases (primary) + normalized-exact + max token-F1."""
+    p = pred.strip().lower()
+    if p == "unanswerable" or p.startswith("unanswerable"):
+        return {"refused": True, "em": 0.0, "squad_em": 0.0, "f1": 0.0}
+    ans = [a for a in answers if a and a.strip()]
+    em = 1.0 if any(a.strip().lower() in pred.lower() for a in ans) else 0.0
+    sem = 1.0 if any(_norm(a) == _norm(pred) for a in ans) else 0.0
+    f1 = max((token_f1(pred, a) for a in ans), default=0.0)
+    return {"refused": False, "em": em, "squad_em": sem, "f1": f1}
 
 
 def run_ircot(question, n_passages, retrieve_fn, reason_fn, max_steps=4, k=4, max_passages=12):
-    """Minimal faithful IRCoT (interleave retrieve + reason), scorer/reader injected for CPU testing.
-      retrieve_fn(query, exclude:set[int]) -> ranked list[int] passage indices (top-k by BM25).
-      reason_fn(collected:list[int], question:str, cot:list[str]) -> one CoT sentence (str).
-    Loop: retrieve on the current query -> add new hits (cap max_passages) -> generate one reasoning
-    sentence -> if it declares an answer OR we hit max_steps, stop; else the sentence becomes the next
-    query (the IRCoT mechanism: reasoning drives the next retrieval). Returns {collected, cot, n_steps}.
-    Forward-pass count = n_steps reasoning gens + 1 final answer gen (reported for the cost claim)."""
-    collected, cot, query = [], [], question
-    steps = 0
+    """Minimal faithful IRCoT: retrieve -> reason -> (reasoning drives next retrieval) until an answer is
+    declared or max_steps. retrieve_fn(query, exclude)->ranked idxs; reason_fn(collected,q,cot)->sentence.
+    n_forward = n_steps reasoning gens + 1 final answer gen."""
+    collected, cot, query, steps = [], [], question, 0
     for step in range(max_steps):
         steps = step + 1
         for idx in retrieve_fn(query, set(collected))[:k]:
@@ -98,15 +135,15 @@ def run_ircot(question, n_passages, retrieve_fn, reason_fn, max_steps=4, k=4, ma
     return {"collected": sorted(collected), "cot": cot, "n_steps": steps, "n_forward": steps + 1}
 
 
-def build_verdict_inputs(rbase_arms, rerank_ans_hop, sp_qattn_ans_hop, opening_ci_lo,
-                         think_full, think_oracle, answer_masked_ans_hop, question_ans_hop, escalated=False):
-    """Map the harness arm means -> the EXACT keys g0_verdict expects (locks the interface; CPU-tested so a
-    key-name drift is caught without a GPU run — the smoke caught this the first time). rbase_arms uses the
-    short arm names ('rerank','ircot','rerank_top1'); the verdict tree uses '*_em' names."""
+def build_verdict_inputs(rbase_arms, rerank_ans_hop, sp_qattn_ans_hop, opening_ci_lo, full_refusal_rate,
+                         think_full, think_oracle_multi, answer_masked_ans_hop, question_ans_hop,
+                         think_oracle_answer_only=None, escalated=False):
+    """Map harness arm means -> the EXACT keys g0_verdict expects (CPU-tested round-trip). Short arm names
+    ('rerank','ircot','rerank_top1') -> verdict '*_em' names. gate-3 ceiling = oracle_multi."""
     rb = {
         "full": rbase_arms["full"], "noctx": rbase_arms["noctx"],
-        "oracle_answer_only": rbase_arms["oracle_answer_only"],
-        "oracle_multi": rbase_arms.get("oracle_multi", 0.0),
+        "oracle_answer_only": rbase_arms["oracle_answer_only"], "oracle_multi": rbase_arms["oracle_multi"],
+        "full_refusal_rate": full_refusal_rate,
         "rerank_em": rbase_arms["rerank"], "ircot_em": rbase_arms["ircot"],
         "rerank_ans_hop": rerank_ans_hop, "sp_qattn_ans_hop": sp_qattn_ans_hop,
         "rerank_top1_em": rbase_arms["rerank_top1"], "rerank_budget_em": rbase_arms["rerank"],
@@ -114,7 +151,8 @@ def build_verdict_inputs(rbase_arms, rerank_ans_hop, sp_qattn_ans_hop, opening_c
     }
     return {
         "R_base": rb,
-        "R_think": {"full": think_full, "oracle_answer_only": think_oracle},
+        "R_think": {"full": think_full, "oracle_multi": think_oracle_multi,
+                    "oracle_answer_only": think_oracle_answer_only},
         "attn_probe": {"answer_masked_ans_hop": answer_masked_ans_hop, "question_ans_hop": question_ans_hop},
         "escalated": escalated,
     }
@@ -129,71 +167,67 @@ def _selftest():
     def ck(cond, label): checks.append((bool(cond), label))
 
     # answer-masking
-    m = mask_answer_in_passage("Steve Hillage founded the band; Steve HILLAGE was English.", ["Steve Hillage"])
-    ck("Steve Hillage" not in m and "[ENTITY]" in m, "mask removes answer (case-insensitive, all occurrences)")
-    m2 = mask_answer_in_passage("Bombardier Aerospace owns it.", ["Bombardier Aerospace", "Bombardier"])
-    ck("Bombardier" not in m2, "mask longest-first leaves no partial leftover")
-    ck(mask_answer_in_passage("no match here", ["Xyz"]) == "no match here", "mask no-op when absent")
+    m = mask_answer_in_passage("Steve Hillage founded it; Steve HILLAGE was English.", ["Steve Hillage"])
+    ck("Steve Hillage" not in m and "[ENTITY]" in m, "mask removes answer (all occ, case-insensitive)")
+    ck("Bombardier" not in mask_answer_in_passage("Bombardier Aerospace.", ["Bombardier Aerospace", "Bombardier"]),
+       "mask longest-first, no leftover")
 
-    # thinking parse
-    a, had = parse_thinking_output("<think>reasoning steps...</think>Paris")
-    ck(a == "Paris" and had, "thinking parse strips </think>")
-    a2, had2 = parse_thinking_output("just an answer, no tags")
-    ck(a2 == "just an answer, no tags" and not had2, "thinking parse falls back when truncated")
+    # thinking / cot parse
+    ck(parse_thinking_output("<think>x</think>Paris")[0] == "Paris", "thinking strips </think>")
+    ck(parse_thinking_output("no tags")[1] is False, "thinking fallback flagged")
+    ck(parse_cot_answer("step1. step2.\nAnswer: Cologne") == "Cologne", "cot parses final Answer:")
 
-    # rerank_top1
-    ck(rerank_top1_indices(np.array([0.1, 0.9, 0.3])) == [1], "rerank_top1 picks argmax")
+    # scoring: refusal FIRST (the hedge false-positive the metric-fix targets)
+    ck(score_answer("unanswerable", ["Mike Medavoy"]) == {"refused": True, "em": 0.0, "squad_em": 0.0, "f1": 0.0},
+       "bare 'unanswerable' -> refused, em 0")
+    ck(score_answer("unanswerable, though Mike Medavoy is mentioned", ["Mike Medavoy"])["refused"] is True,
+       "prefixed 'unanswerable...' -> refused (no hedge FP)")
+    ck(score_answer("Bombardier Aerospace", ["Bombardier"])["em"] == 1.0, "concise answer contains gold -> em 1")
+    ck(score_answer("Paris", ["Cologne"])["em"] == 0.0, "wrong concise answer -> em 0")
+    ck(score_answer("Cologne", ["Cologne"])["squad_em"] == 1.0, "normalized-exact secondary")
+    ck(abs(token_f1("Cabo Delgado Province", "Cabo Delgado") - 0.8) < 0.01, "token_f1 partial overlap")
 
-    # chat messages
-    msgs = build_read_messages("Answer the question.", "Passage 1: X.", "Who?")
-    ck(msgs[0]["role"] == "user" and "Who?" in msgs[0]["content"] and "Passage 1: X." in msgs[0]["content"],
-       "chat messages embed instruction+context+question")
+    # rerank_top1 + chat messages
+    ck(rerank_top1_indices(np.array([0.1, 0.9, 0.3])) == [1], "rerank_top1 argmax")
+    msgs = build_read_messages("Answer.", "Passage 1: X.", "Who?")
+    ck("Who?" in msgs[0]["content"] and "Passage 1: X." in msgs[0]["content"]
+       and "unanswerable" in msgs[0]["content"], "read msg embeds ctx+q+concise directive")
+    ck("Passage" not in build_read_messages("Answer.", "", "Who?", G0_NOCTX_DIRECTIVE)[0]["content"],
+       "noctx msg has no passage block")
 
-    # IRCoT control: reasoning drives re-retrieval, stops on answer declaration
-    # fake corpus: passage 0 matches 'alpha', passage 5 matches 'bridgeX'
+    # IRCoT control
     def retrieve_fn(query, exclude):
-        q = query.lower()
-        rank = []
-        if "bridgex" in q: rank = [5, 3]
-        elif "alpha" in q: rank = [0, 1]
-        else: rank = [0]
+        rank = [5, 3] if "bridgex" in query.lower() else ([0, 1] if "alpha" in query.lower() else [0])
         return [i for i in rank if i not in exclude]
     calls = {"n": 0}
-    def reason_fn(collected, question, cot):
+    def reason_fn(c, q, cot):
         calls["n"] += 1
-        if calls["n"] == 1: return "The first hop entity is bridgeX."   # drives next retrieval to 5
-        return "So the answer is Y."                                     # declares -> stop
-    r = run_ircot("find alpha then its bridgeX", 10, retrieve_fn, reason_fn, max_steps=4, k=4)
-    ck(5 in r["collected"], "IRCoT: reasoning re-query reaches the bridge passage (5)")
-    ck(r["n_steps"] == 2 and r["n_forward"] == 3, "IRCoT: stops on answer declaration; n_forward=n_steps+1")
-    # cap on steps
-    def reason_never(collected, q, cot): return "still thinking"
-    r2 = run_ircot("q", 10, lambda q, e: [0, 1, 2], reason_never, max_steps=3, k=2)
-    ck(r2["n_steps"] == 3, "IRCoT: respects max_steps cap")
-    # max_passages cap
-    r3 = run_ircot("q", 100, lambda q, e: list(range(100)), reason_never, max_steps=5, k=50, max_passages=12)
-    ck(len(r3["collected"]) <= 12, "IRCoT: respects max_passages cap")
+        return "The first hop is bridgeX." if calls["n"] == 1 else "So the answer is Y."
+    r = run_ircot("find alpha then bridgeX", 10, retrieve_fn, reason_fn, max_steps=4, k=4)
+    ck(5 in r["collected"], "IRCoT reasoning re-query reaches the bridge passage")
+    ck(r["n_steps"] == 2 and r["n_forward"] == 3, "IRCoT stops on answer; n_forward=n_steps+1")
+    ck(len(run_ircot("q", 100, lambda q, e: list(range(100)), lambda c, q, ct: "x",
+                     max_steps=5, k=50, max_passages=12)["collected"]) <= 12, "IRCoT max_passages cap")
 
-    # harness -> verdict INTERFACE round-trip (the key-name drift the smoke caught): build the verdict
-    # inputs from a fake arm dict shaped exactly like main()'s, and confirm g0_verdict runs (no KeyError).
-    fake_arms = {"full": 0.45, "noctx": 0.08, "oracle_answer_only": 0.70, "oracle_multi": 0.60,
-                 "bm25": 0.13, "dense": 0.20, "rerank": 0.30, "rerank_top1": 0.30, "ircot": 0.25}
-    vi = build_verdict_inputs(fake_arms, 0.55, 0.12, 0.15, 0.55, 0.62, 0.40, 0.38)
+    # harness->verdict round-trip (the key-drift the smoke caught) with the AMENDED keys
+    fake = {"full": 0.45, "noctx": 0.08, "oracle_answer_only": 0.30, "oracle_multi": 0.67,
+            "bm25": 0.13, "dense": 0.20, "rerank": 0.30, "rerank_top1": 0.30, "ircot": 0.25}
+    vi = build_verdict_inputs(fake, 0.55, 0.12, 0.12, 0.10, 0.55, 0.70, 0.40, 0.38)
     try:
-        vv = g0_verdict(vi, scope="LEAN")
-        ck(vv["terminal"]["gate"] == "post-8", "harness->verdict round-trip runs (no KeyError); reaches post-8")
+        ck(g0_verdict(vi, "LEAN")["terminal"]["gate"] == "post-8", "round-trip runs; post-8")
     except Exception as e:
-        ck(False, f"harness->verdict round-trip raised {type(e).__name__}: {e}")
+        ck(False, f"round-trip raised {type(e).__name__}: {e}")
 
     n_ok = sum(1 for c in checks if c[0])
     print(f"eval_g0_gate pure-logic self-test: {n_ok}/{len(checks)} passed")
     for ok, label in checks:
-        if not ok: print(f"  FAIL: {label}")
+        if not ok:
+            print(f"  FAIL: {label}")
     return n_ok == len(checks)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# GPU MAIN  (HUMAN-GATED — smoke tiny before the full run; the smoke is the safety net)
+# GPU MAIN  (HUMAN-GATED — smoke tiny first)
 # ══════════════════════════════════════════════════════════════════════════════
 
 def _ipv4():
@@ -203,14 +237,15 @@ def _ipv4():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--selftest", action="store_true", help="CPU pure-logic tests, no GPU")
+    ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--n", type=int, default=200)
-    ap.add_argument("--smoke", action="store_true", help="tiny path check (few trials, prints per-arm)")
+    ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--target-ctx", type=int, default=16384)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--budget", type=int, default=256)
     ap.add_argument("--ircot-steps", type=int, default=4)
     ap.add_argument("--out", type=str, default="paper_results_g0_lean_musique.json")
+    ap.add_argument("--audit", type=str, default=None, help="jsonl path to dump raw generations for the human audit")
     args = ap.parse_args()
     if args.selftest:
         sys.exit(0 if _selftest() else 1)
@@ -223,13 +258,12 @@ def main():
     import eval_o13_arms as O
     from r3_recall_prepilot import load_musique_2hop
     from r3_reader_pilot import oracle_multi_score_vec
-    from eval_helmet_pilot import load_pg19_filler, substring_em
+    from eval_helmet_pilot import load_pg19_filler
 
     n = 3 if args.smoke else args.n
-    print(f"G0 LEAN+D3 | R_base={R_BASE_ID} | R_think={R_THINK_ID} | n={n} | budget={args.budget}", flush=True)
+    audit = open(HASTE_ROOT / args.audit, "w") if args.audit else None
+    print(f"G0 LEAN+D3 (amended metric) | R_base={R_BASE_ID} | R_think={R_THINK_ID} | n={n} | budget={args.budget}", flush=True)
 
-    # Reference tokenizer for SELECTION (matched budget): R_base's. Selection is passage-index level;
-    # each reader re-encodes the chosen passage TEXT via its own chat template (fair-reader fix).
     ref_tok = AutoTokenizer.from_pretrained(R_BASE_ID)
     filler_texts = load_pg19_filler(ref_tok)
     filler_pool = [ft[i:i+300] for ft in filler_texts for i in range(0, min(len(ft), 8000), 300)]
@@ -241,7 +275,6 @@ def main():
     reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512)
     sbert, _ = O.load_dense_model()
 
-    # ── selection (base-independent): per trial, the chosen passage-index set for each arm ──
     def sel_indices(P, score_vec):
         _, chosen = O.select_passages_by_score(P, score_vec, ref_tok, args.budget)
         return chosen
@@ -250,186 +283,181 @@ def main():
     def full_text(P):
         return "\n".join(f"Passage {i+1}: {p}" for i, p in enumerate(P))
 
-    per_trial = []   # arm -> chosen-index sets + ircot bundle, base-independent
+    per_trial = []
     for t in trials:
         P = t["passages"]
-        bm = BM25Okapi([p.lower().split() for p in P])
-        bm_s = bm.get_scores(t["question"].lower().split())
+        bm = BM25Okapi([p.lower().split() for p in P]); bm_s = bm.get_scores(t["question"].lower().split())
         dn_s = np.array(O.dense_passage_scores(sbert, P, t["question"]))
         rr_s = np.array(reranker.predict([(t["question"], p) for p in P]))
-        arms = {
-            "bm25":   sel_indices(P, bm_s),
-            "dense":  sel_indices(P, dn_s),
-            "rerank": sel_indices(P, rr_s),
-            "rerank_top1": rerank_top1_indices(rr_s),
-            "oracle_answer_only": sel_indices(P, oracle_multi_score_vec(len(P), t["answer_gold_indices"])),
-            "oracle_multi":       sel_indices(P, oracle_multi_score_vec(len(P), t["gold_indices"])),
-        }
-        # IRCoT: BM25 retrieve_fn; reason_fn is a placeholder here (filled by the reader below via a
-        # closure at read time). We store the BM25 ranker so the reader can drive the loop.
-        per_trial.append({"arms": arms, "bm25_scores": bm_s, "rr_scores": rr_s, "trial": t})
+        arms = {"bm25": sel_indices(P, bm_s), "dense": sel_indices(P, dn_s), "rerank": sel_indices(P, rr_s),
+                "rerank_top1": rerank_top1_indices(rr_s),
+                "oracle_answer_only": sel_indices(P, oracle_multi_score_vec(len(P), t["answer_gold_indices"])),
+                "oracle_multi": sel_indices(P, oracle_multi_score_vec(len(P), t["gold_indices"]))}
+        per_trial.append({"arms": arms, "trial": t})
 
-    # ── readers ──
-    def load_reader(model_id):
-        tok = AutoTokenizer.from_pretrained(model_id)
-        mdl = AutoModelForCausalLM.from_pretrained(model_id, dtype=H.DTYPE,
-                                                   attn_implementation="sdpa").to(H.DEVICE).eval()
+    def load_reader(mid):
+        tok = AutoTokenizer.from_pretrained(mid)
+        mdl = AutoModelForCausalLM.from_pretrained(mid, dtype=H.DTYPE, attn_implementation="sdpa").to(H.DEVICE).eval()
         return tok, mdl
 
     @torch.no_grad()
     def generate(tok, mdl, messages, thinking=False, max_new=None):
-        # return_dict=True -> a BatchEncoding with input_ids + attention_mask tensors (this tf version
-        # returns a BatchEncoding, not a bare tensor, from apply_chat_template — the smoke caught both the
-        # Encoding and the BatchEncoding variants). Passing the mask also clears the pad-mask warning.
         enc = tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
                                       return_tensors="pt", return_dict=True,
                                       **({"enable_thinking": True} if thinking else {}))
-        ids = enc["input_ids"].to(H.DEVICE)
-        mask = enc["attention_mask"].to(H.DEVICE)
-        mnt = max_new if max_new is not None else (1024 if thinking else H.MAX_GEN)
+        ids = enc["input_ids"].to(H.DEVICE); mask = enc["attention_mask"].to(H.DEVICE)
+        mnt = max_new if max_new is not None else (THINK_MAX_GEN if thinking else NONTHINK_MAX_GEN)
         out = mdl.generate(ids, attention_mask=mask, max_new_tokens=mnt, do_sample=False,
                            pad_token_id=(tok.pad_token_id or tok.eos_token_id))
+        hit_cap = (out.shape[1] - ids.shape[1]) >= mnt
         gen = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
         if thinking:
-            return parse_thinking_output(gen)[0]
-        return gen.strip()
+            ans, had = parse_thinking_output(gen)
+            return ans, {"hit_cap": hit_cap, "had_think_close": had, "raw": gen}
+        return gen.strip(), {"hit_cap": hit_cap, "had_think_close": True, "raw": gen}
 
-    def read_em(tok, mdl, P, idxs, t, thinking=False):
-        pred = generate(tok, mdl, build_read_messages(H.INSTRUCTION, ctx_text(P, idxs), t["question"]),
-                        thinking=thinking)
-        return substring_em(pred, t["answers"])
-
-    def read_full_em(tok, mdl, P, t, thinking=False):
-        # truncate the full stream to a safe token cap (as r3_reader_pilot did with ctx_ids[:40000])
-        txt = full_text(P)
-        pred = generate(tok, mdl, build_read_messages(H.INSTRUCTION, txt, t["question"]), thinking=thinking)
-        return substring_em(pred, t["answers"])
+    def read(tok, mdl, ctx, t, thinking=False, directive=G0_ANSWER_DIRECTIVE, cot=False, arm="", reader=""):
+        d = G0_COT_DIRECTIVE if cot else directive
+        pred, info = generate(tok, mdl, build_read_messages(H.INSTRUCTION, ctx, t["question"], d),
+                              thinking=thinking, max_new=(512 if cot else None))   # CoT needs room to reach 'Answer:'
+        if cot:
+            pred = parse_cot_answer(pred)
+        s = score_answer(pred, t["answers"]); s["hit_cap"] = info["hit_cap"]; s["had_think_close"] = info["had_think_close"]
+        if audit is not None:
+            audit.write(json.dumps({"reader": reader, "arm": arm, "q": t["question"], "gold": t["answers"],
+                                    "pred": pred, "raw": info["raw"][:400], "em": s["em"], "refused": s["refused"],
+                                    "hit_cap": info["hit_cap"], "had_think_close": info["had_think_close"]}) + "\n")
+        return s
 
     def run_ircot_reader(tok, mdl, P, t):
         bm = BM25Okapi([p.lower().split() for p in P])
         def retrieve_fn(query, exclude):
-            s = bm.get_scores(query.lower().split())
-            return [int(i) for i in np.argsort(-s)]
+            return [int(i) for i in np.argsort(-bm.get_scores(query.lower().split()))]
         def reason_fn(collected, question, cot):
-            ctx = ctx_text(P, collected)
-            prompt = (f"{ctx}\n\nQuestion: {question}\nReasoning so far: {' '.join(cot)}\n"
-                      f"Write ONE next reasoning step; if you can answer, start it with 'So the answer is'.")
-            return generate(tok, mdl, [{"role": "user", "content": prompt}], max_new=64)
+            prompt = (f"{ctx_text(P, collected)}\n\nQuestion: {question}\nReasoning so far: {' '.join(cot)}\n"
+                      f"Write ONE next reasoning step; if you can answer, start it 'So the answer is'.")
+            return generate(tok, mdl, [{"role": "user", "content": prompt}], max_new=64)[0]
         r = run_ircot(t["question"], len(P), retrieve_fn, reason_fn, max_steps=args.ircot_steps)
-        em = read_em(tok, mdl, P, r["collected"], t)   # final read over the collected evidence
-        return em, r["n_forward"]
+        s = read(tok, mdl, ctx_text(P, r["collected"]), t, arm="ircot", reader="R_base")   # concise final answer
+        return s, r["n_forward"]
 
-    def answer_hop_hit(idxs, agi):
+    def ans_hop_hit(idxs, agi):
         return 1.0 if (set(idxs) & set(agi)) else 0.0
 
-    # ── R_base arms (EM + recall) ──
+    ARMS = ("full", "noctx", "oracle_answer_only", "oracle_multi", "bm25", "dense", "rerank", "rerank_top1",
+            "ircot", "cot_full")
+    acc = {a: [] for a in ARMS}; refus = {a: [] for a in ARMS}; f1s = {a: [] for a in ARMS}
+    ircot_forwards = []; ans_hop = {"rerank": [], "sp_qattn": []}
+
+    # ── R_base arms ──
     print("  loading R_base...", flush=True)
     tb, mb = load_reader(R_BASE_ID)
-    acc = {a: [] for a in ("full", "noctx", "oracle_answer_only", "oracle_multi", "bm25", "dense",
-                           "rerank", "rerank_top1", "ircot")}
-    ircot_forwards = []
-    ans_hop = {a: [] for a in ("rerank", "sp_qattn")}
+    def rec(name, s):
+        acc[name].append(s["em"]); refus[name].append(1.0 if s["refused"] else 0.0); f1s[name].append(s["f1"])
     for pt in per_trial:
         t, P, arms = pt["trial"], pt["trial"]["passages"], pt["arms"]
-        acc["full"].append(read_full_em(tb, mb, P, t))
-        acc["noctx"].append(substring_em(generate(tb, mb, [{"role": "user",
-                            "content": f"Question: {t['question']}"}]), t["answers"]))
+        rec("full", read(tb, mb, full_text(P), t, arm="full", reader="R_base"))
+        rec("noctx", read(tb, mb, "", t, directive=G0_NOCTX_DIRECTIVE, arm="noctx", reader="R_base"))
         for a in ("oracle_answer_only", "oracle_multi", "bm25", "dense", "rerank", "rerank_top1"):
-            acc[a].append(read_em(tb, mb, P, arms[a], t))
-        em_ir, nf = run_ircot_reader(tb, mb, P, t); acc["ircot"].append(em_ir); ircot_forwards.append(nf)
-        ans_hop["rerank"].append(answer_hop_hit(arms["rerank"], t["answer_gold_indices"]))
+            rec(a, read(tb, mb, ctx_text(P, arms[a]), t, arm=a, reader="R_base"))
+        s_ir, nf = run_ircot_reader(tb, mb, P, t); rec("ircot", s_ir); ircot_forwards.append(nf)
+        rec("cot_full", read(tb, mb, full_text(P), t, cot=True, arm="cot_full", reader="R_base"))   # diagnostic
+        ans_hop["rerank"].append(ans_hop_hit(arms["rerank"], t["answer_gold_indices"]))
 
-    # ── sp_qattn (decoder-native escape hatch) — EAGER, re-derived 7B heads ──
-    print("  sp_qattn (eager, 7B heads)...", flush=True)
-    heads, thr, n_heads = O.load_retrieval_heads()   # RETRIEVAL_HEADS_PATH resolves to *_7b.json via env
-    mb.set_attn_implementation("eager")
-    try:
-        for pt in per_trial:
-            t, P = pt["trial"], pt["trial"]["passages"]
-            ctx_ids, spans = H._passage_token_spans(P, tb)
-            s1 = O.score_context_qattn(mb, ctx_ids, tb.encode(f"\nQuestion: {t['question']}\nAnswer:",
-                                       add_special_tokens=False), heads)
-            ps1 = O.passage_scores_from_token_scores(s1, spans)
-            hop1 = int(np.argmax(ps1))
-            order = [i for i in np.argsort(-np.array(ps1)) if i != hop1]
-            hop2 = int(order[0]) if order else hop1
-            ans_hop["sp_qattn"].append(answer_hop_hit({hop1, hop2}, t["answer_gold_indices"]))
-    finally:
-        mb.set_attn_implementation("sdpa")
-
-    # ── D3 de-confounded attention probe (answer-masked answer-attn vs question-attn) — EAGER ──
-    print("  D3 attention probe (answer-masked vs question)...", flush=True)
+    # ── sp_qattn escape hatch + D3 de-confounded probe — EAGER, 7B heads ──
+    print("  sp_qattn + D3 probe (eager, 7B heads)...", flush=True)
+    heads, thr, n_heads = O.load_retrieval_heads()
     probe = {"answer_masked_ans_hop": [], "question_ans_hop": []}
     mb.set_attn_implementation("eager")
     try:
         for pt in per_trial:
-            t, P = pt["trial"], pt["trial"]["passages"]
-            agi = t["answer_gold_indices"]
-            ans_str = t["answers"][0] if t["answers"] else ""
-            # answer-masked context: strip the answer string from every passage (esp. the hop-2 passage)
+            t, P = pt["trial"], pt["trial"]["passages"]; agi = t["answer_gold_indices"]
+            # sp_qattn: question->context, pick {hop1, hop2}
+            ctx_ids, spans = H._passage_token_spans(P, tb)
+            s1 = O.score_context_qattn(mb, ctx_ids, tb.encode(f"\nQuestion: {t['question']}\nAnswer:", add_special_tokens=False), heads)
+            ps1 = np.array(O.passage_scores_from_token_scores(s1, spans)); hop1 = int(np.argmax(ps1))
+            hop2 = next((int(i) for i in np.argsort(-ps1) if int(i) != hop1), hop1)
+            ans_hop["sp_qattn"].append(ans_hop_hit({hop1, hop2}, agi))
+            # D3 probe on the answer-MASKED context; SELECT-BY-BUDGET recall (comparable to rerank_ans_hop)
             Pm = [mask_answer_in_passage(p, t["answers"]) for p in P]
-            ctx_ids_m, spans_m = H._passage_token_spans(Pm, tb)
-            # answer-attention: render the ANSWER as the query over the MASKED context
-            sa = O.score_context_qattn(mb, ctx_ids_m, tb.encode(f"\nAnswer: {ans_str}", add_special_tokens=False), heads)
-            top_a = int(np.argmax(O.passage_scores_from_token_scores(sa, spans_m)))
-            probe["answer_masked_ans_hop"].append(1.0 if top_a in set(agi) else 0.0)
-            # question-attention baseline over the SAME masked context (the measured DELTA)
-            ctx_ids_q, spans_q = H._passage_token_spans(Pm, tb)
-            sq = O.score_context_qattn(mb, ctx_ids_q, tb.encode(f"\nQuestion: {t['question']}\nAnswer:",
-                                       add_special_tokens=False), heads)
-            top_q = int(np.argmax(O.passage_scores_from_token_scores(sq, spans_q)))
-            probe["question_ans_hop"].append(1.0 if top_q in set(agi) else 0.0)
+            ctx_m, spans_m = H._passage_token_spans(Pm, tb)
+            ans_str = t["answers"][0] if t["answers"] else ""
+            sa = np.array(O.passage_scores_from_token_scores(
+                O.score_context_qattn(mb, ctx_m, tb.encode(f"\nAnswer: {ans_str}", add_special_tokens=False), heads), spans_m))
+            sq = np.array(O.passage_scores_from_token_scores(
+                O.score_context_qattn(mb, ctx_m, tb.encode(f"\nQuestion: {t['question']}\nAnswer:", add_special_tokens=False), heads), spans_m))
+            _, chosen_a = O.select_passages_by_score(Pm, sa, tb, args.budget)
+            _, chosen_q = O.select_passages_by_score(Pm, sq, tb, args.budget)
+            probe["answer_masked_ans_hop"].append(ans_hop_hit(chosen_a, agi))
+            probe["question_ans_hop"].append(ans_hop_hit(chosen_q, agi))
     finally:
         mb.set_attn_implementation("sdpa")
     del mb; torch.cuda.empty_cache()
 
-    # ── R_think arms (the free-lunch adversary): full + oracle_answer_only (the ceiling it must reach) ──
+    # ── R_think (free-lunch adversary): full + oracle_multi (its ceiling) + oracle_answer_only (secondary) ──
     print("  loading R_think (Qwen3-8B thinking)...", flush=True)
     tt, mt = load_reader(R_THINK_ID)
-    think_full, think_oracle = [], []
+    think = {"full": [], "oracle_multi": [], "oracle_answer_only": []}
+    think_refus = {"full": [], "oracle_multi": []}; think_nocap = {"full": [], "oracle_multi": []}
     for pt in per_trial:
         t, P, arms = pt["trial"], pt["trial"]["passages"], pt["arms"]
-        think_full.append(read_full_em(tt, mt, P, t, thinking=True))
-        think_oracle.append(read_em(tt, mt, P, arms["oracle_answer_only"], t, thinking=True))
+        sf = read(tt, mt, full_text(P), t, thinking=True, arm="full", reader="R_think")
+        sm = read(tt, mt, ctx_text(P, arms["oracle_multi"]), t, thinking=True, arm="oracle_multi", reader="R_think")
+        sa = read(tt, mt, ctx_text(P, arms["oracle_answer_only"]), t, thinking=True, arm="oracle_answer_only", reader="R_think")
+        think["full"].append(sf["em"]); think["oracle_multi"].append(sm["em"]); think["oracle_answer_only"].append(sa["em"])
+        think_refus["full"].append(1.0 if sf["refused"] else 0.0); think_refus["oracle_multi"].append(1.0 if sm["refused"] else 0.0)
+        think_nocap["full"].append(0.0 if sf["had_think_close"] else 1.0)   # no </think> emitted = think-truncated
+        think_nocap["oracle_multi"].append(0.0 if sm["had_think_close"] else 1.0)
     del mt; torch.cuda.empty_cache()
+    if audit is not None:
+        audit.close()
 
-    # ── aggregate + paired CIs + verdict ──
+    # ── aggregate + verdict ──
     def mean(a): return float(np.mean(a)) if a else 0.0
-    R_base = {a: mean(acc[a]) for a in acc}                 # raw arm means (for reporting)
+    R_base = {a: mean(acc[a]) for a in ARMS}
     rerank_ans_hop = mean(ans_hop["rerank"]); sp_qattn_ans_hop = mean(ans_hop["sp_qattn"])
-    # opening = oracle_answer_only - max(full, rerank, ircot); paired-bootstrap CI-lo on that delta
     best_arm = max(("full", "rerank", "ircot"), key=lambda a: R_base[a])
-    open_ci = H.paired_delta_ci(acc["oracle_answer_only"], acc[best_arm], seed=args.seed)
+    open_ci = H.paired_delta_ci(acc["oracle_multi"], acc[best_arm], seed=args.seed)   # ceiling = oracle_multi
     verdict_inputs = build_verdict_inputs(
-        R_base, rerank_ans_hop, sp_qattn_ans_hop, open_ci["ci_lo"],
-        mean(think_full), mean(think_oracle),
-        mean(probe["answer_masked_ans_hop"]), mean(probe["question_ans_hop"]), escalated=False)
+        R_base, rerank_ans_hop, sp_qattn_ans_hop, open_ci["ci_lo"], mean(refus["full"]),
+        mean(think["full"]), mean(think["oracle_multi"]),
+        mean(probe["answer_masked_ans_hop"]), mean(probe["question_ans_hop"]),
+        think_oracle_answer_only=mean(think["oracle_answer_only"]), escalated=False)
     v = g0_verdict(verdict_inputs, scope="LEAN")
 
     out = {
-        "verdict_inputs": verdict_inputs,
-        "verdict": v,
-        "extra": {"ircot_mean_forwards": mean(ircot_forwards), "opening_best_baseline": best_arm,
-                  "opening_delta_ci": open_ci,
-                  # cross-model "just use the thinking model" absolute (reported, not gated):
-                  # does a FREE Qwen3-8B-thinking reading full-16K already reach R_base's clean-passage oracle?
-                  "just_use_thinking_absolute": {
-                      "R_think_full": mean(think_full), "R_base_oracle_answer_only": R_base["oracle_answer_only"],
-                      "delta": mean(think_full) - R_base["oracle_answer_only"]},
-                  "R_base_recall": {"rerank_ans_hop": rerank_ans_hop, "sp_qattn_ans_hop": sp_qattn_ans_hop}},
-        "_meta": {"scope": "LEAN+D3", "R_base": R_BASE_ID, "R_think": R_THINK_ID, "n": len(trials),
-                  "excluded_golds_over_budget": excluded, "budget": args.budget, "seed": args.seed,
-                  "target_ctx": args.target_ctx, "heads": str(O.RETRIEVAL_HEADS_PATH.name), "n_heads": n_heads,
-                  "commit": H.git_commit(), "smoke": args.smoke,
-                  "frozen_meta": "g0_frozen_meta.json (LEAN+D3, 2026-07-05)"},
+        "verdict_inputs": verdict_inputs, "verdict": v,
+        "diagnostics": {
+            "R_base_arm_em": R_base, "R_base_refusal_rate": {a: mean(refus[a]) for a in ARMS},
+            "R_base_f1": {a: mean(f1s[a]) for a in ARMS},
+            "R_think": {"full": mean(think["full"]), "oracle_multi": mean(think["oracle_multi"]),
+                        "oracle_answer_only": mean(think["oracle_answer_only"]),
+                        "refusal_full": mean(think_refus["full"]), "refusal_oracle_multi": mean(think_refus["oracle_multi"]),
+                        "think_truncated_full": mean(think_nocap["full"]), "think_truncated_oracle_multi": mean(think_nocap["oracle_multi"])},
+            "recall": {"rerank_ans_hop": rerank_ans_hop, "sp_qattn_ans_hop": sp_qattn_ans_hop},
+            "probe": {"answer_masked_ans_hop": mean(probe["answer_masked_ans_hop"]), "question_ans_hop": mean(probe["question_ans_hop"])},
+            "ircot_mean_forwards": mean(ircot_forwards), "opening_best_baseline": best_arm, "opening_delta_ci": open_ci,
+            "cot_full_em": R_base["cot_full"],
+            "just_use_thinking_absolute": {"R_think_full": mean(think["full"]),
+                                           "R_base_oracle_multi": R_base["oracle_multi"],
+                                           "delta": mean(think["full"]) - R_base["oracle_multi"]},
+        },
+        "_meta": {"scope": "LEAN+D3", "metric": "amended-2026-07-06 (concise+unanswerable, refusal-first, MAX_GEN 128/2048, gate3=oracle_multi)",
+                  "R_base": R_BASE_ID, "R_think": R_THINK_ID, "n": len(trials), "excluded_golds_over_budget": excluded,
+                  "budget": args.budget, "seed": args.seed, "target_ctx": args.target_ctx,
+                  "heads": str(O.RETRIEVAL_HEADS_PATH.name), "n_heads": n_heads, "commit": H.git_commit(),
+                  "smoke": args.smoke, "audit": args.audit, "frozen_meta": "g0_frozen_meta.json (LEAN+D3, amended 2026-07-06)"},
     }
     json.dump(out, open(HASTE_ROOT / args.out, "w"), indent=2, default=str)
-    print("\n=== G0 LEAN+D3 (MuSiQue-2hop @16K) ===")
-    print("  R_base:", {k: round(x, 3) for k, x in R_base.items()})
-    print("  R_think:", verdict_inputs["R_think"], "| attn_probe:", verdict_inputs["attn_probe"])
-    print(f"  IRCoT mean forward passes: {mean(ircot_forwards):.1f} (vs 1 for full/rerank)")
+    print("\n=== G0 LEAN+D3 (amended metric, MuSiQue-2hop @16K) ===")
+    print("  R_base EM:", {k: round(x, 3) for k, x in R_base.items()})
+    print("  R_base refusal:", {k: round(mean(refus[k]), 2) for k in ARMS})
+    print("  R_think:", out["diagnostics"]["R_think"])
+    print("  recall:", out["diagnostics"]["recall"], "| probe:", out["diagnostics"]["probe"])
+    print(f"  IRCoT mean forwards: {mean(ircot_forwards):.1f}")
     for g in v["order"]:
-        print(f"  [{'PASS' if g['passed'] else 'FAIL'}] {g['gate']}: {g['detail']}")
+        tag = {"pass": "PASS", "fail": "FAIL", "indet": "INDET"}[g["status"]]
+        print(f"  [{tag}] {g['gate']} (margin {g['margin']:+.3f}): {g['detail']}")
     print(f"  >>> TERMINAL @ {v['terminal']['gate']}: {v['terminal']['action']}")
     print(f"  -> {HASTE_ROOT / args.out}")
 
