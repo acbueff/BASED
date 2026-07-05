@@ -62,7 +62,8 @@ MAX_GEN = H.MAX_GEN
 INSTRUCTION = H.INSTRUCTION
 
 # ── O13 config (stamped in the frozen meta) ──
-RETRIEVAL_HEADS_PATH = HASTE_ROOT / "retrieval_heads_qwen25_1.5b.json"   # 17 heads @ p95, frozen artifact
+_HEADS_TAG = "3b" if "3B" in BASE_MODEL_ID else ("7b" if "7B" in BASE_MODEL_ID else "1.5b")
+RETRIEVAL_HEADS_PATH = HASTE_ROOT / f"retrieval_heads_qwen25_{_HEADS_TAG}.json"   # base-aware p95 heads
 BGE_MODEL_ID = "BAAI/bge-base-en-v1.5"
 BGE_QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "   # bge query-side only
 TOPK_AGG = 8                 # mean of top-8 token scores per passage (matches select_haste_passage)

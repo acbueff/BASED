@@ -125,14 +125,17 @@ def identify_top_heads(scores, percentile=95):
 
 
 def main():
-    print("Loading model...", flush=True)
+    import os
+    BASE = os.environ.get("HASTE_BASE_MODEL", "Qwen/Qwen2.5-1.5B")
+    TAG = "3b" if "3B" in BASE else ("7b" if "7B" in BASE else "1.5b")
+    print(f"Loading model {BASE} (tag {TAG})...", flush=True)
     model = AutoModelForCausalLM.from_pretrained(
-        "Qwen/Qwen2.5-1.5B",
+        BASE,
         torch_dtype=torch.bfloat16,
         device_map="cuda",
         attn_implementation="eager",  # need explicit attention weights
     )
-    tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-1.5B")
+    tokenizer = AutoTokenizer.from_pretrained(BASE)
 
     print("Computing retrieval scores (30 NIAH probes at 4K context)...", flush=True)
     scores = compute_retrieval_scores(model, tokenizer, num_examples=30, context_len=4096)
@@ -164,7 +167,7 @@ def main():
     all_scores.sort(key=lambda x: x["score"], reverse=True)
 
     result = {
-        "model": "Qwen/Qwen2.5-1.5B",
+        "model": BASE,
         "num_examples": 30,
         "context_len": 4096,
         "threshold_percentile": 95,
@@ -175,7 +178,7 @@ def main():
     }
 
     out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                            "retrieval_heads_qwen25_1.5b.json")
+                            f"retrieval_heads_qwen25_{TAG}.json")
     with open(out_path, "w") as f:
         json.dump(result, f, indent=2)
     print(f"\nSaved to {out_path}")

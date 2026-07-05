@@ -101,8 +101,13 @@ def load_musique_2hop(n, tokenizer, filler_pool, rng, target_ctx=16384, budget=2
         sp, gidx, aidx = _pad_and_shuffle(passages, gold_flags, aflags, filler_pool, rng, tokenizer, target_ctx)
         if not aidx:
             aidx = _answer_bearing(sp, gidx, answers)
+        # gold BRIDGE = the hop-1 intermediate answer (question_decomposition[0].answer) — the entity that
+        # links hop-1 to hop-2, and the ideal pass-2 re-query term for D1's oracle-bridge arm.
+        qd = ex["question_decomposition"]
+        gold_bridge = qd[0].get("answer", "") if qd else ""
         trials.append({"passages": sp, "question": ex["question"], "answers": answers,
-                       "gold_indices": gidx, "answer_gold_indices": aidx, "n_hops": 2, "src": "musique_2hop"})
+                       "gold_indices": gidx, "answer_gold_indices": aidx, "gold_bridge": gold_bridge,
+                       "n_hops": 2, "src": "musique_2hop"})
     return trials, excluded
 
 
