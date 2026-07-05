@@ -1,0 +1,36 @@
+{
+  "experiment": "D1-derisk",
+  "program": "BASED",
+  "title": "Decoder-native iterative bridge-following selection — zero-train de-risk on MuSiQue-2hop",
+  "frozen": true,
+  "_freeze_note": "PRE-REGISTERED before any GPU run, per the kickoff ideation (research/design_notes/kickoff_directions_2026-07-05__fable.md, D1 + §D) and DEC1 (the hard rule). Numerics may not be edited after the first full run except via a documented deviation. This de-risk decides whether D1 is GREEN-LIT for the build (match-or-beat IRCoT) or DEMOTED to D3.",
+  "hard_rule_ref": "MISSION.md / DEC1 — a method that WINS vs BM25/dense/reranker/iterative-RAG/full on a real family, on a working base. Beating single-pass retrieval ALONE is explicitly NOT a win.",
+
+  "base_model": "Qwen/Qwen2.5-3B",
+  "escalation": "if clause 1 fails at 3B, ONE escalation to Qwen2.5-7B via HPC; if it still fails, the working base reads the hidden passage unaided → D1 DEMOTED (no headroom). NO other base swaps.",
+  "family": "MuSiQue-2hop (answerable, len(question_decomposition)==2), padded to 16K with PG19 filler, golds-fit-256 exclusion (stamp excluded count). 2WikiMultihopQA = the confirmatory second family if D1 passes.",
+  "excluded_families": "HotpotQA-bridge (reranker-saturated 0.875 [OURS-R3] = the WALL, not an opening); single-hop factoid (retrieval = oracle [OURS-F41/O13]).",
+  "n": 100, "context_length": 16384, "seed": 42, "budget": 256, "stats": "95% paired-bootstrap CI",
+
+  "stages": {
+    "A": "Ceiling / working-base gate (reuse r3_reader_pilot at 3B; NO retrieval heads, NO training). Measure oracle_answer_only, oracle_multi, oracle-answer_only vs full/rerank/noctx.",
+    "B": "The mechanism (zero-TRAIN, ~a day of net-new two-pass bridge-extraction code + 3B retrieval-head ID). Pass-1 retrieval-head qattn -> hop-1 passage + top-attended bridge span; pass-2 qattn with (question ⊕ bridge) -> hop-2 answer passage. Measure two-pass answer-hop recall vs single-pass bm25/dense/rerank, end-to-end EM, and the wrong-bridge control."
+  },
+
+  "pre_registered_bar_4_clauses": {
+    "clause_1_ceiling_working_base": "oracle_answer_only >= 0.5 AND (oracle_answer_only - full) >= +0.15 (CI-lower > 0). THE GATE: if this fails at 3B (and then 7B), the working base already reads the hidden passage -> D1 DEMOTED to D3; do NOT build Stage B.",
+    "clause_2_selection_win": "two-pass qattn answer-hop recall - max(bm25, dense, rerank single-pass answer-hop recall) >= +0.15 (CI-lower > 0).",
+    "clause_3_end_to_end": "EM[two-pass select -> read] - max(EM[single-pass retrieval -> read]) >= +0.10 (CI-lower > 0).",
+    "clause_4_mechanism_is_the_bridge": "wrong-bridge answer-hop recall is LOWER than correct-bridge by >= +0.15 (CI-lower > 0) — proves the BRIDGE, not generic re-scoring, drives the lift (the F36/wrong-query-control lesson).",
+    "GREEN_LIT": "ALL FOUR clauses hold on MuSiQue-2hop @16K @3B (or 7B). Then the build proceeds to the paper-defining bar below.",
+    "DEMOTE": "clause 1 fails at 3B and 7B -> D1 dead, move to D3."
+  },
+
+  "paper_defining_bar_post_greenlight": "match-or-beat IRCoT / self-ask EM with a SINGLE frozen model (no external retriever, no per-hop re-prefill), reporting forward-pass count / latency. IRCoT/self-ask are NOT in the harness -> external sourcing required for the build. This bar is NOT part of the de-risk; the de-risk only establishes the recall crux + the mechanism.",
+
+  "the_one_unmeasured_link": "the pass-2 bridge RE-QUERY (surface hop-2 via question⊕bridge). F41's 100% gold recall was measured on SINGLE-HOP gold, not a re-queried bridge hop; token-level attention arms floored at 1.5B [OURS-F5/F21] (reconciled: those were query-BLIND token-KV; D1 uses query-AWARE passage-level retrieval heads that F41 showed work — but pass-2 specifically is new). Stage B + clause 4 target exactly this.",
+
+  "harness": "reuse BASED/scripts/{r3_reader_pilot.py (Stage A), eval_o13_arms.py (run_qattn + oracle + paired-bootstrap), r3_recall_prepilot.py (MuSiQue loader + recall metrics)}; retrieval heads for qattn must be re-identified at 3B (base-specific; identify_retrieval_heads.py with HASTE_BASE_MODEL=Qwen/Qwen2.5-3B).",
+  "provenance": "kickoff ideation REV/design note kickoff_directions_2026-07-05__fable.md (engineer-validated all [OURS] gate numbers); [OURS-R3] @1.5B: oracle_answer_only 0.60 >> retrieval 0.175 = +0.425, hop_necessity -0.125, answer-hop recall 0.19/0.29/0.53, full 0.175.",
+  "commit": null
+}
