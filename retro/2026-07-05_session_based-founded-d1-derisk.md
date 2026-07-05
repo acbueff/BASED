@@ -74,9 +74,24 @@ rejection HASTE got, discovered late.**
 
 ---
 
-## 4. State at retro time
-- Stage B full run: **executing (background)**, `paper_results_d1_stageB_musique_3b.json` + `logs/d1_stageB.log`.
-  Decisive arm = `MECHANISM_oracle_bridge`. Verdict to be folded into the handoff on completion.
-- Commits: `38cf9f7` (repo init) → `688ebf8` (prompt) → `4600897` (ideation) → `d1_frozen_meta` freeze →
-  Stage A (`ba6512c`) → Stage B build. Nothing pushed/merged.
-- Next: the BASED handoff prompt (`research/HANDOFF_*.md`) for the continuing agent.
+## 4. State at retro time — Stage B COMPLETE → **D1 is DEAD**
+The full Stage B run (n=100 MuSiQue-2hop @16K @3B, `paper_results_d1_stageB_musique_3b.json`) returned
+**`OUTCOME = D1_DEAD`**, decisively:
+- Even re-queried with the **GOLD bridge**, two-pass qattn reaches the hop-2 answer passage at **ans_hop 0.16**
+  — WORSE than a $0 cross-encoder **rerank (0.49)** / dense (0.30) / bm25 (0.19). MECHANISM (oracle-bridge −
+  rerank) = **−0.33 [−0.43,−0.24]**; clause4 (bridge vs wrong-bridge) = +0.06. qattn finds the query-matched
+  hop-1 (all-golds 0.315, not random) but **cannot follow the bridge to the non-query-matched hop-2**. The core
+  D1 hypothesis is FALSE at 3B.
+- **Two reframing facts for the next agent** (both change the program, not just D1): (1) the **reranker is a
+  strong baseline** on MuSiQue-2hop (0.49/0.69) — the decoder-native selector is *worse* than a $0 reranker, so
+  the whole selection family (D1/D2) is weakened and D3's bar is higher. (2) The **bottleneck is the READER,
+  not selection**: rerank recalls 0.69 all-golds but reads only EM 0.26, while the clean answer passage alone
+  (oracle_answer_only) reads 0.63 — the 3B reader fails multi-hop reads even given the evidence, and is
+  distracted by over-selection. This points toward reader-side directions (D6) + makes the 7B/strong-reader
+  check urgent, and it retroactively answers my §3 "least confident" (the decoder can NOT extract/follow the
+  bridge — the mechanism, not just the extraction, is dead).
+- Commits: `38cf9f7` (repo init) → `688ebf8` (prompt) → `4600897` (ideation) → `d1_frozen_meta` freeze → Stage A
+  (`ba6512c`) → Stage B build → Stage B result. Nothing pushed/merged.
+- Next (handoff `research/HANDOFF_PROMPT_2026-07-05.md`): Fable-review the D1_DEAD negative → re-pick from the
+  fork (D3 answer-attention retriever / D6 reader training / reader-side precision); the reranker + IRCoT are
+  the must-beat bars; the 7B/strong-reader check is now central.

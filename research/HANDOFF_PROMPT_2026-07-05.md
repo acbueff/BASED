@@ -61,46 +61,57 @@ finish the D1 de-risk, then follow its verdict.
 - The literature: `HASTE/haste-wiki/wiki/` (the 5 digests are summarized in the ideation note; NB **IRCoT /
   self-ask / FLARE / ColBERT / FiD-KD are NOT in the wiki** — source externally).
 
-## §3 — STEP 1: read the D1 Stage-B result, then follow the decision tree
+## §3 — STEP 1: D1 is DEAD (result in) — Fable-review the negative, then re-choose from the reframed fork
 
-D1 Stage A already **PASSED** the clause-1 gate @3B (`paper_results_d1_stageA_musique_3b.json`):
-`oracle_answer_only 0.63 vs full 0.18 = +0.45` — real headroom on a working base. Stage B (the two-pass
-mechanism) was launched this session: **`paper_results_d1_stageB_musique_3b.json`** + `logs/d1_stageB.log`.
-**READ IT FIRST.** The decisive field is `verdict.OUTCOME` (and `MECHANISM_oracle_bridge`), because the smoke
-showed the *attention-extracted* bridge is garbage (lands on structural/filler tokens, not the bridge entity),
-so the **oracle-bridge arm** (re-query with MuSiQue's gold intermediate answer) is what tests the *mechanism*
-independent of extraction. Branch:
+**D1 Stage A PASSED** (`paper_results_d1_stageA_musique_3b.json`: `oracle_answer_only 0.63 vs full 0.18 =
++0.45`), **but Stage B FAILED decisively → `OUTCOME = D1_DEAD`** (`paper_results_d1_stageB_musique_3b.json`,
+run 2026-07-05, n=100 MuSiQue-2hop @16K @3B). The measured verdict (engineer-validated from the JSON):
+- **The mechanism does not work.** Even re-queried with the **GOLD bridge**, two-pass qattn reaches the hop-2
+  answer passage at only **ans_hop 0.16** — WORSE than a $0 cross-encoder **rerank (0.49)**, dense (0.30), bm25
+  (0.19). MECHANISM (oracle-bridge − rerank) = **−0.33, CI [−0.43,−0.24]**. clause4 (oracle − wrong bridge) =
+  +0.06 (the bridge barely helps). The attention-extracted bridge is garbage (`"Consul of France"` vs gold
+  `"Steve Hillage"`). qattn DOES find the query-matched hop-1 (sp_qattn all-golds 0.315, not random) — it just
+  **cannot follow the bridge to the non-query-matched hop-2 answer passage.** The "decoder follows the bridge
+  through its own attention" hypothesis is FALSE at 3B.
 
-- **`OUTCOME = D1_DEAD`** (oracle-bridge re-query does NOT surface the answer passage, i.e. `MECHANISM` fails):
-  re-querying is dead even with the perfect bridge → **demote D1**. Move to **D3** (answer-attention-distilled
-  multi-hop retriever) — its cheap zero-train pre-check is: does the *full decoder's answer-attention* localize
-  the hop-2 answer passage at recall ≥ 0.7 (≫ single-pass 0.19–0.53)? (Design in the ideation note, D3.) If D3's
-  teacher signal also can't localize, escalate the whole portfolio to the human.
-- **`OUTCOME = MECHANISM_REAL_EXTRACTION_GAP`** (oracle bridge works, attn bridge doesn't): the mechanism is
-  real; the deployable extraction is the problem. Implement the **draft-as-query** bridge (generate the hop-1
-  answer with the base, use it as the pass-2 bridge — Fable's D1 alt) and re-run clause 2. **Flag honestly:**
-  draft-as-query is closer to RepoCoder/self-ask, so the "decoder-native, not agentic-RAG" novelty thins —
-  reframe the contribution accordingly (single frozen model, no external index, no per-hop re-prefill) and get
-  Fable's read on whether it still clears the hard rule.
-- **`OUTCOME = GREEN_LIT`** (mechanism + extraction + control all pass): build toward the **paper-defining bar
-  — match-or-beat IRCoT/self-ask EM with a single frozen model** (no external retriever, no per-hop re-prefill),
-  reporting forward-pass count / latency. **First** do the two mandatory de-risks below (§4), THEN scale the run.
+**Do NOT simply pivot to D3 on autopilot — the Stage-B data reframes the whole selection thesis. START by
+dispatching Fable to result-review this negative + re-rank the portfolio, and VALIDATE its numbers.** Give
+Fable these measured facts (all in the JSON) to weigh:
+1. **The reranker is a STRONG baseline on MuSiQue-2hop** (ans_hop **0.49**, all-golds **0.69**) — the multi-hop
+   "opening" is real but NARROWER than the ideation assumed; a $0 single-pass reranker already captures most of
+   it, and the **decoder-native selector is worse than it**. This weakens the whole decoder-native-selection
+   family (D1/D2), and it RAISES D3's bar: D3 (answer-attention-distilled retriever) must beat rerank's
+   0.49/0.69, not just vanilla dense — its zero-train pre-check (does the FULL decoder's ANSWER-attention — a
+   different signal from D1's question→context qattn — localize hop-2 at recall ≥ 0.7?) is still worth running,
+   but D1's failure is a caution that the decoder's attention may not localize the non-query-matched passage.
+2. **The bottleneck may be the READER, not selection.** rerank recalls both golds 69% but the reader only
+   answers **EM 0.26**; oracle_answer_only (the CLEAN answer passage alone) gets **EM 0.63**. So (a) when the
+   evidence IS retrieved, the 3B reader still fails most multi-hop reads (reinforcing the scale/collapse-trap
+   concern), and (b) the reader is **distracted by over-selection** (clean single passage 0.63 ≫ 256-token
+   multi-passage 0.26 — the `hop_necessity < 0` pattern). This points AWAY from more selection work and toward
+   **D6** (data-centric reader training, IN²/FILM — improve the multi-hop reader) and/or a **precision** angle
+   (select JUST the answer passage), and it makes the **7B/strong-reader question (§4.1) urgent** — the reader,
+   not the selector, may be what's failing.
+3. **The honest fork for Fable + the human:** (a) **D3** (answer-attention retriever, must beat the strong
+   reranker); (b) **D6** (train the multi-hop reader — the reader-bottleneck evidence supports this); (c)
+   reconsider whether decoder-native *selection* is a dead family for BASED given a $0 reranker beats it, and
+   whether the real win is reader-side. Pick with Fable, pre-register, gate cheaply — do not build before the
+   ceiling gate for the new pick passes.
 
-## §4 — MANDATORY early gates before over-investing in D1 (the retro's insurance; do these EARLY, not late)
+## §4 — MANDATORY gates for whatever direction you pick next (the retro's insurance)
 
-1. **The 7B / strong-reader scale check (the collapse-trap insurance).** D1's +0.45 headroom exists partly
-   because **3B reads MuSiQue@16K at only 0.18** — a weak multi-hop reader. Re-run Stage A's ceiling gate at a
-   **strong long-context reader** (Qwen2.5-7B via HPC, or a long-context-tuned model): if `oracle_answer_only −
-   full` compresses below +0.15 there, D1's win is scale-conditional (the same trap that bounded HASTE) and the
-   "why use this over just reading it" question returns. Set `HASTE_BASE_MODEL=Qwen/Qwen2.5-7B` (identify 7B
-   retrieval heads first — `identify_retrieval_heads.py` is base-aware). **Do NOT treat this as "if borderline";
-   it is the load-bearing test neither HASTE nor BASED has run.**
-2. **Source IRCoT / self-ask (the must-beat bar).** Not in the wiki or harness. Set up a single-pass-comparable
-   iterative-RAG baseline on MuSiQue-2hop; beating single-pass retrieval alone is NOT a win. Measure its EM +
-   forward-pass count so D1's "cheaper/decoder-native" claim is grounded.
-3. **Confirmatory second family:** if D1 holds on MuSiQue, replicate on **2WikiMultihopQA** (the ideation's
-   confirmatory family) before any headline claim. (HotpotQA-bridge is EXCLUDED — a $0 reranker saturates it
-   `[OURS-R3]`.)
+1. **The 7B / strong-reader scale check — now URGENT (it's the measured bottleneck, not just insurance).**
+   Stage B showed the 3B READER is what's failing (rerank recalls 0.69 all-golds but reads only EM 0.26;
+   oracle_answer_only EM 0.63). Before any direction that assumes a "working base," re-establish the ceiling on
+   a **strong long-context reader** (Qwen2.5-7B via HPC, or a long-context-tuned model): does the reader read
+   MuSiQue@16K materially better (compressing the oracle−full headroom), and does it stop being distracted by
+   over-selection? Set `HASTE_BASE_MODEL=Qwen/Qwen2.5-7B` (`identify_retrieval_heads.py` is base-aware). This is
+   the load-bearing test neither HASTE nor BASED has run, and Stage B makes it central.
+2. **Source IRCoT / self-ask + keep the reranker as a first-class baseline.** Not in the wiki/harness. Any
+   selection/retrieval direction must beat the **reranker (0.49/0.69 on MuSiQue)** AND iterative RAG — beating
+   single-pass BM25/dense alone is NOT a win. Measure IRCoT EM + forward-pass count.
+3. **Confirmatory second family** = **2WikiMultihopQA** before any headline claim. (HotpotQA-bridge EXCLUDED —
+   a $0 reranker saturates it `[OURS-R3]`.)
 
 ## §5 — Guardrails + what is CLOSED (do NOT re-propose)
 
@@ -113,12 +124,14 @@ independent of extraction. Branch:
   re-derive them.
 
 ## §6 — First actions (idempotent checklist)
-1. `git -C /home/andbu/Documents/autoresearch/BASED log --oneline -12`; read `MISSION.md` + the ideation note +
-   `d1_frozen_meta.json` + this session's retro.
-2. Read `paper_results_d1_stageB_musique_3b.json` (`verdict.OUTCOME` + `MECHANISM_oracle_bridge` + the summary
-   arms) and `logs/d1_stageB.log`. If the run is still executing, wait for it (or check the status/log).
-3. Follow the §3 decision tree for the OUTCOME. **Consult Fable** on the branch decision (draft-as-query reframe,
-   or the D3 pivot) and validate before building.
-4. Before scaling D1: run §4's 7B/strong-reader scale check and source IRCoT. Freeze a fresh meta for each.
-5. STAGE results in `research/design_notes/` + `research/reviews/`; commit; surface the verdict + the
-   scale-check + IRCoT results to the human. Next-free spine ids: **F1, O2, DEC3** (nothing ingested yet).
+1. `git -C /home/andbu/Documents/autoresearch/BASED log --oneline -14`; read `MISSION.md` + the ideation note +
+   this session's retro + `paper_results_d1_stageB_musique_3b.json` (D1 is DEAD — the numbers are in §3).
+2. **Dispatch Fable to result-review the D1_DEAD negative + re-rank the portfolio** given the two reframing
+   facts (reranker strong 0.49/0.69; the reader — not selection — is the bottleneck, EM 0.26 vs oracle 0.63).
+   **Validate Fable's numbers against the JSON before adopting** (a prior session caught a fabrication-risk).
+3. Pick the next direction from the §3 fork (D3 answer-attention retriever / D6 reader training / reader-side
+   precision) WITH Fable; **freeze a fresh meta** with a pre-registered ceiling gate + the must-beat bar
+   (reranker + IRCoT); run the cheapest gate FIRST (do not build before the gate passes).
+4. Run §4's 7B/strong-reader check early (the reader is the measured bottleneck) and source IRCoT/self-ask.
+5. STAGE in `research/design_notes/` + `research/reviews/`; commit; surface to the human. Next-free spine ids:
+   **F1, O2, DEC3** (nothing ingested yet). NO push/merge.
