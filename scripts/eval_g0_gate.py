@@ -30,6 +30,7 @@ import numpy as np
 
 HASTE_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HASTE_ROOT)); sys.path.insert(0, str(HASTE_ROOT / "scripts"))
+from g0_verdict import g0_verdict   # pure (no torch); the frozen MECE verdict tree
 
 R_BASE_ID  = "Qwen/Qwen2.5-7B-Instruct"
 R_THINK_ID = "Qwen/Qwen3-8B"
@@ -97,6 +98,28 @@ def run_ircot(question, n_passages, retrieve_fn, reason_fn, max_steps=4, k=4, ma
     return {"collected": sorted(collected), "cot": cot, "n_steps": steps, "n_forward": steps + 1}
 
 
+def build_verdict_inputs(rbase_arms, rerank_ans_hop, sp_qattn_ans_hop, opening_ci_lo,
+                         think_full, think_oracle, answer_masked_ans_hop, question_ans_hop, escalated=False):
+    """Map the harness arm means -> the EXACT keys g0_verdict expects (locks the interface; CPU-tested so a
+    key-name drift is caught without a GPU run — the smoke caught this the first time). rbase_arms uses the
+    short arm names ('rerank','ircot','rerank_top1'); the verdict tree uses '*_em' names."""
+    rb = {
+        "full": rbase_arms["full"], "noctx": rbase_arms["noctx"],
+        "oracle_answer_only": rbase_arms["oracle_answer_only"],
+        "oracle_multi": rbase_arms.get("oracle_multi", 0.0),
+        "rerank_em": rbase_arms["rerank"], "ircot_em": rbase_arms["ircot"],
+        "rerank_ans_hop": rerank_ans_hop, "sp_qattn_ans_hop": sp_qattn_ans_hop,
+        "rerank_top1_em": rbase_arms["rerank_top1"], "rerank_budget_em": rbase_arms["rerank"],
+        "opening_ci_lo": opening_ci_lo,
+    }
+    return {
+        "R_base": rb,
+        "R_think": {"full": think_full, "oracle_answer_only": think_oracle},
+        "attn_probe": {"answer_masked_ans_hop": answer_masked_ans_hop, "question_ans_hop": question_ans_hop},
+        "escalated": escalated,
+    }
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # CPU SELF-TEST
 # ══════════════════════════════════════════════════════════════════════════════
@@ -151,6 +174,17 @@ def _selftest():
     r3 = run_ircot("q", 100, lambda q, e: list(range(100)), reason_never, max_steps=5, k=50, max_passages=12)
     ck(len(r3["collected"]) <= 12, "IRCoT: respects max_passages cap")
 
+    # harness -> verdict INTERFACE round-trip (the key-name drift the smoke caught): build the verdict
+    # inputs from a fake arm dict shaped exactly like main()'s, and confirm g0_verdict runs (no KeyError).
+    fake_arms = {"full": 0.45, "noctx": 0.08, "oracle_answer_only": 0.70, "oracle_multi": 0.60,
+                 "bm25": 0.13, "dense": 0.20, "rerank": 0.30, "rerank_top1": 0.30, "ircot": 0.25}
+    vi = build_verdict_inputs(fake_arms, 0.55, 0.12, 0.15, 0.55, 0.62, 0.40, 0.38)
+    try:
+        vv = g0_verdict(vi, scope="LEAN")
+        ck(vv["terminal"]["gate"] == "post-8", "harness->verdict round-trip runs (no KeyError); reaches post-8")
+    except Exception as e:
+        ck(False, f"harness->verdict round-trip raised {type(e).__name__}: {e}")
+
     n_ok = sum(1 for c in checks if c[0])
     print(f"eval_g0_gate pure-logic self-test: {n_ok}/{len(checks)} passed")
     for ok, label in checks:
@@ -190,7 +224,6 @@ def main():
     from r3_recall_prepilot import load_musique_2hop
     from r3_reader_pilot import oracle_multi_score_vec
     from eval_helmet_pilot import load_pg19_filler, substring_em
-    from g0_verdict import g0_verdict
 
     n = 3 if args.smoke else args.n
     print(f"G0 LEAN+D3 | R_base={R_BASE_ID} | R_think={R_THINK_ID} | n={n} | budget={args.budget}", flush=True)
@@ -245,11 +278,16 @@ def main():
 
     @torch.no_grad()
     def generate(tok, mdl, messages, thinking=False, max_new=None):
-        ids = tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
+        # return_dict=True -> a BatchEncoding with input_ids + attention_mask tensors (this tf version
+        # returns a BatchEncoding, not a bare tensor, from apply_chat_template — the smoke caught both the
+        # Encoding and the BatchEncoding variants). Passing the mask also clears the pad-mask warning.
+        enc = tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
+                                      return_tensors="pt", return_dict=True,
                                       **({"enable_thinking": True} if thinking else {}))
-        ids = torch.tensor([ids], device=H.DEVICE)
+        ids = enc["input_ids"].to(H.DEVICE)
+        mask = enc["attention_mask"].to(H.DEVICE)
         mnt = max_new if max_new is not None else (1024 if thinking else H.MAX_GEN)
-        out = mdl.generate(ids, max_new_tokens=mnt, do_sample=False,
+        out = mdl.generate(ids, attention_mask=mask, max_new_tokens=mnt, do_sample=False,
                            pad_token_id=(tok.pad_token_id or tok.eos_token_id))
         gen = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
         if thinking:
@@ -357,20 +395,15 @@ def main():
 
     # ── aggregate + paired CIs + verdict ──
     def mean(a): return float(np.mean(a)) if a else 0.0
-    R_base = {a: mean(acc[a]) for a in acc}
-    R_base["rerank_ans_hop"] = mean(ans_hop["rerank"])
-    R_base["sp_qattn_ans_hop"] = mean(ans_hop["sp_qattn"])
-    R_base["rerank_budget_em"] = R_base["rerank"]           # rerank at full budget (D7 baseline)
+    R_base = {a: mean(acc[a]) for a in acc}                 # raw arm means (for reporting)
+    rerank_ans_hop = mean(ans_hop["rerank"]); sp_qattn_ans_hop = mean(ans_hop["sp_qattn"])
     # opening = oracle_answer_only - max(full, rerank, ircot); paired-bootstrap CI-lo on that delta
     best_arm = max(("full", "rerank", "ircot"), key=lambda a: R_base[a])
     open_ci = H.paired_delta_ci(acc["oracle_answer_only"], acc[best_arm], seed=args.seed)
-    R_base["opening_ci_lo"] = open_ci["ci_lo"]
-    verdict_inputs = {
-        "R_base": R_base,
-        "R_think": {"full": mean(think_full), "oracle_answer_only": mean(think_oracle)},
-        "attn_probe": {k: mean(v) for k, v in probe.items()},
-        "escalated": False,
-    }
+    verdict_inputs = build_verdict_inputs(
+        R_base, rerank_ans_hop, sp_qattn_ans_hop, open_ci["ci_lo"],
+        mean(think_full), mean(think_oracle),
+        mean(probe["answer_masked_ans_hop"]), mean(probe["question_ans_hop"]), escalated=False)
     v = g0_verdict(verdict_inputs, scope="LEAN")
 
     out = {
@@ -382,7 +415,8 @@ def main():
                   # does a FREE Qwen3-8B-thinking reading full-16K already reach R_base's clean-passage oracle?
                   "just_use_thinking_absolute": {
                       "R_think_full": mean(think_full), "R_base_oracle_answer_only": R_base["oracle_answer_only"],
-                      "delta": mean(think_full) - R_base["oracle_answer_only"]}},
+                      "delta": mean(think_full) - R_base["oracle_answer_only"]},
+                  "R_base_recall": {"rerank_ans_hop": rerank_ans_hop, "sp_qattn_ans_hop": sp_qattn_ans_hop}},
         "_meta": {"scope": "LEAN+D3", "R_base": R_BASE_ID, "R_think": R_THINK_ID, "n": len(trials),
                   "excluded_golds_over_budget": excluded, "budget": args.budget, "seed": args.seed,
                   "target_ctx": args.target_ctx, "heads": str(O.RETRIEVAL_HEADS_PATH.name), "n_heads": n_heads,
