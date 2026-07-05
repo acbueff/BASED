@@ -2,8 +2,9 @@
   "experiment": "G0-reader-ceiling-gate",
   "program": "BASED",
   "title": "Pre-build reader-ceiling gate: re-establish the MuSiQue-2hop opening at a WORKING reader, price the thinking-model free-lunch + IRCoT, de-risk D6 (FILM), de-confound the D3 answer-attention pre-check, diagnose D7 precision — all zero-train, before any method build",
-  "frozen": false,
-  "status": "PROPOSED — awaiting the human's scope decision (FULL vs LEAN) + GO. Freeze the chosen scope's numerics BEFORE the first GPU run; numerics may not be edited after except as a documented deviation.",
+  "frozen": true,
+  "chosen_scope": "LEAN + D3 probe (human decision 2026-07-05): R_base=Qwen2.5-7B-Instruct + R_think=Qwen3-8B-thinking (both cached, zero download), MuSiQue-2hop only, n=200, WITH the de-confounded D3 answer-attention probe kept in. R_film/FILM (the D6 leg) and the 2Wiki confirm are DEFERRED to a follow-up gated by whether the opening survives R_think.",
+  "status": "FROZEN for the LEAN+D3 scope. Numerics below may not be edited after the first GPU run except as a documented deviation. The GPU run itself is HUMAN-GATED (build CPU-first + smoke, STOP at the GPU gate for a second sign-off).",
   "_provenance": "research/design_notes/d1dead_repick_2026-07-05.md (+ research/reviews/d1dead_repick_review_2026-07-05.md). Follows D1_DEAD (paper_results_d1_stageB_musique_3b.json). Fable + 3 Claude re-ranks + red-team (2 BLOCKERs, 5 MAJORs) all folded.",
   "hard_rule_ref": "MISSION.md / DEC1 — beat BM25 + dense + reranker + iterative-RAG (IRCoT) + full on a real family, on a WORKING base. Beating single-pass retrieval ALONE is NOT a win.",
 
@@ -17,9 +18,9 @@
   "MDE_note": "n>=200 targets ~+-0.06 CIs on paired EM deltas (D1's n=100 gave ~+-0.09 — too wide for the +0.05 bars). State the achieved MDE in the result.",
 
   "readers": {
-    "R_base": "Qwen/Qwen2.5-7B-Instruct (CACHED) — the working-base ceiling.",
-    "R_think": "Qwen/Qwen3-8B in THINKING mode (CACHED) — the free-lunch adversary; enable thinking, parse </think>, strip reasoning before scoring EM.",
-    "R_film": "In2Training/FILM-7B (TO FETCH ~15GB) + backbone mistralai/Mistral-7B-Instruct-v0.2 (TO FETCH ~15GB) — the D6 de-risk; the delta must be attributed to IN2 training via its OWN backbone, AND FILM must beat rerank/IRCoT/R_think (not just its weak backbone).",
+    "R_base": "Qwen/Qwen2.5-7B-Instruct (CACHED) — the working-base ceiling. IN SCOPE.",
+    "R_think": "Qwen/Qwen3-8B in THINKING mode (CACHED) — the free-lunch adversary; enable thinking, parse </think>, strip reasoning before scoring EM. IN SCOPE.",
+    "R_film": "DEFERRED to the FULL follow-up (not fetched in LEAN): In2Training/FILM-7B + backbone mistralai/Mistral-7B-Instruct-v0.2 — the D6 leg; run only if the opening survives R_think.",
     "escalation": "Qwen2.5-14B-Instruct ONCE if R_base full-16K EM < 0.35 (gate 1 fail). Pre-commit to <=2 bases, then a family-pivot decision (no infinite 'one more scale')."
   },
 
@@ -41,8 +42,8 @@
     "1_WORKING_BASE": "R_base full_16k EM >= 0.35. FAIL -> escalate to Qwen2.5-14B ONCE; still <0.35 -> BASE_STILL_COLLAPSED, count NO wins.",
     "2_CONTAMINATION": "R_base noctx EM <= 0.20 (was 0.06 @3B). FAIL -> leakage suspected -> freeze + investigate.",
     "3_OPENING_SURVIVES": "oracle_answer_only - max(R_base full, rerank EM, IRCoT EM) >= +0.15, CI-lo > +0.05. FAIL -> OPENING_CLOSED_AT_WORKING_BASE -> new FAMILY (not a new method) / boundary paper.",
-    "4_FREE_LUNCH": "R_think full_16k EM >= oracle_answer_only - 0.05 ? YES(gap closed) -> reader-headroom thesis is a reasoning-free-lunch artifact -> D6/D7 DEAD -> BOUNDARY PAPER. NO(gap persists) -> headroom real -> proceed.",
-    "5_D6_VIABLE": "R_film full - R_film_backbone full >= +0.05 AND R_film full > rerank EM AND > IRCoT EM AND >= R_think full. PASS -> fund the D6 SCALED IN2 probe (full recipe = 300 GPU-days; pre-register the probe's own bar). FAIL -> D6 demoted.",
+    "4_FREE_LUNCH": "WITHIN-MODEL (pre-run clarification, 2026-07-05: operand = R_think's OWN oracle, cleaner than the cross-model confound): R_think full_16k EM >= R_think oracle_answer_only - 0.05 ? YES(gap closed) -> for a thinking reader recognition is free -> selection(D7)+reader-training(D6) add nothing -> BOUNDARY PAPER. NO(gap persists) -> headroom real -> proceed. Also REPORT (not gated) the cross-model 'just use the thinking model' absolute: R_think full vs R_base oracle_answer_only.",
+    "5_D6_VIABLE": "DEFERRED to the FULL follow-up (LEAN does not fetch FILM). When run: R_film full - R_film_backbone full >= +0.05 AND R_film full > rerank EM AND > IRCoT EM AND >= R_think full. PASS -> fund the D6 SCALED IN2 probe (full recipe = 300 GPU-days; pre-register the probe's own bar). FAIL -> D6 demoted.",
     "6_D3_TEACHER": "answer_attention(answer_masked) ans_hop - question_attention ans_hop >= +0.10 AND masked-answer-attention ans_hop >= 0.70 AND >= rerank ans_hop + 0.10. PASS -> fund D3 (ITERATIVE, answer-supervised; must then beat HippoRAG-2 R@5 74.7/F1 48.6, ReSCORE, BridgeRAG). FAIL -> single-pass answer-attention shares D1's failure -> D3 DEAD.",
     "7_D7_PRECISION": "rerank_top1 EM - rerank-at-budget EM >= +0.05. PASS -> over-selection distraction exploitable -> D7 live. FAIL -> D7 weak.",
     "8_DECODER_NATIVE_ESCAPE": "sp_qattn ans_hop >= rerank ans_hop (0.49). PASS(unexpected) -> re-open decoder-native selection. FAIL(expected) -> permanently closed.",
