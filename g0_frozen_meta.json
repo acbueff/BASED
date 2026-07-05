@@ -1,0 +1,62 @@
+{
+  "experiment": "G0-reader-ceiling-gate",
+  "program": "BASED",
+  "title": "Pre-build reader-ceiling gate: re-establish the MuSiQue-2hop opening at a WORKING reader, price the thinking-model free-lunch + IRCoT, de-risk D6 (FILM), de-confound the D3 answer-attention pre-check, diagnose D7 precision — all zero-train, before any method build",
+  "frozen": false,
+  "status": "PROPOSED — awaiting the human's scope decision (FULL vs LEAN) + GO. Freeze the chosen scope's numerics BEFORE the first GPU run; numerics may not be edited after except as a documented deviation.",
+  "_provenance": "research/design_notes/d1dead_repick_2026-07-05.md (+ research/reviews/d1dead_repick_review_2026-07-05.md). Follows D1_DEAD (paper_results_d1_stageB_musique_3b.json). Fable + 3 Claude re-ranks + red-team (2 BLOCKERs, 5 MAJORs) all folded.",
+  "hard_rule_ref": "MISSION.md / DEC1 — beat BM25 + dense + reranker + iterative-RAG (IRCoT) + full on a real family, on a WORKING base. Beating single-pass retrieval ALONE is NOT a win.",
+
+  "why_gate_first": "The reader (not selection) is the binding bottleneck at 3B and it persists to ~8B [EXT arXiv:2601.12499, ~17pt]. Two lethal baselines named by the hard rule have NEVER been measured in this program: a free thinking-model reader (Qwen3-8B-Think, which [EXT] closes the recognition gap for free) and IRCoT. G0 is ONE zero-train run that prices the whole portfolio + these baselines, so no direction is built on an untested premise (D1 was a build-then-gate that cost a full mechanism to learn what a baseline arm shows).",
+
+  "family": "MuSiQue-2hop (answerable, len(question_decomposition)==2), padded to 16K with PG19 filler, golds-fit-budget exclusion (stamp excluded count). Loader = scripts/r3_recall_prepilot.py:load_musique_2hop (defines answer_gold_indices = gold passage containing the final-answer string; gold_bridge = question_decomposition[0].answer).",
+  "confirmatory_family": "2WikiMultihopQA (the HARDER must-beat bar; IRCoT F1 66-68 [EXT]). Required for any headline method claim; in G0 if FULL scope, else the immediate follow-up.",
+  "excluded_families": "HotpotQA-bridge (reranker-saturated [HASTE-R3]); single-hop factoid (retrieval = oracle [HASTE-F41/O13]).",
+
+  "n": 200, "context_length": 16384, "seed": 42, "budgets": [256, 512], "stats": "95% paired-bootstrap CI",
+  "MDE_note": "n>=200 targets ~+-0.06 CIs on paired EM deltas (D1's n=100 gave ~+-0.09 — too wide for the +0.05 bars). State the achieved MDE in the result.",
+
+  "readers": {
+    "R_base": "Qwen/Qwen2.5-7B-Instruct (CACHED) — the working-base ceiling.",
+    "R_think": "Qwen/Qwen3-8B in THINKING mode (CACHED) — the free-lunch adversary; enable thinking, parse </think>, strip reasoning before scoring EM.",
+    "R_film": "In2Training/FILM-7B (TO FETCH ~15GB) + backbone mistralai/Mistral-7B-Instruct-v0.2 (TO FETCH ~15GB) — the D6 de-risk; the delta must be attributed to IN2 training via its OWN backbone, AND FILM must beat rerank/IRCoT/R_think (not just its weak backbone).",
+    "escalation": "Qwen2.5-14B-Instruct ONCE if R_base full-16K EM < 0.35 (gate 1 fail). Pre-commit to <=2 bases, then a family-pivot decision (no infinite 'one more scale')."
+  },
+
+  "arms_per_reader": ["noctx", "full_16k", "oracle_answer_only", "oracle_multi", "bm25", "dense", "rerank", "rerank_top1", "ircot_or_searchr1", "sp_qattn"],
+  "arm_notes": {
+    "rerank_top1": "precision/D7 diagnostic — read ONLY the single top rerank passage.",
+    "ircot_or_searchr1": "the binding hard-rule baseline (never measured here). Minimal faithful IRCoT (interleave retrieve + reason, cap ~4-8 steps, re-prefill each hop) OR Search-R1-7B-class; report BOTH strict EM and F1 (IRCoT's published metric is F1). NET-NEW code.",
+    "sp_qattn": "decoder-native escape hatch — re-open decoder-native selection ONLY if 7B sp_qattn ans_hop >= rerank 0.49."
+  },
+
+  "attention_probe_deconfounded": {
+    "purpose": "the D3 (answer-attention retriever) cheap pre-check — but de-confounded against answer-token leakage (red-team BLOCKER-2, corroborated by ReSCORE).",
+    "reader": "R_base (7B), EAGER attention (SDPA returns no weights — HASTE-O13 bug), retrieval heads RE-DERIVED at 7B (do NOT reuse the 3B 29@p95), budgeted as a SEPARATE pass from the EM generation.",
+    "arms": ["answer_attention_answer_masked (strip the final-answer string from the hop-2 passage — does attention still localize via the BRIDGE?)", "question_attention_baseline (so answer-conditioning is a measured DELTA, not a level)"],
+    "report": "SEPARATELY from the EM ceiling probe (no halo)."
+  },
+
+  "pre_registered_verdict_tree_MECE_ordered": {
+    "1_WORKING_BASE": "R_base full_16k EM >= 0.35. FAIL -> escalate to Qwen2.5-14B ONCE; still <0.35 -> BASE_STILL_COLLAPSED, count NO wins.",
+    "2_CONTAMINATION": "R_base noctx EM <= 0.20 (was 0.06 @3B). FAIL -> leakage suspected -> freeze + investigate.",
+    "3_OPENING_SURVIVES": "oracle_answer_only - max(R_base full, rerank EM, IRCoT EM) >= +0.15, CI-lo > +0.05. FAIL -> OPENING_CLOSED_AT_WORKING_BASE -> new FAMILY (not a new method) / boundary paper.",
+    "4_FREE_LUNCH": "R_think full_16k EM >= oracle_answer_only - 0.05 ? YES(gap closed) -> reader-headroom thesis is a reasoning-free-lunch artifact -> D6/D7 DEAD -> BOUNDARY PAPER. NO(gap persists) -> headroom real -> proceed.",
+    "5_D6_VIABLE": "R_film full - R_film_backbone full >= +0.05 AND R_film full > rerank EM AND > IRCoT EM AND >= R_think full. PASS -> fund the D6 SCALED IN2 probe (full recipe = 300 GPU-days; pre-register the probe's own bar). FAIL -> D6 demoted.",
+    "6_D3_TEACHER": "answer_attention(answer_masked) ans_hop - question_attention ans_hop >= +0.10 AND masked-answer-attention ans_hop >= 0.70 AND >= rerank ans_hop + 0.10. PASS -> fund D3 (ITERATIVE, answer-supervised; must then beat HippoRAG-2 R@5 74.7/F1 48.6, ReSCORE, BridgeRAG). FAIL -> single-pass answer-attention shares D1's failure -> D3 DEAD.",
+    "7_D7_PRECISION": "rerank_top1 EM - rerank-at-budget EM >= +0.05. PASS -> over-selection distraction exploitable -> D7 live. FAIL -> D7 weak.",
+    "8_DECODER_NATIVE_ESCAPE": "sp_qattn ans_hop >= rerank ans_hop (0.49). PASS(unexpected) -> re-open decoder-native selection. FAIL(expected) -> permanently closed.",
+    "ACTION_MAP": "3-fail -> new family/boundary; 4-free-lunch -> boundary; (4-persists & 5-pass) -> build D6; (4-persists & 5-fail & 6-pass) -> build D3-iterative; (4-persists & 5-fail & 6-fail & 7-pass) -> build D7; all build-gates fail -> boundary/negative paper."
+  },
+
+  "scopes": {
+    "FULL": "R_base + R_think + R_film(+backbone) + IRCoT arm + de-confounded attention probe + n>=200 + budgets 256/512 + a 2Wiki confirm. Most decisive; ~a week build + ~30GB download + 1-2 GPU-days.",
+    "LEAN_MVP": "R_base + R_think (BOTH CACHED, zero download) + {noctx, full, oracle_answer_only, oracle_multi, rerank, rerank_top1, minimal IRCoT-2step}, MuSiQue only, n=200. Answers the two portfolio-deciding questions (opening survives a working base? thinking reader closes it for free?) + D6/D7 preconditions; DEFERS FILM, the D3 attention probe, and 2Wiki to a follow-up gated by the result. ~2-3 days build + ~1 GPU-day.",
+    "recommendation": "LEAN_MVP first (can kill the program cheaply before the FULL build), escalate to FULL only if the opening survives R_think."
+  },
+
+  "discipline": "zero-TRAIN but NOT zero-BUILD (IRCoT arm, thinking-mode arm, FILM loaders, de-confounded attention probe, MECE verdict script are net-new). CPU-first tests + GPU-smoke the full path tiny BEFORE the full run (the smoke caught a DynamicCache bug + a garbage-bridge bug in D1). Hold the machine-global flock /home/andbu/Documents/autoresearch/.haste_gpu.lock. Force IPv4. Run detached + poll a log. NO push/merge.",
+  "harness_reuse": "scripts/{r3_reader_pilot.py (oracle/full/rerank arms + read path), eval_o13_arms.py (select_passages_by_score, dense/qattn, paired_delta_ci), r3_recall_prepilot.py (MuSiQue loader + recall metrics), d1_bridge_selector.py (sp_qattn two-pass scaffolding), identify_retrieval_heads.py (base-aware, re-derive at 7B via HASTE_BASE_MODEL)}.",
+  "machine": "fenhabbanis RTX PRO 6000 Blackwell 96GB (GPU free, flock unheld as of 2026-07-05); env /home/andbu/miniconda3/envs/ml/bin/python. 7B/8B inference @16K fits locally (NO HPC needed, contra the handoff's '7B via HPC').",
+  "commit": null
+}
