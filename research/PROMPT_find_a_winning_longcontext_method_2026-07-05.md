@@ -100,10 +100,17 @@ You must beat these — honestly, not strawmanned. For each, know its weakness (
 
 Every direction you propose must come with these, because they are what turns ideation into a defensible paper:
 
-- **The oracle gate (the O13 lesson, mandatory).** For each direction: what is the **oracle** (the upper bound
-  on the method — e.g. the gold-passage set), and does the oracle **beat retrieval on the target family**? If
-  the oracle does not beat retrieval there, the direction is DEAD before any build. State this gate for every
-  direction. This one check would have saved the prior program a GPU-day.
+- **The ceiling gate (the O13 lesson, mandatory — stated per direction).** Before any build, establish the
+  direction's *achievable ceiling* on the target family and check it clears the baselines:
+  - For **selection-class** methods (pick evidence → read it): the oracle = the ideal selection (e.g. the gold
+    passages). Does the oracle **beat retrieval on the family**? If not, the direction is DEAD (the O13 wall).
+  - For **non-selection / orthogonal-architecture** methods (an SSM/recurrent reader, a test-time-adapted
+    memory, a from-scratch retriever, an attention-architecture change): the oracle-selection gate does not
+    apply — instead state the analogous ceiling (e.g. the method's own upper bound / a skyline oracle for the
+    task) **and** a feasibility check (does the paradigm even run at the target length/scale on 3B@96GB or
+    7B@HPC?), and argue why the paradigm can beat full-context AND retrieval on the family. A direction whose
+    best conceivable version still ties the baselines is DEAD before any build.
+  This one check per direction would have saved the prior program a GPU-day.
 - **Cheapest decisive experiment first.** For each direction, the cheapest (ideally zero-train) experiment that
   would KILL or GREEN-LIGHT it — the premise measured before the method is built (the R3 recall-pre-pilot
   lesson: `crux headroom ≤ 1 − retrieval's recall of the needed evidence`).
@@ -161,9 +168,47 @@ Seeds (informed by what HASTE measured — develop, red-team, extend, and add yo
    lost-in-the-middle degrades it. Win story: at lengths full can't fit/handle, a method that keeps the key
    evidence beats full and retrieval. Requires HPC / 7B + extreme length; state the compute honestly.
 
-(Do NOT limit yourself to these six. The mandate is to find the winning method; mine the wiki + web for
-2025–2026 long-context methods and bring the best ideas — but every one passes the §0 HARD RULE and the §3
-oracle gate.)
+## §4b — Orthogonal architectures (MANDATORY coverage — the portfolio must NOT be all "frozen-decoder + selection")
+
+The six seeds above lean toward HASTE's lineage (select evidence, read it with a decoder). That lineage is a
+*prior*, not a boundary — and over-fitting the search to it is a known failure mode of this program. **You are
+REQUIRED to develop at least THREE directions from paradigms OUTSIDE the frozen-decoder-plus-selection family**,
+because the winning method may not be a selector at all. Treat these as first-class, held to the same §0 HARD
+RULE and §3 ceiling gate, not as afterthoughts. Genuinely orthogonal paradigm families to mine (wiki + web,
+2025–2026):
+
+- **Recurrent / state-space / linear-attention readers** — Mamba/Mamba-2, RWKV, RetNet, gated DeltaNet, and
+  hybrids (Jamba-style). These read the whole stream in sub-quadratic cost and could beat *full-context* at
+  extreme length and *retrieval* on global-integration tasks. Win question: does the recurrence's state carry
+  the dispersed/multi-hop evidence that top-k retrieval drops? Feasibility: can it run/train at the target
+  length on the hardware?
+- **Test-time training / test-time adaptation / neural long-term memory** — TTT-layers, Titans-style
+  query-conditioned associative memory (borrow the *memory*, not the closed surprise-score), Memorizing-
+  Transformer / kNN-augmented attention. Win question: does adapting to the specific context at inference beat
+  retrieving from it?
+- **Learned retriever / late-interaction AS the contribution** (not just a baseline) — a ColBERT/SPLADE/DPR
+  successor, or a decoder-derived retriever, trained on a query-CONDITIONED, multi-hop-aware signal. Honest
+  framing: this competes with the mature dense-retrieval literature — say what is genuinely new (e.g. a
+  multi-hop-native or answer-attention-distilled retriever), or don't propose it.
+- **Attention-architecture changes** — native sparse attention (NSA-style), landmark/hierarchical attention,
+  YOCO, dynamic/learned sparsity, or attention-sink/streaming variants that *change what the model can reach*.
+  Win question: does the architecture beat full + retrieval on long-range dependency tasks (RULER-QA, VT, NoCha)?
+- **Iterative / agentic / draft-conditioned reading done RIGHT** — if the win family is multi-hop, the honest
+  frontier is beating iterative RAG (IRCoT/self-ask) on accuracy OR matching it far cheaper (fewer passes / no
+  re-prefill). A decoder-native or single-model version that undercuts multi-pass agentic RAG is a real method.
+- **Training-regime / data-centric methods** (not architecture) — long-context curriculum, synthetic-data
+  recipes, position-interpolation/length-extrapolation training, or context-ordering to defeat
+  lost-in-the-middle. Win question: does the *training/ordering* change beat the baselines with no architecture
+  change — a cheap, deployable win?
+
+For each orthogonal direction, still deliver the full §7 packet (win story, ceiling gate, beats-iterative-RAG-
+and-full, cheapest decisive experiment + bar, failure mode, "why use this", compute). Do NOT smuggle in a
+paradigm that only wins on a collapsed base (the §1 trap) or that merely re-implements a closed dead-end.
+
+**Portfolio requirement:** your ranked deliverable must span **≥3 distinct paradigm families** (i.e. not all
+six-seed-style selection methods). If, after honest analysis, the single best direction IS a selection method,
+say so and defend it — but you must have *tried* the orthogonal families and shown *why* they rank lower, not
+skipped them. And keep mining beyond every list here: the mandate is to find the winning method, wherever it lives.
 
 ## §5 — The adversarial meta-questions you MUST answer (be your own harshest reviewer)
 
@@ -197,14 +242,18 @@ For the TOP-RANKED direction especially:
 
 ## §7 — Deliverable (what you return)
 
-A **ranked list of candidate directions**, each with: (1) mechanism; (2) the WIN STORY (baselines beaten,
-family, mechanism-the-baseline-lacks); (3) the oracle gate (does oracle beat retrieval on the family, expected
-headroom); (4) whether it beats dense + reranker + iterative-RAG + full — not just single-pass BM25; (5) the
-cheapest decisive experiment + a pre-registered success bar; (6) the honest failure mode; (7) the one-sentence
-"why use this"; (8) compute cost + 3B-vs-7B. Then: **ONE top recommendation**, its single cheapest decisive
-de-risking experiment (ideally zero-train, on the existing harness), and the pre-registered bar it must clear.
-Flag any direction that collides with a §1 closure or fails the §0 HARD RULE, and say so explicitly rather than
-smuggling it through. **The engineer validates every load-bearing empirical claim against source before any build.**
+A **ranked list of candidate directions spanning ≥3 distinct paradigm families** (§4b portfolio requirement —
+not all selection-over-a-frozen-decoder), each tagged with its paradigm and each with: (1) mechanism; (2) the
+WIN STORY (baselines beaten, family, mechanism-the-baseline-lacks); (3) the **ceiling gate** (§3 — for
+selection methods: does the oracle beat retrieval, with expected headroom; for orthogonal architectures: the
+achievable-ceiling + feasibility argument); (4) whether it beats dense + reranker + iterative-RAG + full — not
+just single-pass BM25; (5) the cheapest decisive experiment + a pre-registered success bar; (6) the honest
+failure mode; (7) the one-sentence "why use this"; (8) compute cost + 3B-vs-7B (+ HPC if needed). Then: **ONE
+top recommendation**, its single cheapest decisive de-risking experiment (ideally zero-train, on the existing
+harness where applicable), and the pre-registered bar it must clear. If the top pick is a selection method,
+explicitly justify why it out-ranks the orthogonal families you developed (do not skip them). Flag any
+direction that collides with a §1 closure or fails the §0 HARD RULE, and say so rather than smuggling it
+through. **The engineer validates every load-bearing empirical claim against source before any build.**
 
 ---
 
