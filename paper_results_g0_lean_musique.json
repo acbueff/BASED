@@ -1,0 +1,131 @@
+{
+  "verdict_inputs": {
+    "R_base": {
+      "full": 0.23,
+      "noctx": 0.025,
+      "oracle_answer_only": 0.14,
+      "oracle_multi": 0.385,
+      "full_refusal_rate": 0.125,
+      "rerank_em": 0.185,
+      "ircot_em": 0.06,
+      "rerank_ans_hop": 0.455,
+      "sp_qattn_ans_hop": 0.115,
+      "rerank_top1_em": 0.045,
+      "rerank_budget_em": 0.185,
+      "opening_ci_lo": 0.08499999999999996
+    },
+    "R_think": {
+      "full": 0.42,
+      "oracle_multi": 0.65,
+      "oracle_answer_only": 0.225
+    },
+    "attn_probe": {
+      "answer_masked_ans_hop": 0.405,
+      "question_ans_hop": 0.26
+    },
+    "escalated": false
+  },
+  "verdict": {
+    "order": [
+      {
+        "gate": "1_WORKING_BASE",
+        "status": "fail",
+        "passed": false,
+        "indeterminate": false,
+        "margin": -0.12,
+        "detail": "R_base full=0.230 vs floor 0.35 (margin -0.120); oracle_multi=0.385, full_refusal=0.125; escalated=False"
+      }
+    ],
+    "terminal": {
+      "gate": "1_WORKING_BASE",
+      "action": "ESCALATE to Qwen2.5-14B ONCE, then re-run gate 1"
+    }
+  },
+  "diagnostics": {
+    "R_base_arm_em": {
+      "full": 0.23,
+      "noctx": 0.025,
+      "oracle_answer_only": 0.14,
+      "oracle_multi": 0.385,
+      "bm25": 0.03,
+      "dense": 0.15,
+      "rerank": 0.185,
+      "rerank_top1": 0.045,
+      "ircot": 0.06,
+      "cot_full": 0.345
+    },
+    "R_base_refusal_rate": {
+      "full": 0.125,
+      "noctx": 0.94,
+      "oracle_answer_only": 0.825,
+      "oracle_multi": 0.31,
+      "bm25": 0.765,
+      "dense": 0.57,
+      "rerank": 0.55,
+      "rerank_top1": 0.72,
+      "ircot": 0.74,
+      "cot_full": 0.255
+    },
+    "R_base_f1": {
+      "full": 0.2833878327554798,
+      "noctx": 0.03666666666666667,
+      "oracle_answer_only": 0.1448095238095238,
+      "oracle_multi": 0.44737972158560396,
+      "bm25": 0.06968831168831169,
+      "dense": 0.20033116883116883,
+      "rerank": 0.24378520499108736,
+      "rerank_top1": 0.0924025974025974,
+      "ircot": 0.09935497835497835,
+      "cot_full": 0.32217582875663026
+    },
+    "R_think": {
+      "full": 0.42,
+      "oracle_multi": 0.65,
+      "oracle_answer_only": 0.225,
+      "refusal_full": 0.315,
+      "refusal_oracle_multi": 0.205,
+      "think_truncated_full": 0.02,
+      "think_truncated_oracle_multi": 0.025
+    },
+    "recall": {
+      "rerank_ans_hop": 0.455,
+      "sp_qattn_ans_hop": 0.115
+    },
+    "probe": {
+      "answer_masked_ans_hop": 0.405,
+      "question_ans_hop": 0.26
+    },
+    "ircot_mean_forwards": 2.1,
+    "opening_best_baseline": "full",
+    "opening_delta_ci": {
+      "delta": 0.155,
+      "ci_lo": 0.08499999999999996,
+      "ci_hi": 0.225,
+      "n": 200,
+      "n_discordant": 57
+    },
+    "cot_full_em": 0.345,
+    "just_use_thinking_absolute": {
+      "R_think_full": 0.42,
+      "R_base_oracle_multi": 0.385,
+      "delta": 0.034999999999999976
+    }
+  },
+  "_meta": {
+    "scope": "LEAN+D3",
+    "metric": "amended-2026-07-06 (concise+unanswerable, refusal-first, MAX_GEN 128/2048, gate3=oracle_multi)",
+    "R_base": "Qwen/Qwen2.5-7B-Instruct",
+    "R_think": "Qwen/Qwen3-8B",
+    "n": 200,
+    "excluded_golds_over_budget": 114,
+    "budget": 256,
+    "seed": 42,
+    "target_ctx": 16384,
+    "heads": "retrieval_heads_qwen25_7b.json",
+    "n_heads": 40,
+    "commit": "a2f9823",
+    "smoke": false,
+    "audit": "scratchpad/g0_audit.jsonl",
+    "frozen_meta": "g0_frozen_meta.json (LEAN+D3, amended 2026-07-06)"
+  }
+}
