@@ -1,0 +1,103 @@
+{
+  "experiment": "SCC-gate",
+  "program": "BASED",
+  "title": "Streaming Context Compilation (SCC) on exhaustive-evidence multi-doc QA (Loong L2/L3/L4): does executable Python aggregation over machine-verified typed records beat the FULL retrieval+thinking panel on a working base (Qwen 7-8B), and does verbatim-verification+coverage buy an ACCURACY win over a RAH-faithful cheaper arm?",
+  "frozen": true,
+  "status": "FROZEN. Numerics below may not be edited after the first GPU run except as a documented deviation. The GPU run is HUMAN-GATED: build CPU-first + self-test, then run the ordered cheap-kill LADDER (below) at the GPU gate for a second human sign-off; the full 8-arm build is licensed ONLY after the ladder is green (Fable: do NOT build streaming infra before the oracle-table probe can kill).",
+  "hard_rule_ref": "MISSION.md / DEC1 — a METHODS win: beat BM25 + dense + cross-encoder reranker + IRCoT + full-context on a real public family, on a WORKING base. A trust/rigor story with no accuracy win FAILS. Thinking-full is REPORTED not gated. Task family is negotiable (endgame directive 2026-07-06).",
+
+  "_provenance": "research/design_notes/scc_verification_verdict_2026-07-06.md + research/design_notes/methods_paper_search_2026-07-06.md. Verification workflow wf_4279bf29 (DocFinQA OUT; CoA/StructRAG/MemAgent not prior art; full panel un-run; Loong usable; RAH = sharp partial prior art). Fable red-team research/reviews/scc_verdict_gate_review_2026-07-06__fable.md (PROCEED ~20-25% zero-train / ~35-40% w/LoRA; 7 gate changes + 3-rung ladder ALL adopted). Loong data audit against source (data/loong.jsonl, src/utils/{metric,prompt}.py, arXiv:2406.17419).",
+
+  "next_free_spine_ids": {"finding": "F1", "open_question": "O2", "decision": "DEC3"},
+
+  "_audit_2026-07-06_structured_subset_and_crux": "PRE-RUN data audit (no GPU; scripts/loong_common.py + test_scc_cpu.py against the real data/loong.jsonl). (1) Loong's gold is HETEROGENEOUS by domain -> the judge-free structured co-primary metric is CLEAN only on the STRUCTURED SUBSET n=1063: L2-Comparison str comma-lists (293), L3-Clustering dict {Reference,Citation} (640), L4-Chain list (paper domain only, 130). DROPPED from the structured metric (need the LLM judge, NOT string-checkable): L4-legal doc->ranking dicts (179), L4-financial free-text (100), 7 L2-financial value-lists, 1 L3-financial str. Every drop is REPORTED by (level,type) (no silent caps). Consequence for scope: the structured leg skews to L3 (640/1063) where Fable's typing-hole bites hardest, and the cleanest executable-aggregation showcase (L4-paper longest-path) is only 130 -> stratify n>=300 across L2/L3/L4-paper and report per-level. The judge co-primary still runs on all in-scope rows. (2) CRUX CONFIRMED AT THE AGGREGATION STEP (CPU): feeding GOLD-derived (oracle) record tables through the pure-Python aggregators reproduces the gold answer on 1059/1063 = 99.6% (L2 100%, L3 100%, L4-chain 96.9%; the 4 misses are duplicate-title chains). => aggregation is NOT the wall for enumerable exhaustive tasks (Fable's prediction holds); the residual will be EXTRACTION = record_recall x typing. The GPU oracle-table probe (rung 2) therefore mainly validates the reader-synthesis leg + judge; the decisive kills are stale-wall (3a) and extraction-recall (3c).",
+
+  "family": {
+    "benchmark": "Loong (arXiv:2406.17419, EMNLP 2024; repo MozerWang/Loong; data/loong.jsonl 1600 rows). Exhaustive/no-distractor design: 'each document is relevant to the final answer, ignoring any document will lead to the failure of the answer.'",
+    "in_scope_levels": {
+      "L2_Comparison": "300 rows. gold answer = comma-list of doc titles (set). Aggregation = FILTER docs by a typed field.",
+      "L3_Clustering": "641 rows. gold answer = dict {Reference:[...], Citation:[...]} (enumerable lists). Aggregation = GROUP citation edges. NB Fable typing-hole bites hardest here (cluster label IS an LLM judgment).",
+      "L4_Chain": "409 rows. gold answer = ordered list of titles (longest citation chain). Aggregation = LONGEST-PATH over extracted edges."
+    },
+    "excluded_level": "L1_Spotlight (250 rows) = single-title str, single-doc locating -> retrieval can win -> NOT exhaustive, NOT SCC's target. EXCLUDE.",
+    "counts": "exhaustive L2+L3+L4 = 1350 (ample for n>=300). lang 905 zh / 695 en; domain financial 700 / legal 500 / paper 400. context sets 1-4 = 323/564/481/232 (10-50K / 50-100K / 100-200K / 200-250K).",
+    "data_download": "docs = alibaba OSS doc.zip (see repo) or modelscope iic/Loong; jsonl already fetched to scratchpad. Loader = NET-NEW scripts/load_loong.py (uses shuffle_doc ordering so positional gold labels align).",
+    "scoring_source": "OFFICIAL scoring is LLM-judge ONLY (GPT-4, 'Rating: [[score]]' 1-100 on Accuracy/Hallucination/Completeness vs gold answer; Avg Score + Perfect Rate=frac==100; temp 0). NO string-match in the official harness."
+  },
+
+  "base": {
+    "reader": "Qwen 7-8B (Qwen2.5-7B-Instruct CACHED; Qwen3-8B thinking CACHED). Chosen BECAUSE RAH's 81-90% is all GPT-5/Sonnet-4.5 — the 7-8B agentic ceiling is UNTESTED and is where SCC's structural guarantees plausibly buy the most.",
+    "escalation": "none pre-committed; a family/base pivot decision if the ladder kills."
+  },
+
+  "metrics": {
+    "co_primary_A_structured": "JUDGE-FREE, BASED-constructed. L2: set-match F1 over doc-title set. L3: set-F1 over Reference-list AND Citation-list elements. L4: ordered-chain match (exact + prefix-credit) over titles. THIS is the sole metric for the mechanism leg and the verdict tree (avoids judge cost/variance).",
+    "co_primary_B_judge": "the official Loong GPT-4-class judge (PINNED model id, recorded), for comparability with published Loong numbers. De-fanged (see judge_protocol).",
+    "secondary": "Perfect Rate (frac structured-F1==1.0); per-length-set breakdown (score-vs-length, for the feasibility argument).",
+    "n": 300, "n_note": "n>=300 paired -> SE on a mean judge-score delta ~1-2 pts so the +5 SCC-R0 margin is decisive. Stratify across L2/L3/L4 and across sets. State achieved MDE in the result.",
+    "seed": 42, "stats": "95% paired-bootstrap CI on all deltas"
+  },
+
+  "judge_protocol_defang": {
+    "uniform_answer_schema": "ALL arms emit the SAME per-task JSON answer schema (L2: {titles:[...]}; L3: {Reference:[...],Citation:[...]}; L4: {chain:[...]}) so the panel is NOT penalized for chattiness and the structured metric is computable on every arm.",
+    "citations_hidden": "SCC's verbatim citations go in a SEPARATE field the judge never sees; the judged answer is a concise synthesis written FROM the Python result.",
+    "style_invariance_probe": "judge ~50 SCC answers with vs without citations; if delta > judge noise, document the confound and let the structured metric carry the verdict.",
+    "judge_noise": "re-judge a ~50-item subsample twice at temp 0 to estimate test-retest SD; require the gated margin > 2x that SD.",
+    "human_audit": "~30 raw generations audited by the human (metric-discipline requirement)."
+  },
+
+  "arms_same_items": {
+    "bm25": "panel — sparse retrieval, top-k budget.",
+    "dense": "panel — bge-base dense retrieval, top-k budget.",
+    "rerank": "panel — bge-reranker-base cross-encoder over dense candidates.",
+    "ircot": "panel — minimal faithful IRCoT, GENEROUS step budget over ~11 docs (Fable threat-c: a weak IRCoT makes the win look rigged). Report EM+F1.",
+    "full": "panel — Qwen non-thinking full-context (DNF/truncate on Set3/4 200-250K; record it).",
+    "thinking_full_selfask": "REPORTED NOT GATED — Qwen3-8B thinking + self-ask on full. Demoted-and-run (Fable change 7). Also report SCC-on-thinking on a subsample (the checkmate).",
+    "closed_book": "REPORTED (smoke) — no-context arm, CONTAMINATION control (Loong is Jun-2024 public docs; Qwen2.5/3 postdate). If >> chance, panel/full floors are memory-inflated.",
+    "R0_rah_faithful": "ABLATION (Fable change 1) — RAH reimplemented at matched base: excerpt-style division + UNVERIFIED structured records + CODE/executable aggregation. Cite RAH frontier numbers separately; do NOT claim to replicate GPT-5.",
+    "A1_scc_minus_verify": "ABLATION — read-once coverage + UNVERIFIED records + Python aggregation. (SCC minus verbatim-verification.)",
+    "SCC": "THE METHOD — stream full context in 2-4K chunks -> typed records each w/ a VERBATIM span string-matched against source (reject+re-extract on fail) + read-once coverage guarantee -> executable Python aggregation over the record table -> concise synthesized answer w/ citations."
+  },
+  "attribution": "SCC-R0 = gated novel-vs-prior-art margin. SCC-A1 = verification delta (reported). A1-R0 = coverage delta.",
+
+  "pre_registered_bar": {
+    "scale_note": "ALL thresholds on the 0-100 judge scale AND (equivalently) the 0-1 structured-F1 scale stated explicitly per gate. The G0 '1.5x' multiplicative leg is DROPPED (Fable change 3: scale-buggy on 0-100 -> panel-max 40 would demand >=60, above 2024 frontier).",
+    "PANEL_WIN": "SCC - max(bm25,dense,rerank,ircot,full) >= +15 points (0-100) [== +0.15 structured-F1] AND paired-bootstrap 95% CI-lo > 0.",
+    "ACCURACY_NOT_TRUST": "SCC - R0(RAH-faithful) >= +5 points (0-100) [== +0.05 structured-F1] AND paired CI excludes 0 AND margin > 2x judge test-retest SD. (This is the make-or-break for the hard rule: a win that does NOT beat the faithful RAH arm is a trust story -> FAIL.)",
+    "MECHANISM_record_recall": ">= 0.85 (fraction of gold answer elements with >=1 matching extracted record).",
+    "MECHANISM_typing_accuracy": ">= 0.90 (on matched records, typed fields agree with gold — isolates the unverified-parse hole).",
+    "MECHANISM_oracle_aggregation": ">= 0.95 (build gold-derived tables for ~30-50 items, run ONLY Python+synthesis — DIRECTLY answers the crux: does Python bypass the composition wall given a perfect table?).",
+    "MECHANISM_attribution": "check observed end-task ~= record_recall x typing x oracle_aggregation; a large gap flags an unmodeled failure (synthesis or judge-style).",
+    "MECHANISM_schema_adequacy": "audit induced record schemas on ~30 items vs what the gold answer requires (a wrong schema makes recall ill-defined).",
+    "band": "+/- band of 3 pts (0.03 F1) on each deciding gate -> HUMAN_REVIEW.",
+    "LoRA_license": "if PANEL_WIN fails but record_recall < 0.85 while typing>=0.90 & oracle_aggregation>=0.95 -> extraction is the binding constraint -> extraction-LoRA arm LICENSED (few GPU-days; pre-register its OWN clean diff-in-diff vs generic long-SFT). If record_recall>=0.85 AND still no panel win -> STOP (the wall is typing/synthesis, a LoRA on extraction won't fix it)."
+  },
+
+  "cheap_kill_ladder_ORDERED_run_before_full_build": {
+    "rung_1_loong_audit": "DONE this session (no GPU) — counts, gold format parseable (CONFIRMED enumerable L2/L3/L4), judge/metric code read, ZH fraction 0.57. See the Fable review.",
+    "rung_2_oracle_table_probe": "NEAR-FREE, the thesis test. Gold-derived record tables for ~30 items -> Python aggregation + reader synthesis leg only. Enumerable-task prediction: aggregation ~1.0 -> the crux resolves in SCC's favour (the wall is extraction, not composition). If it does NOT crush full-context -> KILL before building streaming infra. (Needs the GPU reader only for the tiny synthesis leg.)",
+    "rung_3_gpu_smoke_combined": {
+      "3a_stale_wall": "Qwen 7-8B full-context floor on Set1-2 L2/L3. If > ~65-70 (0-100) -> WALL STALE -> KILL (no 2025-26/Qwen Loong numbers exist; this is the un-refuted residual).",
+      "3b_contamination": "closed-book arm. If >> chance -> floors memory-inflated -> flag/adjust.",
+      "3c_extraction_smoke": "20-item SCC extraction: record recall / verification pass-rate / typing accuracy vs structured gold. If zero-shot recall < ~0.5 -> zero-train SCC dead -> LoRA load-bearing (Fable's MISSING KILL: reject+re-extract fixes precision, NOT recall — a 7-8B that silently skips facts never triggers a rejection)."
+    },
+    "then": "ALL green -> build the full streaming 8-arm gate. Any KILL -> pivot scope to the BACKUP (extreme-length selection where full is infeasible), consult Fable."
+  },
+
+  "pre_registered_verdict_tree_MECE_ordered": {
+    "1_WALL_NOT_STALE": "Qwen full-context on L2/L3 <= ~0.65 (else KILL_STALE_WALL -> pivot to backup). band -> HUMAN.",
+    "2_NOT_CONTAMINATED": "closed-book << full (else floors memory-inflated -> investigate/adjust before trusting deltas).",
+    "3_CRUX_oracle_aggregation": "oracle-table Python+synth >= 0.95 AND >> full. PASS -> Python bypasses the composition wall given the table (residual is extraction/typing). FAIL -> bypass thesis DEAD regardless of extraction -> STOP/boundary.",
+    "4_PANEL_WIN": "SCC - max(panel) >= +0.15 (F1) AND CI-lo > 0. band/CI-wide -> HUMAN.",
+    "5_ACCURACY_NOT_TRUST": "SCC - R0 >= +0.05 AND CI excludes 0 AND > 2x judge SD. FAIL -> trust story -> FAILS hard rule (report verification as free rigor; the win, if any, must come from coverage+aggregation vs R0). ",
+    "6_MECHANISM": "record_recall>=0.85 & typing>=0.90 & oracle_agg>=0.95 & attribution consistent.",
+    "ACTION_MAP": "(3-fail) -> STOP/boundary. (3-pass & 4-pass & 5-pass) -> SCC WINS -> methods paper. (3-pass & 4-fail & record_recall<0.85 & typing/agg ok) -> LoRA licensed. (3-pass & 4-fail & record_recall>=0.85) -> STOP (wall is typing/synthesis). (4-pass & 5-fail) -> trust story, FAILS hard rule -> re-scope or report-as-boundary. STALE/contam at 1-2 -> pivot to backup."
+  },
+
+  "defensible_thinking_full_exclusion": "Report+demote, don't argue away (Fable change 7). Reasons pre-registered: (i) contribution is an inference strategy at FIXED base (reader strength is orthogonal); (ii) SCC composes with a thinking base (report SCC-on-thinking subsample); (iii) FEASIBILITY: Set3/4 (100-250K) exceed/strain the 7-8B window -> full-context arms DNF/truncated while SCC streams unboundedly (show score-vs-length); (iv) COST: measure tokens+wall-clock (thinking on 200K/question is expensive+unparallelizable; SCC's record table amortizes across questions on the same doc set); (v) EXTERNAL: RAH full 59 vs RAH 81, GPT-5 36.5% on OOLONG-real -> strong readers don't solve exhaustive aggregation by reasoning harder.",
+
+  "discipline": "zero-TRAIN but NOT zero-BUILD (Loong loader, oracle-table construction, Python aggregators, structured metrics, decomposed verdict tree, streaming extraction+verification, R0/A1/SCC arms, judge harness = net-new). CPU-first self-tests + GPU-smoke the full path tiny BEFORE any full run. Hold the machine-global flock /home/andbu/Documents/autoresearch/.haste_gpu.lock (flock -w 300). Force IPv4 (broken host IPv6). Run detached + poll a log. STAGE findings; NO push/merge (any repo).",
+  "harness_reuse": "scripts/eval_g0_gate.py (readers, score_answer, build_read_messages, run_ircot, paired_delta_ci via eval_o13_arms), eval_o13_arms.py (bm25/dense/rerank/paired_delta_ci), g0_verdict.py (MECE verdict-tree pattern + self-test).",
+  "machine": "fenhabbanis RTX PRO 6000 Blackwell 96GB; env /home/andbu/miniconda3/envs/ml/bin/python. 7-8B inference @ up to 250K may need chunked/streaming attention (SCC streams by design; full-context arms cap at the model window).",
+  "commit": null
+}
