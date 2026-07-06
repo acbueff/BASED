@@ -10,9 +10,10 @@ records is NOT built until the cheap-kill ladder is green (Fable red-team 2026-0
 Record schemas (task-typed):
   L2 Comparison: {"label": <positional doc label>, "attribute": <value>, "span": <verbatim str>}
                  aggregation = filter labels whose attribute == the query's target attribute.
-  L3 Clustering / L4 Chain: {"src": <title>, "dst": <title>, "span": <verbatim str>}
-                 a directed citation edge: src cites/mentions dst (=> dst is a Reference of src;
-                 src is a Citation of dst).  L3 groups edges around a target paper; L4 = longest path.
+  L3 Clustering: {"member": <doc label / paper title>, "category": <class / Reference|Citation>, "span": ...}
+                 aggregation = group members by category (Python group-by). Uniform across domains.
+  L4 Chain: {"src": <title>, "dst": <title>, "span": <verbatim str>}
+                 a directed citation edge; L4 = longest path.
 
 All titles/labels are compared under loong_common.norm_title.
 """
@@ -28,18 +29,15 @@ def aggregate_L2(records, target_attribute):
                      if norm_title(r.get("attribute", "")) == t)
 
 
-def aggregate_L3(records, target_paper):
-    """Group directed citation edges around the target paper.
-    Reference(T) = {dst : edge T->dst}; Citation(T) = {src : edge src->T}."""
-    t = norm_title(target_paper)
-    ref, cit = set(), set()
+def aggregate_L3(records):
+    """Group members by category (Python group-by). Returns {category: frozenset(members)}."""
+    from collections import defaultdict
+    groups = defaultdict(set)
     for r in records:
-        s, d = norm_title(r["src"]), norm_title(r["dst"])
-        if s == t and d:
-            ref.add(d)
-        if d == t and s:
-            cit.add(s)
-    return {"reference": frozenset(ref), "citation": frozenset(cit)}
+        c, m = norm_title(r.get("category", "")), norm_title(r.get("member", ""))
+        if c and m:
+            groups[c].add(m)
+    return {c: frozenset(ms) for c, ms in groups.items()}
 
 
 def aggregate_L4(records):
@@ -85,8 +83,7 @@ def aggregate(task_kind, records, **kw):
     if task_kind == "set":
         return {"kind": "set", "items": aggregate_L2(records, kw["target_attribute"])}
     if task_kind == "cluster":
-        g = aggregate_L3(records, kw["target_paper"])
-        return {"kind": "cluster", "reference": g["reference"], "citation": g["citation"]}
+        return {"kind": "cluster", "groups": aggregate_L3(records)}
     if task_kind == "chain":
         return {"kind": "chain", "chain": aggregate_L4(records)}
     raise ValueError(f"unknown task_kind {task_kind}")
@@ -105,11 +102,10 @@ def oracle_records(row, decoy_labels=None):
             if norm_title(lab) not in g["items"]:
                 recs.append({"label": lab, "attribute": "OTHER", "span": ""})
         return recs, {"target_attribute": "MATCH"}
-    t = norm_title(row.get("question", ""))
     if g["kind"] == "cluster":
-        recs = [{"src": t, "dst": d, "span": ""} for d in g["reference"]]
-        recs += [{"src": s, "dst": t, "span": ""} for s in g["citation"]]
-        return recs, {"target_paper": t}
+        recs = [{"member": m, "category": cat, "span": ""}
+                for cat, members in g["groups"].items() for m in members]
+        return recs, {}
     if g["kind"] == "chain":
         ch = g["chain"]
         recs = [{"src": ch[i], "dst": ch[i + 1], "span": ""} for i in range(len(ch) - 1)]
@@ -155,8 +151,8 @@ def score_structured(pred, gold):
     if k == "set":
         return set_f1(pred["items"], gold["items"])
     if k == "cluster":
-        gt = {("R", x) for x in gold["reference"]} | {("C", x) for x in gold["citation"]}
-        pt = {("R", x) for x in pred["reference"]} | {("C", x) for x in pred["citation"]}
+        gt = {(c, m) for c, ms in gold["groups"].items() for m in ms}
+        pt = {(c, m) for c, ms in pred["groups"].items() for m in ms}
         return set_f1(pt, gt)
     if k == "chain":
         return _chain_score(pred["chain"], gold["chain"])
@@ -170,7 +166,7 @@ def _gold_elements(gold):
     if k == "set":
         return set(gold["items"])
     if k == "cluster":
-        return set(gold["reference"]) | set(gold["citation"])
+        return {m for ms in gold["groups"].values() for m in ms}
     if k == "chain":
         return set(gold["chain"])
     raise ValueError(k)
@@ -179,6 +175,8 @@ def _gold_elements(gold):
 def _record_touches(rec, elem):
     if "label" in rec:
         return norm_title(rec["label"]) == elem
+    if "member" in rec:
+        return norm_title(rec["member"]) == elem
     return elem in (norm_title(rec.get("src", "")), norm_title(rec.get("dst", "")))
 
 
@@ -193,8 +191,9 @@ def record_recall(records, gold):
 
 def typing_accuracy(records, gold, target_attribute=None):
     """On records that touch a gold element, does the typed field agree with gold (Fable leg ii)?
-    L2: predicted_match=(attribute==target) must equal true_match=(label in gold).
-    L3/L4: an edge is 'typed-correct' if it appears (same direction) among gold edges."""
+    L2:      predicted_match=(attribute==target) must equal true_match=(label in gold).
+    L3:      member's assigned category must match its gold category (the typing hole Fable flagged).
+    L4:      an edge must appear (same direction) among the gold chain edges."""
     k = gold["kind"]
     if k == "set":
         tgt = norm_title(target_attribute) if target_attribute is not None else "match"
@@ -202,27 +201,21 @@ def typing_accuracy(records, gold, target_attribute=None):
         rel = [r for r in records if norm_title(r["label"]) in goldset]
         if not rel:
             return 0.0
-        ok = sum(1 for r in rel if (norm_title(r.get("attribute", "")) == tgt))
-        return ok / len(rel)
-    # cluster/chain: build gold directed edge set
+        return sum(1 for r in rel if norm_title(r.get("attribute", "")) == tgt) / len(rel)
     if k == "cluster":
-        # gold edges are unknown at title level here without the target; approximate by presence of
-        # the touched element in the correct list is handled upstream. Keep a defined behaviour:
-        gold_titles = set(gold["reference"]) | set(gold["citation"])
-        rel = [r for r in records
-               if norm_title(r.get("src", "")) in gold_titles or norm_title(r.get("dst", "")) in gold_titles]
-    else:  # chain
-        gold_edges = {(gold["chain"][i], gold["chain"][i + 1]) for i in range(len(gold["chain"]) - 1)}
-        rel = [r for r in records
-               if (norm_title(r.get("src", "")), norm_title(r.get("dst", ""))) in
-               {(a, b) for a, b in gold_edges} or
-               norm_title(r.get("src", "")) in _gold_elements(gold)]
+        # gold member -> category map (a member appears in exactly one gold category in these tasks)
+        gold_cat = {m: c for c, ms in gold["groups"].items() for m in ms}
+        rel = [r for r in records if norm_title(r.get("member", "")) in gold_cat]
         if not rel:
             return 0.0
-        ok = sum(1 for r in rel
-                 if (norm_title(r.get("src", "")), norm_title(r.get("dst", ""))) in gold_edges)
-        return ok / len(rel)
-    if not rel:
-        return 0.0
-    # cluster fallback: correct if the edge touches a gold title (direction validated at aggregation)
-    return 1.0
+        return sum(1 for r in rel
+                   if norm_title(r.get("category", "")) == gold_cat[norm_title(r["member"])]) / len(rel)
+    if k == "chain":
+        gold_edges = {(gold["chain"][i], gold["chain"][i + 1]) for i in range(len(gold["chain"]) - 1)}
+        elems = _gold_elements(gold)
+        rel = [r for r in records if norm_title(r.get("src", "")) in elems or norm_title(r.get("dst", "")) in elems]
+        if not rel:
+            return 0.0
+        return sum(1 for r in rel
+                   if (norm_title(r.get("src", "")), norm_title(r.get("dst", ""))) in gold_edges) / len(rel)
+    raise ValueError(k)

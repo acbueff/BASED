@@ -51,11 +51,19 @@ def parse_gold(row: dict):
         items = frozenset(norm_title(x) for x in _COMMA_SPLIT.split(ans) if x.strip())
         return {"kind": "set", "items": items}
     if lvl == 3:
+        # L3 Clustering is UNIFORMLY a {category -> [members]} map (audited 2026-07-06):
+        #   paper        -> {'Reference':[titles], 'Citation':[titles]}  (a 2-category special case)
+        #   financial/legal -> {'<class-name>':[doc labels], ...}        (classify-and-group)
         if not isinstance(ans, dict):
             raise ValueError(f"L3 answer expected dict, got {type(ans).__name__}")
-        ref = frozenset(norm_title(x) for x in (ans.get("Reference") or []) if str(x).strip())
-        cit = frozenset(norm_title(x) for x in (ans.get("Citation") or []) if str(x).strip())
-        return {"kind": "cluster", "reference": ref, "citation": cit}
+        groups = {}
+        for cat, members in ans.items():
+            if not isinstance(members, list):
+                raise ValueError(f"L3 category '{cat}' value is {type(members).__name__}, expected list")
+            groups[norm_title(cat)] = frozenset(norm_title(m) for m in members if str(m).strip())
+        if sum(len(v) for v in groups.values()) == 0:
+            raise ValueError("L3 gold has no members in any category (degenerate)")
+        return {"kind": "cluster", "groups": groups}
     if lvl == 4:
         if not isinstance(ans, list):
             raise ValueError(f"L4 answer expected list, got {type(ans).__name__}")
@@ -70,7 +78,7 @@ def parse_gold(row: dict):
 # reports every drop by (level, type) so the scoping stays explicit ("no silent caps").
 STRUCTURED_SUBSET = {
     2: "str comma-list of doc labels (Comparison)",
-    3: "dict {Reference,Citation} (Clustering, all domains)",
+    3: "dict {category->[members]} map (Clustering, all domains: paper=Reference/Citation, fin/legal=class map)",
     4: "list citation chain (Chain, `paper` domain only)",
 }
 

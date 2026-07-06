@@ -36,12 +36,33 @@ def test_chain_score():
     assert C._chain_score((), ()) == 1.0
 
 
-def test_score_structured_cluster_tagged():
-    gold = {"kind": "cluster", "reference": frozenset({"a"}), "citation": frozenset({"b"})}
-    # swapping tags must be penalized (a as citation instead of reference)
-    swapped = {"kind": "cluster", "reference": frozenset({"b"}), "citation": frozenset({"a"})}
+def test_score_structured_cluster_grouped():
+    gold = {"kind": "cluster", "groups": {"reference": frozenset({"a"}), "citation": frozenset({"b"})}}
+    # mis-categorizing (a as citation, b as reference) must be fully penalized
+    swapped = {"kind": "cluster", "groups": {"reference": frozenset({"b"}), "citation": frozenset({"a"})}}
     assert C.score_structured(gold, gold) == 1.0
     assert C.score_structured(swapped, gold) == 0.0
+    # partial: one of two (category,member) pairs correct -> F1 0.5
+    half = {"kind": "cluster", "groups": {"reference": frozenset({"a"}), "citation": frozenset({"x"})}}
+    assert abs(C.score_structured(half, gold) - 0.5) < 1e-9
+
+
+def test_aggregate_L3_classify_map():
+    # classify-and-group flavour (financial/legal): members grouped by category
+    recs = [{"member": "d1", "category": "行政给付"}, {"member": "d3", "category": "行政给付"},
+            {"member": "d2", "category": "刑事"}]
+    g = C.aggregate(  # via dispatch
+        "cluster", recs)
+    assert g["groups"]["行政给付"] == frozenset({"d1", "d3"})
+    assert g["groups"]["刑事"] == frozenset({"d2"})
+
+
+def test_typing_accuracy_L3():
+    gold = {"kind": "cluster", "groups": {"a": frozenset({"d1"}), "b": frozenset({"d2"})}}
+    ok = [{"member": "d1", "category": "a"}, {"member": "d2", "category": "b"}]
+    assert C.typing_accuracy(ok, gold) == 1.0
+    mis = [{"member": "d1", "category": "b"}]   # d1 mis-categorized
+    assert C.typing_accuracy(mis, gold) == 0.0
 
 
 # ─────────────────────────── aggregators ───────────────────────────
@@ -53,14 +74,13 @@ def test_aggregate_L2_filter():
     assert C.aggregate_L2(recs, "给付") == frozenset({"《判决文书1》", "《判决文书3》"})
 
 
-def test_aggregate_L3_group():
-    T = "openmoe"
-    recs = [{"src": "openmoe", "dst": "tinyllama"},      # T references tinyllama
-            {"src": "lory", "dst": "openmoe"},            # lory cites T
-            {"src": "unrelated", "dst": "other"}]
-    g = C.aggregate_L3(recs, T)
-    assert g["reference"] == frozenset({"tinyllama"})
-    assert g["citation"] == frozenset({"lory"})
+def test_aggregate_L3_paper_refcit():
+    # paper flavour: Reference/Citation are just two categories
+    recs = [{"member": "tinyllama", "category": "reference"},
+            {"member": "lory", "category": "citation"}]
+    g = C.aggregate("cluster", recs)
+    assert g["groups"]["reference"] == frozenset({"tinyllama"})
+    assert g["groups"]["citation"] == frozenset({"lory"})
 
 
 def test_aggregate_L4_longest_path():
