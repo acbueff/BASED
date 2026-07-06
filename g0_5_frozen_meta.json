@@ -1,0 +1,34 @@
+{
+  "experiment": "G0.5-prompting-ceiling-probe",
+  "program": "BASED",
+  "title": "Does prompting/thinking close the strong-reader recognition gap on MuSiQue-2hop? -> decide D6 (train the reader) vs a BOUNDARY paper",
+  "frozen": true,
+  "status": "FROZEN 2026-07-06. Pre-registered before the run. Human-gated GPU (smoke first). NO push/merge.",
+  "_provenance": "research/design_notes/g0_result_2026-07-06.md §5 (Fable ruling, engineer-validated). Follows G0: selection thesis largely closed; the live fork is D6 vs boundary.",
+  "hard_rule_ref": "MISSION.md/DEC1 — beat BM25+dense+reranker+IRCoT+full on a real family, on a working base.",
+
+  "question": "G0 showed a REAL but uncapturable opening: R_think(Qwen3-8B) reads full-16K at 0.42 but its own oracle_multi (both golds) at 0.65 — a +0.23 recognition gap. Does BETTER PROMPTING (explicit 2-hop decomposition / self-ask) on full-16K close that gap for FREE (=> no training needed => boundary paper), or does the gap need TRAINING (=> fund the D6/FILM reader-training follow-up)? Also: does a REALISTIC selector (rerank) help the thinking reader beat plain full-context (R_think+rerank vs R_think full)?",
+
+  "base": "Qwen/Qwen3-8B (thinking mode)", "family": "MuSiQue-2hop @16K, SAME n=200 trials as G0 (seed 42, budget 256)",
+  "reader_protocol": "amended G0 metric (concise+unanswerable, refusal-first, MAX_GEN think=2048), parse </think>. Reuses eval_g0_gate pure logic.",
+
+  "cells": {
+    "full_plain": "R_think full-16K, plain concise directive (re-confirm G0's 0.42).",
+    "full_selfask": "R_think full-16K + explicit 2-hop decomposition directive (identify the bridge entity, then the answer fact). THE prompting-ceiling cell.",
+    "rerank": "R_think reads the bge-rerank-selected 256-tok passages (does realistic selection help the thinking reader? secondary).",
+    "oracle_multi": "R_think both-golds (re-confirm the 0.65 ceiling)."
+  },
+
+  "pre_registered_bar": {
+    "decision_stat": "best_prompt = max(full_plain, full_selfask) EM (best honest zero-train full-context prompt).",
+    "gap_ref": "R_think full->oracle_multi gap (G0: 0.42->0.65). Closure = (best_prompt - full_plain) / (oracle_multi - full_plain).",
+    "BOUNDARY": "best_prompt >= 0.535 (>=~50% closure of the 0.42->0.65 gap) -> prompting/thinking closes the good-reader gap for free -> D6 buys little -> BOUNDARY PAPER (teeth: real-but-uncapturable opening +0.155 CI-clean; the recall wall 0.455 vs ~0.65; prompting-recovery; + the D3 answer-attn figure).",
+    "FUND_D6": "best_prompt <= 0.47 (<~22% closure) -> the gap needs TRAINING -> fund the D6/FILM (IN2) full follow-up. D6 bar (pre-registered): trained reader beats the best zero-train prompt by >= +0.10 EM (paired 95% bootstrap CI-lo>0) AND beats all retrieval baselines, on the FULL 314 (D6 has no 256-tok budget cap -> claim the coverage win).",
+    "INDETERMINATE": "0.47 < best_prompt < 0.535 -> HUMAN review (paired test on the margin).",
+    "secondary": "R_think+rerank vs R_think full_plain: if rerank-read > full by >=+0.05 (CI-lo>0), realistic selection helps even the thinking reader (a selection-for-thinking-readers angle survives); else selection is closed for the thinking reader too."
+  },
+
+  "harness": "scripts/eval_g0_5_probe.py (reuses eval_g0_gate.{build_read_messages, score_answer, parse_thinking_output, G0_ANSWER_DIRECTIVE} + r3_recall_prepilot loader + eval_o13_arms selection + bge-reranker). CPU self-test; GPU-smoke --n 3 --smoke before the n=200 run.",
+  "discipline": "zero-train. Hold the flock, force IPv4, detached+poll. Route the result through Fable if INDETERMINATE or decisive; validate against the JSON before adopting.",
+  "commit": null
+}
