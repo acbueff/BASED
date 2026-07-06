@@ -1,0 +1,48 @@
+{
+  "film": {
+    "full_plain": 0.43,
+    "full_selfask": 0.445,
+    "oracle_multi_plain": 0.575
+  },
+  "mistral": {
+    "full_plain": 0.35,
+    "full_selfask": 0.34,
+    "oracle_multi_plain": 0.5
+  },
+  "film_best_arm": "full_selfask",
+  "paired_ci_vs_backbone_selfask": {
+    "delta": 0.10499999999999998,
+    "ci_lo": 0.03999999999999998,
+    "ci_hi": 0.17000000000000004,
+    "n": 200,
+    "n_discordant": 47
+  },
+  "verdict": {
+    "film_best": 0.445,
+    "mistral_full_selfask": 0.34,
+    "margin": 0.105,
+    "ci_lo_vs_backbone_selfask": 0.03999999999999998,
+    "verdict": "GO_scaled_probe (FILM beats its backbone's best prompt by >=+0.06 CI-clean -> fund a scaled Qwen3 IN2 probe)",
+    "film": {
+      "full_plain": 0.43,
+      "full_selfask": 0.445,
+      "oracle_multi_plain": 0.575
+    },
+    "mistral": {
+      "full_plain": 0.35,
+      "full_selfask": 0.34,
+      "oracle_multi_plain": 0.5
+    }
+  },
+  "_meta": {
+    "FILM": "In2Training/FILM-7B",
+    "backbone": "mistralai/Mistral-7B-Instruct-v0.2",
+    "n": 200,
+    "excluded": 162,
+    "budget": 256,
+    "seed": 42,
+    "commit": "44e1fcd",
+    "smoke": false,
+    "frozen_meta": "film_gate_frozen_meta.json"
+  }
+}
