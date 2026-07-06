@@ -49,7 +49,7 @@ evidence into a compact window the reader answers well.
 
 **Win story.** Beats full-context (evidence is lost-in-the-middle at 115K) AND BM25/dense (single-pass
 under-recalls dispersed multi-hop evidence) — the QRHead existence proof `[EXT: arXiv:2506.09944]`:
-LongMemEval 60.2 vs full 46.5 (+13.7) / BM25 50.9 / Contriever 55.4; Clipper 44.4 vs full 31.3 (+13.1); heads
+LongMemEval 60.2 vs full 46.5 (+13.7) / BM25 50.9 / Contriever 55.4; Clipper 41.9 vs full 31.3 (+10.6) [source-verified; an earlier draft mis-cited 44.4] / BM25 37.9 / Contriever 31.1; heads
 found @32K transfer to 128K. **This is BASED's own measured live positive (F22/F41) `[OURS]`, now with a
 published real-long-context existence proof — and it refutes the MuSiQue recall wall for query-matchable-but-
 diluted tasks** (MuSiQue's bridge was non-query-matchable; here the evidence IS query-matchable, just diluted).
