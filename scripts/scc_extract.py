@@ -22,14 +22,18 @@ import scc_data as D
 
 
 def _norm_ws(s):
-    return re.sub(r"\s+", " ", str(s)).strip()
+    # collapse whitespace + strip wrapping quotes/ellipsis/space so a faithful quote isn't failed on cosmetics
+    return re.sub(r"\s+", " ", str(s)).strip().strip("'\"“”‘’ .…")
 
 
 def _span_verified(span, content):
-    """String-match the verbatim span against the doc content (normalized whitespace)."""
-    if not span or len(str(span).strip()) < 4:
+    """Verify a verbatim span against the FULL doc content (normalized whitespace). Honest match: the
+    normalized span must be a contiguous substring of the normalized content (a real grounding check),
+    tolerating only wrapping-quote/whitespace cosmetics. Empty/too-short spans do NOT verify."""
+    s = _norm_ws(span)
+    if len(s) < 8:
         return False
-    return _norm_ws(span) in _norm_ws(content)
+    return s in _norm_ws(content)
 
 
 def _extract_json(gen):
@@ -75,8 +79,11 @@ def _l2_target(row):
 
 
 def run_extraction_smoke(args, rows, tok, load_model, gen_answer, doc_root, result, audit):
-    # pick items with a modest doc count so the per-doc smoke is quick; L2/L3 only
-    cand = [r for r in rows if r["level"] in (2, 3) and 3 <= len(r["doc"]) <= 14]
+    # pick items with a modest doc count so the per-doc smoke is quick; L2/L3 only.
+    # exclude L2-financial: its labels are filename-tail abbreviations (Loong quirk) that don't cleanly
+    # match the gold company-name answers -> noisy, not a fair extraction test.
+    cand = [r for r in rows if r["level"] in (2, 3) and 3 <= len(r["doc"]) <= 14
+            and not (r["level"] == 2 and r["type"] == "financial")]
     import random
     random.Random(42).shuffle(cand)
     # stratify: a few per (level,type)
@@ -91,56 +98,88 @@ def run_extraction_smoke(args, rows, tok, load_model, gen_answer, doc_root, resu
     print(f"[extract] smoke on {len(items)} items across {sorted(by)}", flush=True)
 
     mdl = load_model()
-    agg = {"verify_pass": [], "typing": [], "recall": [], "endtask": []}
+    agg = {"verify_pass": [], "verify_pass_pre": [], "typing": [], "recall": [], "endtask": []}
     per_level = defaultdict(lambda: defaultdict(list))
+    MAX_RETRY = 2
+
+    def extract_positive(base_prompt, content):
+        """Run the reject+re-extract loop for a record that makes a POSITIVE claim (needs a span).
+        Returns (obj, verified, verified_on_first_try)."""
+        prompt = base_prompt
+        obj, ver, first = {}, False, False
+        for attempt in range(MAX_RETRY + 1):
+            gen, _ = gen_answer(mdl, prompt, 200)
+            obj = _extract_json(gen) or {}
+            ver = _span_verified(obj.get("span", ""), content)
+            if attempt == 0:
+                first = ver
+            if ver:
+                break
+            # reject + re-extract: force an exact copy
+            prompt = (base_prompt + "\n\nYour previous 'span' was NOT found verbatim in the document. "
+                      "Copy an EXACT contiguous substring from the document text above (verbatim, including "
+                      "punctuation) that supports your answer. Return the SAME JSON schema.")
+        return obj, ver, first
 
     for it, row in enumerate(items):
         lvl = int(row["level"]); g = row["gold_struct"]
         cats = None
         if lvl == 3 and row["type"] != "paper":
-            # category universe: the gold's categories (a fair closed-set for the smoke)
             cats = sorted(g["groups"].keys())
-        records, n_pass, n_rec = [], 0, 0
+        records = []
+        pos_pass, pos_pass_pre, pos_n = 0, 0, 0   # verify-pass measured over POSITIVE records only
         for idx, dn in enumerate(row["doc"]):
             try:
                 content = D.doc_content(row, dn, idx, doc_root)
             except Exception:
                 continue
             label = _doc_label(row, dn, idx, doc_root)
-            # keep the per-doc prompt within window
-            content_tok = content
-            if len(tok(content).input_ids) > 6000:
-                content_tok = tok.decode(tok(content).input_ids[:6000])
+            shown = content
+            if len(tok(content).input_ids) > 16000:   # show more; verify against FULL content
+                shown = tok.decode(tok(content).input_ids[:16000])
             if lvl == 2:
                 tgt = _l2_target(row)
-                prompt = (f"{content_tok}\n\nQuestion: {row['question']}\n"
-                          f"Does THIS document satisfy the criterion '{tgt}'? "
-                          f'Reply ONLY JSON {{"match": true/false, "span": "<exact quote from the document above>"}}.')
+                base = (f"{shown}\n\nQuestion: {row['question']}\n"
+                        f"Does THIS document satisfy the criterion '{tgt}'? "
+                        f'Reply ONLY JSON {{"match": true/false, "span": "<exact verbatim quote or empty if no>"}}.')
             elif lvl == 3 and cats is not None:
-                prompt = (f"{content_tok}\n\nCategories: {cats}\n"
-                          f"Assign THIS document to exactly one category above. "
-                          f'Reply ONLY JSON {{"category": "<one category>", "span": "<exact quote>"}}.')
+                base = (f"{shown}\n\nCategories: {cats}\n"
+                        f"Assign THIS document to exactly one category above. "
+                        f'Reply ONLY JSON {{"category": "<one category>", "span": "<exact verbatim quote>"}}.')
             else:  # L3 paper
-                prompt = (f"{content_tok}\n\nTarget paper: {row.get('question','')}\n"
-                          f"Is THIS paper a Reference of the target (target cites it), a Citation (it cites the "
-                          f'target), or neither? Reply ONLY JSON {{"category": "Reference"/"Citation"/"neither", '
-                          f'"span": "<exact quote>"}}.')
-            gen, _ = gen_answer(mdl, prompt, 160)
-            obj = _extract_json(gen) or {}
-            span = obj.get("span", "")
-            ver = _span_verified(span, content)
-            n_rec += 1
-            n_pass += int(ver)
+                base = (f"{shown}\n\nTarget paper: {row.get('question','')}\n"
+                        f"Is THIS paper a Reference of the target (target cites it), a Citation (it cites the "
+                        f'target), or neither? Reply ONLY JSON {{"category": "Reference"/"Citation"/"neither", '
+                        f'"span": "<exact verbatim quote>"}}.')
+
+            # decide positive vs negative with a single call; run the retry loop only for positives
+            gen0, _ = gen_answer(mdl, base, 200)
+            obj = _extract_json(gen0) or {}
+            if lvl == 2:
+                positive = bool(obj.get("match", False))
+            else:
+                positive = bool(L.norm_title(obj.get("category", "")) and L.norm_title(obj.get("category", "")) != "neither")
+
+            ver = _span_verified(obj.get("span", ""), content)
+            first = ver
+            if positive and not ver:
+                obj, ver, first = extract_positive(base, content)   # reject + re-extract
+
+            if positive:
+                pos_n += 1
+                pos_pass += int(ver)
+                pos_pass_pre += int(first)
             if lvl == 2:
                 match = bool(obj.get("match", False))
-                records.append({"label": label, "attribute": ("MATCH" if match else "OTHER"), "span": span, "verified": ver})
+                records.append({"label": label, "attribute": ("MATCH" if match else "OTHER"),
+                                "span": obj.get("span", ""), "verified": ver})
             else:
                 cat = L.norm_title(obj.get("category", ""))
                 if cat and cat != "neither":
-                    records.append({"member": label, "category": cat, "span": span, "verified": ver})
+                    records.append({"member": label, "category": cat, "span": obj.get("span", ""), "verified": ver})
             if audit is not None:
                 audit.write(json.dumps({"id": row.get("id"), "lvl": lvl, "doc": idx, "label": label,
-                                        "gen": gen[:300], "verified": ver}, ensure_ascii=False) + "\n")
+                                        "positive": positive, "gen": gen0[:250], "verified": ver}, ensure_ascii=False) + "\n")
 
         # aggregate (verified records only — the coverage+verification path)
         vrecs = [r for r in records if r["verified"]]
@@ -152,14 +191,21 @@ def run_extraction_smoke(args, rows, tok, load_model, gen_answer, doc_root, resu
             typ = C.typing_accuracy(records, g)
         rec_recall = C.record_recall(records, g)
         end = C.score_structured(pred, g)
-        vp = (n_pass / n_rec) if n_rec else 0.0
-        for key, val in (("verify_pass", vp), ("typing", typ), ("recall", rec_recall), ("endtask", end)):
-            agg[key].append(val); per_level[lvl][key].append(val)
-        result["items"].append({"id": row.get("id"), "level": lvl, "type": row["type"], "n_docs": len(row["doc"]),
-                                "verify_pass": round(vp, 3), "typing": round(typ, 3),
-                                "recall": round(rec_recall, 3), "endtask": round(end, 3)})
+        vp = (pos_pass / pos_n) if pos_n else None            # positives-only, post-retry
+        vp_pre = (pos_pass_pre / pos_n) if pos_n else None     # positives-only, first try (retry-lift = vp - vp_pre)
+        rec = {"id": row.get("id"), "level": lvl, "type": row["type"], "n_docs": len(row["doc"]),
+               "verify_pass": (round(vp, 3) if vp is not None else None),
+               "verify_pass_pre": (round(vp_pre, 3) if vp_pre is not None else None),
+               "typing": round(typ, 3), "recall": round(rec_recall, 3), "endtask": round(end, 3)}
+        result["items"].append(rec)
+        for key in ("typing", "recall", "endtask"):
+            agg[key].append(rec[key]); per_level[lvl][key].append(rec[key])
+        if vp is not None:
+            agg["verify_pass"].append(vp); per_level[lvl]["verify_pass"].append(vp)
+            agg["verify_pass_pre"].append(vp_pre)
         print(f"  [{it+1}/{len(items)}] L{lvl} {row['type']} docs={len(row['doc'])} "
-              f"verify={vp:.2f} typing={typ:.2f} recall={rec_recall:.2f} endtask={end:.2f}", flush=True)
+              f"verify={vp if vp is None else round(vp,2)}(pre {vp_pre if vp_pre is None else round(vp_pre,2)}) "
+              f"typing={typ:.2f} recall={rec_recall:.2f} endtask={end:.2f}", flush=True)
 
     summary = {k: round(mean(v), 4) if v else None for k, v in agg.items()}
     summary["by_level"] = {lvl: {k: round(mean(v), 4) for k, v in d.items()} for lvl, d in per_level.items()}

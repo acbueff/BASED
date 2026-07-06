@@ -85,6 +85,42 @@ Engineer lean: **option 1's cheap first step** (the re-extract harness improveme
 between "extraction is fixable → methods paper" and "extraction is the wall → boundary paper" — run it before
 the LoRA commitment.
 
+## UPDATE — option-1 cheap step (re-extract harness v2): the read FLIPS positive on clean subtasks
+
+Per the human's "proceed with option 1", I improved the zero-train extraction harness (faithful
+reject+re-extract loop, positives-only verify accounting, verify-against-full-content, robust match, dropped
+the noisy L2-financial slice) and re-ran 3c (n=20). **The earlier pessimistic 3c was largely a harness
+artifact.** v2:
+
+| slice | verify-pass | typing | recall | end-task | vs full floor 0.37 |
+|---|---|---|---|---|---|
+| **L3-legal** (n=5) | 0.90 | ~0.83 (up to 1.0) | 1.00 | **0.58–0.95 (avg ~0.78)** | **WINS BIG** |
+| L3-paper (n=5) | 1.0 | ~0.7 | 0.25–1.0 | 0.40 (recall-limited) | ~tie |
+| L2-legal (n=5) | 1.0 | 0.20 | 1.00 | 0.27 (criterion-matching weak) | below |
+| L3-financial (n=5) | 0.83 | 0.00 | 0.00 | 0.00 | **harness bug, not capability** |
+
+- **verify-pass 0.47 → 0.913** (retry-lift +0.11, pre 0.80 → post 0.91): verbatim verification is NOT the
+  problem; the 0.47 was counting correct-negatives (match=false, empty span) as verify failures.
+- **L3-legal existence proof:** on a clean-label per-doc classification task, zero-train Qwen-7B extraction +
+  coverage + Python reaches ~0.78 (up to 0.95) vs full-context 0.37 — a decisive within-task win, entirely
+  zero-train. This is the strongest positive datum in the program.
+- **L3-financial 0.00 = a harness bug:** financial gold members are COMPANY NAMES (from doc content); my
+  harness labels docs by filename-tail (Loong's `《stem》`), so aggregation never matches gold. Financial needs
+  a name-resolver (the model must NAME the company per doc) — deferred, not a capability signal.
+- **The genuine remaining gaps (the LoRA's real targets):** L2 fine-grained criterion-matching (typing 0.2) and
+  L3-paper relationship recall (under-calls "neither"). These are the hard cases where a small extraction-LoRA
+  is plausibly load-bearing.
+
+**Revised read:** zero-train SCC is NOT uniformly weak — it already WINS on clean exhaustive-classify tasks.
+The aggregate 0.36 was dragged down by (a) the financial label bug and (b) genuinely-hard subtasks. This is a
+materially more encouraging basis for the methods paper than the v1 smoke suggested.
+
+**IMPORTANT caveat / what is NOT yet shown:** every SCC number here is vs the **full-context floor only** — the
+retrieval PANEL (BM25/dense/rerank/IRCoT) and the RAH-faithful **R0** arm are NOT yet run. "Beats full" is
+necessary but not the DEC1 bar. On an exhaustive no-distractor task retrieval is recall-walled by construction,
+so beating full likely implies beating the panel — but it must be measured. **The next decisive step = the full
+panel gate on the clean slice (esp. L3-legal), + the R0 accuracy-not-trust arm.**
+
 ## Artifacts
 - Harness: `scripts/eval_scc_ladder.py` (+ `scc_data.py`, `scc_extract.py`, `scc_core.py`, `scc_verdict.py`).
 - Results: `paper_results_scc_ladder_floor.json`, `paper_results_scc_ladder_extract.json` (+ audit jsonls in
