@@ -1,0 +1,31 @@
+{
+  "experiment": "FILM-pivot-gate",
+  "program": "BASED",
+  "title": "Zero-train test: can data-centric reader-training (released FILM-7B, IN2) capture the +0.12 residual that prompting can't? -> GO (fund a scaled D6 probe) / KILL (boundary paper gains a leg)",
+  "frozen": true,
+  "status": "FROZEN 2026-07-06. Pre-registered before the run (Fable consult #3, engineer-validated). Zero-train. Human owns the downstream boundary-vs-D6 commitment; this gate only decides whether a scaled D6 probe is fundable.",
+  "_provenance": "research/design_notes/g0_5_result_2026-07-06.md §3. G0.5 landed INDETERMINATE (closure 47.8% CI[0.27,0.70]); the residual oracle_multi-selfask=+0.12 CI[0.06,0.185] is the only method target; selection is closed. This gate tests the escape (reader-training) for free.",
+  "hard_rule_ref": "MISSION.md/DEC1.",
+
+  "readers": {
+    "FILM-7B": "In2Training/FILM-7B (Mistral-7B-Instruct-v0.2 + IN2 SFT; the released data-centric long-context reader). NON-thinking instruct -> chat template, MAX_GEN 128.",
+    "Mistral-backbone": "mistralai/Mistral-7B-Instruct-v0.2 (FILM's EXACT backbone; the family-confound control). NON-thinking."
+  },
+  "family": "MuSiQue-2hop @16K, SAME n=200 trials as G0/G0.5 (seed 42, budget 256).",
+  "cells_per_reader": ["full_plain", "full_selfask", "oracle_multi_plain"],
+  "reader_protocol": "amended G0 metric (concise+unanswerable, refusal-first). SELFASK_DIRECTIVE = the G0.5 2-hop decomposition prompt.",
+
+  "pre_registered_bar": {
+    "decision_stat": "FILM_best = max(FILM full_plain, FILM full_selfask); Mistral_best = max(Mistral full_plain, Mistral full_selfask).",
+    "IMMEDIATE_FUND": "FILM_best >= 0.53 (a weaker backbone + the recipe beats our 8B thinking reader's best zero-train prompt 0.53 outright) -> fund D6.",
+    "GO_scaled_probe": "FILM_best - Mistral_full_selfask >= +0.06 (the residual CI-lo), paired 95% bootstrap CI excluding 0. CRITICAL CONTROL: FILM must beat its backbone's BEST PROMPT (selfask), not plain -> distinguishes 'training adds what prompting can't reach' (fund) from 'training bakes in what selfask gets for free' (redundant -> kill). PASS -> fund a SCALED Qwen3 IN2 probe (NOT the full ~300-GPU-day recipe).",
+    "KILL": "FILM_best <= Mistral_full_selfask -> the released trained reader also fails to beat prompting -> D6 dead -> into the boundary paper as a leg.",
+    "MIDDLE": "0 < (FILM_best - Mistral_full_selfask) < +0.06 -> KILL for funding (window too narrow for the recipe cost); report honestly.",
+    "confound_note": "FILM is Mistral-7B; our R_think is Qwen3-8B. A FILM GO only buys the right to fund a scaled Qwen3 probe (does the gain transfer to a thinking reader whose selfask already decomposes?); it does NOT prove transfer. That is what the scaled probe tests."
+  },
+
+  "also_patches": "Fable flag: G0.5 measured oracle_multi under PLAIN only. This gate measures oracle_multi_plain for FILM/Mistral; a separate 1-cell addendum measures R_think oracle_multi+selfask to nail the true ceiling / D6 target (paper-hardening, not gate-deciding).",
+  "harness": "scripts/eval_film_gate.py (reuses eval_g0_gate.{build_read_messages,score_answer,G0_ANSWER_DIRECTIVE} + eval_g0_5_probe.SELFASK_DIRECTIVE + r3_recall_prepilot loader + eval_o13_arms selection). CPU self-test; GPU-smoke --n 3 (triggers the ~30GB FILM+Mistral download) before n=200.",
+  "discipline": "zero-train. Hold flock, IPv4, detached+poll. Route the result through Fable + validate. NO push/merge. Human owns the boundary-vs-D6 commitment.",
+  "commit": null
+}

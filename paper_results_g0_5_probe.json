@@ -1,0 +1,32 @@
+{
+  "em": {
+    "full_plain": 0.42,
+    "full_selfask": 0.53,
+    "rerank": 0.3,
+    "oracle_multi": 0.65
+  },
+  "verdict": {
+    "best_prompt": 0.53,
+    "full_plain": 0.42,
+    "full_selfask": 0.53,
+    "oracle_multi": 0.65,
+    "closure_of_gap": 0.478,
+    "verdict": "INDETERMINATE -> HUMAN (paired test on the margin)",
+    "secondary_selection_helps_thinking_reader": {
+      "rerank_read": 0.3,
+      "vs_full": -0.12,
+      "helps": false
+    }
+  },
+  "_meta": {
+    "base": "Qwen/Qwen3-8B",
+    "n": 200,
+    "excluded": 114,
+    "budget": 256,
+    "seed": 42,
+    "target_ctx": 16384,
+    "commit": "7bdd295",
+    "smoke": false,
+    "frozen_meta": "g0_5_frozen_meta.json"
+  }
+}
