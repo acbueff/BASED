@@ -161,4 +161,20 @@ acceptance** with precision/recall/yield instrumented; (3) the Python cross-page
 thinking-VLM-on-full EATER arm (P0b); (5) the **minimal** verdict tree pinned to P0/P0b/P1. **Not** the 6-arm
 panel, **not** the parser arm (those are P1b). P1b (only if P-P01 survives) adds the panel arms + the mandatory
 parser-only trap arm + the citation-precision metric, and **sha256-pins this frozen meta** into
-`scripts/pixledger_verdict.py`.
+`scripts/pixledger_verdict.py`. Frozen-meta sha256 =
+`9962656b411b516d56df7e8bdef0814f1cc8de33eaf8a5e0ad31ceab715a2f6d`.
+
+---
+
+## Post-freeze update (2026-07-07, after L0/Q0 returned)
+
+Two things landed after this note was drafted. (1) The **human ratified** both amendments at the Wave-A
+checkpoint — the LongDocURL re-anchor and precision 0.90→0.95 — so the meta is FROZEN (chmod 444) with no open
+ratification item. (2) **L0 came back BLOCKED-lane** (VoiceGiraffe data unreleased — repo 404, no HF, no
+timeline) and **Q0 shares that VG data blocker**. Per the ORCHESTRATION board, PIXLEDGER is now **"the only
+fully-clean runnable lane."** Its *intrinsic* P is unchanged (~0.10–0.12, P1 still the binding constraint), but
+it is **no longer the contingency** — it is a (co-)lead with the parked C1-TTT text lane. Consequence for
+sequencing: run the cheap P0/P0b/P1a gates **first**, not merely in parallel; the frozen `role`/`handoff`
+caveat "don't let P1b precede the audio build" is **moot** (no live audio build remains to precede). X-CONS to
+record the program re-weighting.
+

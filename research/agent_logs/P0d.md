@@ -54,10 +54,15 @@ SPINE-DELTAS-PROPOSED:
   - O?: Does dual-channel (OCR×VLM) verification lift 7B extraction to ≥0.95 precision / ≥0.80 question-level on real
         report tables, or does it recur the SCC 0.78 wall under execution-amplification? (P1, the binding constraint.)
   - DEC?: Re-anchor PIXLEDGER primary oracle benchmark DRAFT(MMLongBench-Doc) → LongDocURL (region bbox); keep
-        MMLongBench-Doc cross-page as generalization headline. (Needs human ratification at the Wave-A checkpoint.)
-BLOCKERS: NONE that stop P1a. ONE human-ratification item (not a stop): the PRIMARY-benchmark re-anchor to LongDocURL
-  (rationale: MMLongBench-Doc lacks the gold within-page regions the P0 oracle depends on). If the human prefers
-  MMLongBench-Doc primary → one-line DEC + adopt the manual-label oracle; bars unchanged.
+        MMLongBench-Doc cross-page as generalization headline. **HUMAN-RATIFIED at the Wave-A checkpoint
+        (WaveA_human_ratification_2026-07-07 in the meta) — also approved precision 0.90→0.95.**
+  - DEC?: **PROGRAM re-weighting (arrived post-footer):** L0 came back BLOCKED-lane (VoiceGiraffe data unreleased)
+        and Q0 shares that VG blocker → PIXLEDGER is now flagged (ORCHESTRATION board) as "the only fully-clean
+        runnable lane." It is no longer the *contingency* — it is a (co-)lead with C1-TTT. X-CONS to record.
+BLOCKERS: NONE. The one Wave-A item (LongDocURL re-anchor) is HUMAN-RATIFIED (resolved). Meta chmod 444, sha256 pinned.
+STRATEGIC-NOTE: with both audio lanes VG-data-blocked, PIXLEDGER's cheap gates (P0/P0b/P1a) should run FIRST, not
+  merely "in parallel"; the frozen-meta `role`/`handoff` caveat "don't let P1b precede the audio build" is now MOOT
+  (no live audio build to precede). Intrinsic P unchanged (~0.10–0.12); strategic weight raised by the audio collapse.
 HANDOFF → P1a: read this footer + the FROZEN meta's `handoff_to_P1a`. Build ONLY the LongDocURL region-bbox loader +
   MMLongBench-Doc cross-page loader (+ COUNT the multi-page table-numeric N and take the frozen N≥120-or-pool branch),
   the dual-channel record-GATING verifier (precision/recall/yield instrumented), the Python cross-page aggregation,
