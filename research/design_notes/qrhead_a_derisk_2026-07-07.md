@@ -92,9 +92,41 @@ granularity; (c) VoiceGiraffe not downloadable / no usable localization → swit
 localization → Q-G012 records **BLOCKED (data-blocker, not a bar-blocker)**.
 
 **This is not a bar I can resolve without the data in hand.** The physical download + annotation schema is a
-**Q-G012 DATA-GATE precondition** (its first action, before GPU). I set the meta `status: FROZEN` because no
-bar is wrong and a usable granularity is confirmed; I flag the download availability as the **#1 human-checkpoint
-item** for the Wave-A ratify.
+**Q-G012 DATA-GATE precondition** (its first action, before GPU).
+
+### 2a. UPDATE — flip FROZEN → BLOCKED (post-L0 reconciliation + 2nd Fable arbitration)
+
+My *initial* call above was `status: FROZEN` (bars correct + a clip-granularity fallback). **Reconciling with
+the parallel L0 (LEDGER) agent's footer flipped it to `status: BLOCKED_data`.** L0's audit is *stronger* than
+mine and falsified the "workable fallback" premise:
+
+- VoiceGiraffe repo 404 is **GitHub-REST-API-confirmed** (not just a WebFetch miss); **no** HuggingFace
+  dataset (API-checked); the paper gives **no release timeline**; captions + gold spans not confirmed in scope.
+- **No fallback preserves the hour-scale composed-panel headline:** AudioMarathon is released but **≤5 min**
+  (loses hour-scale); **BLAB is speech-only** (loses the non-speech acoustic-event tier — core to the
+  "cascades are lossy on non-speech" premise); ChronosAudio ≤20 min. So there is *no* clean substrate on which
+  QRHEAD-A's beat-the-panel-at-hour-scale claim can run today.
+
+**Fable, re-consulted with this stronger evidence, reversed its own earlier FROZEN call and confirmed the flip
+to BLOCKED** — a shared upstream data dependency with L0 means `L0=BLOCKED / Q0=FROZEN` is incoherent; the
+downloadability is now a *hard data-block*, not a precondition-with-escape-hatch. My first Fable read had been
+made on my *understated* framing. **Consequences:**
+
+- `status: BLOCKED_data`; the meta is committed **WRITABLE** (no `chmod 444` — freezing is reserved for the
+  FROZEN flip, matching L0's LEDGER pattern). Bars are **RATIFIED-CONDITIONAL** (Fable-signed-off,
+  frozen-ready): the eventual flip inherits all bar text (incl. the three Fable fixes) with zero new science.
+- **Q-G012 unblock now requires ALL FOUR:** download **and** captions in-scope **and** gold-evidence-units
+  in-scope **and** a re-derived contamination clause. A bare "release" announcement → *stay BLOCKED*.
+- **Authorized cheap side-probe (Fable):** while VG is dark, Q-G012 *may* run a **time-boxed G1 existence
+  KILL-CHECK** on a released small substrate (AudioMarathon/BLAB) with a **non-Qwen** model **and** the
+  wrong-query ≥50%-drop control, **hard-stopping at G1**. It answers "do audio query-retrieval heads exist at
+  all?" — an **interpretability** result, *not* the funded methods paper — and de-risks the eventual VG run.
+  Do **not** build G2/G4 on ≤5min substrates (proves nothing about the panel; courts the hard rule). If it
+  can't stay cheap, **park it — PIXLEDGER / C1 keep live-effort priority.**
+
+**Program consequence:** both audio lanes (LEDGER + QRHEAD-A) are BLOCKED on one shared release; the live
+probe-week shifts to **PIXLEDGER (independent doc data) and/or C1 (text)** behind a weekly VoiceGiraffe
+release-watch. QRHEAD-A's science is fully pre-registered and inherits instantly on release.
 
 ---
 
@@ -189,4 +221,43 @@ the ~0.4 failure mass in P(G1)=0.6. If G1 fails cleanly (3× or wrong-query drop
 - **DATA-GATE (do first, before GPU):** confirm the benchmark is downloadable and record the released
   gold-evidence-unit granularity (span vs 30–40s clip); pick the fallback-ladder rung; if none usable → BLOCKED.
 
-**sha256 of the frozen meta:** recorded in `agent_logs/Q0.md` footer (computed post-`chmod 444`).
+---
+
+## 6. Fable go/no-go (2026-07-07) — two consults
+
+**Consult 1 (on my initial framing): GO on PAPER-FEASIBLE; FROZEN; Gate2-load-bearing confirmed; 2 blockers +
+2 additions (all fixed below). Consult 2 (arbitration on L0's stronger evidence): REVERSED FROZEN → BLOCKED**
+(§2a). The PAPER-FEASIBLE GO, the Gate2-load-bearing call, and all bar fixes **stand**; only the freeze status
+flipped. Verbatim substance of consult 1:
+
+1. **PAPER-FEASIBLE: GO.** Three of four branches publish: (+) heads beat retrieval+panel = mechanism+system
+   A/A* paper, completing the text→vision→**audio** retrieval-head triad (nobody has used an audio-LM's own
+   heads *as the retriever*); (G2-pass/G4-fail) "localization isn't the bottleneck" is a real finding (rhymes
+   with the team's O13); (G1-negative) "audio LMs lack query-retrieval heads" clears A/A* **only with a why**
+   (≥2 backbones + positional-vs-semantic head taxonomy) else workshop-grade. Thin branch: "the zoom is the
+   mechanism" — accept that risk. P≈0.20 is honest.
+2. ~~FROZEN is right~~ **→ REVERSED in consult 2 to BLOCKED** (§2a): once "a workable fallback ladder" was
+   falsified (no released substrate preserves the hour-scale headline), the downloadability became a *hard
+   data-block*, and `L0=BLOCKED / Q0=FROZEN` on one shared dependency is incoherent. Committed WRITABLE;
+   `chmod 444` deferred to the FROZEN flip.
+3. **Gate2-load-bearing is correct, not over-rotating** — Echo forecloses system-novelty, so the training-free
+   mechanism must carry the paper; caption-dense-within-10pt is the right eater; keep G4 as the lane gate.
+
+**Two BLOCKERS Fable required before freezing — ALL FIXED in this pass:**
+
+- **(a) non-Qwen rule bound only G4.** The G1/G2 head-scoring model was unconstrained → a Qwen-family head
+  model would inherit the Qwen-Omni-caption QA bias and *inflate the load-bearing gate*. **Fixed:**
+  `contamination_rule_FROZEN` now binds the G1/G2 **headline** mechanism claim to non-Qwen, requires **non-Qwen
+  sign-replication** if Qwen is run as secondary, and adds a **benchmark-swap re-derivation** clause.
+- **(b) "gold-span" (G0/G3) vs "gold-unit" (G1) inconsistency** when only clip anchors are confirmed. **Fixed:**
+  `gold_evidence_unit_FROZEN_DEFINITION` now **binds all gates** (G0/G1/G2/G3/G4) to the same unit
+  (anchored-clip floor); G0 and G3 wording updated to `gold-evidence-unit`.
+
+**Two freeze-text additions Fable required — ALL FOLDED:** (1) benchmark-swap re-derives the contamination
+clause (each fallback has its own QA generator) — in `contamination_rule_FROZEN` clause 4; (2) **Echo panel
+status pre-registered** — in the G4 panel iff public ≤9B under same-backend, else scoped-out trained-class
+reference — in `reported_reference`. Plus the G1-negative publishability requirement (≥2 backbones + head
+taxonomy) is now frozen in `G1_head_detection.negative_publishability_FROZEN`.
+
+**sha256 of the meta at the BLOCKED commit** (provenance only; the *binding* verdict-tree pin is deferred to
+the FROZEN flip): `61428d4f281ed2479dae48731ab41993d1425399e66d16809582e7e2b4c4f9f4`. Also in `agent_logs/Q0.md`.

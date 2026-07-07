@@ -9,6 +9,16 @@ note is the program-level rationale and the map from the deep-research shortlist
 (LEDGER/QRHEAD-A/PIXLEDGER) over the deep-research rank-1 text lane C1 (TTT-vs-panel, P≈0.30). Rationale in §0
 + §5; C1 is parked, not killed. X-CONS stages this as a DEC.
 
+**REALLOCATION DEC (human, 2026-07-07) — the VoiceGiraffe data blocker fired, so the plan is amended:** Wave-A
+found VoiceGiraffe **data unreleased** (repo 404, no HF, no timeline) → **LEDGER PARKED** (release-watch) and
+**QRHEAD-A PARKED-or-fallback** (shares the blocker; may run rung-(c) AudioMarathon+BLAB on human call, losing
+the hour-scale headline). PIXLEDGER (FROZEN, LongDocURL-primary) is the only clean runnable lane. Decision:
+**run PIXLEDGER ∥ C1-TTT in parallel** — C1 is **UN-PARKED as co-lead** (deep-research rank-1, P≈0.30, runnable
+on OOLONG/LongBench-v2 today, uncorrelated with PIXLEDGER's failure mode). Both audio lanes go on a weekly
+VoiceGiraffe release-watch that re-opens them the moment data lands. C1 lane = `c1_ttt_frozen_meta.json` +
+ORCHESTRATION steps T0/T1a/T-P01/T-RUN. Fable caveat on C1 carried into T0: the 0.30 is un-de-risked and text
+is where D1+SCC died — T0 must deflate it against BASED's own reranker+IRCoT experience before any build.
+
 **Inputs consolidated here:**
 - `research/deep_research_result_longcontext_methods_2026-07-06.md` (harness run `wf_d68e14a1-ebe`; C1–C4).
 - `research/path1.md` (Fable deep-dive → **LEDGER**, long-audio aggregation).

@@ -1,8 +1,10 @@
 {
   "lane": "QRHEAD-A",
-  "status": "FROZEN",
-  "frozen_by": "Q0 (2026-07-07)",
-  "freeze_note": "Bars below are READ-ONLY (ORCHESTRATION §0). Data-availability of VoiceGiraffe is a PRE-REGISTERED CONTINGENCY, not a bar: see data_provenance_audit + fallback_ladder. Q-G012 MUST clear the DATA-GATE precondition before spending GPU. sha256 of this file recorded in qrhead_a_derisk_2026-07-07.md and Q0.md footer for downstream verdict-tree pinning (S1b builds vg_qrhead_verdict.py; Q-G012 carries a minimal G0/G1/G2 checker per Q0 cheapest-split decision).",
+  "status": "BLOCKED_data",
+  "status_detail": "BLOCKED on the VoiceGiraffe data release (shared upstream dependency with LEDGER/L0). This is a TIMING blocker, not a method/bar defect. Bars below are RATIFIED-CONDITIONAL (frozen-ready): fully specified + Fable-signed-off, but NOT chmod-444-frozen. Committed WRITABLE. When the release-watch trips, Q-G012 flips BLOCKED->FROZEN (verify the unblock criteria), THEN chmod 444 + sha256-pins the verdict tree.",
+  "ratified_conditional_by": "Q0 (2026-07-07), Fable-arbitrated (two consults; the second flipped FROZEN->BLOCKED on stronger L0 data evidence: repo 404 API-confirmed, no HF dataset, no release timeline, no fallback substrate preserves the hour-scale composed-panel headline).",
+  "freeze_note": "DO NOT chmod 444 while status=BLOCKED_data (Fable: freezing is reserved for status:FROZEN, matching L0's LEDGER pattern). The sha256 at this BLOCKED commit is recorded in Q0.md for provenance only; the BINDING verdict-tree pin is DEFERRED to the FROZEN flip (the bar text may still be corrected by a human/Fable DEC while BLOCKED). Q0's three Fable bar-fixes are ALREADY folded into the ratified-conditional bars below so the eventual flip inherits them: (1) non-Qwen extended to the G1/G2 headline + sign-replication; (2) gold-evidence-unit := anchored-clip floor across ALL gates; (3) Echo panel-status pre-registered.",
+  "AUTHORIZED_cheap_side_probe_G1_existence": "Fable-authorized (2026-07-07): while VG is dark, Q-G012 MAY run a TIME-BOXED G1 existence KILL-CHECK on a RELEASED small substrate (AudioMarathon <=5min / BLAB) using a NON-Qwen LALM WITH the wrong-query >=50%-drop control (mandatory — else it is not an existence test). HARD-STOP at G1: do NOT build G2/G4 on <=5min substrates (proves nothing about the panel; courts the hard rule). Outcome is an INTERPRETABILITY result (do audio query-retrieval heads exist at all?), NOT the funded beat-the-panel paper -> log it as such. If it cannot remain a cheap side-probe, PARK it; PIXLEDGER/C1 keep live-effort priority.",
   "shortlist_ref": "new — F22/qattn retrieval-head mechanism (scripts/identify_retrieval_heads.py) transplanted to audio",
   "one_line": "audio LMs know where to listen but cannot say so; a TRAINING-FREE query-focused attention-head RETRIEVAL readout scores the latent localization signal out as a retriever (+ cross-window calibration + acoustic zoom), beating every standard long-audio retrieval/inference paradigm on hour-scale perception",
 
@@ -31,12 +33,13 @@
   },
 
   "fallback_ladder_FROZEN": [
-    "(a) VoiceGiraffe releases per-item evidence spans -> use spans (finest recall).",
-    "(b) VoiceGiraffe releases only 30-40s clip anchors -> G1/G2 operate at CLIP granularity (retrieval unit = clip; budget in audio-seconds; fully workable).",
-    "(c) VoiceGiraffe audio+annotations NOT downloadable OR no usable localization at any granularity -> switch primary to AudioMarathon (2510.07293) + BLAB temporal-grounding subsets, which ship temporal grounding; re-confirm tier coverage. If NONE of {VG, AudioMarathon, BLAB} ships usable gold localization -> Q-G012 records BLOCKED (DATA-blocker, not a bar-blocker) and the lane cannot execute G1/G2."
+    "(a) VoiceGiraffe releases + per-item evidence spans -> use spans (finest recall). BEST case.",
+    "(b) VoiceGiraffe releases but only 30-40s clip anchors -> G1/G2 operate at CLIP granularity (retrieval unit = clip; budget in audio-seconds; fully workable, retains hour-scale headline).",
+    "(c) VoiceGiraffe stays dark -> NO clean fallback preserves the paper's hour-scale composed-panel HEADLINE (confirmed by L0 2026-07-07): AudioMarathon (2510.07293) is released but <=5 min (loses hour-scale); BLAB is SPEECH-ONLY (loses the non-speech acoustic-event tier that is core to the 'cascades are lossy on non-speech' premise); ChronosAudio <=20 min. A fallback run on these answers the G1 EXISTENCE question (mechanism-portable) but yields an INTERPRETABILITY result, NOT the funded beat-the-panel-at-hour-scale methods paper.",
+    "(d) => Lane is DATA-BLOCKED on VoiceGiraffe (shared with LEDGER). This is a TIMING blocker (org releases eventually), not a method/bar defect. Q-G012 records BLOCKED until the release-watch trips."
   ],
 
-  "DATA_GATE_precondition_for_Q_G012": "Q-G012's FIRST action (before GPU): confirm the target benchmark is downloadable AND identify the released gold-evidence-unit granularity (span vs 30-40s clip). Record which fallback-ladder rung is active. Only then run G0->G1->G2.",
+  "DATA_GATE_UNBLOCK_criteria_for_Q_G012": "The BLOCKED->FROZEN flip requires ALL FOUR (Fable 2026-07-07; a bare 'release' announcement is NOT enough -> stay BLOCKED): (1) audio is DOWNLOADABLE; (2) per-clip CAPTIONS are in the release scope; (3) gold-evidence-UNITS (span, else 30-40s anchored clip) are in-scope for the in-scope single-hop tiers; (4) the CONTAMINATION clause is RE-DERIVED against the actually-released QA generator (record the caption/QA model family; set the disallowed head-model family). Only when all four hold does Q-G012 verify the sha256, flip BLOCKED->FROZEN, chmod 444, and run G0->G1->G2. Absent VG, the ONLY authorized action is the time-boxed G1 existence KILL-CHECK (see AUTHORIZED_cheap_side_probe_G1_existence).",
 
   "panel_to_beat": [
     "LALM full-audio end-to-end (frozen truncation scheme = S1b)",
@@ -69,7 +72,8 @@
 
   "oracle_ref": "gold-span-conditioned answer accuracy (feed the annotated evidence clip directly; doubles as the Gate-3 readout check AND the G0 headroom reference).",
 
-  "kill_probe_bars_FROZEN": {
+  "kill_probe_bars_RATIFIED_CONDITIONAL": {
+    "_bars_status": "RATIFIED-CONDITIONAL (Fable-signed-off, frozen-ready) while status=BLOCKED_data. On the FROZEN flip this container is renamed kill_probe_bars_FROZEN + sha256-pinned; until then a human/Fable DEC may still correct bar text.",
     "G0_lane_premise_eater": {
       "PRIMARY_KILL": "On single-hop perception tiers, KILL iff (oracle_gold_UNIT_acc - cascade_captions_acc) < 10 accuracy points, where oracle_gold_UNIT_acc conditions on the gold-evidence-unit (anchored-clip floor; see gold_evidence_unit_FROZEN_DEFINITION). Rationale: if feeding the whole caption stream already lands within 10pts of the gold-unit ORACLE, captions are NOT lossy in a way a perfect localize->zoom can recover, so the recoverable residual is < the +8 G4 bar (2pt margin for imperfect localization) -> lane cannot clear G4 even with perfect localization -> dead BEFORE spending G1 GPU. This ties G0 arithmetically to G4.",
       "DIAGNOSTIC_recorded": "cascade_captions_acc vs LALM_full_end_to_end_acc. If cascade >= full-5pts, the cascade panel arm is as strong as full -> the mechanism must beat it via the zoom -> flags the cascade/caption-dense arms as the real Gate2/Gate4 threats (informative, NOT a standalone kill; both-low-with-headroom is a SUPPORT case, not a kill).",
@@ -113,7 +117,7 @@
     "same-backend zoom across all retrieval fronts (SAME_BACKEND_RULE)"
   ],
 
-  "contamination_rule_FROZEN": "VoiceGiraffe QA was generated from Qwen-Omni captions -> P0/oracle numbers are optimistically biased AND a Qwen model's heads could trivially 'retrieve' caption-derived evidence. BINDING (Fable blocker-a, 2026-07-07): the non-Qwen requirement extends to the LOAD-BEARING gates, not just G4. (1) The G1/G2 HEADLINE mechanism claim MUST be on a NON-Qwen LALM (Audio-Flamingo-3 primary, MiMo-Audio-7B backup) -- a Qwen-family head-scoring model would inherit the Qwen-Omni-caption QA bias and INFLATE the load-bearing gate. (2) Qwen2.5-Omni-7B may be run ONLY as a REPORTED secondary, and the G1/G2 mechanism VERDICT requires NON-Qwen SIGN-REPLICATION (the >=3x and >=10pt effects must hold on a non-Qwen backbone). (3) The REALIZED G4 perception+zoom engine MUST be NON-Qwen. (4) BENCHMARK-SWAP CLAUSE (Fable): any fallback-ladder swap (AudioMarathon/BLAB) RE-DERIVES this contamination clause against THAT benchmark's own QA generator -- record the generator and set the disallowed head-model family accordingly.",
+  "contamination_rule_FROZEN": "VoiceGiraffe QA was generated from Qwen3-Omni (per-clip) + Qwen3.5-Omni (holistic) captions with a Gemini-3.1-Pro oracle aggregator (L0 source capture 2026-07-07) -> P0/oracle numbers are optimistically biased AND a Qwen-family model's heads could trivially 'retrieve' caption-derived evidence. BINDING (Fable blocker-a, 2026-07-07): the non-Qwen requirement extends to the LOAD-BEARING gates, not just G4. (1) The G1/G2 HEADLINE mechanism claim MUST be on a NON-Qwen LALM (Audio-Flamingo-3 primary, MiMo-Audio-7B backup) -- a Qwen-family head-scoring model would inherit the Qwen-Omni-caption QA bias and INFLATE the load-bearing gate. (2) Qwen2.5-Omni-7B may be run ONLY as a REPORTED secondary, and the G1/G2 mechanism VERDICT requires NON-Qwen SIGN-REPLICATION (the >=3x and >=10pt effects must hold on a non-Qwen backbone). (3) The REALIZED G4 perception+zoom engine MUST be NON-Qwen. (4) BENCHMARK-SWAP CLAUSE (Fable): any fallback-ladder swap (AudioMarathon/BLAB) RE-DERIVES this contamination clause against THAT benchmark's own QA generator -- record the generator and set the disallowed head-model family accordingly.",
 
   "target_LALM_recommendation_for_S1": {
     "primary": "Audio-Flamingo-3 (NON-Qwen; strongest steering-probe localization 68.72% in 2606.11400; hour-scale-oriented) IF it exposes HF output_attentions / eager attention.",
@@ -135,5 +139,5 @@
 
   "merge_path": "if G1-G4 pass AND LEDGER P0-P3 pass: heads-propose-spans -> re-listen verify -> ledger aggregate = one system paper covering both VoiceGiraffe tiers (perception + aggregation).",
   "venue_plan": "Interspeech / ICASSP PRIMARY (shortest exclusive window in the portfolio), ACL/EMNLP main secondary (the QRHead precedent).",
-  "verdict_tree": "scripts/vg_qrhead_verdict.py — built in S1b, MECE+ordered, code-bound + sha256-pinned to THIS file. Q-G012 carries a MINIMAL inline G0/G1/G2 checker (Q0 cheapest-split decision: NOT stubbed in S1a) that re-hashes this meta and compares to the pinned sha256 before applying the cheap-gate bars."
+  "verdict_tree": "scripts/vg_qrhead_verdict.py — built in S1b (iff the lane unblocks + survives), MECE+ordered, code-bound + sha256-pinned to the FROZEN version of THIS file (pin DEFERRED while BLOCKED_data). Q-G012 carries a MINIMAL inline G0/G1/G2 checker (Q0 cheapest-split decision: NOT stubbed in S1a); on the FROZEN flip it re-hashes this meta against the then-pinned sha256 before applying bars. For the interim G1 existence side-probe, the wrong-query >=50%-drop control is the binding leaf."
 }

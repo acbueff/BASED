@@ -106,7 +106,16 @@ note §5 ladder.
 | L-RUN  | LEDGER   | S1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/L-RUN.md | — |
 | Q-RUN  | QRHEAD-A | S1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/Q-RUN.md | — |
 | P-RUN  | PIXLEDGER| P1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/P-RUN.md | — |
+| T0     | C1-TTT   | — | no | PENDING | agent_logs/T0.md | — |
+| T1a    | C1-TTT (min) | T0 green | no (CPU) | BLOCKED | agent_logs/T1a.md | — |
+| T-P01  | C1-TTT   | T1a + GPU-SIGNOFF | YES | BLOCKED | agent_logs/T-P01.md | — |
+| T-RUN  | C1-TTT   | T-P01 survived + GPU-SIGNOFF | YES | BLOCKED | agent_logs/T-RUN.md | — |
 | X-CONS | all      | all RUN/killed | no | BLOCKED | agent_logs/X-CONS.md | — |
+
+**Lane status (2026-07-07 reallocation DEC):** LEDGER **PARKED** (VoiceGiraffe data unreleased; weekly
+release-watch). QRHEAD-A **PARKED-or-fallback** (shares VG blocker; Q-G012 may run rung-(c) AudioMarathon+BLAB
+on human call). PIXLEDGER **ACTIVE** (P1a next). **C1-TTT ACTIVE** (un-parked co-lead; T0 next). The active
+probe-week = PIXLEDGER ∥ C1-TTT (both runnable now, uncorrelated failure modes); audio on release-watch.
 
 Status values: `PENDING → IN_PROGRESS → PARTIAL(handoff) → DONE(verdict) → KILLED(reason)`. **Note (Q-G012):**
 its G1/G2 need windowed attention scoring, so S1a should also stub `vg_headscore` OR Q-G012 carries a minimal
@@ -344,6 +353,71 @@ You are the P-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: P1b DONE 
 pixledger_frozen_meta.json (FROZEN); agent_logs/P1b.md. RUN: P2 parser-gate (parser-only matches verified-VLM ⇒
 concede "you wrote a parser") → P3 realized +10 paired McNemar on in-scope table-numeric items. Charts excluded.
 Fable on the leaf. DELIVERABLES: results + note; agent_logs/P-RUN.md footer. Update the P-RUN row. STOP.
+```
+
+### ── T0 — C1-TTT de-risk & pre-registration (no GPU) ──
+```
+You are the T0 agent for the BASED three-paths program (C1-TTT lane, un-parked 2026-07-07). Working dir:
+/home/andbu/Documents/autoresearch/BASED. READ FIRST (only these): research/ORCHESTRATION.md §0–§3;
+research/design_notes/three_paths_program_2026-07-07.md §0+§5; research/c1_ttt_frozen_meta.json (DRAFT); and the
+C1 entry in research/deep_research_result_longcontext_methods_2026-07-06.md §3 (that ONE candidate block only).
+GOAL: de-risk C1-TTT and FREEZE its bars. No GPU, no training. This lane is text — where D1 + SCC already died —
+so be adversarial about the 0.30.
+DO:
+ 1. DEFLATE the 0.30: fetch qTTT (arXiv:2512.13898) primary source — confirm the +12.6/+14.1pp is vs
+    FLOP-matched thinking tokens, at what base size (headline 4B), and whether an 8B result exists. Re-estimate
+    P(clears §0) using BASED's OWN reranker+IRCoT experience (the panel arm C1 has never faced). Record the
+    deflated number.
+ 2. Novelty firewall: fetch + position vs qTTT, EASE-TTT (2606.06906), TTT-NTP (2606.21803 — UNVERIFIED, fetch),
+    RAH (2606.13643 — UNVERIFIED, fetch; its OOLONG-synth 81-90% is FRONTIER-backbone — does it pre-empt the
+    aggregation regime at 7-8B?). Write the "what is new" sentence (F22 attention-head evidence targets + first
+    composed-panel confrontation + aggregation regime).
+ 3. Confirm buildability: OOLONG public harness (github.com/abertsch72/oolong) runs on Qwen3-8B; the qTTT recipe
+    is reproducible; HoloBench oracle-SQL harness exists. Note the O13/SCC panel harness reuse
+    (eval_o13_arms.py, eval_scc_ladder.py, loong_common.py).
+ 4. Discharge "derisk_MUST_freeze_in_T0" (FLOP-matching protocol, OOLONG subset+n, qTTT reproducibility, T-P01
+    no-harm MuSiQue bar, RAH/TTT-NTP positioning, deflated P). Ratify/amend the T-P01 + T-RUN bars. Set status
+    FROZEN (bars→commit→chmod 444) or BLOCKED with reason.
+ 5. Self red-team + Fable go/no-go on PAPER-FEASIBLE (be honest: is this qTTT+F22, or is qTTT@8B a mirage?).
+DELIVERABLES: frozen c1_ttt_frozen_meta.json; research/design_notes/c1_ttt_derisk_2026-07-07.md; agent_logs/T0.md
+footer (PAPER-FEASIBLE + T1a handoff: which OOLONG subset, the qTTT recipe pointer, the panel-harness reuse map).
+Update the T0 row + git commit. STOP. Do not build T1a.
+```
+
+### ── T1a — C1-TTT minimal probe harness (CPU-first where possible) ──
+```
+You are the T1a agent. PRECONDITION: T0 PAPER-FEASIBLE: YES (read agent_logs/T0.md). READ FIRST: that footer;
+c1_ttt_frozen_meta.json (FROZEN); ORCHESTRATION §0–§3. Reuse: scripts/eval_o13_arms.py, eval_scc_ladder.py,
+loong_common.py (composed-panel arms), and the qTTT public recipe pointer from T0. GOAL: build what T-P01 needs
+— OOLONG-synth + MuSiQue loaders; the composed panel arms (BM25/dense/bge-reranker/IRCoT/full/thinking-FLOP-
+matched); the qTTT-at-8B arm (public recipe, NO F22 evidence alignment yet); the wrong-query control; a
+c1_ttt_verdict.py MECE+ordered tree sha256-pinned to the FROZEN bars, self-tested (pattern e0_a8_verdict.py).
+CPU self-tests with mockable model calls; the qTTT inner loop itself is GPU (flagged for T-P01, not run here).
+DELIVERABLES: scripts + CPU tests green; git commit; agent_logs/T1a.md footer with the exact T-P01 GPU-RUN-CMD
+(--smoke first) + FLOP-matching protocol as frozen. Update the T1a row. STOP at the GPU gate.
+```
+
+### ── T-P01 — C1-TTT cheap kill: qTTT-at-8B vs the full panel (GPU) ──
+```
+You are the T-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. If PENDING, STOP + print smoke+run cmds. PRECONDITION:
+T1a DONE (read agent_logs/T1a.md). READ FIRST: c1_ttt_frozen_meta.json (FROZEN). Rig: fenhabbanis, ml env, check
++ hold .haste_gpu.lock, IPv4, detached+poll. RUN the T-P01 kill: qTTT-at-8B (public recipe, no F22 yet) vs the
+FULL composed panel (incl. FLOP-matched thinking arm) on n=100 OOLONG-synth + n=100 MuSiQue. PASS iff qTTT-arm
+>= max(panel)+0.05 on OOLONG (paired McNemar p<0.05) AND >= max(panel)-0.02 on MuSiQue (no-harm). Wrong-query
+shuffled control MUST NOT gain. IF qTTT-at-8B fails to beat the thinking arm -> KILL the whole TTT lane (do NOT
+build the F22 variant). Fable on the leaf. DELIVERABLES: results JSON + design_notes/c1_ttt_result note;
+agent_logs/T-P01.md footer: SURVIVED (→ unblocks T1b/T-RUN: build the F22 evidence-aligned variant) or KILLED +
+SPINE-DELTAS-PROPOSED. Update the T-P01 row. STOP. Do NOT ingest the spine.
+```
+
+### ── T-RUN — C1-TTT realized run: F22 evidence-aligned variant (GPU) ──
+```
+You are the T-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: T-P01 SURVIVED. READ FIRST:
+agent_logs/T-P01.md; c1_ttt_frozen_meta.json (FROZEN). Build + run the F22 attention-head-target evidence-aligned
+TTT variant vs the FROZEN panel: PASS iff >= max(panel)+0.05 on OOLONG AND >= the qTTT-arm (the F22 mechanism
+must ADD over plain qTTT), paired McNemar; diff-in-diff isolating the evidence-alignment delta from the generic-
+TTT delta (FILM discipline). Wrong-query control. Fable on the leaf. DELIVERABLES: results + note;
+agent_logs/T-RUN.md footer with verdict + spine deltas. Update the T-RUN row. STOP.
 ```
 
 ### ── X-CONS — consolidation & spine staging (no GPU) ──
