@@ -1,0 +1,702 @@
+{
+  "substrate": "docfinqa",
+  "reader": "Qwen/Qwen2.5-7B-Instruct",
+  "meta": "research/pixledger_frozen_meta.json",
+  "n_in_scope": 681,
+  "n_evaluated": 150,
+  "primary_branch": {
+    "primary": "longdocurl_multipage_table_numeric",
+    "N": 681,
+    "N_min": 120,
+    "pooled": false,
+    "benchmark_fixed_effect": false,
+    "detail": "N=681 >= 120 -> subset is primary (no pooling)."
+  },
+  "gold_cleanliness": {
+    "program_fraction": 0.7419,
+    "exec_roundtrip_rate": 0.9971,
+    "n_program": 684,
+    "n_total": 922,
+    "min_exec": 0.85,
+    "min_prog_frac": 0.3,
+    "clean": true
+  },
+  "k_hist": {
+    "2": 504,
+    "3": 90,
+    "4": 24,
+    "7": 1,
+    "6": 13,
+    "1": 35,
+    "5": 8,
+    "8": 5,
+    "13": 1
+  },
+  "operand_rel_tol": 0.0001,
+  "answer_rel_tol": 0.01,
+  "m1_gold_collision_rows": 60,
+  "m1_operand_all_verbatim_rows": 596,
+  "descope": "OCRxVLM visual verification + pixel-span citations DESCOPED (DocFinQA is text, no images) -> deferred to CiteVQA if P1 survives; recall := gold-FACT recall. A P1 SURVIVAL here is NECESSARY-NOT-SUFFICIENT (Fable): single-channel span-grounding is strictly easier than the dual-channel-on-images gate.",
+  "context_words": [
+    25830,
+    243919
+  ],
+  "oracle_acc": 1.0,
+  "eater_feasibility": {
+    "full_context_fits": false,
+    "eater_max_ctx_tokens": 30000,
+    "note": "DocFinQA docs are 26k-244k words (~1.3 tok/word) -> full context exceeds the <=8-9B 128k-token ceiling; the EATER runs on a FROZEN front-truncation (first EATER_MAX_CTX tokens). Full-context thinking-reader is INFEASIBLE at working scale — reported per the P-P01 handoff, not silently ignored."
+  },
+  "eater_acc": 0.0,
+  "m2_within_window_frac": 0.26,
+  "m2_eater_acc_within_window": 0.0,
+  "n_questions": 150,
+  "precision": 0.162,
+  "recall": 0.2556,
+  "yield": 0.8,
+  "question_level": 0.0467,
+  "mean_k": 2.4,
+  "per_record_accuracy": 0.2556,
+  "question_level_independent_pred": 0.0564,
+  "errors_correlated": false,
+  "question_level_bijective": 0.04,
+  "m1_collision_rows": 15,
+  "m1_collision_frac": 0.1,
+  "m1_operand_ubiquity_mean": 104.308,
+  "m1_operand_ubiquity_max": 4946,
+  "m1_note": "INDETERMINATE (not a pass) for any leg whose (question_level − question_level_bijective) exceeds its pass margin — collision/non-bijection inflation, Fable M1.",
+  "_per_question_counts": [
+    {
+      "k": 2,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 3,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 4,
+      "accepted": 11
+    },
+    {
+      "k": 4,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 3,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 11
+    },
+    {
+      "k": 3,
+      "accepted": 9
+    },
+    {
+      "k": 3,
+      "accepted": 8
+    },
+    {
+      "k": 4,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 5
+    },
+    {
+      "k": 2,
+      "accepted": 5
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 3,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 9
+    },
+    {
+      "k": 2,
+      "accepted": 5
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 3,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "accepted": 16
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 3,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 5
+    },
+    {
+      "k": 2,
+      "accepted": 7
+    },
+    {
+      "k": 2,
+      "accepted": 9
+    },
+    {
+      "k": 7,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 17
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 6,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 9
+    },
+    {
+      "k": 3,
+      "accepted": 5
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 1,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 5
+    },
+    {
+      "k": 2,
+      "accepted": 10
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 8
+    },
+    {
+      "k": 2,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 18
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 4,
+      "accepted": 1
+    },
+    {
+      "k": 5,
+      "accepted": 1
+    },
+    {
+      "k": 4,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 6,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 4,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 1,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 8
+    },
+    {
+      "k": 2,
+      "accepted": 6
+    },
+    {
+      "k": 3,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 6
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 3,
+      "accepted": 2
+    },
+    {
+      "k": 4,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 5,
+      "accepted": 30
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 1,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 4
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 3,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 0
+    },
+    {
+      "k": 3,
+      "accepted": 0
+    },
+    {
+      "k": 2,
+      "accepted": 22
+    },
+    {
+      "k": 2,
+      "accepted": 13
+    },
+    {
+      "k": 1,
+      "accepted": 1
+    },
+    {
+      "k": 5,
+      "accepted": 7
+    },
+    {
+      "k": 4,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "accepted": 9
+    },
+    {
+      "k": 2,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "accepted": 7
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 3,
+      "accepted": 3
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 2,
+      "accepted": 2
+    },
+    {
+      "k": 3,
+      "accepted": 0
+    },
+    {
+      "k": 4,
+      "accepted": 44
+    }
+  ],
+  "published_comparator": 0.25,
+  "verdict": {
+    "order": [
+      {
+        "gate": "P0_ORACLE",
+        "status": "pass",
+        "passed": true,
+        "detail": "oracle=1.000, headroom +0.750 >= +0.15"
+      },
+      {
+        "gate": "P0B_EATER",
+        "status": "pass",
+        "passed": true,
+        "detail": "oracle-eater=+1.000 >= 0.05"
+      },
+      {
+        "gate": "P1_SCC_GATE",
+        "status": "fail",
+        "passed": false,
+        "detail": "precision=0.162(>=0.95) recall=0.256(>=0.9) yield=0.800(>=0.7) question_level=0.047(>=0.8) | FAIL: precision=0.162<0.95,recall=0.256<0.9,question_level=0.047<0.8"
+      }
+    ],
+    "terminal": {
+      "gate": "P1_SCC_GATE",
+      "action": "KILL_SCC_GATE -> verified 7-8B extraction fails a P1 leg (the modal death; SCC 0.78 wall recurs under execution). PARK."
+    },
+    "floor_arithmetic": {
+      "delivered_accuracy": 0.0374,
+      "p3_reachable_only_if_run_panel_below": -0.0626,
+      "note": "abstention=WRONG (Fable BLOCKER-A). If the run-panel clears this on cross-page numeric, the realized P1 numbers must clear the floors by a MARGIN or the lane is arithmetically dead -> do not chase P-RUN."
+    }
+  }
+}
