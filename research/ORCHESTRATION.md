@@ -1,0 +1,386 @@
+# ORCHESTRATION — three-paths probe-week (2026-07-07)
+
+Coordination hub for the multi-agent execution of the LEDGER / QRHEAD-A / PIXLEDGER program
+(`design_notes/three_paths_program_2026-07-07.md`). **Read this first if you are any agent in the program.**
+
+Each agent works ONE step (dev + experiment + review + consolidate-to-log) in ONE session, then STOPs. Agents
+do not share a context window — they coordinate through three shared artifacts:
+
+1. **This file** = the DAG + status board + the single spine-id counter.
+2. **`research/agent_logs/<step-id>.md`** = each agent's append-only log with a structured HANDOFF footer
+   (the async message bus; the next agent reads the previous agent's footer).
+3. **`research/<lane>_frozen_meta.json`** = the pre-registered, READ-ONLY bar contract.
+
+---
+
+## 0. Global rules for every agent (do not violate)
+
+- **The hard rule (DEC1 + endgame directive):** a lane wins only if a buildable ≤8–9B method **beats the
+  composed panel** (BM25 + dense + cross-encoder reranker + IRCoT + full-context) on a **real public
+  benchmark**. Thinking-reader-on-full is the **eater-check**, not the gate. No "beats vanilla-full but loses
+  to a reranker," no "matches retrieval," no "you wrote a parser."
+- **Frozen metas are READ-ONLY** once `"status": "FROZEN"`. **Freezing is enforced, not conventional** (Fable
+  MAJOR-9): the de-risk agent freezes by (a) writing final bars, (b) `git commit`, (c) `chmod 444` the meta,
+  (d) pinning the bars' sha256 inside the lane's verdict tree so a RUN agent that mutates a bar fails its
+  self-test. You may not move a bar. If a bar is wrong, record it under `BLOCKERS` and STOP — a bar change is a
+  human/Fable DEC, not an agent edit.
+- **Commit at STOP.** Every agent `git commit`s its artifacts + log + status-row edit before stopping, so the
+  status board and logs survive any concurrent clobber (append-only logs protect the logs, not this file).
+- **GPU arbitration:** HASTE-v3 may hold the machine-global `.haste_gpu.lock` on the same rig. Before any GPU
+  step, check the lock; if held, queue and record `BLOCKED: gpu-lock-held` — do not preempt.
+- **Never edit the spine** (`research/{FINDINGS,OPEN_QUESTIONS,DECISIONS,JOURNAL}.md`). Propose deltas in your
+  log's `SPINE-DELTAS-PROPOSED` section. Only **X-CONS** (or the human) assigns final F/O/DEC ids and stages
+  the spine. This prevents id collisions across parallel agents. **Next-free ids: F1 / O2 / DEC3** (counter
+  below — only X-CONS/human increments it).
+- **GPU is human-gated.** Build + self-test on CPU. STOP at the GPU gate and print the GPU-run command for the
+  human. Do NOT launch a GPU run unless your prompt contains the token `GPU-SIGNOFF: GRANTED`. When granted:
+  hold the machine-global `.haste_gpu.lock`, force IPv4, run detached + poll (rig = fenhabbanis, `ml` env —
+  NOT `pii-autoresearch`).
+- **Consult source, not memory.** Validate every arXiv id / benchmark claim against the primary source.
+- **Token hygiene:** read only the files your prompt names. Do NOT read `deep_research_result_*.md` or the
+  full `path{1,2,3}.md` unless your prompt says to — the design note + your frozen meta are the digest. If you
+  approach your budget, write your log footer with `STATUS: PARTIAL` + a precise `HANDOFF` and STOP; the
+  continuation agent resumes from your footer.
+- **Consult Fable at forks** (Agent `subagent_type: claude`, `model: fable`) for any go/no-go interpretation,
+  exactly as prior BASED steps did.
+
+---
+
+## 1. The DAG (waves; within a wave, steps are parallel)
+
+**Restructured per Fable BLOCKER-1: the eater fires on MINIMAL infra before the heavy build.** The old plan
+built the entire audio stack (incl. the LEDGER-only re-listen primitive + coverage guarantee) before any
+eater-check — a ~40% chance of building expensive infra for a dead lane. The kill order now drives the DAG.
+
+```
+WAVE A  (no GPU — de-risk + freeze; 3 parallel)
+  L0   LEDGER de-risk & pre-registration ─┐
+  Q0   QRHEAD-A de-risk & pre-registration ├─▶ each freezes its <lane>_frozen_meta.json (git commit + chmod 444
+  P0d  PIXLEDGER de-risk & pre-registration┘   + sha256-pin) + design note + log footer
+
+WAVE B0  (CPU — MINIMAL eater harness only; no panel arms, no re-listen, no headscore)
+  S1a  vg_data (captions loader) + ledger transform + EATER arm (Qwen3-8B-thinking) + LEDGER verdict tree
+       [needs L0 green] — builds ONLY what L-P01 needs.
+  P1a  doc loader + dual-channel verifier + P0/P1 harness (NO panel arms yet) [needs P0d green]
+
+WAVE C0  (GPU-light — the cheap decisive kills; human GPU-SIGNOFF)
+  L-P01  LEDGER P0 oracle ▶ P1 EATER (absolute-residual bar). KILL here ⇒ LEDGER dead, skip its heavy build.
+  P-P01  PIXLEDGER P0 oracle ▶ P1 EATER (moved early) ▶ SCC-gate. KILL here ⇒ PIXLEDGER dead.
+  Q-G012 QRHEAD-A G0 lane-premise (cascade≈full? ⇒ dead) ▶ G1 heads ▶ G2 recall-race. KILL here ⇒ dead.
+
+WAVE B1  (CPU — heavy infra, built ONLY for lanes that SURVIVED C0)
+  S1b  audio loader + composed panel arms (incl. CLAP windowed-retrieval) + re-listen-verify + headscore +
+       QRHEAD verdict tree.  [built iff (L-P01 survived) OR (Q-G012 survived) — degrade to the surviving lane]
+  P1b  doc panel arms (incl. PARSER-ONLY trap arm) [iff P-P01 survived]
+
+WAVE C1  (GPU — realized runs; human GPU-SIGNOFF; audio lanes share the week)
+  L-RUN  LEDGER P2 record fidelity+coverage ▶ P3 realized vs FROZEN panel   [needs S1b; PARTIAL boundary at P2→P3]
+  Q-RUN  QRHEAD-A G3 readout ▶ G4 realized vs FROZEN panel                    [needs S1b]
+  P-RUN  PIXLEDGER P2 parser-gate ▶ P3 realized                              [needs P1b]
+
+WAVE D  (consolidation)
+  X-CONS  collect logs ▶ dedup ▶ assign F/O/DEC ids ▶ stage spine ▶ Fable final review ▶ paper/merge call
+```
+
+**Kill-cheapest-first is now enforced by the DAG, not by convention:** the eater-checks (L-P01/P-P01) and the
+head/recall gates (Q-G012) live in Wave C0 on minimal infra; the heavy Wave-B1 build is reachable only for a
+lane that already survived its eater. A lane that fails C0 is dead — its realized arm is never built. Design
+note §5 ladder.
+
+---
+
+## 2. Status board (each agent updates ONLY its own row)
+
+| Step | Lane | Depends on | GPU? | Status | Agent log | Verdict |
+|---|---|---|---|---|---|---|
+| L0     | LEDGER   | — | no | DONE | agent_logs/L0.md | **BLOCKED-lane** (VoiceGiraffe data unreleased: repo 404, no HF, no timeline; no fallback substrate). PAPER-FEASIBLE=YES **parked** (release-watch). Bars ratified-conditional; meta BLOCKED (not frozen). QRHEAD-A shares blocker → pivot audio lead to PIXLEDGER/C1. |
+| Q0     | QRHEAD-A | — | no | PENDING | agent_logs/Q0.md | — |
+| P0d    | PIXLEDGER| — | no | PENDING | agent_logs/P0d.md | — |
+| S1a    | LEDGER (min) | L0 green | no (CPU) | BLOCKED | agent_logs/S1a.md | — |
+| P1a    | PIXLEDGER (min) | P0d green | no (CPU) | BLOCKED | agent_logs/P1a.md | — |
+| L-P01  | LEDGER   | S1a + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/L-P01.md | — |
+| P-P01  | PIXLEDGER| P1a + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/P-P01.md | — |
+| Q-G012 | QRHEAD-A | Q0 green + S1a-ish + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/Q-G012.md | — |
+| S1b    | audio (shared) | L-P01 OR Q-G012 survived | no (CPU) | BLOCKED | agent_logs/S1b.md | — |
+| P1b    | PIXLEDGER| P-P01 survived | no (CPU) | BLOCKED | agent_logs/P1b.md | — |
+| L-RUN  | LEDGER   | S1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/L-RUN.md | — |
+| Q-RUN  | QRHEAD-A | S1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/Q-RUN.md | — |
+| P-RUN  | PIXLEDGER| P1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/P-RUN.md | — |
+| X-CONS | all      | all RUN/killed | no | BLOCKED | agent_logs/X-CONS.md | — |
+
+Status values: `PENDING → IN_PROGRESS → PARTIAL(handoff) → DONE(verdict) → KILLED(reason)`. **Note (Q-G012):**
+its G1/G2 need windowed attention scoring, so S1a should also stub `vg_headscore` OR Q-G012 carries a minimal
+scorer — L0/Q0 decide the cheapest split and record it in their footers.
+
+### Spine-id counter (ONLY X-CONS or the human increments)
+`next-free: F1 / O2 / DEC3` — **advisory only** (Fable MINOR-11): DEC3 is likely consumed by the sign-off that
+adopts this program. The live spine tails (`research/{FINDINGS,OPEN_QUESTIONS,DECISIONS,JOURNAL}.md`) are
+**authoritative**; X-CONS reads them for the true next-free id before assigning.
+
+---
+
+## 3. The agent-log footer schema (the message bus)
+
+Every agent, before STOP, appends this block to its `agent_logs/<step-id>.md`:
+
+```
+── HANDOFF FOOTER ─────────────────────────────
+STEP: <id>            STATUS: DONE|PARTIAL|KILLED
+RAN: <one line: what was built/run>
+RESULT: <numbers vs the frozen bar; verdict-tree leaf reached>
+FROZEN-META: <path> — status FROZEN|DRAFT; bars touched: <none, or which>
+ARTIFACTS: <files created/edited, with 1-line purpose each>
+CPU-TESTS: <pass/fail counts>     GPU-RUN-CMD: <exact cmd, or N/A>
+SPINE-DELTAS-PROPOSED:
+  - F?: <candidate finding, one line>          (id assigned by X-CONS)
+  - O?: <candidate open question>
+  - DEC?: <candidate decision>
+BLOCKERS: <what stopped me / what a human must decide>
+HANDOFF → <next step id>: <exactly what the next agent needs to read/do first>
+NOVELTY-WATCH: <any last-30-day scoop risk found>
+───────────────────────────────────────────────
+```
+
+The continuation/next agent's FIRST action is to read the upstream step's footer(s).
+
+---
+
+## 4. Per-step agent prompts
+
+Copy the matching block verbatim into a fresh Agent/session. Fill `GPU-SIGNOFF: <...>` only when the human
+has granted it. All prompts assume cwd `/home/andbu/Documents/autoresearch/BASED`.
+
+### ── L0 — LEDGER de-risk & pre-registration (no GPU) ──
+```
+You are the L0 agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
+READ FIRST (only these): research/ORCHESTRATION.md §0–§3; research/design_notes/three_paths_program_2026-07-07.md
+§2–§5; research/path1.md (full — this is your lane); research/ledger_frozen_meta.json (DRAFT).
+GOAL: de-risk the LEDGER lane and FREEZE its kill-probe bars. No GPU, no model training.
+DO:
+ 1. Data-release audit: confirm VoiceGiraffe (arXiv:2605.27976) actually releases per-clip captions AND
+    gold evidence timestamps that P0 (caption→ledger→Python) and P2 (record fidelity) depend on. If not
+    released, LEDGER's P0/P2 change — record the fallback (ChronosAudio/AudioMarathon/BLAB) and flag it.
+ 2. Last-30-day novelty sweep (WebSearch): any audio verified-cascade / executable-event-ledger / re-listen
+    method posted since ~2026-06-07. Position LEDGER vs LA-RAG (2602.14612), StructRAG, MemAgent,
+    Chain-of-Agents, and anything new. Record the exclusive-window estimate.
+ 3. Ratify or amend the P0–P3 bars in ledger_frozen_meta.json from path1.md §7 (oracle upper bound, eater-check
+    P1, record-fidelity P2, realized-run P3), including the non-Qwen perception-engine contamination rule and
+    the pre-registered expected-loss set (pitch-dependent items). You MUST discharge every item in the meta's
+    "derisk_MUST_freeze_in_L0" list (truncation scheme, eater config, P2 question-level threshold, P0 published
+    comparator, human-labeling ruling, caption-source symmetry). Set "status":"FROZEN" only if the data audit
+    passes AND that list is fully resolved; else "status":"BLOCKED" with the reason. Freeze mechanics: write
+    bars → git commit → chmod 444 the meta (the verdict tree sha256-pin happens in S1a).
+ 4. Self red-team (write it in the log): is P1 (thinking-reader eater) really the first decisive kill? Is the
+    oracle biased by the caption-generation pipeline? Is any bar gameable?
+ 5. Consult Fable (Agent model:fable) for a go/no-go on PAPER-FEASIBLE.
+DELIVERABLES: frozen ledger_frozen_meta.json; research/design_notes/ledger_derisk_2026-07-07.md;
+agent_logs/L0.md with the HANDOFF footer (schema in ORCHESTRATION §3), setting PAPER-FEASIBLE: YES|NO and the
+S1 handoff (which LALM to target, which VoiceGiraffe subset, which files S1 must load).
+Then update ONLY the L0 row of the ORCHESTRATION status board. STOP. Do not build S1's harness.
+```
+
+### ── Q0 — QRHEAD-A de-risk & pre-registration (no GPU) ──
+```
+You are the Q0 agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
+READ FIRST (only these): research/ORCHESTRATION.md §0–§3; research/design_notes/three_paths_program_2026-07-07.md
+§2–§5; research/path2.md (full — your lane); research/qrhead_a_frozen_meta.json (DRAFT); and skim
+scripts/identify_retrieval_heads.py (the owned F22 head-detection code you will transplant).
+GOAL: de-risk QRHEAD-A and FREEZE Gate1–Gate4. No GPU.
+DO:
+ 1. Novelty firewall (the lane lives or dies on this): precisely differentiate QRHEAD-A from arXiv:2606.11400
+    (steering redirects temporal attention), 2603.06854 (audio-specialist heads for steering), 2605.27243
+    (multimodal retrieval heads in VLMs), QRHead 2506.09944 (text), LA-RAG 2602.14612. Write the exact
+    "what is new" sentence: attention-head RETRIEVAL readout (no steering vectors) + cross-window calibration
+    + localize→zoom→answer system vs the composed panel at hour scale. Estimate the exclusive window.
+ 2. Confirm VoiceGiraffe single-hop tiers ship gold evidence timestamps (needed for Gate1 head detection +
+    Gate2 recall race). Record fallback if not.
+ 3. Ratify/amend Gate1–4 bars in qrhead_a_frozen_meta.json from path2.md §6 (Gate1 head existence; Gate2
+    recall-race ≥10-pt margin over CLAP/caption-dense/BM25; Gate3 gold-span readout ≥0.65 per sub-task or
+    excluded; Gate4 realized +8 acc paired McNemar). Discharge "derisk_MUST_freeze_in_Q0" (G1 multiplier+
+    wrong-query drop, G2 named-k + audio-seconds budget-match, the what-is-new sentence, the scoop-tripwire
+    check) and add the G0 lane-premise eater. Set status FROZEN|BLOCKED; freeze mechanics: bars→commit→chmod 444.
+ 4. Self red-team: is the "caption-dense + re-listen" baseline the real threat to the mechanism claim (Gate2
+    must be a separate gate from Gate4)? Is 10 pts the right margin (QRHead's ~5-pt margins evaporated)?
+ 5. Fable go/no-go on PAPER-FEASIBLE.
+DELIVERABLES: frozen qrhead_a_frozen_meta.json; research/design_notes/qrhead_a_derisk_2026-07-07.md;
+agent_logs/Q0.md with footer (PAPER-FEASIBLE + S1 handoff: which LALM exposes usable heads, which tiers,
+what the head-scoring harness must compute). Update the Q0 row. STOP.
+```
+
+### ── P0d — PIXLEDGER de-risk & pre-registration (no GPU) ──
+```
+You are the P0d agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
+READ FIRST: research/ORCHESTRATION.md §0–§3; three_paths_program_2026-07-07.md §2–§5; research/path3.md (full —
+your lane); research/pixledger_frozen_meta.json (DRAFT).
+GOAL: de-risk PIXLEDGER and FREEZE P0–P3. No GPU. This is the CONTINGENCY lane (lowest P) — keep it cheap.
+DO:
+ 1. Data audit: confirm MMLongBench-Doc has a usable cross-page evidence bucket with gold region annotations;
+    confirm LongDocURL / UniDoc-Bench / DocFinQA availability. Verify the 55.3% ColBERT/ColPali Recall@10 and
+    68% Gemini-2.5-Pro evidence-page recall claims against source.
+ 2. Novelty firewall: differentiate from DocVAL (training-time single-page validator), M3DocRAG, DocLens,
+    MDocAgent, TALENT. The reviewer's "validation-in-DocVQA exists" citation is the danger — write the
+    inference-time + long-doc + dual-channel + executable-aggregation differentiator.
+ 3. Ratify/amend P0 (oracle +15), P1 (the SCC gate: dual-channel verified extraction precision ≥0.9 at ≥70%
+    yield — the probable point of death), P2 (parser-only-arm gate: if parser matches verified-VLM, LLM is
+    removable → concede), P3 (eater + realized +10). Pre-register charts-out-of-scope. Set status FROZEN|BLOCKED.
+ 4. Discharge "derisk_MUST_freeze_in_P0d" (P1 question-level threshold, precision 0.9-vs-0.95, P0 published
+    comparator, charts-out-of-scope). Self red-team + Fable go/no-go on PAPER-FEASIBLE (be honest: ~0.12–0.15).
+    Freeze mechanics: bars→commit→chmod 444.
+DELIVERABLES: frozen pixledger_frozen_meta.json; design_notes/pixledger_derisk_2026-07-07.md; agent_logs/P0d.md
+footer (PAPER-FEASIBLE + P1b handoff). Update the P0d row. STOP.
+```
+
+### ── S1a — MINIMAL LEDGER eater harness, CPU-first (no GPU) ──
+```
+You are the S1a agent. Working dir: /home/andbu/Documents/autoresearch/BASED. PRECONDITION: L0 PAPER-FEASIBLE:
+YES (read agent_logs/L0.md footer; if NO/BLOCKED, STOP). READ FIRST: that footer; ledger_frozen_meta.json
+(FROZEN — obey exactly); ORCHESTRATION §0–§3. Reuse: scripts/scc_core.py, scc_verdict.py, loong_common.py.
+GOAL: build ONLY what L-P01 (P0 oracle + P1 eater) needs — NOT the panel arms, NOT re-listen, NOT headscore.
+BUILD (CPU self-tests, mockable model calls): (1) scripts/vg_data.py — VoiceGiraffe Event-Tracking loader +
+released captions; (2) scripts/vg_ledger.py — question-conditioned open schema + Python executable aggregation +
+the scc-style oracle round-trip test (NO re-listen yet); (3) the EATER arm (captions→Qwen3-8B-thinking, config
+frozen by L0) behind a mock; (4) scripts/vg_ledger_verdict.py — MECE+ordered tree encoding the FROZEN
+P1_eater_ABSOLUTE bar, sha256-pinned to the meta, self-tested (pattern: e0_a8_verdict.py).
+DELIVERABLES: scripts + tests green; git commit; agent_logs/S1a.md footer with the exact L-P01 GPU-RUN-CMD
+(--smoke first). Update the S1a row. STOP at the GPU gate.
+```
+
+### ── P1a — MINIMAL PIXLEDGER kill harness, CPU-first (no GPU) ──
+```
+You are the P1a agent. PRECONDITION: P0d PAPER-FEASIBLE: YES. READ FIRST: agent_logs/P0d.md;
+pixledger_frozen_meta.json (FROZEN); reuse scc_core.py. GOAL: build ONLY what P-P01 needs — doc loader
+(cross-page evidence + gold regions), the dual-channel (OCR×VLM) verifier, the Python cross-page aggregation,
+the thinking-VLM-on-full EATER arm, and a verdict tree pinned to P0/P0b/P1 — NOT the 6-arm panel, NOT the
+parser arm yet. CPU self-tests, mockable models, git commit. DELIVERABLES: scripts + tests; agent_logs/P1a.md
+footer with the P-P01 GPU-RUN-CMD. Update the P1a row. STOP at the GPU gate.
+```
+
+### ── L-P01 — LEDGER cheap kills: P0 oracle + P1 eater (GPU-light) ──
+```
+You are the L-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. If PENDING, STOP + print smoke+run cmds. PRECONDITION:
+S1a DONE (read agent_logs/S1a.md). READ FIRST: ledger_frozen_meta.json (FROZEN). Rig: fenhabbanis, ml env, hold
+.haste_gpu.lock (check HASTE-v3 isn't holding it), IPv4, detached+poll. RUN, first-kill-stops:
+ P0 oracle: released-captions→ledger→Python on Event Tracking (UPPER BOUND — caption-gen bias; compare to the
+   L0-frozen published cascade comparator).
+ P1 EATER (absolute residual): KILL iff P0_oracle − max(all panel arms incl. Qwen3-8B-thinking eater) < 10 pts.
+   The eater config is frozen (no under-prompting). This is the ~0.4 decisive kill.
+Consult Fable on the leaf. DELIVERABLES: results JSON + agent_logs/L-P01.md footer: SURVIVED (→ unblocks S1b) or
+KILLED (→ LEDGER dead; QRHEAD-A becomes the audio lead). Update the L-P01 row. STOP. Do NOT build S1b.
+```
+
+### ── P-P01 — PIXLEDGER cheap kills: P0 oracle + eater + SCC-gate (GPU-light) ──
+```
+You are the P-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: P1a DONE. READ FIRST:
+pixledger_frozen_meta.json (FROZEN); agent_logs/P1a.md. RUN, first-kill-stops: P0 oracle (+15 bar) → P0b eater
+(thinking-VLM-on-full within 5 pts of oracle ⇒ KILL) → P1 SCC-gate (dual-channel precision≥0.9 AND recall≥0.9 AND
+question-level ⇒ probable death). Charts excluded. Fable on the leaf. DELIVERABLES: agent_logs/P-P01.md footer:
+SURVIVED (→ unblocks P1b) or KILLED. Update the P-P01 row. STOP.
+```
+
+### ── Q-G012 — QRHEAD-A cheap kills: G0 premise + G1 heads + G2 recall-race (GPU-light) ──
+```
+You are the Q-G012 agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: Q0 PAPER-FEASIBLE: YES + a minimal head
+scorer exists (S1a stub or carry your own per Q0's footer). READ FIRST: qrhead_a_frozen_meta.json (FROZEN);
+agent_logs/Q0.md. Rig discipline as L-P01. RUN, first-kill-stops:
+ G0 premise-eater: caption-cascade vs end-to-end on single-hop; if cascade≈full ⇒ 'cascades lossy' false ⇒ KILL.
+ G1 head detection: top-1% heads' gold-span mass ≥3× mean AND wrong-query drops ≥50%; no separation ⇒ KILL
+   (interpretability negative, not a method).
+ G2 recall-race: QR-head recall@k beats best of {CLAP, caption-dense, BM25} by ≥10 pts at a NAMED k with
+   audio-seconds MATCHED across systems; <10 ⇒ KILL. Also record the mechanism-vs-system readout (caption-dense
+   within 10 pts of QR-head ⇒ mechanism claim dead).
+Fable on the leaf. DELIVERABLES: agent_logs/Q-G012.md footer: SURVIVED (→ unblocks S1b) or KILLED. Update the
+Q-G012 row. STOP.
+```
+
+### ── S1b — HEAVY shared AUDIO infra, CPU-first (no GPU) ──
+```
+You are the S1b agent. PRECONDITION: (L-P01 SURVIVED) OR (Q-G012 SURVIVED) — read both footers; build ONLY for
+the surviving lane(s) (Fable MAJOR-4 single-lane degrade: skip vg_headscore if QRHEAD dead; skip re-listen if
+LEDGER dead). READ FIRST: agent_logs/{L-P01,Q-G012}.md; the two frozen metas; ORCHESTRATION §0–§3. Reuse
+identify_retrieval_heads.py, eval_g0_gate.py (panel patterns). BUILD (CPU self-tests, mockable): audio loader;
+composed panel arms — LALM-full (frozen truncation), cascade-captions, CLAP windowed-retrieval (Fable MAJOR-6),
+map-reduce, transcript-text-panel (Whisper→BM25/dense/rerank/IRCoT); re-listen-verify primitive + read-once
+coverage guarantee (LEDGER); vg_headscore.py windowed scoring + zoom + wrong-query control (QRHEAD);
+vg_qrhead_verdict.py pinned to the FROZEN gates. git commit. DELIVERABLES: scripts + tests; agent_logs/S1b.md
+footer with the L-RUN + Q-RUN GPU-RUN-CMDs (--smoke first). Update the S1b row. STOP at the GPU gate.
+```
+
+### ── P1b — HEAVY PIXLEDGER panel, CPU-first (no GPU) ──
+```
+You are the P1b agent. PRECONDITION: P-P01 SURVIVED (read agent_logs/P-P01.md). READ FIRST:
+pixledger_frozen_meta.json (FROZEN). BUILD the remaining panel arms (OCR-text→BM25/dense/rerank/IRCoT/8B-reader;
+ColQwen-page-retrieval+VLM; full-context VLM; map-reduce; PARSER-ONLY trap arm — mandatory) + finalize the
+verdict tree for P2/P3. CPU self-tests, mockable, git commit. DELIVERABLES: scripts + tests; agent_logs/P1b.md
+footer with the P-RUN GPU-RUN-CMD. Update the P1b row. STOP at the GPU gate.
+```
+
+### ── L-RUN — LEDGER realized run: P2 + P3 (GPU; needs GPU-SIGNOFF) ──
+```
+You are the L-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: S1b DONE + L-P01 SURVIVED. READ FIRST:
+agent_logs/S1b.md; ledger_frozen_meta.json (FROZEN). Rig discipline as L-P01. RUN:
+ P2 fidelity+coverage (~200 records vs gold: precision≥0.9 AND coverage/recall≥0.9 AND question-level bar). If
+   L0 flagged P2 needs human labeling, take a PARTIAL boundary here and hand off (natural 2nd GPU sign-off).
+ P3 realized: NON-Qwen perception engine (contamination rule) vs the FROZEN composed panel (incl. CLAP arm),
+   paired McNemar; diff-in-diff isolating verification-delta AND execution-delta separately; caption-source
+   symmetry per L0.
+SELF-REVIEW: wrong-query fired? pitch items excluded? numbers trace? Fable on the leaf. DELIVERABLES: results
+JSON + research/design_notes/ledger_result_2026-07-xx.md; agent_logs/L-RUN.md footer with verdict +
+SPINE-DELTAS-PROPOSED. Update the L-RUN row. STOP. Do NOT ingest the spine.
+```
+
+### ── Q-RUN — QRHEAD-A realized run: G3 + G4 (GPU; needs GPU-SIGNOFF) ──
+```
+You are the Q-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: S1b DONE + Q-G012 SURVIVED. READ FIRST:
+qrhead_a_frozen_meta.json (FROZEN); agent_logs/S1b.md. RUN: G3 gold-span readout ≥0.65 per sub-task (else
+exclude that sub-task); G4 localize→zoom→answer vs the FROZEN panel, +8 paired McNemar. Wrong-query control
+mandatory. Fable on the leaf. DELIVERABLES: results JSON + qrhead_a_result note; agent_logs/Q-RUN.md footer with
+verdict + spine deltas + the MERGE-PATH readout (do heads-propose→verify→ledger compose?). Update the Q-RUN row.
+STOP.
+```
+
+### ── P-RUN — PIXLEDGER realized run: P2 + P3 (GPU; needs GPU-SIGNOFF) ──
+```
+You are the P-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: P1b DONE + P-P01 SURVIVED. READ FIRST:
+pixledger_frozen_meta.json (FROZEN); agent_logs/P1b.md. RUN: P2 parser-gate (parser-only matches verified-VLM ⇒
+concede "you wrote a parser") → P3 realized +10 paired McNemar on in-scope table-numeric items. Charts excluded.
+Fable on the leaf. DELIVERABLES: results + note; agent_logs/P-RUN.md footer. Update the P-RUN row. STOP.
+```
+
+### ── X-CONS — consolidation & spine staging (no GPU) ──
+```
+You are the X-CONS agent. Working dir: /home/andbu/Documents/autoresearch/BASED. READ FIRST: every
+agent_logs/*.md HANDOFF footer; the three *_result_* design notes; ORCHESTRATION §2 status board + id counter;
+the current spine tails (FINDINGS/OPEN_QUESTIONS/DECISIONS/JOURNAL).
+GOAL: consolidate all lane verdicts into ONE staged spine update + a paper/merge recommendation. You are the
+ONLY agent that assigns spine ids.
+DO:
+ 1. Collect every SPINE-DELTAS-PROPOSED across logs; dedup semantically; assign final ids from the counter
+    (F1…, O2…, DEC3…); write them as STAGED spine deltas (a patch block in agent_logs/X-CONS.md AND, if the
+    human pre-authorized, into the spine files — otherwise leave staged for human ingest).
+ 2. Resolve the fallback ladder (design note §5): which lane cleared §0, if any? Is the MERGE path live
+    (LEDGER + QRHEAD-A both passed)? If all died, upgrade the cross-modal audit paper.
+ 3. Fable FINAL review of the consolidated verdict + the paper recommendation (Agent model:fable).
+ 4. Write research/HANDOFF_PROMPT_2026-07-xx.md for the human: the decision, the staged spine deltas, the
+    recommended paper(s)/venue, next-free ids.
+DELIVERABLES: agent_logs/X-CONS.md; the human handoff; staged spine deltas. Update the X-CONS row + the id
+counter (this is the one place it moves). STOP. Do NOT auto-ingest the spine unless the human's dispatch says so.
+```
+
+---
+
+## 5. Spine-collection & inter-agent-communication strategy (summary)
+
+- **Async message bus = append-only agent logs.** No two agents write the same file section, so parallel Wave-A
+  and cross-lane runs never conflict. The next agent's first act is to read the upstream footer(s).
+- **Contract = frozen metas.** Bars are set once (Wave A) and read-only after; verdict trees are code-bound to
+  them, so no RUN agent can silently move a goalpost.
+- **Single writer for the spine.** Agents only *propose* F/O/DEC deltas; X-CONS (or the human) is the sole
+  id-assigner and stager → zero id collisions even with three lanes running.
+- **Status board = the DAG.** Each agent edits only its own row; `BLOCKED` rows tell a dispatcher what is
+  runnable. GPU rows stay BLOCKED until the human writes `GPU-SIGNOFF: GRANTED` into the RUN prompt.
+- **Live concurrency (optional):** if two RUN agents run as live background agents simultaneously and one needs
+  the other's artifact, use SendMessage to the agent id; default is sequential-with-handoff-logs (cheaper,
+  token-safe).
+- **Human checkpoints:** (a) after Wave A — ratify the three frozen metas + kill any BLOCKED lane; (b) the GPU
+  gate before Wave C; (c) X-CONS spine ingest. Fable reviews at plan-time (done), each Wave-A go/no-go, each
+  RUN verdict leaf, and X-CONS.

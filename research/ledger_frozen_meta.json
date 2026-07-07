@@ -1,0 +1,90 @@
+{
+  "lane": "LEDGER",
+  "status": "BLOCKED",
+  "status_reason": "VoiceGiraffe data (audio + per-clip captions + human-verified evidence spans/timestamps) is NOT released as of 2026-07-07. Declared 'Benchmark Project' repo github.com/LivingFutureLab/VoiceGiraffe returns HTTP 404 (confirmed via GitHub API, not just WebFetch); no HuggingFace dataset exists (empty api/datasets and api/models results under name and author). The paper commits only to 'We release the benchmark to support future research' with NO timeline and NO confirmation that the per-clip captions or human-verified evidence spans are in the public release scope (they were internal curation artifacts). P0 (released-captions -> ledger) and P2 (gold evidence spans) CANNOT run as specified; even self-generated captions need the unreleased AUDIO. No clean fallback substrate exists (see fallback_audit). BLOCKED != FROZEN: nothing was validated, so bars below are RATIFIED-CONDITIONAL (turnkey the moment data lands) but the meta is left git-committed and WRITABLE (no chmod 444), because a blocker-resolution or fallback-swap is a legitimate future edit. Freezing (chmod 444 + verdict-tree sha256-pin) happens only when status flips to FROZEN.",
+  "derisk_agent": "L0 (2026-07-07)",
+  "shortlist_ref": "deep_research C2 (re-anchored to VoiceGiraffe)",
+  "one_line": "verified, coverage-guaranteed, executable event ledger over hour-scale native audio beats the composed audio panel on sparse-event aggregation",
+  "PAPER_FEASIBLE": "YES (PARKED) - the science/novelty survives (see novelty_audit); the blocker is logistics (data release), not method. Fable go/no-go 2026-07-07: park with a cheap weekly release-watch, do NOT staff, reallocate the audio lead now.",
+
+  "benchmark": {
+    "primary": "VoiceGiraffe (arXiv:2605.27976), Event Tracking (multi-hop) subset",
+    "primary_status": "REAL paper (Alibaba Future Living Lab, v1 2026-05-27; authors Ye/Wang/Ye/Zhou/Lin/Han/Wang/Yuan/Li/Shi/Shu/Song/Zheng). DATA UNRELEASED as of 2026-07-07.",
+    "secondary": ["AudioMarathon", "BLAB"],
+    "data_release_AUDIT_L0_2026-07-07": {
+      "per_clip_captions_released": "NO. Paper describes them (Step-2 Hierarchical Captioning: each clip captioned by Qwen3-Omni -> voices{timestamp,speakerID,transcript,paralinguistic cues}, sound effects{category,timestamp}, background music; holistic caption via Qwen3.5-Omni) but does not confirm they ship in the release.",
+      "gold_evidence_timestamps_released": "NO. Paper describes human-expert review of evidence during construction, but does not confirm the human-verified spans/timestamps are in the public release.",
+      "audio_released": "NO (declared repo 404s; no HF dataset).",
+      "declared_repo": "github.com/LivingFutureLab/VoiceGiraffe -> HTTP 404 (GitHub API confirmed 2026-07-07)",
+      "hf_dataset": "none (huggingface api/datasets?search=VoiceGiraffe and ?author=LivingFutureLab both empty)",
+      "org_track_record": "LivingFutureLab is REAL and prolific (BSA, ChineseSimpleQA/VQA, DeltaBench, ECKGBench, CombatVLA, CoMeT, MeSH, FusedKV ...); they DO release data+code for most benchmarks -> release is PROBABLE but on an unknown timeline.",
+      "verdict": "DATA AUDIT FAILS. P0/P1/P2 cannot run today. Re-open trigger = release-watch trips (see reopen_trigger)."
+    },
+    "fallback_audit": {
+      "AudioMarathon (2510.07293)": "RELEASED (github.com/DabDans/AudioMarathon, Apache-2.0). BUT durations 90-300s (~1.5-5 min), 10 tasks, NO exhaustive-event-counting / 'which-never-happens' family. Wrong scale + wrong task family for the hour-scale aggregation claim. Usable only as a released secondary/generalization probe, NOT as the P0/P1 substrate.",
+      "ChronosAudio (2601.04876)": "Long-form maxes at 10-20 min (not hour-scale); 6 tasks (Dictation, Localization, Transcription, Multi-Speaker, Comprehension, Summary) = perception/transcription/summary, NO counting/aggregation task. Not a substitute for the Event-Tracking spearhead.",
+      "BLAB": "51-min speech (path1); speech-only, not the sparse-event-counting family.",
+      "conclusion": "NO clean fallback provides the hour-scale sparse-event-aggregation substrate that generates LEDGER's oracle-headroom argument (VoiceGiraffe's +36 multi-hop LRM-aggregation delta). The lane is VoiceGiraffe-specific -> genuinely BLOCKED, not merely inconvenienced."
+    }
+  },
+
+  "panel_to_beat": [
+    "LALM full-audio end-to-end  (truncation scheme FROZEN below)",
+    "cascade captions + same LALM",
+    "captions + Qwen3-8B-thinking + decomposition  (THE EATER, not the gate; config FROZEN below; no under-prompting)",
+    "map-reduce over captions",
+    "CLAP windowed audio-text retrieval -> aggregate/re-listen  (Fable MAJOR-6: RUN the native retrieval arm)",
+    "transcript-only text panel: Whisper -> BM25 / dense / cross-encoder rerank / IRCoT / 8B reader"
+  ],
+  "reported_not_gated": ["frontier LRM cascade (GPT-5 / Gemini-3.x class)"],
+
+  "oracle_upper_bound_ref": "VoiceGiraffe LRM ablation (Table 3): MiMo-Audio-7B 38.2 -> 74.7 overall with Gemini-3.1-Pro aggregating UNCHANGED captions; Qwen2.5-Omni overall 41.1 -> 71.9 (path1 cites the multi-hop slice 37.0 -> 73.6, +36). The aggregator (Gemini-3.1-Pro) and both caption stages (Qwen3-Omni per-clip, Qwen3.5-Omni holistic) are ALL Qwen/frontier -> the oracle is caption-conditioned and optimistically biased. UPPER BOUND ONLY.",
+
+  "kill_probe_bars_RATIFIED_CONDITIONAL": {
+    "P0_oracle": {
+      "rule": "released-captions -> ledger -> Python on Event Tracking. KILL iff P0_oracle < (P0_comparator + 0.15). Pass = NECESSARY, NOT SUFFICIENT.",
+      "gate_polarity_FABLE_2026-07-07": "P0 is a KILL-ONLY gate, NEVER a GO gate. It is a caption-conditioned oracle CEILING (inherits the captioner's perception); passing proves headroom EXISTS, not that a buildable <=8-9B end-to-end method beats the panel. REFUSE any beat-the-panel bar scored on captions WE generate -> that is a self-graded benchmark and violates the hard rule's 'REAL PUBLIC benchmark' clause.",
+      "P0_comparator_CITED": "best PUBLISHED open-source cascaded-caption score on the Event-Tracking subset = 52.40% (Qwen3-Omni), VoiceGiraffe Table 2. (MiMo-Audio 50.00, MiniCPM-o-4.5 42.40, MOSS-Audio 40.40, Audio-Flamingo-3 33.60, Phi-4-Multimodal 22.80.) => P0 KILL iff oracle-ledger < 67.40% on Event Tracking.",
+      "P0_caption_oracle_ceiling_note": "the Qwen-caption+Gemini oracle sits ~73-75% overall; a ledger that lands between 67.4% and that ceiling has room but the win must later be re-earned at P3 with a NON-Qwen engine."
+    },
+    "P1_eater_ABSOLUTE": "KILL iff  P0_oracle - max(ALL panel arms incl. the Qwen3-8B-thinking eater) < 10 accuracy pts on Event Tracking. Absolute residual, NOT fraction-of-gap (Fable BLOCKER-3: fraction let the inflated oracle make the eater easier to pass and could wrongly kill a lane with real abs headroom). Decisive gate; est. P(fires) ~= 0.4.",
+    "P2_fidelity_AND_coverage": {
+      "a_record_precision": ">= 0.90 verified-record precision on the ~200-record sample.",
+      "b_gold_event_coverage_recall": ">= 0.90 (Fable BLOCKER-2: a missed event shifts a count exactly as a phantom does; precision-only is the SCC amplification trap).",
+      "c_question_level_threshold_FROZEN_L0": ">= 0.80 of sampled Event-Tracking QUESTIONS have ALL required gold records verified-present-AND-correct, computed on the sample grouped by question, RESTRICTED to items requiring <=10 records. Set at 0.80 (not 0.90) because question-level correctness compounds multiplicatively across the per-question record set. Items requiring >10 records (long-count questions) are REPORTED as a diagnostic stratum, NOT gated (even 0.95/record -> ~0.60 question-level there is expected). Moving 0.80 or the <=10 cut is a human/Fable DEC.",
+      "gold_span_source_FROZEN_L0": "human-labeling REQUIRED (the released benchmark does NOT confirm human-verified spans ship). L-RUN takes a PARTIAL boundary at P2->P3 for the ~200-record human-labeling pass (a natural 2nd GPU sign-off). IF the eventual release includes the human-verified evidence spans, P2 flips to AUTO and the PARTIAL boundary collapses -> record it at unblock."
+    },
+    "P3_realized": "full method (NON-Qwen perception engine) >= max(composed panel) + 0.05 on in-scope Event-Tracking items, paired McNemar p<0.05; diff-in-diff isolates the verification-delta AND the execution-delta SEPARATELY; caption-source symmetry FROZEN below."
+  },
+
+  "derisk_L0_discharge_MUST_freeze": {
+    "1_LALM_full_truncation_scheme": "For the LALM-full-audio arm: encode the FULL audio, and if audio-token count exceeds the model's native max audio window, UNIFORMLY temporally stride-subsample the frame/token stream to the max (document the model's max window + the realized stride + fraction of audio-seconds retained). NO first-N head-truncation (head-truncation is a strawman for Event-Tracking because sparse events live in the tail). This is the strongest HONEST full-audio baseline. NOTE: the paper gives no explicit hour-scale token count, so the exact stride is model-dependent and fixed at S1b once the target LALM is chosen.",
+    "2_eater_config": "Qwen3-8B (thinking) reader over the FULL concatenated per-clip captions (no retrieval pre-filter -> it is the on-full eater). temperature = 0.0 (greedy, deterministic). thinking budget = model default MAX (NO CoT truncation -> under-budgeting the eater would rig P1 for the method; forbidden). decomposition prompt = VoiceGiraffe's own reasoning-cascade prompt if released, ELSE a fixed decomposition prompt stated verbatim in the S1a log. Single fixed prompt, no per-item tuning.",
+    "3_P2_question_level_threshold": "FROZEN = 0.80 on <=10-record items; >10-record items diagnostic-only (see P2.c above).",
+    "4_P0_published_comparator": "FROZEN = 52.40% (Qwen3-Omni) on the Event-Tracking subset, VoiceGiraffe Table 2 (cited). P0 KILL threshold = 67.40% (comparator + 0.15).",
+    "5_P2_gold_span_human_labeling_ruling": "FROZEN = human-labeling REQUIRED by default (spans not confirmed in release); L-RUN PARTIAL boundary at P2. Flips to AUTO iff release ships human-verified spans.",
+    "6_caption_source_symmetry_at_P3": "FROZEN = the GATED P3 comparison feeds the SAME non-Qwen perception engine's captions to BOTH the method AND every caption-based panel arm (cascade-captions, eater, map-reduce), so the only differences are verification + executable aggregation (the diff-in-diff isolates mechanism, not caption source). Qwen-caption panel numbers are REPORTED-ONLY (they are the paper's published cascade), never the gated comparator. This kills the 'your method just reads better captions' confound."
+  },
+
+  "contamination_rule": "realized run (P3) MUST use a NON-Qwen perception engine. FROZEN default: MiMo-Audio-7B as the primary perception engine; Audio-Flamingo-3 as the cross-engine verifier (cross-engine decorrelation for pitch/paralinguistic items). P0 oracle is Qwen-caption-biased (per-clip Qwen3-Omni + holistic Qwen3.5-Omni + Gemini-3.1-Pro aggregator) and is an UPPER BOUND ONLY.",
+  "preregistered_expected_losses": ["pitch-dependent items (open-model pitch perception 37.8%, CONFIRMED VoiceGiraffe: lowest paralinguistic attribute for open-source) - cross-engine MiMo+AF3 verification is the decorrelation attempt but these remain expected losses", "speech-content questions conceded to the transcript cascade"],
+  "controls": ["wrong-query / shuffled-caption control on any selection or verification signal (must drop the metric)"],
+
+  "novelty_audit_L0_2026-07-07": {
+    "primary_comparator": "LA-RAG / LongAudio-RAG (arXiv:2602.14612, 'Event-Grounded QA over Long Audio via Structured Retrieval'). CLOSER than path1 stated: audio -> timestamped event records (open-vocab ~8M-param Audio Grounding Model) -> SQL event DB -> intent-aware retrieval + LLM generation; 76.88% Home-IoT / 71.10% Industrial-IoT. DIFFERENTIATORS (all hold): (a) full-LALM open QUESTION-CONDITIONED schema vs fixed-tag 8M SED vocab; (b) VERIFIED re-listen loop (LA-RAG has none); (c) executable Python aggregation with COVERAGE GUARANTEE vs intent-retrieval+LLM; (d) hour-scale native speech/paralinguistic content vs synthetic Home/Industrial-IoT sound events; (e) COMPOSED-PANEL comparison (LA-RAG has none).",
+    "concept_cousins_differentiable": {
+      "S3Mem (2605.28831)": "structured spatiotemporal scene-event memory w/ raw-record pointer -> BUT multimodal text/visual/agent (LoCoMo, EMemBench, AMA-Bench), NOT audio; LLM reader over compact evidence packs, NO verification, NO executable aggregation. Cite-and-differentiate; low threat.",
+      "HippoMM (2504.10739)": "hippocampal multimodal memory, audiovisual; adjacent, memory-retrieval not verified-executable.",
+      "QO-Bench (2606.04646)": "typed-event-tuple retrieval diagnosis; a related EVAL, not a competing method.",
+      "DCASE-2026 Audio-Dependent-QA": "challenge task; watch for entrants."
+    },
+    "estimated_exclusive_window": "~2-4 months and TIGHTENING (revised DOWN from path1's 3-6 mo, given LA-RAG Feb + S3Mem May + QO-Bench/DCASE June). The space is being colonized fast.",
+    "verdict": "the SPECIFIC method (verified re-listen + coverage-guaranteed executable aggregation over hour-scale NATIVE audio, faced against a composed panel) remains UNCLAIMED. Novelty survives; time-sensitivity is the risk, compounded by the data blocker."
+  },
+
+  "P_clears_section0_estimate": 0.30,
+  "P_clears_section0_conditioned_on_data_release": 0.30,
+  "P_data_releases_within_exclusive_window": "unknown-but-probable (org track record) - the dominant risk is now TIMING, not method.",
+  "reopen_trigger": "release-watch: weekly poll of (a) github.com/LivingFutureLab/VoiceGiraffe (currently 404) and (b) huggingface.co/api/datasets?author=LivingFutureLab (currently empty). On release: verify per-clip captions AND human-verified evidence spans/timestamps are IN the release, then flip status BLOCKED->de-risk-recheck, discharge item-4 exact table cell + item-5 span-source, and only then FROZEN.",
+  "verdict_tree": "scripts/vg_ledger_verdict.py (to be built in S1a, code-bound + sha256-pinned to these bars) - BLOCKED: not yet built (S1a precondition unmet)."
+}
