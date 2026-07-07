@@ -69,21 +69,38 @@ def parse_span(s):
     return (a, b) if b >= a else (b, a)   # normalize order
 
 
+_BRACKET_GROUP = re.compile(r"\[([^\[\]]+)\]")   # each [start,end] interval in a multi-clip string
+
+
 def parse_clips(clips):
-    """The `clips` field ships as a stringified interval, a list of interval strings, or a list of pairs.
-    Return a list of (start,end) second tuples (dropping unparseable entries). Empty -> []."""
+    """The `clips` field ships (LV0 audit) as ONE-OR-MORE '[H:MM:SS,H:MM:SS]' intervals separated by
+    commas/newlines/whitespace (the DOMINANT EC-Bench form, e.g. '[0:03:19,0:03:23], [0:44:58,0:44:59]'),
+    a stringified python list ('[[..],[..]]' / "['..','..']"), or an actual list of pairs. Return a list of
+    (start,end) second tuples (dropping unparseable entries). Empty -> []."""
     if clips is None:
         return []
-    # a single string may be "[H:MM:SS,H:MM:SS]" OR a stringified list "[[..],[..]]" / "['..','..']"
     if isinstance(clips, str):
         stripped = clips.strip()
+        # stringified python list "[[..],[..]]" / "['..','..']" -> literal_eval then fall through to the loop
         if stripped.startswith("[[") or re.match(r"^\[\s*['\"]", stripped):
             try:
                 clips = ast.literal_eval(stripped)
             except (ValueError, SyntaxError):
-                one = parse_span(stripped)
-                return [one] if one else []
+                clips = None
+            if clips is None:
+                return []
+            # fall through to the list-handling loop below
         else:
+            # one-or-more bracketed '[start,end]' intervals (the dominant form): extract each bracket group
+            groups = _BRACKET_GROUP.findall(stripped)
+            if groups:
+                out = []
+                for g in groups:
+                    sp = parse_span(g)
+                    if sp:
+                        out.append(sp)
+                return out
+            # no bracket groups -> a bare 'start,end'
             one = parse_span(stripped)
             return [one] if one else []
     out = []

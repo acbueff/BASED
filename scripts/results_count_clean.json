@@ -1,0 +1,23 @@
+{
+  "extract_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "eater_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+  "meta": "research/ledger_v_frozen_meta.json",
+  "n_in_scope": 47,
+  "n_sparse": 8,
+  "oracle_acc": 1,
+  "eater_acc": 0.02127659574468085,
+  "p1b_precision": 0.9843,
+  "question_level": 0.2979,
+  "p1b": {
+    "mode": "p1b",
+    "n_questions": 47,
+    "precision": 0.9843,
+    "recall": 0.4883,
+    "question_level": 0.2979,
+    "mean_k": 5.447,
+    "coverage_localization_ok_frac": 0.0,
+    "question_level_independent_pred": 0.9192,
+    "errors_correlated": false
+  },
+  "published_comparator": 0.1141
+}

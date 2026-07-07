@@ -95,16 +95,21 @@ def oracle_records(row):
     return recs
 
 
+# Canonical single label for a counted instance. COUNT aggregation is over the NUMBER of records (label is
+# irrelevant to aggregate_count), so all counting instances share ONE normalized label. This makes the
+# gold-span-restricted P1b precision/recall a true COUNT-CARDINALITY multiset match against a real VLM's
+# instance records (whose free-text descriptions cannot string-match per-instance gold labels) — i.e. the
+# false-positive-compounding metric (over-extraction -> precision<1; under-extraction -> recall<1). ENUMERATE
+# is never applied to counting records, so a shared label is safe there too.
+COUNT_INSTANCE_LABEL = "__count_instance__"
+
+
 def _count_labels(row, n):
-    """Instance labels for a counting item: use count_details when it enumerates instances, else n generic
-    distinct placeholders (distinct so ENUMERATE-style dedup does not collapse them — COUNT is over records)."""
-    cd = row.get("count_details")
-    if isinstance(cd, str):
-        cd = ED._split_items(cd)
-    if isinstance(cd, (list, tuple)) and len(cd) == n and n > 0:
-        # make each instance a DISTINCT record even if labels repeat (COUNT counts records, not labels)
-        return [f"{_norm(str(x))}#{i}" for i, x in enumerate(cd)]
-    return [f"instance#{i}" for i in range(max(n, 0))]
+    """Instance labels for a counting item. COUNT is over the number of records, and a real VLM's per-instance
+    descriptions never string-match per-instance gold labels, so every counting instance uses ONE canonical
+    label (COUNT_INSTANCE_LABEL). This makes P1b precision/recall a count-cardinality multiset match (the
+    intended false-positive-compounding instrument)."""
+    return [COUNT_INSTANCE_LABEL for _ in range(max(n, 0))]
 
 
 def oracle_answer(row):
@@ -337,13 +342,12 @@ def build_real_arms(extract_id=EXTRACT_VLM, eater_id=EATER_VLM):
     PANEL FAIRNESS (LV-P01 -> LV-RUN): the eater AND every LV1b panel arm share the SAME <=8-9B reader and the
     SAME frame budget. CONTAMINATION RULE: report the extraction VLM's pretraining provenance; prefer a
     non-LVBench engine for the headline realized run."""
-    import torch  # noqa: F401
-    from transformers import AutoProcessor, AutoModelForVision2Seq  # noqa: F401
-    raise NotImplementedError(
-        "build_real_arms: wire the loaded VLMs here at LV-P01 (see GPU-RUN-CMD in agent_logs/LV1a.md). "
-        "segment_extractor(row, (start,end)) -> [ {'segment','event','t','span'} ] over decoded frames of "
-        "that window; vlm_thinking(row) -> answer over uniform-sampled frames + ASR with the list-then-count "
-        "decomposition prompt. Run LV_P1b (gold_span_restricted=True) FIRST as the ~1-day falsifier.")
+    import ledger_v_gpu as G          # lazy: torch/yt-dlp/ffmpeg only touched here (LV-P01 GPU path)
+    log = build_real_arms._log         # optional diagnostics sink set by the runner
+    return G.build_real_arms(extract_id, eater_id, log)
+
+
+build_real_arms._log = None
 
 
 if __name__ == "__main__":
