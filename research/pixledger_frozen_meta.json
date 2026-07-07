@@ -1,0 +1,103 @@
+{
+  "lane": "PIXLEDGER",
+  "status": "FROZEN",
+  "frozen_by": "P0d agent, 2026-07-07",
+  "WaveA_human_ratification_2026-07-07": "APPROVED both amendments: (1) primary oracle benchmark RE-ANCHORED to LongDocURL (arXiv:2412.18424) numeric/locating splits — ships region-bbox gold so the P0 oracle is free/clean; MMLongBench-Doc retained as the headline generalization set with a manual-label oracle; (2) per-record precision bar RAISED 0.90 -> 0.95 (compounding rationale). This is the human/Fable DEC the amendments block requested. Bars final; meta -> chmod 444.",
+  "frozen_note": "Bars are READ-ONLY. Moving any bar is a human/Fable DEC, not an agent edit. The P1b agent MUST pin this file's sha256 inside scripts/pixledger_verdict.py so a RUN agent that mutates a bar fails self-test (ORCHESTRATION global rule d). sha256 recorded in agent_logs/P0d.md footer.",
+  "shortlist_ref": "deep_research C4-adjacent (documents, not video)",
+  "one_line": "inference-time, verification-GATED dual-channel extraction (OCR literals x VLM bindings must AGREE to accept a typed record) + read-once coverage guarantee + deterministic Python cross-page aggregation, with machine-verified pixel-span citations as a first-class output, on LONG visual documents at 7B",
+  "role": "CONTINGENCY lane (lowest P) — keep probes cheap; run P0/P1 in parallel with the audio lanes. Do NOT let the heavy P1b build precede the audio lanes' heavy build unless P-P01 has fired.",
+
+  "benchmark": {
+    "PRIMARY_oracle_benchmark_AMENDED": "LongDocURL (arXiv:2412.18424, ACL 2025, github.com/dengc2023/LongDocURL) — Numerical Reasoning split (387 Qs) + Locating split (695 Qs). CHOSEN because it SHIPS region-level gold evidence as 'text-type-bbox triples' (paragraph/table/chart/footnote/title) — exactly the gold-region records the P0 oracle needs. This is a P0d AMENDMENT of the DRAFT primary (see data_audit_RESULT + amendments_requiring_human_ratification).",
+    "HEADLINE_generalization_benchmark": "MMLongBench-Doc (arXiv:2407.01523, NeurIPS 2024 D&B, HF yubo2333/MMLongBench-Doc) cross-page evidence bucket = 353 cross-page Qs (33.7%). Retained as the headline generalization/eval set, BUT its oracle needs a pre-registered MANUAL gold-record labeling step (it ships evidence PAGE-index + SOURCE-type only, NO within-page bbox).",
+    "secondary": ["UniDoc-Bench (arXiv:2510.03663, HF Salesforce/UniDoc-Bench; 1,600 QA, text/tables/figures, multimodal-RAG generalization)", "DocFinQA (arXiv:2401.06915, ACL 2024, HF; 7,437 FinQA-derived Qs, 123k-word docs — gold FinQA facts + arithmetic programs = a NATIVE gold-facts->Python oracle for the executable-numeric leg)"],
+    "data_audit_RESULT": {
+      "MMLongBench_cross_page_bucket": "CONFIRMED EXISTS — 353 cross-page Qs / 33.7% (paper + HF card). Evidence annotation granularity = PAGE-index + SOURCE-type (text/image/chart/table/layout). GOLD REGION (bbox) ANNOTATIONS: NOT SHIPPED. The cross-page x table-numeric intersection subset size is UNMEASURED (P1a MUST count it on load).",
+      "LongDocURL": "CONFIRMED released (github dengc2023). Region-level bbox gold ('text-type-bbox triples'); Numerical Reasoning 387 Qs (16.6%), Locating 695 Qs (29.9%, 37.1% cross-element). BEST oracle fit.",
+      "UniDoc_Bench": "CONFIRMED released (HF Salesforce). 70k PDF pages/8 domains, 1,600 multimodal QA; evidence linked across text/tables/figures.",
+      "DocFinQA": "CONFIRMED released (HF). Builds on FinQA -> gold supporting facts + gold arithmetic programs available -> native executable oracle; multi-page numeric+tabular; region bbox NOT provided (fact-level not bbox-level).",
+      "claim_55.3_ColBERT_ColPali_Recall@10": "VERIFIED. Source = DocLens (arXiv:2511.11552, Nov 2025), NOT the MMLongBench-Doc paper. 'vector-based methods using ColBERT and ColPali achieve merely 55.3% Recall@10' on MMLongBench-Doc.",
+      "claim_68_Gemini25Pro_evidence_recall": "VERIFIED. Same source (DocLens 2511.11552): 'Gemini-2.5-Pro only recalls 68% of evidence pages' on MMLongBench-Doc. NB: the recall-wall premise (55-68%) is well-supported; both anchors trace to a Nov-2025 competitor paper, not the benchmark authors."
+    }
+  },
+
+  "panel_to_beat": [
+    "OCR-text pipeline -> BM25 / dense / cross-encoder rerank / IRCoT / 8B reader",
+    "ColQwen page retrieval + 7B VLM reader (M3DocRAG config, arXiv:2411.04952)",
+    "full-context VLM via page concatenation",
+    "working-scale thinking VLM + decomposition (EATER = P0b, moved early)",
+    "page-by-page map-reduce",
+    "PARSER-ONLY arm (table-structure model + rules, NO LLM) — MANDATORY trap detector (P2)"
+  ],
+  "reported_not_gated": ["frontier agentic doc frameworks (MDocAgent 2503.13964, DocLens 2511.11552 at frontier backbone) — reported, principledly excluded per hard rule (working-scale only)"],
+  "panel_fairness_rule_FROZEN_Fable_BLOCKER_B": "The ColPali-class VISUAL-retrieval arm is ALREADY present (ColQwen page retrieval + 7B VLM reader). MANDATORY additional constraint: ALL panel arms AND PIXLEDGER share the SAME OCR engine and the SAME <=8-9B reader model — otherwise 'we beat a text-only panel on visual documents' is a desk-reject. The comparison must be apples-to-apples on backbone; the only thing that varies is the method (retrieve/read vs verify-gate+execute).",
+
+  "scope_preregistered": {
+    "in": "cross-page numeric aggregation/comparison over TEXT-RENDERED tables (+ supporting text)",
+    "OUT_FROZEN": "charts AND pure figure/image evidence — geometric-not-typographic -> the OCR literal channel has nothing to match -> the dual-channel collapses to a single fallible perception (the audio-pitch trap, path3 sec7). Charts reported SEPARATELY as a documented out-of-scope loss, never in the headline delta.",
+    "charts_out_of_scope_CONFIRMED": true
+  },
+
+  "novelty_firewall": {
+    "exclusive_claim": "INFERENCE-TIME, verification-GATED dual-channel extraction (OCR literals x VLM bindings must AGREE, per-record accept/reject) + read-once COVERAGE GUARANTEE over a page sweep + deterministic Python CROSS-PAGE aggregation + machine-verified pixel-span CITATIONS as first-class output, on LONG (50-120pp) documents, faced against a COMPOSED working-scale panel.",
+    "differentiators_closest_first": {
+      "DocLens_2511.11552_Nov2025_CLOSEST": "inference-time + long-doc (SHARES both with us). OCR-augmented page retrieval + layout-crop + sampling-ADJUDICATION. DIFFERS: adjudication is ANSWER-level sampling consensus, NOT a two-INDEPENDENT-channel RECORD-level verifier; NO executable aggregation; NO coverage guarantee; NO verified-span citation output. CONSEQUENCE: 'inference-time + long-doc' is NO LONGER a novelty leg — the surviving core is the verification-GATE + execution + coverage + citations.",
+      "TALENT_2510.07098_Oct2025_2nd_dual-VIEW": "lightweight VLM -> OCR spans + NL narration, BOTH fed to an LLM (SHARES 'two channels from a small VLM'). DIFFERS: TALENT FUSES the two views as JOINT INPUT to a reasoner; it does NOT use them as INDEPENDENT VERIFIERS that GATE record acceptance; single-table VQA not long multi-page; no execution; no coverage. OUR dual-channel is a VERIFIER (accept/reject a typed record), not a dual-view input.",
+      "DocVAL_2511.22521_Nov2025_the_dangerous_'validation-exists'_citation": "TRAINING-time CoT distillation; rule-based multi-module validator (VAL) enforcing answer-correctness + geometric consistency; SINGLE-page DocVQA; student Gemma-3-12B. DIFFERS on ALL our load-bearing axes: training-time (not inference), single-page (not long-doc), validator is a TRAINING supervisor (not an inference-time record gate), no cross-page execution. Firewall is CLEAN here.",
+      "M3DocRAG_2411.04952": "multimodal page retrieval + VLM reader = a PANEL MEMBER, not a mechanism competitor. No verification, no execution.",
+      "MDocAgent_2503.13964": "5-agent (text/image/general/critical/summarizing) RAG; agentic synthesis, NO machine verification, NO execution. Reported/excluded (frontier-leaning)."
+    },
+    "honest_crowding_finding": "The space is re-running text's saturation arc ~18 months behind, FAST: DocLens (Nov'25), TALENT (Oct'25), DocVAL (Nov'25) all landed in the ~2 months before this de-risk. 'Inference-time verified document extraction' is now occupied territory. The exclusive window on the SPECIFIC verification-GATED-execution+coverage+citations claim is NARROW (~2-3 months, estimate) and a single 'dual-channel verification + execution on long docs' paper collapses it. This SHARPENS path3 sec7 crowding-risk from qualitative to dated-empirical and is why PAPER-FEASIBLE stays at the bottom of the DRAFT range."
+  },
+
+  "oracle_ref": "gold-region records -> Python. On LongDocURL: build from the released text-type-bbox triples of numeric-reasoning/locating items (free). On MMLongBench-Doc: requires the pre-registered MANUAL gold-value labeling step (human/strong-model extracts values on the annotated evidence pages).",
+
+  "kill_probe_bars_FROZEN": {
+    "P0_oracle": "gold-region records -> Python on the cross-page numeric subset >= best-published-panel-comparator + 0.15, else no headroom -> KILL. UPPER BOUND (annotation/labeling-optimistic). Comparator FROZEN below.",
+    "P0b_eater_MOVED_EARLY": "thinking-VLM-on-full (frozen config, no under-prompting) within 5 pts of the P0 oracle on the SAME subset -> KILL. (Fable BLOCKER-1: the eater was last; moved to right after P0 so a cheap check kills before the 6-arm panel build.)",
+    "P1_SCC_gate_THE_PROBABLE_DEATH": {
+      "measured_on": "the method's OWN dual-channel 7B extraction (NOT oracle) on the in-scope cross-page numeric subset",
+      "per_record_PRECISION": ">= 0.95  [AMENDED up from 0.90 — discharge item #2]",
+      "gold_region_RECALL": ">= 0.90  (Fable BLOCKER-2: precision-only lets ~30% of records vanish -> counts systematically wrong)",
+      "record_YIELD": ">= 0.70",
+      "question_level_all_records_correct": ">= 0.80  [FROZEN — discharge item #1; THE decisive gate (Fable Q1); all records in a question must be both present (recall) and correct (precision)]",
+      "roles_Fable_Q1": "question_level>=0.80 is the DECISIVE gate; per-record precision>=0.95 is a CLAIM-INTEGRITY gate (execution amplifies error AND the pixel-span citations ARE the product, so they must be near-exact), NOT the decisive one. Both must hold.",
+      "correlated_error_tension_PRE-REGISTERED": "the four bars can co-hold ONLY if within-question record errors are CORRELATED, not independent: at 0.95-precision x 0.90-rec independent, question-level ~= 0.73 at k=2 records and ~= 0.63 at k=3, i.e. BELOW 0.80. So passing P1 REQUIRES that errors cluster (a table read wholly-right or wholly-wrong) rather than scatter. P1a instruments per-question k and the error-correlation; if errors are independent and k is typically >=3, the 0.80 gate is near-unreachable and that IS the (honest) kill.",
+      "logic": "ALL FOUR must hold, else KILL. SCC died at 0.78 unverified per-record; execution AMPLIFIES every surviving error (SCC-on-Loong death). P(clears) ~= 0.35 (DRAFT); the binding constraint on the whole lane."
+    },
+    "P2_parser_gate": "if the PARSER-ONLY arm (table-structure model + rules, NO LLM) is NOT significantly below the verified-VLM arm on the FROZEN metric (question-level accuracy within 0.03 OR paired McNemar p >= 0.05) -> the LLM is removable -> 'you wrote a parser' trap fired -> CONCEDE/KILL (report honestly).",
+    "P3_realized": "realized method >= FROZEN-panel + 0.10 on in-scope (table-numeric) items, paired McNemar p < 0.05. Panel = the composed panel actually run (not the published proxy). Charts excluded from the delta.",
+    "P3_abstention_accounting_FROZEN_Fable_BLOCKER_A": "ABSTENTION / no-answer / verification-rejected-record counts as WRONG in the P3 McNemar (the coverage-accuracy curve is a SECONDARY report only). RATIONALE: verification gates buy precision by abstaining; a 0.70 yield permits 30% abstention, and letting abstention be 'not counted' would launder the SCC failure mode. FLOOR ARITHMETIC (pre-registered silent-death check): at the P1 floors 0.70 yield x 0.80 question-level, delivered accuracy = 0.56, so P3 (+0.10 over panel) is ACHIEVABLE ONLY IF the run-panel scores <= 0.46 on this split. If the composed panel clears ~0.5 on cross-page numeric, the realized P1 numbers must have cleared the floors by a MARGIN or the lane is ARITHMETICALLY DEAD -> P-P01 records this coupling and does not chase a build that the floor arithmetic already precludes."
+  },
+
+  "P0_published_comparator_FROZEN": "discharge item #3: the +0.15 P0 headroom is measured vs the MAX published working-scale (<=8-9B) end-task accuracy on the closest available split (cross-page or numeric) of the chosen benchmark; if no subset number is published, use the full-set number as a CONSERVATIVE proxy and note it. The +0.15 is PROVISIONAL-vs-published (a headroom sanity check); the DECISIVE comparison is P3 (+0.10) vs the ACTUALLY-RUN composed panel. The 55.3% Recall@10 / 68% Gemini page-recall anchors bound the RETRIEVAL ceiling, not the end-task comparator.",
+
+  "controls_and_rules_FROZEN": {
+    "contamination_rule": "the REALIZED extractor VLM (P3) must be a documented NON-annotator model w.r.t. the chosen benchmark's gold generation (mirrors the audio non-Qwen rule; less acute here since doc annotations are largely human-made, but pre-registered).",
+    "statistical_power_caveat_FROZEN_Fable_BLOCKER_C": "P1a MUST count the in-scope MULTI-PAGE table-numeric subset N on load (LongDocURL numerical-Reasoning is split Single/Multi-Page x Cross-Element, so the multi-page-table subset is < 387 and likely < 120). FROZEN RULE (automatic, no goalpost move): if N >= 120, primary = that subset; if N < 120, primary = the POOL { LongDocURL Numerical multi-page + LongDocURL Locating cross-element multi-page + DocFinQA } with a benchmark fixed-effect reported in the McNemar. The rule is frozen NOW; the datum N is measured at P1a-load and the branch is taken automatically.",
+    "P1a_schema_verification": "P1a verifies the exact evidence-annotation schema of each benchmark ON LOAD; if MMLongBench-Doc truly lacks bbox (expected), its oracle uses the manual labeling step and LongDocURL remains the region-oracle primary.",
+    "bbox_coordinate_frame_build_note_Fable_Q2": "P1a MUST verify the LongDocURL bbox coordinate frames match the page-rendering DPI BEFORE scoring pixel-span citations (a frame/DPI mismatch silently corrupts both the oracle and the citation product)."
+  },
+
+  "derisk_MUST_freeze_in_P0d_DISCHARGED": {
+    "1_P1_question_level_threshold": "RESOLVED -> question_level_all_records_correct >= 0.80 (binding decisive gate).",
+    "2_precision_0.9_vs_0.95": "RESOLVED -> 0.95 (compounding + execution-amplification; Fable BLOCKER-2).",
+    "3_P0_published_comparator": "RESOLVED -> see P0_published_comparator_FROZEN (max published working-scale on closest split; +0.15 provisional-vs-published, +0.10 decisive-vs-run-panel).",
+    "4_charts_out_of_scope": "CONFIRMED -> charts + pure figure/image evidence EXCLUDED from the headline; reported separately."
+  },
+
+  "amendments_requiring_human_ratification_at_WaveA_checkpoint": [
+    "PRIMARY oracle benchmark RE-ANCHORED DRAFT(MMLongBench-Doc cross-page) -> LongDocURL numeric/locating, because MMLongBench-Doc does NOT ship the gold within-page REGION (bbox) records the P0 oracle depends on, while LongDocURL does. MMLongBench-Doc cross-page is retained as the HEADLINE generalization set with a manual-label oracle. This is the top item for the human's Wave-A ratification of this frozen meta (ORCHESTRATION sec5 checkpoint a). If the human prefers MMLongBench-Doc primary, that is a one-line DEC + adopt the manual-labeling oracle step; bars unchanged.",
+    "precision bar raised 0.90 -> 0.95 (discharge #2) — records the rationale for review."
+  ],
+
+  "why_use_this": "auditable extraction with machine-verified pixel citations is contractually required in finance/compliance (a stronger practitioner story than the accuracy delta). Privacy leg is WEAKER than audio (docs are routinely shipped to frontier APIs).",
+
+  "P_clears_section0_estimate": 0.10,
+  "P_clears_section0_note": "CONSOLIDATED 0.10 (range 0.06-0.13): P0d independent ~0.12, Fable ~0.10 (chain P0 0.7 x P0b 0.75 x P1 0.5 x P2 0.55 x P3|survival 0.65 ~= 0.09, shaved by scoop hazard). Do NOT record above 0.12. Lowered from the DRAFT 0.12-0.15 by the crowding finding (DocLens/TALENT/DocVAL all Oct-Nov 2025; 'inference-time + long-doc' scooped). Data finding is a partial offset (LongDocURL ships region records -> oracle cheap+clean; 55-68% recall wall well-supported). Binding constraint = P1 (SCC gate, P~=0.35). ASYMMETRY (Fable): low P but unusually CLEAN information — this is the only lane whose verified premise (retrieval does NOT saturate, 55.3% R@10) negates the exact mechanism that killed the text lanes.",
+  "fable_go_no_go": "GO-WITH-CHANGES (3 BLOCKERs folded: (A) abstention=WRONG in P3 McNemar + the floor-arithmetic silent-death check; (B) shared-OCR/shared-reader panel-fairness rule, ColPali-class arm already present; (C) frozen N>=120-or-pool power rule). Q1: question-level 0.80 is decisive, 0.95 precision is claim-integrity. Q2: LongDocURL re-anchor sound. Q3: run the cheap P0/P0b/P1a gates NOW, do not park (this lane's exclusive window decays fastest). Pre-commit: no-appeal park on any gate fail; NO training build before P1a clears.",
+
+  "verdict_tree": "scripts/pixledger_verdict.py (built in P1b, MECE+ordered, code-bound to these bars, sha256-pinned to this file per pattern e0_a8_verdict.py). The MINIMAL P0/P0b/P1 tree is built in P1a.",
+  "handoff_to_P1a": "build ONLY: (1) doc loader for LongDocURL (region bbox triples) + MMLongBench-Doc cross-page (page+source, flag manual-label need) + count the in-scope N; (2) dual-channel (OCR x VLM) verifier that GATES per-record acceptance (precision/recall/yield instrumented); (3) Python cross-page aggregation; (4) thinking-VLM-on-full EATER arm (P0b); (5) minimal verdict tree pinned to P0/P0b/P1. NOT the 6-arm panel, NOT the parser arm (P1b)."
+}

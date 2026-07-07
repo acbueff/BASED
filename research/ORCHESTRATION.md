@@ -94,8 +94,8 @@ note §5 ladder.
 | Step | Lane | Depends on | GPU? | Status | Agent log | Verdict |
 |---|---|---|---|---|---|---|
 | L0     | LEDGER   | — | no | DONE | agent_logs/L0.md | **BLOCKED-lane** (VoiceGiraffe data unreleased: repo 404, no HF, no timeline; no fallback substrate). PAPER-FEASIBLE=YES **parked** (release-watch). Bars ratified-conditional; meta BLOCKED (not frozen). QRHEAD-A shares blocker → pivot audio lead to PIXLEDGER/C1. |
-| Q0     | QRHEAD-A | — | no | PENDING | agent_logs/Q0.md | — |
-| P0d    | PIXLEDGER| — | no | PENDING | agent_logs/P0d.md | — |
+| Q0     | QRHEAD-A | — | no | DONE | agent_logs/Q0.md (pending) | **FROZEN**, PAPER-FEASIBLE=YES. Shares VoiceGiraffe data blocker → pre-registered fallback ladder: VG dark ⇒ rung (c) AudioMarathon+BLAB (loses hour-scale headline). Q-G012 DATA-GATE decides fallback-vs-wait. |
+| P0d    | PIXLEDGER| — | no | DONE | agent_logs/P0d.md (pending) | **FROZEN** + human-ratified (LongDocURL primary, precision 0.95). Independent of VG → the only fully-clean runnable lane. P≈0.12. |
 | S1a    | LEDGER (min) | L0 green | no (CPU) | BLOCKED | agent_logs/S1a.md | — |
 | P1a    | PIXLEDGER (min) | P0d green | no (CPU) | BLOCKED | agent_logs/P1a.md | — |
 | L-P01  | LEDGER   | S1a + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/L-P01.md | — |
