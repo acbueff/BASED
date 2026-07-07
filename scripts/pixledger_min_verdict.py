@@ -30,7 +30,11 @@ FROZEN_META = os.path.join(ROOT, "research", "pixledger_frozen_meta.json")
 
 # SHA256 of research/pixledger_frozen_meta.json AFTER chmod 444 + human ratification (P0d footer).
 # Pinned per ORCHESTRATION global rule d: a bar mutation changes this hash -> the self-test fails closed.
-FROZEN_META_SHA256 = "9962656b411b516d56df7e8bdef0814f1cc8de33eaf8a5e0ad31ceab715a2f6d"
+# REPIN 2026-07-07 (human-authorized): the CiteVQA `WaveA_ratified_substrate_amendment_2026-07-07`
+# field + linter reformat changed the file bytes; git-diff verified ALL bar objects
+# (kill_probe_bars_FROZEN / P0_published_comparator_FROZEN / panel_fairness_rule / scope) BYTE-IDENTICAL,
+# NO bar moved. Old pin 9962656b… → refreshed to the on-disk hash below.
+FROZEN_META_SHA256 = "0b772117c2b2c5f2dcdaef266aa5bb8de298af5d6abf062684f153947e7ce726"
 
 # ── FROZEN bars (mirror pixledger_frozen_meta.json::kill_probe_bars_FROZEN) ──
 BAND = 0.03
