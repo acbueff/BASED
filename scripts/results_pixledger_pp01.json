@@ -1,0 +1,92 @@
+{
+  "agent": "P-P01",
+  "date": "2026-07-07",
+  "rig": "fenhabbanis",
+  "lane": "PIXLEDGER",
+  "benchmark": "LongDocURL (dengchao/LongDocURL, LongDocURL_public.jsonl, 2325 Qs)",
+  "reader": "Qwen/Qwen2.5-VL-7B-Instruct (NOT loaded — ladder terminated at P0, pure CPU)",
+  "ocr": "PaddleOCR (NOT loaded — not reached)",
+  "meta": "research/pixledger_frozen_meta.json",
+  "meta_pin_ok": true,
+  "published_comparator": 0.402,
+  "n_in_scope": 584,
+  "primary_branch": {
+    "primary": "longdocurl_multipage_table_numeric",
+    "N": 584,
+    "N_min": 120,
+    "pooled": false,
+    "benchmark_fixed_effect": false,
+    "detail": "N=584 >= 120 -> subset is primary (no pooling)."
+  },
+  "bbox_frame": "degenerate",
+  "bbox_frame_diagnosis": "normalized_unit in truth (all coords in [0,1], max=1.000); detector reports degenerate because 9/734 boxes are flat lines (y1==y2). NOT a DPI mismatch.",
+  "schema": {
+    "benchmark": "longdocurl",
+    "n": 584,
+    "fields_seen": [
+      "answer",
+      "answer_format",
+      "detailed_evidences",
+      "doc_no",
+      "evidence_pages",
+      "evidence_sources",
+      "gold_records",
+      "images",
+      "is_cross_element",
+      "is_in_scope",
+      "is_multi_page",
+      "op",
+      "pages",
+      "pdf_path",
+      "question",
+      "question_id",
+      "question_type",
+      "sources",
+      "start_end_idx",
+      "table_text_only",
+      "task_tag",
+      "total_pages"
+    ],
+    "has_bbox": true,
+    "checked": true
+  },
+  "in_scope_op_distribution": {
+    "SUM": 141,
+    "COUNT": 188,
+    "LOOKUP": 116,
+    "COMPARE_MAX": 33,
+    "COMPARE_MIN": 6,
+    "DIFF": 45,
+    "MEAN": 35,
+    "MIN": 3,
+    "MAX": 17
+  },
+  "P0_oracle": {
+    "status": "NOT_RUN / UNMEASURABLE",
+    "auto_regex_value": 0.1182,
+    "charitable_cleaned_value": 0.1918,
+    "bar_kill_below": 0.552,
+    "why_unmeasurable": "LongDocURL detailed_evidences are PROSE reasoning traces, not per-region typed records. The oracle estimand (perfect gold-region typed records -> Python) was never instantiated; the computed 0.118/0.192 measure a regex operand-harvest over prose, a different (pessimistic) quantity. Hand-check: aggregation crux itself is trivially correct given clean operands (e.g. 126+91+95=312).",
+    "evidence_of_substrate_unfitness": {
+      "gold_answer_stated_verbatim_inline_frac": 0.7412,
+      "harvested_gold_records_total": 4962,
+      "harvested_gold_records_that_are_page_refs_frac": 0.2402,
+      "in_scope_rows_with_any_bbox": "401/584"
+    }
+  },
+  "P0b_eater": {
+    "status": "NOT_REACHED",
+    "why": "ladder terminated at P0 (CPU); eater gold-scoring uses the same benchmark answers but the oracle it is compared against is unmeasurable on this substrate."
+  },
+  "P1_scc_gate": {
+    "status": "NOT_REACHED / UNCOMPUTABLE",
+    "why": "P1 precision/recall are scored against the SAME polluted prose-parsed gold_records (24% page-refs). No rung of the ladder is cleanly computable on LongDocURL."
+  },
+  "verdict": {
+    "leaf": "HUMAN_REVIEW / SUBSTRATE-BLOCKED (NOT KILL, NOT SURVIVED)",
+    "adjudicated_by": "Fable (model:fable), synchronous consult 2026-07-07",
+    "rationale": "The P0 oracle factor-out-extraction estimand was never measured because LongDocURL ships prose evidence, not region-typed records. A literal KILL_NO_HEADROOM would enter a false finding (no aggregation headroom) when the crux is trivially correct. Per guardrail (data/bar unfit -> STOP lane, log BLOCKER, do not force). Kill ladder stays LIVE for the substrate the human picks.",
+    "recommended_unblock": "Re-run the P0 oracle on DocFinQA FIRST (native gold supporting-facts + executable gold arithmetic programs = clean CPU oracle, cheapest, preserves cheap-kill spirit); CiteVQA second (element-level bboxes, needs a validated record-builder). Human decision — no agent self-swap.",
+    "P1b_status": "STAYS BLOCKED (precondition P-P01 SURVIVED not met) — but NOT killed."
+  }
+}
