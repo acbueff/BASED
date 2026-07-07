@@ -38,9 +38,14 @@ from datetime import datetime
 # OOLONG-synth: PURE parse + score (ported from oolong/src/eval/eval_helpers.py)
 # ══════════════════════════════════════════════════════════════════════════════
 
-# The official synth answer_type strings (audited). Kept as constants so a schema drift is caught on load.
-OOLONG_ANSWER_TYPES = ("ANSWER_TYPE.NUMERIC", "ANSWER_TYPE.DATE", "ANSWER_TYPE.STRING",
-                       "ANSWER_TYPE.CATEGORICAL", "ANSWER_TYPE.BOOLEAN")
+# The synth answer_type strings — CORRECTED against the LIVE HF card (oolongbench/oolong-synth[test],
+# re-audited 2026-07-07 by T-P01: the T1a-frozen tuple named STRING/CATEGORICAL/BOOLEAN, which DO NOT
+# occur in the released data; the actual types are the six below). The scorer branches only on NUMERIC
+# (0.75**|d| partial credit) and DATE (dateutil equality); LABEL/COMPARISON/USER/MONTH_YEAR all fall to
+# the str-EM + frequency-phrase path, which is the faithful behaviour (verified vs the source scorer).
+# This is a HARNESS fix (scripts/), NOT a frozen-meta/bar change.
+OOLONG_ANSWER_TYPES = ("ANSWER_TYPE.NUMERIC", "ANSWER_TYPE.DATE", "ANSWER_TYPE.LABEL",
+                       "ANSWER_TYPE.COMPARISON", "ANSWER_TYPE.USER", "ANSWER_TYPE.MONTH_YEAR")
 OOLONG_FREQUENCY_PHRASES = ("more common", "less common", "same frequency")
 OOLONG_HF_ID = "oolongbench/oolong-synth"
 OOLONG_CONTEXT_FIELD = "context_window_text"

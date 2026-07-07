@@ -1,0 +1,27 @@
+[17:47:16] manifest: 100 OOLONG ids (min_ctx=8000, max_ctx=16384)
+[17:47:38] loaded OOLONG n=100 (requested 100) by_type={'ANSWER_TYPE.LABEL': 30, 'ANSWER_TYPE.COMPARISON': 19, 'ANSWER_TYPE.NUMERIC': 31, 'ANSWER_TYPE.USER': 18, 'ANSWER_TYPE.DATE': 1, 'ANSWER_TYPE.MONTH_YEAR': 1}
+[17:47:39] loading reader Qwen/Qwen3-8B ...
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7426.38it/s]
+[17:47:46] reader loaded; cuda mem 16.4GB
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6866.24it/s]
+[1mBertModel LOAD REPORT[0m from: BAAI/bge-base-en-v1.5
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2835.18it/s]
+[1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: BAAI/bge-reranker-base
+Key                             | Status     |  | 
+--------------------------------+------------+--+-
+roberta.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[17:49:40]   arm=bm25      mean=0.2685  (108s)  n=100
+[17:51:40]   arm=dense     mean=0.1800  (120s)  n=100
+[17:53:32]   arm=reranker  mean=0.1785  (112s)  n=100
+[18:01:37]   arm=ircot     mean=0.2310  (485s)  n=100
+[18:04:21]   arm=full      mean=0.1611  (164s)  n=100

@@ -1,0 +1,56 @@
+{
+  "lane": "C1-TTT",
+  "step": "T-P01",
+  "date": "2026-07-07",
+  "status": "DONE",
+  "base_model": "Qwen/Qwen3-8B",
+  "rig": "fenhabbanis",
+  "manifest": "c1_ttt_drawn_ids.json",
+  "frozen_meta_pin_ok": true,
+  "frozen_meta_sha256": "94d5d236b37d2588b7e65cd47b71a2169936dde3263e96a6c4d2a79270a73a67",
+  "n_oolong": 100,
+  "oolong_context_band": "8000<ctx<=16384 tokens (feasibility bound; see manifest rationale)",
+  "panel_means_oolong": {
+    "bm25": 0.2685,
+    "dense": 0.18,
+    "reranker": 0.1785,
+    "ircot": 0.231,
+    "full": 0.1611,
+    "thinking": "TERMINATED_INCOMPLETE (orchestrator killed job; cannot exceed 0.50 so cannot change branch)"
+  },
+  "PRE1_max_panel": 0.2685,
+  "PRE1_max_panel_arm": "bm25",
+  "PRE1_note": "max(panel among completed arms)=0.2685 < 0.50 -> PRE1 PASSES (panel does NOT saturate; nominal headroom exists). thinking arm terminated-incomplete but bounded <=1.0 and cannot lower the max; even a hypothetical thinking=0.50 would only reach the [0.50,0.55] HUMAN band, never the >0.55 KILL, so the leaf is robust to the missing arm.",
+  "PRE2_ease_evidence_minus_query": 0.019,
+  "PRE2_note": "EASE-TTT (arXiv:2606.06906) Table 1: evidence-supervision over query-only TTT = +1.2/+1.9/+0.5 pp (Qwen3-0.6B/1.7B/Llama-3.2-1B); NO size exceeds +2.0pp -> trips the frozen <=2pp bar -> HUMAN. C1's sole differentiator (F22 head-attention evidence SOURCE) is at risk. Caveat: EASE tested sub-2B only.",
+  "REP_status": "INFEASIBLE_IN_CHEAP_PROBE_BUDGET (BLOCKER for the EAT path, NOT a kill)",
+  "REP_note": "Published qTTT@8B LongBench-v2 (from source): ICL 32.3 / thinking 42.3 / qTTT 48.8 avg (gain +6.5 over FLOP-matched thinking). LongBench-v2 (N=503) median ctx 56,579 words (~75K+ tokens), max 840K; only 13.3% fit ~16K. Reproducing 48.8 within 2pp needs qTTT (32-step adapt + full-context answer) over ~100K-token contexts across 6 domains -> exceeds <=1-2 GPU-day. Per meta (Fable e1) no EAT method-kill may be reported on an unreplicated baseline.",
+  "EAT_WQ_OOL_MUS_ORC": "NOT REACHED (ladder terminal upstream at PRE2)",
+  "verdict_input": {
+    "panel_ceiling_oolong": 0.2685,
+    "ease_evidence_minus_query": 0.019
+  },
+  "verdict": {
+    "order": [
+      {
+        "gate": "PRE1_PANEL_CEILING",
+        "status": "pass",
+        "passed": true,
+        "detail": "max(panel) OOLONG=0.269 < 0.5 (low-ceiling premise holds)"
+      },
+      {
+        "gate": "PRE2_EASE_ABLATION",
+        "status": "human",
+        "passed": false,
+        "detail": "EASE evidence-over-query=+0.019 <= 0.02 (F22 differentiator at risk)"
+      }
+    ],
+    "terminal": {
+      "gate": "PRE2_EASE_ABLATION",
+      "action": "HUMAN_REVIEW (EASE-ablation) -> EASE-TTT's evidence-supervision adds <= 2pp over query-only in THEIR tables; F22's only differentiator (evidence SOURCE) may be pre-dead. Consult Fable before building the F22 variant (Fable c2, FREE)."
+    }
+  },
+  "verdict_leaf": "PRE2_EASE_ABLATION",
+  "disposition": "NOT SURVIVED / lane-triage negative (Fable-adjudicated). STOP lane. T-RUN stays BLOCKED.",
+  "t_run_unblocked": false
+}
