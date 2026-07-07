@@ -226,27 +226,30 @@ def _match_record(rec, gold_records, rel_tol):
     return False
 
 
-def record_pr(accepted, gold_records, rel_tol=1e-2):
+def record_pr(accepted, gold_records, rel_tol=1e-2, match_fn=None):
     """Per-record PRECISION and RECALL for one question (P1 legs). precision = correct accepted / accepted;
     recall = gold records covered by >=1 correct accepted / gold. Uses scc_core._prf on the matched sets so
-    the set arithmetic is shared with the SCC lane."""
+    the set arithmetic is shared with the SCC lane. `match_fn(rec, gold_records, rel_tol)->bool` overrides
+    the default (key+value) matcher — DocFinQA passes a VALUE-based matcher (its gold keys are program
+    variable names an extractor cannot be expected to reproduce; the record IS its numeric operand value)."""
+    mf = match_fn or _match_record
     if not accepted and not gold_records:
         return 1.0, 1.0
-    correct = [r for r in accepted if _match_record(r, gold_records, rel_tol)]
+    correct = [r for r in accepted if mf(r, gold_records, rel_tol)]
     precision = (len(correct) / len(accepted)) if accepted else 0.0
     covered = sum(1 for g in gold_records
-                  if any(_match_record(r, [g], rel_tol) for r in correct))
+                  if any(mf(r, [g], rel_tol) for r in correct))
     recall = (covered / len(gold_records)) if gold_records else 1.0
     return precision, recall
 
 
-def question_correct(accepted, row, rel_tol=1e-2):
+def question_correct(accepted, row, rel_tol=1e-2, match_fn=None):
     """A question is CORRECT iff ALL its gold records are present (recall==1) AND correct (precision==1)
     AND the Python-aggregated answer over the accepted records matches gold (the decisive question-level
     gate, frozen >=0.80). Abstention/missing records => NOT correct (Fable BLOCKER-A: abstention=WRONG)."""
     gold_records = row.get("gold_records") or []
     op = row.get("op") or derive_op(row)
-    p, r = record_pr(accepted, gold_records, rel_tol)
+    p, r = record_pr(accepted, gold_records, rel_tol, match_fn=match_fn)
     if r < 1.0 - 1e-9 or p < 1.0 - 1e-9:
         return False
     if op is None:
@@ -255,9 +258,14 @@ def question_correct(accepted, row, rel_tol=1e-2):
     return numeric_match(pred, row.get("answer"), rel_tol)
 
 
-def summarize_p1(per_question, rel_tol=1e-2, band=0.03):
+def summarize_p1(per_question, rel_tol=1e-2, band=0.03, match_fn=None, qcorrect_fn=None):
     """Aggregate per-question extraction results into the four FROZEN P1 legs + the pre-registered
     error-correlation instrument.
+
+    `match_fn(rec, gold_records, rel_tol)->bool` and `qcorrect_fn(accepted, row, rel_tol)->bool` override
+    the default (key+value) matcher and the default question-level check. The DocFinQA substrate injects a
+    VALUE-based matcher + a program-re-execution question check (gold keys = program var names; the gold
+    "region" is the numeric operand). Defaults preserve the LongDocURL/region behaviour exactly.
 
     `per_question`: list of dicts {"accepted": [records], "row": row, "attempted": <int regions probed>}.
       - precision  = pooled correct accepted / all accepted        (>=0.95 claim-integrity gate)
@@ -268,21 +276,23 @@ def summarize_p1(per_question, rel_tol=1e-2, band=0.03):
     at k=2 and ~0.63 at k=3 (BELOW 0.80) -> P1 passes ONLY if within-question errors CLUSTER. We report
     the OBSERVED question-level vs an INDEPENDENT-error prediction (pooled per-record accuracy ^ k),
     the mean k, and a flag for whether errors are correlated enough for the 0.80 gate to be reachable."""
+    mf = match_fn or _match_record
+    qf = qcorrect_fn or question_correct
     n = len(per_question)
     all_acc, all_gold_hit, tot_gold, tot_acc = 0, 0, 0, 0
     q_yield, q_correct, ks, per_rec_correct = 0, 0, [], []
     for pq in per_question:
         acc = pq["accepted"]; row = pq["row"]; gold = row.get("gold_records") or []
-        correct = [r for r in acc if _match_record(r, gold, rel_tol)]
+        correct = [r for r in acc if mf(r, gold, rel_tol)]
         tot_acc += len(acc); all_acc += len(correct)
-        covered = sum(1 for g in gold if any(_match_record(r, [g], rel_tol) for r in correct))
+        covered = sum(1 for g in gold if any(mf(r, [g], rel_tol) for r in correct))
         tot_gold += len(gold); all_gold_hit += covered
         ks.append(len(gold))
         for g in gold:                      # per-record correctness stream (for the independent-error model)
-            per_rec_correct.append(1 if any(_match_record(r, [g], rel_tol) for r in correct) else 0)
+            per_rec_correct.append(1 if any(mf(r, [g], rel_tol) for r in correct) else 0)
         if len(acc) > 0:
             q_yield += 1
-        if question_correct(acc, row, rel_tol):
+        if qf(acc, row, rel_tol):
             q_correct += 1
     precision = (all_acc / tot_acc) if tot_acc else (1.0 if tot_gold == 0 else 0.0)
     recall = (all_gold_hit / tot_gold) if tot_gold else 1.0

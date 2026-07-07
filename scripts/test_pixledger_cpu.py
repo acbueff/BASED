@@ -234,6 +234,118 @@ def test_choose_primary_branch():
     assert b["pooled"] is True and b["benchmark_fixed_effect"] is True and b["N"] == 125
 
 
+# ─────────────────────────── DocFinQA substrate (human-DEC re-run) ───────────────────────────
+
+import pixledger_docfinqa as DF
+
+
+def test_docfinqa_execute_program():
+    # a clean multi-step program executes to the answer (the P0 oracle crux)
+    assert DF.execute_program("net_revenue_2015 = 5829\n net_revenue_2014 = 5735\n "
+                              "chg = net_revenue_2015 - net_revenue_2014\n answer = chg") == 94.0
+    # percentage program with a scaling '* 100'
+    assert abs(DF.execute_program("a = 463\n b = 4612\n answer = a / b * 100") - 10.03903) < 1e-3
+    # list reduction via safe builtins
+    assert DF.execute_program("table_row = [619, 1782, 10527]\n answer = sum(table_row)") == 12928.0
+    # PROSE (non-assignment) => not executable => None (the anti-LongDocURL guard)
+    assert DF.execute_program("Page 48 shows the value was 126 plus 91 plus 95.") is None
+    # a banned builtin is refused (restricted namespace)
+    assert DF.execute_program("answer = __import__('os').getpid()") is None
+
+
+def test_docfinqa_gold_operands_no_pollution():
+    # operands = document literals only; VARIABLE-NAME digits (years 2015/2014) are NOT harvested
+    ops = DF.gold_operands("net_revenue_2015 = 5829\n net_revenue_2014 = 5735\n "
+                           "chg = net_revenue_2015 - net_revenue_2014\n answer = chg")
+    vals = sorted(o["value"] for o in ops)
+    assert vals == [5735.0, 5829.0], vals              # exactly the two document facts, no 2015/2014
+    # scaling constant 100 and const_* are excluded from gold facts
+    ops2 = DF.gold_operands("const_hundred = 100\n a = 463\n b = 4612\n answer = a / b * 100")
+    assert sorted(o["value"] for o in ops2) == [463.0, 4612.0]
+    # inline literals inside an expression RHS ARE captured
+    ops3 = DF.gold_operands("change_2015 = 1136 - 1171\n answer = change_2015")
+    assert sorted(o["value"] for o in ops3) == [1136.0, 1171.0]
+
+
+def test_docfinqa_value_matcher_key_agnostic_and_strict():
+    gold = [{"key": "net_revenue_2015", "value": 5829.0, "span": "5829"},
+            {"key": "net_revenue_2014", "value": 5735.0, "span": "5735"}]
+    # an extracted record matches on VALUE regardless of its (different) label (EXACT identity)
+    assert DF.match_value({"key": "some_label", "value": 5829.0}, gold) is True
+    assert DF.match_value({"key": "x", "value": 9999.0}, gold) is False
+    # Fable BLOCKER-1: a within-1%-but-wrong value (5790 for 5829, an adjacent-row misread) must NOT match —
+    # operand identity is exact-after-normalization, NOT the 1e-2 answer tolerance
+    assert DF.match_value({"key": "x", "value": 5790.0}, gold) is False
+
+
+def test_docfinqa_instantiation_frozen_guard():
+    # Fable M3: the fail-closed guard passes at the frozen strict tolerance + program-execution check
+    assert DF.assert_instantiation_frozen() is True
+    assert DF.OPERAND_REL_TOL <= 1e-4
+    # execute_with_extracted runs the gold program on the EXTRACTED numbers (BLOCKER-2)
+    prog = "a = 5829\n b = 5735\n answer = a - b"
+    row = {"program": prog, "answer": "94", "gold_records": DF.gold_operands(prog)}
+    assert DF.execute_with_extracted(row, [{"value": 5829.0}, {"value": 5735.0}]) == 94.0
+    assert DF.execute_with_extracted(row, [{"value": 5829.0}]) is None      # missing operand -> None
+
+
+def test_docfinqa_question_correct_and_metrics():
+    prog = "a = 120\n b = 180\n answer = a + b"
+    row = {"question": "sum?", "answer": "300", "program": prog, "op": "PROGRAM",
+           "gold_records": DF.gold_operands(prog), "n_operands": 2, "context": "A 120 B 180"}
+    good = [{"key": "k1", "value": 120.0, "span": "120"}, {"key": "k2", "value": 180.0, "span": "180"}]
+    assert DF.question_correct_docfinqa(good, row) is True
+    assert DF.question_correct_docfinqa(good[:1], row) is False        # missing operand -> wrong
+    assert DF.question_correct_docfinqa(good + [{"key": "j", "value": 7.0}], row) is False  # spurious -> wrong
+    s = DF.summarize_p1_docfinqa([{"accepted": good, "row": row, "attempted": 2}])
+    assert s["precision"] == 1.0 and s["recall"] == 1.0 and s["question_level"] == 1.0
+    assert "question_level_independent_pred" in s and "errors_correlated" in s   # shared instrument
+
+
+def test_docfinqa_loader_and_cleanliness():
+    import json, tempfile, os
+    raw = [  # in-scope: clean executable 2-operand program
+        {"Context": "net revenue was 5829 in 2015 and 5735 in 2014", "Question": "net change?",
+         "Program": "a = 5829\n b = 5735\n answer = a - b", "Answer": "94"},
+        # empty program -> excluded (the dev-split failure mode)
+        {"Context": "some text", "Question": "q?", "Program": "", "Answer": "5"},
+        # prose 'program' -> not executable -> excluded
+        {"Context": "text", "Question": "q2?", "Program": "the answer is roughly 5 plus 6", "Answer": "11"},
+    ]
+    fd, path = tempfile.mkstemp(suffix=".json")
+    with os.fdopen(fd, "w") as f:
+        json.dump(raw, f)
+    try:
+        rows, stats = DF.load_docfinqa(path, in_scope_only=True)
+        assert stats["n_total"] == 3 and stats["n_in_scope"] == 1
+        assert stats["excluded_no_program"] == 1 and stats["excluded_not_executable"] == 1
+        assert rows[0]["n_operands"] == 2 and rows[0]["program_executes"] is True
+        pred, op = DF.oracle_answer_docfinqa(rows[0])
+        assert op == "PROGRAM" and P.numeric_match(pred, "94")
+        # the clean row DID execute (the prose row is correctly counted as an exec-fail)
+        assert stats["n_exec_ok"] == 1 and stats["n_program"] == 2
+        # cleanliness gate on a real-data-shaped stats dict (test-split rates) -> clean
+        clean = DF.assert_gold_clean({"n_total": 922, "n_program": 684, "n_exec_ok": 682})
+        assert clean["clean"] is True and clean["exec_roundtrip_rate"] > 0.99
+    finally:
+        os.remove(path)
+
+
+def test_docfinqa_cleanliness_raises_on_unfit():
+    # LongDocURL-style prose: programs present but do NOT execute to the answer -> UNFIT (raises)
+    try:
+        DF.assert_gold_clean({"n_total": 100, "n_program": 100, "n_exec_ok": 20})
+        assert False, "should have raised"
+    except AssertionError as e:
+        assert "UNFIT" in str(e)
+    # empty-program (dev) split -> UNFIT (raises)
+    try:
+        DF.assert_gold_clean({"n_total": 780, "n_program": 4, "n_exec_ok": 4})
+        assert False, "should have raised"
+    except AssertionError as e:
+        assert "UNFIT" in str(e)
+
+
 # ─────────────────────────── verdict tree + harness self-tests ───────────────────────────
 
 def test_verdict_selftest():
