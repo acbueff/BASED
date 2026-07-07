@@ -1,43 +1,108 @@
 {
   "lane": "LEDGER-V",
-  "status": "DRAFT_pending_derisk_LV0",
+  "status": "FROZEN",
+  "frozen_by": "LV0 (2026-07-07)",
+  "frozen_note": "Data audit PASSED from source (see research/design_notes/ledger_v_derisk_2026-07-07.md). derisk_MUST_freeze_in_LV0 fully discharged. Bars below are READ-ONLY; the sha256 pin happens in LV1a's ledger_v_verdict.py. A bar change is a human/Fable DEC, not an agent edit.",
   "shortlist_ref": "the LEDGER verified-executable-ledger method (deep_research C2 / path1) MODALITY-PIVOTED audio->video onto a RELEASED substrate, per the 2026-07-07 DS0 finding + human reallocation-2 DEC. Also = deep_research C4 (video ledger) on a far better benchmark than HourVideo.",
   "one_line": "a verified, coverage-guaranteed, executable EVENT LEDGER over long video (stream -> per-segment verified typed event records with gold-checkable temporal spans -> read-once coverage guarantee -> deterministic Python enumeration/counting) beats the composed video panel on sparse-event enumeration/counting",
-  "program_identity_note": "the human ratified that the program's identity is THE VERIFIED-EXECUTABLE-LEDGER METHOD, not 'native audio'. LEDGER-V carries the owned SCC machinery (verified records + coverage guarantee + Python aggregation, the stack that distinguishes it from CoA/StructRAG/MemAgent) into released long video, where audio remains a COMPLEMENTARY (not primary) signal.",
-  "why_this_over_audio": "identical mechanism, but the substrate is RELEASED TODAY (EC-Bench self-downloads from YouTube) with a VERIFIED ~50-pt oracle gap; counting/enumeration is a CLEANER extraction target than the 61-way taxonomy that killed SCC-on-Loong (a count needs event-presence+localization, not fine-grained typing).",
+  "program_identity_note": "the human ratified that the program's identity is THE VERIFIED-EXECUTABLE-LEDGER METHOD, not 'native audio'. LEDGER-V carries the owned SCC machinery (verified records + coverage guarantee + Python aggregation, the stack that distinguishes it from CoA/StructRAG/MemAgent) into released long video, where audio is a COMPLEMENTARY (not primary) signal.",
+  "why_this_over_audio": "identical mechanism, but the substrate is RELEASED TODAY (EC-Bench self-downloads from YouTube, 2.7% link-rot) with a VERIFIED ~50-65pt oracle gap; counting/enumeration is a CLEANER extraction target than the 61-way taxonomy that killed SCC-on-Loong (a count needs event-presence+localization, not fine-grained typing).",
   "modality_task": "long video (>30min); sparse-event ENUMERATION + COUNTING with gold temporal-evidence spans",
+
+  "DATA_AUDIT_2026_07_07_SOURCE_VERIFIED": {
+    "annotations_released": "YES — HF vai-org/EC-Bench, non-gated, 919 kB, all 1699 rows pulled via datasets-server. Fields: video_id, video_type, question_id, question_type(A-F), task_type(Counting|Enumeration), question, clips(gold spans), answer, count_details, video_url(YouTube).",
+    "videos_self_download": "YES from YouTube video_url. LINK-ROT (oEmbed check of all 150 unique videos, 2026-07-07): 146 LIVE, 2 removed (404), 2 embed-restricted (401/403) = 2.7% at-risk, ~1.3% genuinely removed. LOW; yt-dlp likely recovers the embed-restricted. Mitigation: EC-Bench built on LVBench (LVBench hosts its own videos) + author cache on request.",
+    "gold_spans": "100% coverage — 0/1699 rows without a `clips` field; format [H:MM:SS,H:MM:SS] second-level intervals per query.",
+    "enum_count_subset_size": "THE WHOLE BENCHMARK is the subset: Enumeration 858 + Counting 841 = 1699 queries over 150 videos, ~11 q/video, 6 reasoning categories balanced (A 293 / C 284 / B 277 / D 285 / E 284 / F 276).",
+    "video_domains": "documentary 292, selfmedia 266, sport/sports 298, tv 240, live 234, cartoon 208, news 118, academic 42.",
+    "duration": "150 videos >30min, median 47min, avg ~57min, ~145 total hours.",
+    "zero_never_happens_count": "ONLY 9/1699 (0.5%) counting items answer '0'; enumeration '/None' effectively absent. EC-Bench has NO real negative-query family — DO NOT headline 'which event never happens'. (CoMET-Bench 2606.15320 has a genuine 26.6% negative subset + Rejection-F1, but is UNRELEASED.)",
+    "oracle_is_NOT_bracket_counting": "CRITICAL: count != #gold-clips in ~48% of counting items (440/841 match; e.g. answer 2 with 1 clip = 'Boy, Girl' inside one span; answer 4, 1 clip = 3 tools in one span). A gold `clip` is an evidence WINDOW; instances WITHIN it need the VLM. So the oracle upper bound = gold-span-RESTRICTED VLM + Python (measured GPU-light in LV-P01), NOT a pure-CPU Python-over-brackets number. This STRENGTHENS the parser-trap pre-registration and makes LV_P1 two-legged (localization recall + within-span instance recognition), both on the 7-8B VLM.",
+    "lvbench_exposure": "EC-Bench videos are built on LVBench (arXiv 2406.08035) + domain expansion → raw-video pretraining EXPOSURE plausible, but the enum/count QA is NEWLY annotated by EC-Bench authors (no answer leakage). Contamination = video-familiarity only. Mitigation: report per-video-source; if a non-LVBench domain-expansion subset is separable, use it as a contamination-controlled arm."
+  },
+
   "benchmark": {
-    "primary": "EC-Bench (arXiv:2603.29943, matsuolab; RELEASED github.com/matsuolab/EC-Bench). 152 videos >30min (median 47min), 1,699 free-response queries with gold [start,end] evidence spans, 6 reasoning categories, enumeration+counting; best MLLM ~24-30% vs human ~79-83% (VERIFIED 2026-07-07).",
+    "primary": "EC-Bench (arXiv:2603.29943, matsuolab; RELEASED github.com/matsuolab/EC-Bench + HF vai-org/EC-Bench). 150 videos >30min (median 47min), 1,699 free-response queries (Enum 858 + Count 841) with gold [start,end] evidence spans, 6 reasoning categories; best MLLM 29.98% enum / 23.74% count, best working-scale MLLM (Qwen3-VL-8B) 19.49% / 11.41%, human 78.57% / 82.97% (ALL SOURCE-VERIFIED 2026-07-07).",
     "secondary": ["LVOmniBench (arXiv:2603.19217, RELEASED, omni A+V-joint, videos hosted directly, has a counting category; MCQ = no span oracle -> generalization arm)"],
-    "watch_list_UNRELEASED": "CoMET-Bench (arXiv:2606.15320) — TASK-SUPERIOR (dedicated negative-query 'never-happens' subset + Rejection-F1 anti-gaming) but UNRELEASED; adopt as primary the moment it releases.",
-    "data_TO_VERIFY_in_LV0": ["EC-Bench videos actually self-download (YouTube link-rot rate)", "gold [start,end] spans released for all/most items", "the enumeration+counting subset size + how many items permit zero/never-happens answers", "LVBench-derived pretraining-exposure risk (QA is new; check overlap)"]
+    "watch_list_UNRELEASED": "CoMET-Bench (arXiv:2606.15320) — TASK-SUPERIOR (2,789 queries / 600 videos avg 33.8min; dedicated 26.6% negative-query 'never-happens' subset + Rejection-F1 anti-gaming) but UNRELEASED (no repo found 2026-07-07); adopt as primary the moment it releases.",
+    "license": "data CC-BY-NC-SA-4.0 (raw-video copyright disclaimed); code MIT. Academic-only, no commercial use. Acceptable for a research paper; note in the paper."
   },
-  "panel_to_beat_TO_FREEZE_in_LV0": [
-    "uniform frame sampling + 7-8B video VLM (Qwen2.5-VL-7B)",
-    "query-aware keyframe selection (AKS / TASS-style)",
-    "Video-RAG (arXiv:2411.13093, NeurIPS 2025) caption/aux-text (ASR+OCR+object) retrieval -> VLM  (THE strong caption-RAG arm)",
-    "full-context long-video VLM (as many frames as fit)",
-    "thinking video VLM + decomposition (FLOP-noted) — THE EATER, not the gate",
-    "map-reduce over segment captions",
-    "transcript/caption TEXT panel: ASR+captions -> BM25 / dense / cross-encoder rerank / IRCoT / 8B reader  (honors the retrieval legs of the DEC1 panel)"
+
+  "panel_to_beat_FROZEN": [
+    "A1 uniform frame sampling + working-scale video VLM (Qwen2.5-VL-7B) — the vanilla-full baseline",
+    "A2 query-aware keyframe selection (AKS / TASS-style) + VLM",
+    "A3 Video-RAG (arXiv:2411.13093, NeurIPS 2025): ASR+OCR+object-detection aux-text retrieval -> VLM (THE strong caption-RAG arm; NO verify/coverage/execution)",
+    "A4 full-context long-video VLM (as many frames as fit)",
+    "A5 thinking video VLM + decomposition (FLOP-noted) — THE EATER, not the gate (see eater_config)",
+    "A6 map-reduce over segment captions -> reduce-count",
+    "A7 transcript/caption TEXT panel: ASR+captions -> BM25 / dense / cross-encoder rerank / IRCoT / 8B reader (honors the retrieval legs of the DEC1 panel)",
+    "A8 query-driven programmatic frame-probe (HPP-style, working-scale re-impl: multi-query timestamp search -> gap-threshold merge -> VLM cluster-verify) — the closest METHOD neighbor (2606.21734); included so the paper cannot be scooped on 'did you beat the obvious agentic probe?'"
   ],
-  "reported_not_gated": ["frontier video LRMs (Gemini-3.x / GPT-5-V class)"],
-  "oracle_upper_bound_ref": "EC-Bench gold-spans -> event records -> Python count/enumerate ~= 1.0 vs best MLLM ~24-30% => ~50-70pt gap (VERIFIED from the EC-Bench paper). Far larger than PIXLEDGER's oracle gap; the aggregation (count/enumerate) is trivially exact given correct records.",
-  "kill_probe_bars_DRAFT": {
-    "LV_P01_oracle": "gold-span event records -> Python enumeration/counting >= best-published-panel-comparator + 0.15 (EC-Bench's ~50pt gap makes this near-certain; UPPER BOUND). Comparator = EC-Bench published best working-scale (<=8-9B) MLLM on enum/count (cite in LV0).",
-    "LV_P01_eater_ABSOLUTE": "KILL iff  oracle - max(ALL panel arms incl. the thinking video VLM) < 10 pts on enum/count. (EC-Bench's huge gap makes the eater UNLIKELY to fire — unlike audio LEDGER's ~0.4 eater risk — but run it honestly.)",
-    "LV_P1_extraction_fidelity_THE_PROBABLE_DEATH": "the method's OWN 7-8B VLM per-segment event extraction on the enum/count subset: per-event PRECISION >= 0.9 AND gold-event RECALL >= 0.9 AND question-level all-events-correct >= [freeze in LV0]. Counting COMPOUNDS: a missed OR phantom event shifts the count (SCC-on-Loong amplification, now in video). THE binding risk (shared class with PIXLEDGER P1); est. P(clears) ~= 0.35-0.45 (cleaner target than typing -> a touch above PIXLEDGER).",
-    "LV_RUN_realized": "verified-ledger method >= max(composed video panel) + 0.05 on in-scope enum/count items, paired McNemar; diff-in-diff isolating the VERIFICATION delta and the EXECUTION delta separately (FILM discipline)."
+  "panel_note": "DEC1 gate arms = {A7 BM25/dense/rerank/IRCoT, A4 full-context}. A5 thinking-VLM = the eater-check (reported+decisive-kill, not the win-gate). A1/A2/A3/A6/A8 = the honest video/method neighbors. More arms => harder bar => more honest.",
+  "reported_not_gated": ["frontier video LRMs (Gemini-3.x / GPT-5-V class)", "EC-Bench overall best MLLM 29.98/23.74 (as a landscape reference)"],
+
+  "eater_config_FROZEN": "A5 = Qwen3-VL-8B in THINKING mode over uniform-sampled frames (as many as fit) + ASR/caption text in context; DECOMPOSITION prompt = 'enumerate every instance with its timestamp, then count' (list-then-count). FLOP-noted vs the ledger method. NO under-prompting — this is the strong eater that must be honestly beaten. If A5 (or any panel arm) closes the oracle gap to within 10pt, LEDGER-V has no residual (LV_P01_eater KILL).",
+
+  "oracle_upper_bound_ref": "gold-span-RESTRICTED VLM extraction + Python count/enumerate (measured in LV-P01). The FULL-task best MLLM is ~24-30% and human ~79-83% => a ~50-65pt human-model gap; the gold-localized oracle sits between (localization solved, only within-span recognition + aggregation remain) and is the true LEDGER-V ceiling. Far larger headroom than PIXLEDGER; the aggregation (count/enumerate) is trivially exact GIVEN correct records — the whole game is the two-legged extraction.",
+
+  "kill_probe_bars_FROZEN": {
+    "LV_P01_oracle": "gold-span-restricted VLM records -> Python enumeration/counting >= comparator + 0.15 (UPPER BOUND). Comparator = EC-Bench published best working-scale (<=8-9B) MLLM = Qwen3-VL-8B (enum 0.1949 / count 0.1141). Near-certain to clear; establishes the headroom exists and quantifies the within-span-recognition ceiling.",
+    "LV_P01_eater_ABSOLUTE": "KILL iff  oracle - max(ALL panel arms A1-A8 incl. the A5 thinking-VLM-with-decomposition eater) < 10 pts on the enum/count subset. EC-Bench's ~50pt gap makes firing UNLIKELY, but our A5 eater is stronger than the published non-decomposition MLLMs (published 24-30% is NOT the eater ceiling) -> run it honestly; est. P(eater does NOT fire) ~= 0.85.",
+    "LV_P1b_within_span_recognition_RUN_FIRST": "(Fable-amended: the cheap one-day falsifier, run BEFORE P1a.) GOLD-SPAN-RESTRICTED extraction — run the method's OWN 7-8B VLM only on the gold [start,end] windows, extract instances, Python-aggregate: per-event PRECISION (no phantom within-span instances) >= 0.9 AND question-level exact (count/enum correct GIVEN gold localization) >= 0.45. Isolates within-span recognition + aggregation from localization; tells you which leg died (paper-content even on NO-GO). This is the LIKELY DEATH (Fable): counting-side FALSE-POSITIVE compounding — at ~0.95 per-segment precision over 60+ segments of a 47-min video, expected phantom records exceed 1 and shift every count by +/-1-2 with zero partial credit under exact match.",
+    "LV_P1a_coverage_recall": "the read-once coverage leg over the FULL video (no gold spans given): gold-event RECALL (localization) >= 0.9. Run AFTER P1b clears. Sparse-event recall over gold spans is a bounded problem (Fable) -> the wall is P1b precision, not P1a recall.",
+    "LV_P1_question_level_bar_FROZEN": "question-level exact >= 0.45 (Fable-recalibrated from 0.60: max panel will land ~25-30%, the DEC1 win condition is ~35%; a 0.60 gate would kill lanes that still clear DEC1). Precision >= 0.9 AND recall >= 0.9 legs stay HARD. est. P(clears the two P1 legs) ~= 0.25-0.30.",
+    "LV_RUN_realized": "verified-ledger method >= max(composed video panel A1-A8) + 0.05 on in-scope enum/count items, paired McNemar p<0.05; diff-in-diff isolating the VERIFICATION delta and the EXECUTION delta separately (FILM discipline); wrong-query / shuffled control must not gain; non-contaminated perception engine per contamination_rule. PRIMARY OPPONENT = the A8 HPP-style programmatic-probe arm (Fable: it is the realized-run's real opponent, NOT the reranker); the headline is 'coverage-guaranteed verified ledger beats programmatic SEARCH on sparse events, under a composed panel'.",
+    "LV_sparse_event_stratification_PREREGISTERED": "(Fable-required) pre-register a SPARSE-EVENT stratum = items whose gold answer has <= 2 instances per video, as the ledger-vs-HPP (A8) battleground: query-driven SEARCH structurally misses un-searched sparse events, so read-once EXHAUSTIVE coverage is worth a paper precisely where that bites. Report the realized margin on this stratum SEPARATELY from the dense-count stratum. Do NOT synthesize negative queries (would forfeit the DEC1 real-public-benchmark claim)."
   },
-  "parser_trap_check": "'you wrote a parser' does NOT fire here: video event RECOGNITION (did event X occur in this segment) requires the VLM — it is not regex-extractable, unlike SCC-on-Loong's citation chains. LV0 confirms this and pre-registers it.",
-  "novelty_TO_WRITE_in_LV0": {
-    "closest_prior_art": ["Video-RAG 2411.13093 (caption/aux-text RAG into a VLM; NO verification, NO coverage guarantee, NO executable aggregation)", "DATE/TASS + T* (retrieval-based frame SAMPLING/search, not record-extraction+aggregation)", "EC-Bench 2603.29943 itself (a BENCHMARK, no method)", "CoMET-Bench 2606.15320 (benchmark, unreleased)", "the SCC/LEDGER lineage (text/audio; this is its first VIDEO entry)"],
-    "what_is_new": "verified per-segment event records + read-once COVERAGE GUARANTEE + deterministic Python enumeration/counting over LONG video, faced against the composed video panel — the verified-executable-ledger method's first video instantiation on a released benchmark with a ~50pt oracle gap."
+
+  "pre_registered_expected_losses": [
+    "Spatial category (E?) dense within-scene counts ('how many people in this crowd scene') — 7-8B within-span dense counting is weak; pre-register as expected-loss, report separately, do NOT include in the headline in-scope set if extraction recall < floor.",
+    "Speech/Audio category — needs the audio channel; the working-scale video VLM may lack audio, so route via ASR. If ASR-augmented extraction still fails leg-a recall, concede the category (video-only models score audio-only 21% -> honestly out of a video-primary method's core scope).",
+    "extremely long-tail counts (answer > ~15) where a single missed/phantom record still shifts the count — report but expect degradation."
+  ],
+
+  "parser_trap_check_PREREGISTERED": "'you wrote a parser' does NOT fire: count != #gold-clips in ~48% of items (a single evidence span holds multiple instances), so the count is NOT bracket-countable — within-span event RECOGNITION ('did event X occur, and how many instances, in this segment') REQUIRES the VLM. This is confirmed from the released data (LV0) and pre-registered. The A8 HPP-style programmatic-probe arm and a naive regex-over-annotation control both fail, which the run reports.",
+
+  "contamination_rule_FROZEN": "EC-Bench QA is newly annotated (no answer leakage) but videos derive from LVBench (raw-video exposure plausible). RULE: (1) the realized extraction VLM must be reported with its pretraining provenance; (2) report per-video-source; (3) if a non-LVBench domain-expansion subset is separable, run it as a contamination-controlled arm; (4) prefer a perception engine NOT trained on LVBench for the headline realized run.",
+
+  "novelty_firewall_FROZEN": {
+    "closest_prior_art_source_verified_2026_07_07": [
+      "HPP (arXiv:2606.21734, posted 2026-06-19) — THE closest METHOD neighbor: programmatic probing of hierarchically-segmented video via a coding-capable LLM; counting mode = multi-query timestamp SEARCH -> gap-threshold merge -> VLM cluster-verify. Differs: (i) query-driven SEARCH, NOT read-once EXHAUSTIVE coverage -> can omit un-searched sparse events (the exact failure LEDGER-V's coverage guarantee prevents); (ii) evaluated on LongVideoBench/EgoSchema/VideoMME/MLVU (MCQ), NOT on EC-Bench enum/count with gold spans; (iii) NO composed-retrieval-panel confrontation; (iv) leans on a coding-agent planner (heavier than working-scale record->Python). Mechanism overlap (merge=dedup, VLM-verify=verify) is REAL -> window tightened. INCLUDED as panel arm A8.",
+      "Semantic Event Graphs for Long-Form Video QA (arXiv:2601.06097) — YOLO object-proximity Temporal Scene Graphs + Gemini-2.5-Flash answerer; NO verification/coverage/executable-counting, not counting-targeted, tiny eval (5 videos). Weak neighbor.",
+      "Video-RAG (arXiv:2411.13093, NeurIPS 2025) — ASR+OCR+object aux-text RAG into a VLM; NO verification, NO coverage guarantee, NO executable aggregation. = panel arm A3.",
+      "DATE/TASS + T* — retrieval-based frame SAMPLING/search, not record-extraction+coverage+aggregation.",
+      "EC-Bench 2603.29943 itself (a BENCHMARK, no method); CoMET-Bench 2606.15320 (benchmark, UNRELEASED).",
+      "the SCC/LEDGER lineage (text/audio; this is its first VIDEO instantiation)."
+    ],
+    "what_is_new": "per-segment VERIFIED typed event records + a read-once EXHAUSTIVE COVERAGE guarantee (the anti-omission mechanism no query-driven probe or caption-RAG has) + deterministic Python enumeration/counting at working scale (7-8B VLM + Python, NO coding-agent planner, NO frontier reasoner), faced against the composed video panel on EC-Bench's gold-span enum/count — the verified-executable-ledger method's first video instantiation on a released benchmark with a ~50-65pt oracle gap.",
+    "exclusive_window_estimate": "~2-4 months and CLOSING (was 3-6): HPP (2026-06-19) and CoMET-Bench (2606.15320) show the programmatic-video-counting space is being colonized. Run LV-P01 within weeks."
   },
-  "derisk_MUST_freeze_in_LV0": ["the composed video panel (which arms, incl. the ASR+caption text-RAG legs)", "EC-Bench data-download reality + span availability + subset sizes", "LV_P1 question-level threshold", "LV_P01 published comparator", "the eater config (thinking video VLM)", "novelty firewall + the parser-trap pre-registration", "deflated P estimate", "the LVBench-exposure contamination check"],
-  "risks_hostile_reviewer": ["7-8B VLM per-segment extraction fidelity = the SCC wall, now in video (THE binding risk)", "EC-Bench built on LVBench -> raw-video pretraining exposure plausible (QA new; LV0 checks overlap)", "video-primary (audio-only 21% vs video-only 25% -> the 'audio' identity is gone; own it as a method paper)", "CC-BY-NC license", "zero/never-happens is annotation-permitted, NOT a dedicated subset (CoMET-Bench has it, but unreleased)"],
-  "P_clears_section0_estimate": 0.22,
-  "P_clears_note": "PROVISIONAL, above both current live lanes (PIXLEDGER 0.12, C1 0.12): the 0.30-class mechanism + a huge released oracle gap + a cleaner extraction target than SCC-on-Loong, deflated by the video-extraction-fidelity (LV_P1) binding risk. LV0 re-estimates against source + the panel-ceiling.",
-  "verdict_tree": "scripts/ledger_v_verdict.py (built in LV1a, code-bound + sha256-pinned to the FROZEN bars)",
-  "reuse": "SCC verified-record + coverage + Python-aggregation stack (scc_core.py); the video panel arms may reuse any HASTE/BASED video eval scaffolding if present, else build minimal."
+
+  "risks_hostile_reviewer": [
+    "LV_P1 two-legged 7-8B VLM extraction fidelity (coverage recall + within-span recognition) = the SCC wall, now in video (THE binding risk, P~0.30-0.35).",
+    "HPP (2606.21734) scoop — survivable via coverage-guarantee + panel-confrontation + EC-Bench, but the window is closing; A8 arm pre-empts the 'did you beat the obvious probe' question.",
+    "the never-happens family is essentially absent (9/1699) -> the anti-gaming headline is GONE; scope to counting/enumerating PRESENT sparse events (own it; CoMET-Bench is the watch-list upgrade).",
+    "video-primary (audio-only 21% vs video-only 25%) -> the 'audio' identity is gone; own it as a verified-executable-ledger METHOD paper.",
+    "LVBench-derived videos -> raw-video pretraining exposure (QA new; contamination_rule mitigates).",
+    "CC-BY-NC license (academic-only; note in paper).",
+    "'you beat vanilla-full but lose to the reranker/Video-RAG' — the A3/A7 arms are in the frozen panel precisely to prevent this from being an unaddressed objection."
+  ],
+
+  "P_clears_section0_estimate": 0.16,
+  "P_clears_note": "LV0 DEFLATED from the DRAFT 0.22 to 0.16 (harness 0.18, Fable 0.15, folded ~0.16). = 0.85 (eater survives) x ~0.28 (clears the two-legged extraction wall after the 0.60->0.45 question-level recalibration) x ~0.63 (realized beats panel | extraction OK). Deflators vs DRAFT: (1) the oracle is NOT Python-over-brackets (within-span recognition on the same VLM) -> two-legged wall; (2) never-happens family absent -> a decomposition-thinking eater has more room than the DRAFT's 'huge gap' implied; (3) HPP scoop tightens novelty to a delta paper. Fable's sharpest deflator: counting-side FALSE-POSITIVE compounding at working scale (phantom records over 60+ segments shift every count, exact match = no partial credit) -> P1b precision, not P1a recall, is the death. INFLATOR (largely retired): data risk (released, 100% gold spans, 2.7% link-rot, source-verified ~50-65pt gap). Still above both live lanes (PIXLEDGER 0.12, C1 0.10-0.12). Fable verdict = GO-WITH-CHANGES (all 3 bar changes FOLDED: P1b-gold-span-restricted-first, question-level 0.60->0.45, sparse-event stratification vs A8).",
+
+  "derisk_MUST_freeze_in_LV0_DISCHARGED": {
+    "composed_video_panel": "DONE — panel_to_beat_FROZEN A1-A8 incl. the ASR+caption text-RAG legs (A7) + the HPP-style probe (A8).",
+    "EC-Bench_data_download_reality_spans_subset_sizes": "DONE — DATA_AUDIT_2026_07_07_SOURCE_VERIFIED (released, 2.7% link-rot, 100% gold spans, 1699 enum+count).",
+    "LV_P1_question_level_threshold": "DONE — question-level exact >= 0.45 (Fable-recalibrated from 0.60; per-event P>=0.9 AND recall>=0.9 legs stay hard); the wall is TWO-legged, run gold-span-restricted P1b FIRST.",
+    "LV_P01_published_comparator": "DONE — Qwen3-VL-8B (enum 0.1949 / count 0.1141), the best published working-scale MLLM; overall best MLLM 29.98/23.74 reported-not-gated.",
+    "eater_config": "DONE — eater_config_FROZEN (Qwen3-VL-8B thinking + list-then-count decomposition, no under-prompting).",
+    "novelty_firewall_parser_trap": "DONE — novelty_firewall_FROZEN + parser_trap_check_PREREGISTERED (count!=#clips proves the VLM is required).",
+    "deflated_P": "DONE — 0.18.",
+    "LVBench_exposure_contamination_check": "DONE — contamination_rule_FROZEN; QA new, video exposure plausible, mitigations set."
+  },
+
+  "verdict_tree": "scripts/ledger_v_verdict.py (built in LV1a, code-bound + sha256-pinned to the FROZEN bars above; pattern e0_a8_verdict.py)",
+  "reuse": "SCC verified-record + coverage + Python-aggregation stack (scripts/scc_core.py: aggregate_L3 group-by for enumeration, a new count aggregator, oracle_records, record_recall/typing_accuracy adapted to event records); build a minimal video panel where no HASTE/BASED video scaffolding exists.",
+  "LV1a_handoff": "build ONLY what LV-P01 needs: (1) scripts/ecbench_data.py — HF vai-org/EC-Bench loader (annotations) + YouTube self-download w/ link-rot skiplist (the 4 dead ids: Aiem1w_TvaA, CgvJqGxzRfE, NfkaggRL52Y, S8vPx-u9p_A) + [H:MM:SS,H:MM:SS]->seconds span parser + enum/count subset + the SPARSE-EVENT stratum flag (gold answer <= 2 instances); (2) scripts/ledger_v.py — question-conditioned open event schema + per-segment record extraction (mockable VLM) + read-once coverage + Python count/enumerate + scc-style oracle round-trip test using GOLD-SPAN-RESTRICTED extraction (NOT bracket-count, since count!=#clips in ~48%); (3) the A5 thinking-VLM EATER arm behind a mock; (4) scripts/ledger_v_verdict.py MECE+ordered tree sha256-pinned to this meta, ORDER = LV_P01_oracle -> LV_P01_eater -> LV_P1b (gold-span-restricted, run FIRST per Fable) -> LV_P1a (coverage) -> LV_RUN. Target extraction VLM = Qwen2.5-VL-7B (headline realized run prefers a non-LVBench-trained engine per contamination_rule); eater VLM = Qwen3-VL-8B thinking. STOP at the GPU gate. NOTE for LV-P01: run gold-span-restricted P1b as the ~1-day falsifier BEFORE building anything heavier."
 }
