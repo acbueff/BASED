@@ -19,6 +19,23 @@ VoiceGiraffe release-watch that re-opens them the moment data lands. C1 lane = `
 ORCHESTRATION steps T0/T1a/T-P01/T-RUN. Fable caveat on C1 carried into T0: the 0.30 is un-de-risked and text
 is where D1+SCC died — T0 must deflate it against BASED's own reranker+IRCoT experience before any build.
 
+**REALLOCATION-2 DEC (human, 2026-07-07, after T0/P1a/DS0) — open LEDGER-V (video) as the NEW LEAD.** T0 froze
+C1 but deflated it to P≈0.10–0.12 (qTTT's edge over *thinking* is only +6.1 pp and its span-sharpening
+mechanism is mis-matched to OOLONG aggregation); P1a built PIXLEDGER (23 CPU tests green, P-P01-ready). **DS0's
+key finding** (2 source-verified sweeps): native audio is CERTAIN-blocked (VoiceGiraffe uniquely required, still
+404), BUT the **verified-ledger METHOD is revivable today on released VIDEO — EC-Bench** (arXiv:2603.29943,
+released; 152 videos >30min, gold [start,end] spans, enumeration+counting, best MLLM ~24–30% vs human ~79–83%
+→ ~50-pt oracle gap, panel applies; both independently re-verified 2026-07-07). Decision: **the program's
+identity is the verified-executable-ledger METHOD, not "native audio"** → open **LEDGER-V** (`ledger_v_frozen_
+meta.json` + steps LV0/LV1a/LV-P01/LV1b/LV-RUN) as the new lead (P≈0.22 provisional, above both other live
+lanes; the 0.30-class mechanism on a released substrate with a cleaner counting target than the taxonomy that
+killed SCC-on-Loong; binding risk = the same 7-8B extraction-fidelity wall as PIXLEDGER P1, now in video).
+CoMET-Bench (2606.15320, task-superior negative-query subset) = watch-list (unreleased). **Two DS0 amendments
+ratified:** PIXLEDGER proceeds P-P01 on the built LongDocURL harness with **CiteVQA** (2605.12882, verified)
+adopted as the P3 headline/generalization substrate (a finer oracle doesn't fix the binding SCC-gate risk, so
+don't stall the cheap kill); Q-G1x gains a **BLAB** hour-scale arm. Active probe-set = **LEDGER-V ∥ PIXLEDGER ∥
+C1-TTT**; native-audio lanes stay parked on the VoiceGiraffe release-watch.
+
 **Inputs consolidated here:**
 - `research/deep_research_result_longcontext_methods_2026-07-06.md` (harness run `wf_d68e14a1-ebe`; C1–C4).
 - `research/path1.md` (Fable deep-dive → **LEDGER**, long-audio aggregation).

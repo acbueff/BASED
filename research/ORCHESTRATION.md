@@ -112,12 +112,21 @@ note §5 ladder.
 | T-RUN  | C1-TTT                     | T-P01 survived + GPU-SIGNOFF     | YES        | BLOCKED | agent_logs/T-RUN.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | DS0    | all lanes (substrate hunt) | —                               | no         | DONE    | agent_logs/DS0.md           | **NOT-CERTAIN** (2 independent sweeps, all survivors source-verified). Native AUDIO = CERTAIN nothing revives it (VoiceGiraffe uniquely required, still 404; BLAB=speaker-count/YouTube-URLs, LAT=contaminated). Under-priced: (1) LEDGER *method* revivable TODAY on released VIDEO — **EC-Bench** 2603.29943 (enum+count+gold-spans+~50pt oracle gap, panel-applies; CoMET-Bench task-superior but UNRELEASED; LVOmniBench=omni audio-first-class); (2) **PIXLEDGER**: **CiteVQA** 2605.12882 (bbox+numeric cross-page, MIT) beats LongDocURL on oracle granularity; DocScope/FinMMDocR runner-ups. C1=CERTAIN OOLONG stays (LongBench-Pro no gold-span oracle). Q-G1x: BLAB adds hour-scale arm. 3 meta-amendments PROPOSED (human ratifies; no frozen-meta edits). See dataset_sweep_2026-07-07.md §4/§5. |
 | Q-G1x  | QRHEAD-A (side)            | DS0 substrate + GPU-SIGNOFF      | YES(light) | BLOCKED | agent_logs/Q-G1x.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| LV0    | LEDGER-V (NEW LEAD)        | —                               | no         | PENDING | agent_logs/LV0.md           | de-risk EC-Bench (2603.29943) video revival of the verified-ledger method; freeze the video panel + bars. |
+| LV1a   | LEDGER-V (min)            | LV0 green                       | no (CPU)   | BLOCKED | agent_logs/LV1a.md          | — |
+| LV-P01 | LEDGER-V                  | LV1a + GPU-SIGNOFF              | YES(light) | BLOCKED | agent_logs/LV-P01.md        | oracle ▶ eater ▶ LV_P1 extraction-fidelity (the probable death). |
+| LV1b   | LEDGER-V (heavy)          | LV-P01 survived                 | no (CPU)   | BLOCKED | agent_logs/LV1b.md          | — |
+| LV-RUN | LEDGER-V                  | LV1b + GPU-SIGNOFF             | YES        | BLOCKED | agent_logs/LV-RUN.md        | — |
 | X-CONS | all                        | all RUN/killed                   | no         | BLOCKED | agent_logs/X-CONS.md        | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
-**Lane status (2026-07-07 reallocation DEC):** LEDGER **PARKED** (VoiceGiraffe data unreleased; weekly
-release-watch). QRHEAD-A **PARKED-or-fallback** (shares VG blocker; Q-G012 may run rung-(c) AudioMarathon+BLAB
-on human call). PIXLEDGER **ACTIVE** (P1a next). **C1-TTT ACTIVE** (un-parked co-lead; T0 next). The active
-probe-week = PIXLEDGER ∥ C1-TTT (both runnable now, uncorrelated failure modes); audio on release-watch.
+**Lane status (2026-07-07, updated after T0/P1a/DS0 + reallocation-2 DEC):** **LEDGER-V ACTIVE — NEW LEAD**
+(EC-Bench video revival of the verified-ledger method, P≈0.22 provisional > both other live lanes; LV0 de-risk
+next). **PIXLEDGER ACTIVE** (BUILT; **P-P01 next** on LongDocURL — CiteVQA ratified as the P3 headline/
+generalization substrate, DocScope logged in the novelty firewall). **C1-TTT ACTIVE but weakest** (FROZEN,
+deflated to P≈0.10–0.12; T1a next, which runs the 2 FREE pre-build kills — EASE-ablation read + OOLONG
+panel-ceiling — before any build). LEDGER (native-audio) + QRHEAD-A **PARKED** (VoiceGiraffe 404; DS0 confirms
+CERTAIN-blocked; weekly release-watch). Q-G1x = optional interpretability side-probe (BLAB hour-scale arm +
+AudioMarathon, per the ratified amendment). Active probe-set = **LEDGER-V ∥ PIXLEDGER ∥ C1-TTT**.
 **DS0** (no-GPU dataset-exhaustiveness sweep + a required Fable investigation leg; run on Opus 4.8) runs
 alongside to settle "are we certain no released substrate revives a parked lane / beats an active one." **Q-G1x**
 is the Q0-authorized interpretability-only G1 head-existence kill-check on released data (AudioMarathon + AF3),
@@ -515,6 +524,63 @@ Outcome: heads exist (mechanism banked for the VG-release day; interpretability 
 (QRHEAD-A mechanism dead in audio → stop the release-watch on this lane). Fable on the leaf.
 DELIVERABLES: results JSON + agent_logs/Q-G1x.md footer (EXISTS/ABSENT + SPINE-DELTAS-PROPOSED, logged as
 interpretability). Update the Q-G1x row + git commit. STOP.
+```
+
+### ── LV0 — LEDGER-V de-risk & pre-registration (no GPU) ──
+```
+You are the LV0 agent for the BASED program (LEDGER-V = the NEW LEAD, opened 2026-07-07 after DS0 found the
+verified-ledger method revivable on released video). Working dir: /home/andbu/Documents/autoresearch/BASED.
+READ FIRST (only these): research/ORCHESTRATION.md §0–§3; research/design_notes/three_paths_program_2026-07-07.md
+§0+§5 (the reallocation-2 DEC + EC-Bench pivot rung); research/ledger_v_frozen_meta.json (DRAFT); the LEDGER
+section of research/path1.md (the method, ignore the audio benchmark); research/design_notes/
+dataset_sweep_2026-07-07.md §4/§5 (EC-Bench + the caveats). This is the SCC/LEDGER verified-executable-ledger
+method on video — reuse the mechanism, not the audio substrate.
+GOAL: de-risk LEDGER-V on EC-Bench and FREEZE its bars. No GPU, no training.
+DO:
+ 1. Data audit (the VoiceGiraffe discipline): confirm EC-Bench videos actually self-download (YouTube link-rot
+    rate on a sample), gold [start,end] spans are released, and count the enum/count subset size + how many
+    items permit zero/never-happens answers. Check LVBench-derived pretraining-exposure (QA is new; sample
+    overlap). If download/spans fail, record the fallback (LVOmniBench; CoMET-Bench watch-list).
+ 2. Freeze the COMPOSED VIDEO PANEL (derisk_MUST_freeze): uniform-sampling VLM, keyframe selection, Video-RAG
+    (2411.13093), full-context VLM, thinking-video-VLM eater, map-reduce, AND the ASR+caption text-RAG legs
+    (BM25/dense/rerank/IRCoT) so the DEC1 retrieval panel is honored. Freeze the eater config + the LV_P01
+    published comparator + the LV_P1 question-level threshold.
+ 3. Novelty firewall: position vs Video-RAG (caption-RAG, no verify/coverage/execution), DATE/TASS/T* (frame
+    sampling/search), EC-Bench (benchmark), CoMET-Bench (unreleased), the SCC/LEDGER lineage. Write the
+    "what is new" sentence. Pre-register the parser-trap answer (video event recognition needs the VLM).
+ 4. Discharge derisk_MUST_freeze_in_LV0; re-estimate P(clears §0) against source + the panel-ceiling. Set
+    status FROZEN (bars→git commit→chmod 444) or BLOCKED.
+ 5. Self red-team + Fable go/no-go on PAPER-FEASIBLE (be honest about the LV_P1 video-extraction-fidelity wall —
+    it is the same class that gates PIXLEDGER; the edge here is the cleaner counting target + the huge oracle gap).
+DELIVERABLES: frozen ledger_v_frozen_meta.json; research/design_notes/ledger_v_derisk_2026-07-07.md;
+agent_logs/LV0.md footer (PAPER-FEASIBLE + LV1a handoff: EC-Bench loader spec, the frozen panel, which VLM).
+Update the LV0 row + git commit. STOP. Do not build LV1a.
+```
+
+### ── LV1a — LEDGER-V minimal probe harness (CPU-first) ──
+```
+You are the LV1a agent. PRECONDITION: LV0 PAPER-FEASIBLE: YES (read agent_logs/LV0.md). READ FIRST: that footer;
+ledger_v_frozen_meta.json (FROZEN); reuse scripts/scc_core.py (verified-record + coverage + Python-aggregation).
+GOAL: build ONLY what LV-P01 needs — EC-Bench loader (videos + gold spans + enum/count subset); the video event
+ledger (per-segment verified event records → read-once coverage → Python enumeration/counting) with the
+scc-style oracle round-trip test; the thinking-video-VLM EATER arm (mockable); and a ledger_v_verdict.py
+MECE+ordered tree sha256-pinned to the FROZEN bars, self-tested. NOT the full video panel (LV1b). CPU
+self-tests, mockable VLM calls; the actual VLM extraction is GPU (flagged for LV-P01). git commit.
+DELIVERABLES: scripts + CPU tests green; agent_logs/LV1a.md footer with the LV-P01 GPU-RUN-CMD (--smoke first).
+Update the LV1a row. STOP at the GPU gate.
+```
+
+### ── LV-P01 — LEDGER-V cheap kills: oracle + eater + extraction-fidelity (GPU-light) ──
+```
+You are the LV-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: LV1a DONE. READ FIRST:
+ledger_v_frozen_meta.json (FROZEN); agent_logs/LV1a.md. Rig: fenhabbanis, ml env, check+hold .haste_gpu.lock,
+IPv4, detached+poll. RUN, first-kill-stops: LV_P01 oracle (gold-spans→Python count/enumerate; UPPER BOUND) →
+LV_P01 eater (thinking-video-VLM absolute-residual: KILL iff oracle − max(panel) < 10pt — unlikely to fire given
+EC-Bench's ~50pt gap) → LV_P1 extraction-fidelity (the method's OWN 7-8B VLM per-segment records: precision≥0.9
+AND recall≥0.9 AND question-level — THE probable death). Fable on the leaf. DELIVERABLES: results JSON +
+design_notes/ledger_v_result note; agent_logs/LV-P01.md footer: SURVIVED (→ unblocks LV1b) or KILLED +
+SPINE-DELTAS-PROPOSED. Update the LV-P01 row. STOP. (LV1b heavy video panel + LV-RUN realized run follow the
+PIXLEDGER B1/RUN pattern, built only on survival.)
 ```
 
 ### ── X-CONS — consolidation & spine staging (no GPU) ──

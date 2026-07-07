@@ -15,17 +15,18 @@
   },
   "shortlist_ref": "new — F22/qattn retrieval-head mechanism (scripts/identify_retrieval_heads.py) transplanted to audio",
   "one_line": "audio LMs know where to listen but cannot say so; a TRAINING-FREE query-focused attention-head RETRIEVAL readout scores the latent localization signal out as a retriever (+ cross-window calibration + acoustic zoom), beating every standard long-audio retrieval/inference paradigm on hour-scale perception",
-
   "benchmark": {
     "primary": "VoiceGiraffe (arXiv:2605.27976) single-hop tiers (Temporal Localization, Acoustic/Audio Event, Paralinguistic; Semantic Content reported)",
-    "secondary": ["AudioMarathon (arXiv:2510.07293)", "BLAB temporal-grounding subsets"],
+    "secondary": [
+      "AudioMarathon (arXiv:2510.07293)",
+      "BLAB temporal-grounding subsets"
+    ],
     "verified_2026_07_07": {
       "voicegiraffe_real": "YES — arXiv:2605.27976, Ye et al., 'VoiceGiraffe: A Benchmark for Extreme Long-Context Audio-Language Understanding'. 1500 triplets, dual-level taxonomy (single-hop perception + multi-hop reasoning); 123 recordings, ~113.1h, avg 55.2min, 34% >1h; bilingual EN/ZH; domains sports/e-sports/TV-drama/news/podcast; natural speech+SFX+music mixtures.",
       "single_hop_tiers": "temporal localization, semantic content, audio/acoustic event, paralinguistic analysis (CONFIRMED)",
       "human_model_asymmetry": "CONFIRMED — 'LALMs better at connecting salient causal cues than sustained tracking of sparse events across long audio, whereas humans show the opposite' (supports the LEDGER Event-Tracking anchor)."
     }
   },
-
   "data_provenance_audit": {
     "gold_evidence_timestamps_released": "PARTIAL / UNCONFIRMED at QA-item span level as of 2026-07-07.",
     "confirmed": [
@@ -39,16 +40,13 @@
     ],
     "gold_evidence_unit_FROZEN_DEFINITION": "gold-evidence-unit := the FINEST released localization for an item: per-item evidence span if released, ELSE the annotated 30-40s clip anchor that contains the answer evidence. BINDS ALL GATES (Fable blocker-b, 2026-07-07): G0/G1/G2/G3/G4 all use this SAME unit -- the oracle (G0/G3) conditions on the gold-evidence-unit (clip if that is the floor), head mass (G1) and recall coverage (G2) are measured on it, and the zoom (G4) re-listens to it. The 3x (G1) and >=10pt (G2) bars are granularity-agnostic; the 30-40s clip is the confirmed conservative floor and is the natural retrieval/zoom unit anyway."
   },
-
   "fallback_ladder_FROZEN": [
     "(a) VoiceGiraffe releases + per-item evidence spans -> use spans (finest recall). BEST case.",
     "(b) VoiceGiraffe releases but only 30-40s clip anchors -> G1/G2 operate at CLIP granularity (retrieval unit = clip; budget in audio-seconds; fully workable, retains hour-scale headline).",
     "(c) VoiceGiraffe stays dark -> NO clean fallback preserves the paper's hour-scale composed-panel HEADLINE (confirmed by L0 2026-07-07): AudioMarathon (2510.07293) is released but <=5 min (loses hour-scale); BLAB is SPEECH-ONLY (loses the non-speech acoustic-event tier that is core to the 'cascades are lossy on non-speech' premise); ChronosAudio <=20 min. A fallback run on these answers the G1 EXISTENCE question (mechanism-portable) but yields an INTERPRETABILITY result, NOT the funded beat-the-panel-at-hour-scale methods paper.",
     "(d) => Lane is DATA-BLOCKED on VoiceGiraffe (shared with LEDGER). This is a TIMING blocker (org releases eventually), not a method/bar defect. Q-G012 records BLOCKED until the release-watch trips."
   ],
-
   "DATA_GATE_UNBLOCK_criteria_for_Q_G012": "The BLOCKED->FROZEN flip requires ALL FOUR (Fable 2026-07-07; a bare 'release' announcement is NOT enough -> stay BLOCKED): (1) audio is DOWNLOADABLE; (2) per-clip CAPTIONS are in the release scope; (3) gold-evidence-UNITS (span, else 30-40s anchored clip) are in-scope for the in-scope single-hop tiers; (4) the CONTAMINATION clause is RE-DERIVED against the actually-released QA generator (record the caption/QA model family; set the disallowed head-model family). Only when all four hold does Q-G012 verify the sha256, flip BLOCKED->FROZEN, chmod 444, and run G0->G1->G2. Absent VG, the ONLY authorized action is the time-boxed G1 existence KILL-CHECK (see AUTHORIZED_cheap_side_probe_G1_existence).",
-
   "panel_to_beat": [
     "LALM full-audio end-to-end (frozen truncation scheme = S1b)",
     "cascade captions + same LALM",
@@ -62,7 +60,6 @@
     "TimeAudio (trained absolute-time encoding)",
     "Echo (arXiv:2602.11909) — TRAINED (SFT+RL) audio-interleaved re-listening reasoning; anticipates the localize->re-listen SYSTEM, sharpening that QRHEAD-A's defensible novelty is the TRAINING-FREE HEAD MECHANISM (Gate2), not the zoom-system per se. ECHO PANEL STATUS PRE-REGISTERED (Fable, 2026-07-07): Echo goes IN the G4 panel IFF it is publicly available AND <=9B AND runnable under the SAME-BACKEND rule; ELSE it is scoped OUT of the panel and reported only as a trained-class reference point (like TimeAudio/LAT-Audio). S1b records which."
   ],
-
   "novelty_firewall_VERIFIED_2026_07_07": {
     "QRHead_2506.09944": "Zhang/Yin/Yen/Chen/Ye, 'Query-Focused Retrieval Heads Improve Long-Context Reasoning and Re-ranking' (EMNLP main). QRRetriever = attention-mass readout of query-focused heads; >10% over full-context; BEIR reranker beats RankGPT. TEXT ONLY. -> QRHEAD-A = the AUDIO transfer + cross-window calibration + zoom to native audio.",
     "MMRetHeads_2605.27243": "Li et al., 'Can Retrieval Heads See Images? Multimodal Retrieval Heads in Long-Context VLMs'. Detects heads scoring q->text/visual evidence; masking top-5% collapses long-ctx; text/image head intersection 0.18-0.64 (avg 0.51). VISION ONLY (docs/video/agent-traj), ANALYSIS not a system. THE CLOSEST WORK -> QRHEAD-A = audio (non-speech, non-copyable evidence with no copy-paste analog), a SYSTEM not analysis, the audio transfer they explicitly did NOT take (the 'obvious next move').",
@@ -70,16 +67,11 @@
     "AudioSpecialistHeads_2603.06854": "Glazer/Aharon/Fetaya, 'Are Audio-Language Models Listening? Audio-Specialist Heads for Adaptive Audio Steering'. Heads detect WHETHER audio is being used (audio-vs-silence); audio-silence STEERING intervention; MMAU +8.0pp. -> QRHEAD-A heads are QUERY-FOCUSED RETRIEVAL heads (q->evidence span), not audio-vs-silence detectors; READOUT not steering. NOTE: their +8.0pp on MMAU via steering coincides numerically with our G4 +8 bar -> disambiguate in-paper (different benchmark=hour-scale VG vs short MMAU; different mechanism=retrieval-readout+zoom vs steering-amplification; ours faced against the composed PANEL).",
     "LA_RAG_2602.14612": "Hegde et al., 'Event-Grounded QA over Long Audio via Structured Retrieval'. EXTERNAL Audio Grounding Model -> timestamped SQL event DB -> intent-aware retrieval + LLM gen; Home/Industrial-IoT + CASTELLA-QA. -> QRHEAD-A uses the LALM's OWN internal heads (no external grounder); perception readout, not an event DB."
   },
-
   "what_is_new_SENTENCE_FROZEN": "A TRAINING-FREE, query-focused attention-head RETRIEVAL readout inside a large audio-language model -- scoring each head's attention mass from the query onto candidate audio spans (no steering vectors, no per-task vector construction, no fine-tuning) -- with cross-window score calibration, driving a localize->zoom->answer system faced against the composed retrieval+reasoning panel at hour scale; distinct from steering-based audio localization (2606.11400 / 2603.06854), vision-only retrieval-head ANALYSIS (2605.27243), text-only QRHead (2506.09944), external-grounder audio RAG (LA-RAG 2602.14612), and TRAINED re-listening reasoning (Echo 2602.11909).",
-
   "estimated_exclusive_window": "2-3 months (TIGHTENED from path2's 2-4). Rationale: 2605.27243 (vision retrieval heads) + Echo (trained re-listen) + 2606.11400/2603.06854 (audio attention/steering) ALL landed within ~120 days; the audio-retrieval-head transfer is the explicit 'obvious next move' for >=2 active groups (the Hung-Yi Lee audio group; the MMRetHeads group). Fastest-scoop-risk lane in the portfolio.",
-
   "scoop_tripwire_FROZEN": "SCOOPED iff any paper evaluates attention-based retrieval SCORING in an AUDIO LM as a retriever at any scale -> lane dies or converts to system-only.",
   "scoop_tripwire_CHECK_RESULT_2026_07_07": "NOT TRIPPED. No paper found that uses an audio LM's own attention heads as a retrieval-scoring retriever. Near-misses (all differentiated above): 2605.27243 vision-only analysis; Echo 2602.11909 trained re-listen (not head-readout); 2603.06854 audio heads for STEERING; 2606.11400 steering probe. Adjacent-but-clear: AVOC 2606.24286 (learnable token-compression as top-K retrieval, NOT head introspection, trained); CALM 2602.07077 (class-conditional sparse-attention vectors, classification not retrieval); LOCOS 2607.01002 (TEXT non-literal-retrieval-head detector -- a candidate BETTER detector to cite/compare, text). TRIPWIRE STAYS ARMED for Q-G012 and S1b (re-run last-30-days at each GPU step).",
-
   "oracle_ref": "gold-span-conditioned answer accuracy (feed the annotated evidence clip directly; doubles as the Gate-3 readout check AND the G0 headroom reference).",
-
   "kill_probe_bars_RATIFIED_CONDITIONAL": {
     "_bars_status": "RATIFIED-CONDITIONAL (Fable-signed-off, frozen-ready) while status=BLOCKED_data. On the FROZEN flip this container is renamed kill_probe_bars_FROZEN + sha256-pinned; until then a human/Fable DEC may still correct bar text.",
     "G0_lane_premise_eater": {
@@ -99,7 +91,12 @@
       "stat_note": "n>=20 is a SCREEN with bootstrap CI reported; the point-threshold bars bind (G2 is the decisive recall gate)."
     },
     "G2_recall_race": {
-      "systems": ["QR-head scoring (this method)", "CLAP-style audio-text embedding retrieval", "caption-embedding (caption-dense) retrieval", "transcript BM25"],
+      "systems": [
+        "QR-head scoring (this method)",
+        "CLAP-style audio-text embedding retrieval",
+        "caption-embedding (caption-dense) retrieval",
+        "transcript BM25"
+      ],
       "budget_FROZEN": "audio-seconds MATCHED across all four systems (binding constraint, least-gameable). PRIMARY budget B = 180 audio-seconds (~5 clips of ~36s). Sweep {90, 180, 360, 600}s reported.",
       "metric": "recall@B = fraction of items whose gold-evidence-unit(s) are covered by the retrieved <=B seconds (fraction-of-gold-units-covered for any multi-evidence item).",
       "BAR": "QR-head recall@B beats the BEST of {CLAP, caption-dense, BM25} by >= 10 recall points AT THE PRIMARY B=180s, AND the sign of the margin is CONSISTENT across the {90,180,360,600}s sweep (no budget cherry-picking; kills the post-hoc-k free pass, Fable MAJOR-5).",
@@ -114,26 +111,20 @@
       "diff_in_diff_MANDATORY": "report the LOCALIZATION delta (Gate2 recall) and the ZOOM/execution delta SEPARATELY so the win is attributable to the head MECHANISM, not the shared zoom (FILM lesson, applied offensively)."
     }
   },
-
   "SAME_BACKEND_RULE_FROZEN": "Gate2 and Gate4 use the IDENTICAL zoom+answer backend for ALL retrieval fronts (QR-head, CLAP, caption-dense, BM25). Any Gate4 difference is then attributable ONLY to the retrieval front. This is what makes caption-dense+re-listen a FAIR, decisive control on the mechanism claim.",
-
   "mechanism_vs_system_rule_FROZEN": "G2 (recall race) is scored SEPARATELY from G4 (system). IF caption-dense recall comes within 10pts of QR-head recall at B=180s, the MECHANISM claim DIES even if the G4 system number looks good -- because then the opening was the shared zoom step (which anyone can bolt onto any retriever), not attention-head localization. This is the single most important gate for the paper's novelty, REINFORCED by Echo (2602.11909): the localize+re-listen system is already partly claimed, so QRHEAD-A's defensible contribution is the TRAINING-FREE HEAD LOCALIZER beating cheap localizers -- which ONLY Gate2 establishes.",
-
   "controls_FROZEN": [
     "wrong-query / shuffled-query control (mandatory, quantified in G1 as >=50% drop; also run at G4)",
     "short-context base pre-check (G1 sanity)",
     "same-backend zoom across all retrieval fronts (SAME_BACKEND_RULE)"
   ],
-
   "contamination_rule_FROZEN": "VoiceGiraffe QA was generated from Qwen3-Omni (per-clip) + Qwen3.5-Omni (holistic) captions with a Gemini-3.1-Pro oracle aggregator (L0 source capture 2026-07-07) -> P0/oracle numbers are optimistically biased AND a Qwen-family model's heads could trivially 'retrieve' caption-derived evidence. BINDING (Fable blocker-a, 2026-07-07): the non-Qwen requirement extends to the LOAD-BEARING gates, not just G4. (1) The G1/G2 HEADLINE mechanism claim MUST be on a NON-Qwen LALM (Audio-Flamingo-3 primary, MiMo-Audio-7B backup) -- a Qwen-family head-scoring model would inherit the Qwen-Omni-caption QA bias and INFLATE the load-bearing gate. (2) Qwen2.5-Omni-7B may be run ONLY as a REPORTED secondary, and the G1/G2 mechanism VERDICT requires NON-Qwen SIGN-REPLICATION (the >=3x and >=10pt effects must hold on a non-Qwen backbone). (3) The REALIZED G4 perception+zoom engine MUST be NON-Qwen. (4) BENCHMARK-SWAP CLAUSE (Fable): any fallback-ladder swap (AudioMarathon/BLAB) RE-DERIVES this contamination clause against THAT benchmark's own QA generator -- record the generator and set the disallowed head-model family accordingly.",
-
   "target_LALM_recommendation_for_S1": {
     "primary": "Audio-Flamingo-3 (NON-Qwen; strongest steering-probe localization 68.72% in 2606.11400; hour-scale-oriented) IF it exposes HF output_attentions / eager attention.",
     "backup_nonQwen": "MiMo-Audio-7B (the design-note perception engine).",
     "attention_access_secondary": "Qwen2.5-Omni-7B (guaranteed HF attentions; use only as reported secondary due to contamination).",
     "S1_MUST_VERIFY": "attention-weight accessibility (attn_implementation='eager'; sdpa may return None attentions -> two-pass eager fallback, per HASTE-v2 lesson) AND the audio-encoder-frame -> LLM-token index mapping needed to define gold-evidence-unit token spans."
   },
-
   "derisk_MUST_freeze_in_Q0_DISCHARGED": {
     "G1_multiplier_and_wrong_query_drop": "DISCHARGED — 3x mean-all-heads mass; wrong-query drop >=50% relative; top-1% head set; >=20 dev items; short-ctx precheck.",
     "G2_named_k_and_audio_seconds_budget_match": "DISCHARGED — budget = audio-seconds matched (binding), PRIMARY B=180s, sweep {90,180,360,600}s, sign-consistency required, >=10pt at B=180s.",
@@ -141,11 +132,10 @@
     "scoop_tripwire_check": "DISCHARGED — NOT TRIPPED (see scoop_tripwire_CHECK_RESULT_2026_07_07); tripwire re-armed for downstream steps.",
     "G0_lane_premise_eater_ADDED": "DISCHARGED — G0 defined as oracle-minus-cascade headroom < 10 -> KILL (tied to G4 +8), with cascade-vs-full as recorded diagnostic."
   },
-
-  "P_clears_section0_estimate": 0.20,
+  "P_clears_section0_estimate": 0.2,
   "P_decomposition": "P(G1 heads exist) ~0.6 (steering result makes latent signal near-certain but it may live in activation space not identifiable heads) x P(>=10pt recall margin | heads) ~0.5 (caption-dense+re-listen is the real threat) x P(full G4 bar | both) ~0.7 = ~0.21.",
-
   "merge_path": "if G1-G4 pass AND LEDGER P0-P3 pass: heads-propose-spans -> re-listen verify -> ledger aggregate = one system paper covering both VoiceGiraffe tiers (perception + aggregation).",
   "venue_plan": "Interspeech / ICASSP PRIMARY (shortest exclusive window in the portfolio), ACL/EMNLP main secondary (the QRHead precedent).",
-  "verdict_tree": "scripts/vg_qrhead_verdict.py — built in S1b (iff the lane unblocks + survives), MECE+ordered, code-bound + sha256-pinned to the FROZEN version of THIS file (pin DEFERRED while BLOCKED_data). Q-G012 carries a MINIMAL inline G0/G1/G2 checker (Q0 cheapest-split decision: NOT stubbed in S1a); on the FROZEN flip it re-hashes this meta against the then-pinned sha256 before applying bars. For the interim G1 existence side-probe, the wrong-query >=50%-drop control is the binding leaf."
+  "verdict_tree": "scripts/vg_qrhead_verdict.py — built in S1b (iff the lane unblocks + survives), MECE+ordered, code-bound + sha256-pinned to the FROZEN version of THIS file (pin DEFERRED while BLOCKED_data). Q-G012 carries a MINIMAL inline G0/G1/G2 checker (Q0 cheapest-split decision: NOT stubbed in S1a); on the FROZEN flip it re-hashes this meta against the then-pinned sha256 before applying bars. For the interim G1 existence side-probe, the wrong-query >=50%-drop control is the binding leaf.",
+  "Q_G1x_substrate_amendment_ratified_2026-07-07": "Human-ratified (post-DS0 amendment 2): ADD BLAB (arXiv:2505.03054, HF oreva/blab_long_audio, CC-BY-4.0) as an HOUR-SCALE gold-span localization arm for the authorized G1 existence check, IN ADDITION TO AudioMarathon (<=5min; kept as the short-ctx control + because it ships its own audio; BLAB audio is via URLs). Re-derive the contamination clause against BLAB's QA (human-annotated + WhisperX). Corrects the earlier BLAB characterization ('51-min speech, no counting' -> hour-scale, gold localization spans, some non-speech, speaker-count not sparse-event). Still NOT a fix for the funded hour-scale beat-the-panel headline (that stays VoiceGiraffe-gated); this only strengthens the interpretability-only G1 existence probe."
 }
