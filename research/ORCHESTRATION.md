@@ -91,37 +91,44 @@ note §5 ladder.
 
 ## 2. Status board (each agent updates ONLY its own row)
 
-| Step | Lane | Depends on | GPU? | Status | Agent log | Verdict |
-|---|---|---|---|---|---|---|
-| L0     | LEDGER   | — | no | DONE | agent_logs/L0.md | **BLOCKED-lane** (VoiceGiraffe data unreleased: repo 404, no HF, no timeline; no fallback substrate). PAPER-FEASIBLE=YES **parked** (release-watch). Bars ratified-conditional; meta BLOCKED (not frozen). QRHEAD-A shares blocker → pivot audio lead to PIXLEDGER/C1. |
-| Q0     | QRHEAD-A | — | no | DONE | agent_logs/Q0.md | **BLOCKED_data** (shares VG blocker w/ L0; no fallback preserves hour-scale headline — AudioMarathon ≤5min, BLAB speech-only). PAPER-FEASIBLE=YES (Fable GO, P≈0.20) **parked**. Bars RATIFIED-CONDITIONAL (WRITABLE, no chmod; Fable-arbitrated flip FROZEN→BLOCKED). Novelty exclusive+scoop NOT tripped (~2–3mo, tightening). Interim: authorized time-boxed **non-Qwen G1 existence KILL-CHECK** (interpretability-only, VG-independent) else park → PIXLEDGER/C1 priority. |
-| P0d    | PIXLEDGER| — | no | DONE | agent_logs/P0d.md (pending) | **FROZEN** + human-ratified (LongDocURL primary, precision 0.95). Independent of VG → the only fully-clean runnable lane. P≈0.12. |
-| S1a    | LEDGER (min) | L0 green | no (CPU) | BLOCKED | agent_logs/S1a.md | — |
-| P1a    | PIXLEDGER (min) | P0d green | no (CPU) | BLOCKED | agent_logs/P1a.md | — |
-| L-P01  | LEDGER   | S1a + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/L-P01.md | — |
-| P-P01  | PIXLEDGER| P1a + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/P-P01.md | — |
-| Q-G012 | QRHEAD-A | Q0 green + S1a-ish + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/Q-G012.md | — |
-| S1b    | audio (shared) | L-P01 OR Q-G012 survived | no (CPU) | BLOCKED | agent_logs/S1b.md | — |
-| P1b    | PIXLEDGER| P-P01 survived | no (CPU) | BLOCKED | agent_logs/P1b.md | — |
-| L-RUN  | LEDGER   | S1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/L-RUN.md | — |
-| Q-RUN  | QRHEAD-A | S1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/Q-RUN.md | — |
-| P-RUN  | PIXLEDGER| P1b + GPU-SIGNOFF | YES | BLOCKED | agent_logs/P-RUN.md | — |
-| T0     | C1-TTT   | — | no | PENDING | agent_logs/T0.md | — |
-| T1a    | C1-TTT (min) | T0 green | no (CPU) | BLOCKED | agent_logs/T1a.md | — |
-| T-P01  | C1-TTT   | T1a + GPU-SIGNOFF | YES | BLOCKED | agent_logs/T-P01.md | — |
-| T-RUN  | C1-TTT   | T-P01 survived + GPU-SIGNOFF | YES | BLOCKED | agent_logs/T-RUN.md | — |
-| X-CONS | all      | all RUN/killed | no | BLOCKED | agent_logs/X-CONS.md | — |
+| Step   | Lane                       | Depends on                       | GPU?       | Status  | Agent log                   | Verdict                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------ | -------------------------- | -------------------------------- | ---------- | ------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L0     | LEDGER                     | —                               | no         | DONE    | agent_logs/L0.md            | **BLOCKED-lane** (VoiceGiraffe data unreleased: repo 404, no HF, no timeline; no fallback substrate). PAPER-FEASIBLE=YES **parked** (release-watch). Bars ratified-conditional; meta BLOCKED (not frozen). QRHEAD-A shares blocker → pivot audio lead to PIXLEDGER/C1.                                                                                                                                                                                                                     |
+| Q0     | QRHEAD-A                   | —                               | no         | DONE    | agent_logs/Q0.md            | **BLOCKED_data** (shares VG blocker w/ L0; no fallback preserves hour-scale headline — AudioMarathon ≤5min, BLAB speech-only). PAPER-FEASIBLE=YES (Fable GO, P≈0.20) **parked**. Bars RATIFIED-CONDITIONAL (WRITABLE, no chmod; Fable-arbitrated flip FROZEN→BLOCKED). Novelty exclusive+scoop NOT tripped (~2–3mo, tightening). Interim: authorized time-boxed **non-Qwen G1 existence KILL-CHECK** (interpretability-only, VG-independent) else park → PIXLEDGER/C1 priority. |
+| P0d    | PIXLEDGER                  | —                               | no         | DONE    | agent_logs/P0d.md (pending) | **FROZEN** + human-ratified (LongDocURL primary, precision 0.95). Independent of VG → the only fully-clean runnable lane. P≈0.12.                                                                                                                                                                                                                                                                                                                                                               |
+| S1a    | LEDGER (min)               | L0 green                         | no (CPU)   | BLOCKED | agent_logs/S1a.md           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| P1a    | PIXLEDGER (min)            | P0d green                        | no (CPU)   | BLOCKED | agent_logs/P1a.md           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| L-P01  | LEDGER                     | S1a + GPU-SIGNOFF                | YES(light) | BLOCKED | agent_logs/L-P01.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| P-P01  | PIXLEDGER                  | P1a + GPU-SIGNOFF                | YES(light) | BLOCKED | agent_logs/P-P01.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Q-G012 | QRHEAD-A                   | Q0 green + S1a-ish + GPU-SIGNOFF | YES(light) | BLOCKED | agent_logs/Q-G012.md        | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| S1b    | audio (shared)             | L-P01 OR Q-G012 survived         | no (CPU)   | BLOCKED | agent_logs/S1b.md           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| P1b    | PIXLEDGER                  | P-P01 survived                   | no (CPU)   | BLOCKED | agent_logs/P1b.md           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| L-RUN  | LEDGER                     | S1b + GPU-SIGNOFF                | YES        | BLOCKED | agent_logs/L-RUN.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Q-RUN  | QRHEAD-A                   | S1b + GPU-SIGNOFF                | YES        | BLOCKED | agent_logs/Q-RUN.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| P-RUN  | PIXLEDGER                  | P1b + GPU-SIGNOFF                | YES        | BLOCKED | agent_logs/P-RUN.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| T0     | C1-TTT                     | —                               | no         | PENDING | agent_logs/T0.md            | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| T1a    | C1-TTT (min)               | T0 green                         | no (CPU)   | BLOCKED | agent_logs/T1a.md           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| T-P01  | C1-TTT                     | T1a + GPU-SIGNOFF                | YES        | BLOCKED | agent_logs/T-P01.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| T-RUN  | C1-TTT                     | T-P01 survived + GPU-SIGNOFF     | YES        | BLOCKED | agent_logs/T-RUN.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| DS0    | all lanes (substrate hunt) | —                               | no         | PENDING | agent_logs/DS0.md           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Q-G1x  | QRHEAD-A (side)            | DS0 substrate + GPU-SIGNOFF      | YES(light) | BLOCKED | agent_logs/Q-G1x.md         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| X-CONS | all                        | all RUN/killed                   | no         | BLOCKED | agent_logs/X-CONS.md        | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 **Lane status (2026-07-07 reallocation DEC):** LEDGER **PARKED** (VoiceGiraffe data unreleased; weekly
 release-watch). QRHEAD-A **PARKED-or-fallback** (shares VG blocker; Q-G012 may run rung-(c) AudioMarathon+BLAB
 on human call). PIXLEDGER **ACTIVE** (P1a next). **C1-TTT ACTIVE** (un-parked co-lead; T0 next). The active
 probe-week = PIXLEDGER ∥ C1-TTT (both runnable now, uncorrelated failure modes); audio on release-watch.
+**DS0** (no-GPU dataset-exhaustiveness sweep + a required Fable investigation leg; run on Opus 4.8) runs
+alongside to settle "are we certain no released substrate revives a parked lane / beats an active one." **Q-G1x**
+is the Q0-authorized interpretability-only G1 head-existence kill-check on released data (AudioMarathon + AF3),
+keeping the audio bet warm without waiting on VoiceGiraffe.
 
 Status values: `PENDING → IN_PROGRESS → PARTIAL(handoff) → DONE(verdict) → KILLED(reason)`. **Note (Q-G012):**
 its G1/G2 need windowed attention scoring, so S1a should also stub `vg_headscore` OR Q-G012 carries a minimal
 scorer — L0/Q0 decide the cheapest split and record it in their footers.
 
 ### Spine-id counter (ONLY X-CONS or the human increments)
+
 `next-free: F1 / O2 / DEC3` — **advisory only** (Fable MINOR-11): DEC3 is likely consumed by the sign-off that
 adopts this program. The live spine tails (`research/{FINDINGS,OPEN_QUESTIONS,DECISIONS,JOURNAL}.md`) are
 **authoritative**; X-CONS reads them for the true next-free id before assigning.
@@ -160,6 +167,7 @@ Copy the matching block verbatim into a fresh Agent/session. Fill `GPU-SIGNOFF: 
 has granted it. All prompts assume cwd `/home/andbu/Documents/autoresearch/BASED`.
 
 ### ── L0 — LEDGER de-risk & pre-registration (no GPU) ──
+
 ```
 You are the L0 agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
 READ FIRST (only these): research/ORCHESTRATION.md §0–§3; research/design_notes/three_paths_program_2026-07-07.md
@@ -189,6 +197,7 @@ Then update ONLY the L0 row of the ORCHESTRATION status board. STOP. Do not buil
 ```
 
 ### ── Q0 — QRHEAD-A de-risk & pre-registration (no GPU) ──
+
 ```
 You are the Q0 agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
 READ FIRST (only these): research/ORCHESTRATION.md §0–§3; research/design_notes/three_paths_program_2026-07-07.md
@@ -217,6 +226,7 @@ what the head-scoring harness must compute). Update the Q0 row. STOP.
 ```
 
 ### ── P0d — PIXLEDGER de-risk & pre-registration (no GPU) ──
+
 ```
 You are the P0d agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
 READ FIRST: research/ORCHESTRATION.md §0–§3; three_paths_program_2026-07-07.md §2–§5; research/path3.md (full —
@@ -240,6 +250,7 @@ footer (PAPER-FEASIBLE + P1b handoff). Update the P0d row. STOP.
 ```
 
 ### ── S1a — MINIMAL LEDGER eater harness, CPU-first (no GPU) ──
+
 ```
 You are the S1a agent. Working dir: /home/andbu/Documents/autoresearch/BASED. PRECONDITION: L0 PAPER-FEASIBLE:
 YES (read agent_logs/L0.md footer; if NO/BLOCKED, STOP). READ FIRST: that footer; ledger_frozen_meta.json
@@ -255,6 +266,7 @@ DELIVERABLES: scripts + tests green; git commit; agent_logs/S1a.md footer with t
 ```
 
 ### ── P1a — MINIMAL PIXLEDGER kill harness, CPU-first (no GPU) ──
+
 ```
 You are the P1a agent. PRECONDITION: P0d PAPER-FEASIBLE: YES. READ FIRST: agent_logs/P0d.md;
 pixledger_frozen_meta.json (FROZEN); reuse scc_core.py. GOAL: build ONLY what P-P01 needs — doc loader
@@ -265,6 +277,7 @@ footer with the P-P01 GPU-RUN-CMD. Update the P1a row. STOP at the GPU gate.
 ```
 
 ### ── L-P01 — LEDGER cheap kills: P0 oracle + P1 eater (GPU-light) ──
+
 ```
 You are the L-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. If PENDING, STOP + print smoke+run cmds. PRECONDITION:
 S1a DONE (read agent_logs/S1a.md). READ FIRST: ledger_frozen_meta.json (FROZEN). Rig: fenhabbanis, ml env, hold
@@ -278,6 +291,7 @@ KILLED (→ LEDGER dead; QRHEAD-A becomes the audio lead). Update the L-P01 row.
 ```
 
 ### ── P-P01 — PIXLEDGER cheap kills: P0 oracle + eater + SCC-gate (GPU-light) ──
+
 ```
 You are the P-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: P1a DONE. READ FIRST:
 pixledger_frozen_meta.json (FROZEN); agent_logs/P1a.md. RUN, first-kill-stops: P0 oracle (+15 bar) → P0b eater
@@ -287,6 +301,7 @@ SURVIVED (→ unblocks P1b) or KILLED. Update the P-P01 row. STOP.
 ```
 
 ### ── Q-G012 — QRHEAD-A cheap kills: G0 premise + G1 heads + G2 recall-race (GPU-light) ──
+
 ```
 You are the Q-G012 agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: Q0 PAPER-FEASIBLE: YES + a minimal head
 scorer exists (S1a stub or carry your own per Q0's footer). READ FIRST: qrhead_a_frozen_meta.json (FROZEN);
@@ -302,6 +317,7 @@ Q-G012 row. STOP.
 ```
 
 ### ── S1b — HEAVY shared AUDIO infra, CPU-first (no GPU) ──
+
 ```
 You are the S1b agent. PRECONDITION: (L-P01 SURVIVED) OR (Q-G012 SURVIVED) — read both footers; build ONLY for
 the surviving lane(s) (Fable MAJOR-4 single-lane degrade: skip vg_headscore if QRHEAD dead; skip re-listen if
@@ -315,6 +331,7 @@ footer with the L-RUN + Q-RUN GPU-RUN-CMDs (--smoke first). Update the S1b row. 
 ```
 
 ### ── P1b — HEAVY PIXLEDGER panel, CPU-first (no GPU) ──
+
 ```
 You are the P1b agent. PRECONDITION: P-P01 SURVIVED (read agent_logs/P-P01.md). READ FIRST:
 pixledger_frozen_meta.json (FROZEN). BUILD the remaining panel arms (OCR-text→BM25/dense/rerank/IRCoT/8B-reader;
@@ -324,6 +341,7 @@ footer with the P-RUN GPU-RUN-CMD. Update the P1b row. STOP at the GPU gate.
 ```
 
 ### ── L-RUN — LEDGER realized run: P2 + P3 (GPU; needs GPU-SIGNOFF) ──
+
 ```
 You are the L-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: S1b DONE + L-P01 SURVIVED. READ FIRST:
 agent_logs/S1b.md; ledger_frozen_meta.json (FROZEN). Rig discipline as L-P01. RUN:
@@ -338,6 +356,7 @@ SPINE-DELTAS-PROPOSED. Update the L-RUN row. STOP. Do NOT ingest the spine.
 ```
 
 ### ── Q-RUN — QRHEAD-A realized run: G3 + G4 (GPU; needs GPU-SIGNOFF) ──
+
 ```
 You are the Q-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: S1b DONE + Q-G012 SURVIVED. READ FIRST:
 qrhead_a_frozen_meta.json (FROZEN); agent_logs/S1b.md. RUN: G3 gold-span readout ≥0.65 per sub-task (else
@@ -348,6 +367,7 @@ STOP.
 ```
 
 ### ── P-RUN — PIXLEDGER realized run: P2 + P3 (GPU; needs GPU-SIGNOFF) ──
+
 ```
 You are the P-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: P1b DONE + P-P01 SURVIVED. READ FIRST:
 pixledger_frozen_meta.json (FROZEN); agent_logs/P1b.md. RUN: P2 parser-gate (parser-only matches verified-VLM ⇒
@@ -356,6 +376,7 @@ Fable on the leaf. DELIVERABLES: results + note; agent_logs/P-RUN.md footer. Upd
 ```
 
 ### ── T0 — C1-TTT de-risk & pre-registration (no GPU) ──
+
 ```
 You are the T0 agent for the BASED three-paths program (C1-TTT lane, un-parked 2026-07-07). Working dir:
 /home/andbu/Documents/autoresearch/BASED. READ FIRST (only these): research/ORCHESTRATION.md §0–§3;
@@ -385,6 +406,7 @@ Update the T0 row + git commit. STOP. Do not build T1a.
 ```
 
 ### ── T1a — C1-TTT minimal probe harness (CPU-first where possible) ──
+
 ```
 You are the T1a agent. PRECONDITION: T0 PAPER-FEASIBLE: YES (read agent_logs/T0.md). READ FIRST: that footer;
 c1_ttt_frozen_meta.json (FROZEN); ORCHESTRATION §0–§3. Reuse: scripts/eval_o13_arms.py, eval_scc_ladder.py,
@@ -398,6 +420,7 @@ DELIVERABLES: scripts + CPU tests green; git commit; agent_logs/T1a.md footer wi
 ```
 
 ### ── T-P01 — C1-TTT cheap kill: qTTT-at-8B vs the full panel (GPU) ──
+
 ```
 You are the T-P01 agent. GPU-SIGNOFF: <GRANTED|PENDING>. If PENDING, STOP + print smoke+run cmds. PRECONDITION:
 T1a DONE (read agent_logs/T1a.md). READ FIRST: c1_ttt_frozen_meta.json (FROZEN). Rig: fenhabbanis, ml env, check
@@ -411,6 +434,7 @@ SPINE-DELTAS-PROPOSED. Update the T-P01 row. STOP. Do NOT ingest the spine.
 ```
 
 ### ── T-RUN — C1-TTT realized run: F22 evidence-aligned variant (GPU) ──
+
 ```
 You are the T-RUN agent. GPU-SIGNOFF: <GRANTED|PENDING>. PRECONDITION: T-P01 SURVIVED. READ FIRST:
 agent_logs/T-P01.md; c1_ttt_frozen_meta.json (FROZEN). Build + run the F22 attention-head-target evidence-aligned
@@ -420,7 +444,81 @@ TTT delta (FILM discipline). Wrong-query control. Fable on the leaf. DELIVERABLE
 agent_logs/T-RUN.md footer with verdict + spine deltas. Update the T-RUN row. STOP.
 ```
 
+### ── DS0 — long-context dataset/benchmark exhaustiveness sweep (no GPU; run on Opus 4.8) ──
+
+```
+You are the DS0 agent for the BASED three-paths program. Working dir: /home/andbu/Documents/autoresearch/BASED.
+Model: Opus 4.8. The question you exist to answer, adversarially: "Are we CERTAIN there is no released
+long-context dataset we could use to (a) REVIVE a parked lane — above all the hour-scale AUDIO
+aggregation/localization substrate LEDGER + QRHEAD-A need but VoiceGiraffe hasn't released — or (b) strengthen
+/ re-anchor an ACTIVE lane (C1-TTT text aggregation; PIXLEDGER long visual documents)?" Default assumption is
+"we are NOT certain" — your job is to make the search exhaustive enough to justify a certain answer either way.
+
+READ FIRST (only these): research/ORCHESTRATION.md §0–§3; research/design_notes/three_paths_program_2026-07-07.md
+§2–§5; the four frozen metas (ledger/qrhead_a/pixledger/c1_ttt) — specifically each lane's `benchmark`,
+`kill_probe_bars`, and (for audio) `released_substrate_findings_2026_07_07` + `fallback_ladder`. These encode
+what's ALREADY been checked — do NOT re-tread them; find what they MISSED.
+
+ALREADY-VERIFIED (do not re-derive; extend beyond): VoiceGiraffe 2605.27976 (UNRELEASED), AudioMarathon
+2510.07293 (<=5min, released), ChronosAudio 2601.04876 (<=20min), BLAB (speech-only), LongSpeech 2601.13539
+(minutes, speaker-counting), LongAudio-XL/nvidia-LongAudio (TRAINING set, contaminated), LA-RAG/CASTELLA
+2602.14612 (synthetic/5min), OOLONG 2511.02817 + HoloBench 2410.11996 + SummHay + Loong (text), MMLongBench-Doc
+2407.01523 + LongDocURL 2412.18424 + UniDoc-Bench + DocFinQA (docs), HourVideo + LV-Haystack + LongVALE (video).
+
+DO:
+ 1. Broad hunt (WebSearch + HF hub + arXiv-listing + PapersWithCode-style leaderboards) for long-context
+    datasets across AUDIO (priority), text, document, and omni/video modalities, 2024–2026. For the audio
+    priority: specifically hunt for hour-scale, sparse-event / exhaustive-coverage / "which-never-happens" /
+    temporal-localization-with-gold-spans benchmarks that are DOWNLOADABLE NOW.
+ 2. VERIFY EACH FROM SOURCE (the VoiceGiraffe discipline — a real paper is NOT a released dataset): is the data
+    downloadable TODAY (check the actual repo/HF, not the paper's promise)? license? scale/duration? task
+    family (aggregation/localization/multi-hop vs perception/transcription)? gold-evidence granularity? Is it a
+    TRAINING set (contamination risk)? Does a composed panel (BM25/dense/reranker/IRCoT/full/thinking) even
+    apply?
+ 3. MAP each surviving candidate to a lane's need + that lane's frozen-meta bars: does it revive a PARKED lane
+    (esp. does anything give the hour-scale audio aggregation oracle-headroom that VoiceGiraffe would), or beat
+    the ACTIVE lanes' current substrate (OOLONG for C1; LongDocURL for PIXLEDGER)?
+ 4. FABLE INVESTIGATION (required): dispatch a Fable agent (Agent subagent_type:claude, model:fable,
+    run_in_background:false) with an INDEPENDENT copy of the question — its own web sweep + an adversarial
+    red-team of your shortlist for the three traps: (i) "real paper, unreleased data" (VoiceGiraffe), (ii)
+    "narrow/short regime" (the HASTE trap — minutes-scale re-anchor that only wins where the base is weak),
+    (iii) "training-set contamination". Fable must return either a dataset you MISSED or an argued
+    "exhaustive — nothing better exists" verdict. RECONCILE Fable's findings with yours; where you disagree,
+    record both and the tie-breaker.
+ 5. VERDICT per lane: (a) a dataset that revives LEDGER/QRHEAD-A's hour-scale headline on RELEASED data → a
+    proposed meta amendment (human ratifies; do NOT edit frozen metas yourself — propose in your log); (b) a
+    better substrate for C1/PIXLEDGER → proposed amendment; (c) "exhaustive, nothing beats current" → state it
+    with the search coverage that justifies "certain".
+DELIVERABLES: research/design_notes/dataset_sweep_2026-07-07.md with a table [dataset × downloadable-now ×
+scale/duration × task-family × gold-granularity × contamination × lane-served × VERDICT] + the reconciled
+Fable findings; agent_logs/DS0.md footer with SPINE-DELTAS-PROPOSED + any meta-amendment proposals + a one-line
+"CERTAIN / NOT-CERTAIN" answer with justification. Update the DS0 row + git commit. STOP. Do NOT edit frozen
+metas, do NOT ingest the spine, no GPU.
+```
+
+### ── Q-G1x — QRHEAD-A G1 existence kill-check on released data (GPU-light; Q0-authorized side-probe) ──
+
+```
+You are the Q-G1x agent. GPU-SIGNOFF: <GRANTED|PENDING>. This is the Fable-authorized, TIME-BOXED,
+INTERPRETABILITY-ONLY G1 existence kill-check (qrhead_a_frozen_meta.json → AUTHORIZED_cheap_side_probe_G1_
+existence). It is NOT the funded beat-the-panel paper — log the outcome as an interpretability result.
+PRECONDITION: a released substrate confirmed by DS0 (default = AudioMarathon 2510.07293, temporal-grounding
+subset) + a NON-Qwen LALM that exposes attentions (default = Audio-Flamingo-3; MiMo-Audio-7B backup; verify
+eager/output_attentions per target_LALM_recommendation_for_S1). READ FIRST: qrhead_a_frozen_meta.json
+(AUTHORIZED_cheap_side_probe + kill_probe_bars_RATIFIED_CONDITIONAL G1 + released_substrate_findings);
+agent_logs/DS0.md. Rig: fenhabbanis, ml env, check+hold .haste_gpu.lock, IPv4, detached+poll.
+RUN ONLY G1: on >=20 dev items with gold evidence units, does a small head-set (top-1%) concentrate gold-span
+attention mass >=3x the mean-all-heads mass AND does the wrong-query control drop it >=50% (relative)? The
+wrong-query control is MANDATORY — without it this is not an existence test.
+HARD-STOP AT G1: do NOT run G2/G4 on a <=5min substrate (proves nothing about the panel; courts the hard rule).
+Outcome: heads exist (mechanism banked for the VG-release day; interpretability finding) OR no separation
+(QRHEAD-A mechanism dead in audio → stop the release-watch on this lane). Fable on the leaf.
+DELIVERABLES: results JSON + agent_logs/Q-G1x.md footer (EXISTS/ABSENT + SPINE-DELTAS-PROPOSED, logged as
+interpretability). Update the Q-G1x row + git commit. STOP.
+```
+
 ### ── X-CONS — consolidation & spine staging (no GPU) ──
+
 ```
 You are the X-CONS agent. Working dir: /home/andbu/Documents/autoresearch/BASED. READ FIRST: every
 agent_logs/*.md HANDOFF footer; the three *_result_* design notes; ORCHESTRATION §2 status board + id counter;
