@@ -1,38 +1,96 @@
 {
   "lane": "C1-TTT",
-  "status": "DRAFT_pending_derisk_T0",
+  "status": "FROZEN",
+  "frozen_by": "T0 (2026-07-07); Fable go/no-go = GO-WITH-CHANGES (5 amendments folded before freeze)",
   "shortlist_ref": "deep_research C1 (RANK 1 of the harness sweep) — UN-PARKED 2026-07-07 after the VoiceGiraffe data blocker stalled the audio lead",
   "one_line": "at inference, take a few targeted gradient steps on the given context with supervision aligned to query-relevant evidence spans scored by the decoder's own retrieval-head attention (F22/qattn), then answer from the full context with the adapted weights",
-  "reallocation_note": "un-parked as co-lead alongside PIXLEDGER per the 2026-07-07 human reallocation DEC. Runnable on PUBLIC benchmarks today (no data blocker). Fable caveat carried in: the 0.30 is an un-de-risked harness number NOT yet deflated by BASED's own reranker+IRCoT experience; the probe is GPU-heavier than the others (training loops, no shared infra); TEXT is where D1 + SCC already died. T0 MUST deflate 0.30 before any build.",
+  "reallocation_note": "un-parked as co-lead alongside PIXLEDGER per the 2026-07-07 human reallocation DEC. Runnable on PUBLIC benchmarks today (no data blocker). The 0.30 was an un-de-risked harness number; T0 deflated it to 0.12 against primary sources + BASED's own reranker/IRCoT experience.",
   "modality_task": "text; dispersed-evidence aggregation + multi-hop",
   "benchmark": {
-    "primary": "OOLONG-synth + OOLONG-real (arXiv:2511.02817, CMU, public harness github.com/abertsch72/oolong) — atomic-per-chunk analysis then aggregation; retrieval-shortcut-resistant by construction",
-    "secondary": ["LongBench-v2 subsets", "HoloBench aggregation cells (arXiv:2410.11996, ICLR 2025)"],
-    "adversarial_control": "MuSiQue-2hop — the O13 regime where retrieval SATURATES the oracle; the method must NOT LOSE here (no-harm clause)",
-    "data_TO_VERIFY_in_T0": ["OOLONG public harness runs on Qwen3-8B", "qTTT public recipe (2512.13898) reproducible at 8B", "HoloBench oracle-SQL harness available"]
+    "primary": "OOLONG-synth (arXiv:2511.02817, Bertsch et al. CMU; public HF dataset) — atomic-per-chunk analysis then aggregation; retrieval-shortcut-resistant by construction; frontier readers (GPT-5/Claude-Sonnet-4/Gemini-2.5-Pro) all <50% at 128K (verified)",
+    "secondary": ["LongBench-v2 subsets (also the qTTT REPLICATION-GATE benchmark)", "HoloBench aggregation cells (arXiv:2410.11996, Maekawa et al., ICLR 2025) — DEFERRED; public harness link unverified, oracle-SQL constructible by design"],
+    "adversarial_control": "MuSiQue-2hop — the O13 regime where retrieval SATURATES the oracle; the method must NOT LOSE here (no-harm clause). Reuse O13 items.",
+    "data_VERIFIED_in_T0": {
+      "OOLONG_public_harness": "PARTIAL — github.com/abertsch72/oolong is MIT but API-only via LiteLLM and 'full release coming soon'. Load the HF dataset directly; run panel/reader arms via vLLM OpenAI endpoint -> LiteLLM; the TTT arm CANNOT go through an API (per-query weight updates) -> custom HF loop. Reuse BASED's own eval_o13_arms.py for the panel, NOT the incomplete OOLONG harness.",
+      "qTTT_recipe": "RE-IMPLEMENT — no public code exists (verified: no repo in paper, OpenReview H0bcEdPCoc, or search). Fully specified: query-projection-only grads, AdamW wd=0.01, k=128 span, N=32 steps, LR swept {3e-4,3e-5,1e-5,3e-6,1e-6,3e-7}. FLOP rule T_think ~= 2*N*k.",
+      "HoloBench_oracle_SQL": "Real benchmark (ICLR 2025). Oracle-SQL upper bound constructible by design (queries map to SQL). Public harness link UNVERIFIED -> secondary/DEFER, off the T-P01 critical path."
+    }
+  },
+  "qTTT_primary_source_read_2026-07-07": {
+    "8B_result_exists": true,
+    "models_evaluated": "Qwen3-1.7B / 4B / 8B (+ 32B appendix); 'gains strengthen with model size'",
+    "headline_decomposition": "+12.6pp is over IN-CONTEXT LEARNING, NOT over thinking. Gain OVER FLOP-matched thinking tokens = +6.1pp (Qwen3-4B, LongBench-v2 avg).",
+    "benchmarks_used": "LongBench-v2 (6 domains) + ZeroScrolls (8 datasets incl. MuSiQue, NarrativeQA, QASPER). NEVER run on OOLONG. NEVER faced a retrieval/reranker panel (only ICL + thinking).",
+    "flop_matching": "YES, compute-matched via T_think ~= 2*N_qTTT*k; defaults T_think=8192, k=128, N=32.",
+    "mechanism": "query-projection sharpening to raise target-distractor attention margin = a RETRIEVAL mechanism (find the diffuse span), NOT an aggregation mechanism.",
+    "deepest_new_risk": "MECHANISM-REGIME MISMATCH: qTTT sharpens onto the query-relevant span, but OOLONG aggregation has no single target span (every chunk counts). The lane bet its PRIMARY benchmark on the regime where its base mechanism is least motivated. Counter: OOLONG is also where the panel is weakest (retrieval blind), so the +5pp bar has a low ceiling."
   },
   "panel_to_beat": [
     "BM25",
     "BGE dense",
-    "bge-reranker (full strength)",
+    "bge-reranker (full strength) — the arm that ATE D1/SCC on entity-anchored QA; qTTT has NEVER faced it",
     "IRCoT (generous step budget)",
     "full-context Qwen3-8B",
-    "Qwen3-8B thinking + decomposition (FLOP-MATCHED to the TTT budget) — THE EATER, and here it is IN the panel"
+    "Qwen3-8B thinking + decomposition (FLOP-MATCHED to the TTT budget via T_think ~= 2*N*k) — THE EATER, IN the panel",
+    "OPTIONAL/OPEN: an 8B agentic code-exec reader (RAH shows agentic scaffolds clear OOLONG at frontier scale; add if cheap, else scope claim to 'working-scale NON-agentic'; IRCoT is the current proxy)"
   ],
   "oracle_upper_bound_ref": "OOLONG: per-chunk-perfect-analysis -> aggregate ~= 1.0 vs frontier thinking readers <50% @128K (verified 2511.02817). HoloBench: oracle-SQL = 1.0.",
-  "novelty_firewall_TO_WRITE_in_T0": {
-    "closest_prior_art": ["qTTT 2512.13898 (query-conditioned TTT; NO evidence alignment; NEVER faced a retrieval panel; headline at 4B) — the VERIFIED positive that a panel arm (thinking-tokens) is beatable at working scale", "EASE-TTT 2606.06906 (evidence-aligned TTT BUT sub-2B, NTP-utility scoring not attention-heads, weak panel)", "TTT-NTP 2606.21803 (UNVERIFIED — T0 must fetch)", "RAH 2606.13643 (UNVERIFIED — OOLONG-synth 81-90% w/ FRONTIER backbones; at 7-8B unknown; T0 must position)", "Cartridges/LLoCO (offline distillation != per-query adaptation)"],
-    "what_is_new": "(a) attention-head-derived evidence targets (owned F22/qattn mechanism, distinct from qTTT's query-only and EASE-TTT's NTP-utility); (b) the FIRST composed-panel confrontation for the whole TTT family; (c) the dispersed-aggregation regime no TTT paper has entered"
+  "novelty_firewall": {
+    "closest_prior_art": [
+      "qTTT 2512.13898 (query-only TTT, query-proj sharpening; NO evidence alignment; NEVER faced a retrieval panel; NEVER on OOLONG; 8B EXISTS but margin-over-thinking only +6.1pp; NO public code)",
+      "EASE-TTT 2606.06906 (Yuan et al.) — THE NOVELTY THREAT: already does evidence-aligned SOFT-ATTENTION-SUPERVISION TTT answering from full context, evaluated vs full/retrieval-only/qTTT on 6 LongBench QA tasks. 'three small decoder-only LMs' (~sub-2B). C1's ONLY differentiator = the EVIDENCE SOURCE (F22 retrieval-head attention vs EASE's within-context retriever).",
+      "TTT-NTP 2606.21803 (Ouyang/Cai/Hu) — TTT with NTP; HAS an 8B result (Llama-3.1-8B, Mistral-7B, Qwen3-4B/0.6B) but modest: +2.9-4.1 RULER-13, +3.7-5.6 LongBench-v2; NTP-target, no panel, no OOLONG. = generic-NTP-TTT control for the diff-in-diff.",
+      "RAH 2606.13643 (Lumer et al., Recursive Agent Harnesses) — OOLONG-synth 81.4% (GPT-5) / 89.8% (Claude Sonnet 4.5) but FRONTIER backbones + agentic harness (filesystem/code-exec/subagents/4M ctx). Does NOT pre-empt the <=8B regime; DOES force scoping the 'no method has entered aggregation' claim to 'working-scale non-agentic' + motivates the optional agentic-8B panel arm.",
+      "Cartridges/LLoCO (offline distillation != per-query adaptation)"
+    ],
+    "what_is_new": "An evidence-aligned TTT method whose adaptation targets come from the decoder's OWN retrieval-head attention (owned F22/qattn — distinct from qTTT's query-only projections AND EASE-TTT's within-context-retrieval targets), evaluated as the FIRST composed-panel confrontation of the TTT family and the FIRST TTT entry into the dispersed-aggregation regime (OOLONG/HoloBench) where retrieval is structurally blind.",
+    "exclusive_window": "NARROW, ~1-3 months and tightening (EASE-TTT, TTT-NTP, RAH all June 2026; the evidence-aligned-TTT space is actively filling in). Novelty rests almost entirely on the F22-target-vs-EASE-retriever-target diff-in-diff proving out; if F22 targets ~= retriever targets, C1 is incremental over EASE-TTT."
   },
-  "kill_probe_bars_DRAFT": {
-    "T-P01_cheap_kill": "replicate the qTTT PUBLIC recipe on Qwen3-8B (NO evidence alignment yet, zero new training beyond qTTT's own inner loop), n=100 OOLONG-synth + n=100 MuSiQue, run the FULL panel on the SAME items. PASS iff qTTT-arm >= max(panel incl. FLOP-matched thinking) + 0.05 on OOLONG, paired McNemar p<0.05, AND >= max(panel) - 0.02 on MuSiQue (no-harm). Wrong-query control: TTT with a SHUFFLED query must NOT gain. IF qTTT-at-8B already fails to beat the thinking arm here -> KILL before building the evidence-aligned variant (the whole TTT lane dies).",
-    "T-RUN_realized": "evidence-aligned variant (F22 attention-head targets) >= max(panel) + 0.05 on OOLONG AND >= qTTT-arm (the mechanism must ADD over plain qTTT), paired McNemar; diff-in-diff isolating the evidence-alignment delta from the generic-TTT delta (the FILM discipline)."
+  "kill_probe_bars_FROZEN": {
+    "T1a_preconditions_FREE_kill_before_GPU": {
+      "check_1_panel_ceiling": "Baseline the composed panel + FLOP-matched thinking on OOLONG FIRST (inference-only, before any TTT code). If max(panel) >= ~0.50-0.55, the low-ceiling premise evaporates and the lane is D1/SCC again -> KILL before build.",
+      "check_2_EASE_ablation": "Read EASE-TTT's ablations. If evidence-supervision adds <=2pp over query-only in THEIR tables, F22's only differentiator is pre-dead -> reconsider before build."
+    },
+    "T-P01_replication_gate": "T-P01 counts as a KILL only after the qTTT re-implementation reproduces published qTTT LongBench-v2 gains within ~2pp. Otherwise a negative reads as 'failed replication', NOT a boundary result. HARD GATE (Fable e1).",
+    "T-P01_cheap_kill": "replicate the qTTT recipe on Qwen3-8B (NO F22 yet), n=100 OOLONG-synth + n=100 MuSiQue (O13 items), run the FULL panel on the SAME items. PASS iff qTTT-arm >= max(panel incl. FLOP-matched thinking) + 0.05 on OOLONG (paired McNemar p<0.05) AND >= max(panel) - 0.02 on MuSiQue (no-harm, paired). IF qTTT-at-8B fails to beat the thinking arm here -> KILL the whole TTT lane (do NOT build the F22 variant).",
+    "T-P01_oracle_span_arm": "ALSO run an ORACLE-SPAN TTT arm: supervise TTT with GOLD evidence spans (constructible on OOLONG-synth: matching chunks known by construction). If ORACLE supervision does NOT clear +0.05 over max(panel), NO learned F22 target can -> KILL the F22 build even if query-only qTTT scrapes through. This is the diff-in-diff ceiling (Fable e2).",
+    "T-RUN_realized": "evidence-aligned variant (F22 attention-head targets) >= max(panel) + 0.05 on OOLONG AND >= the plain-qTTT arm (the F22 mechanism must ADD over qTTT), paired McNemar; diff-in-diff isolating the evidence-alignment delta from the generic-TTT delta (FILM discipline). REQUIRED third arm: EASE-TTT-style within-context-retrieval targets, so any gain is attributed to the F22 head SOURCE specifically, not to evidence-alignment-in-general (the 'incremental over EASE-TTT' rebuttal)."
   },
-  "controls": ["wrong-query/shuffled-query control (TTT must not gain)", "FLOP-matching protocol pre-committed (TTT gradient steps vs thinking tokens) — freeze in T0", "MuSiQue no-harm clause"],
-  "risks_hostile_reviewer": ["incremental over qTTT+EASE-TTT (rebuttal = the F22 evidence-alignment diff-in-diff + panel-first eval)", "per-item TTT latency makes FLOP-matching contestable -> pre-commit the protocol", "qTTT gains may not survive at 8B (headline is 4B; 'consistent across models' is claimed, unverified)", "OOLONG may collapse under RAH-style agentic scaffolds (unverified 81-90% at FRONTIER; at 7-8B unknown = itself a probe output)"],
-  "derisk_MUST_freeze_in_T0": ["deflated P(clears) vs BASED's own reranker+IRCoT experience", "FLOP-matching protocol", "OOLONG subset + n", "qTTT-recipe reproducibility confirmation", "the T-P01 no-harm MuSiQue bar", "novelty firewall + RAH/TTT-NTP positioning"],
+  "controls": [
+    "wrong-query/shuffled-query control: TTT with a SHUFFLED query must NOT gain on EITHER benchmark (a shuffled-query gain => effect not query-driven => KILL)",
+    "FLOP-matching protocol FROZEN = qTTT's own T_think ~= 2*N*k rule; pre-commit k=128, N=32 (=> T_think~=8192); report BOTH equal-N and equal-FLOP points; no post-hoc tuning of N to win",
+    "LR sweep on a HELD-OUT dev split ONLY ({3e-4..3e-7}); frozen for test; the sweep must NOT touch T-P01 test items (closes the hidden-DOF that games +5pp)",
+    "MuSiQue no-harm clause (>= max(panel) - 0.02)",
+    "pre-drawn, logged item ids before any run (no cherry-picking)",
+    "all bars paired-significant (McNemar/bootstrap per-item), not raw point-difference"
+  ],
+  "risks_hostile_reviewer": [
+    "incremental over EASE-TTT (rebuttal = the F22-source-vs-retriever-source diff-in-diff + panel-first eval; if it fails to add, the lane is incremental)",
+    "qTTT's +6.1pp margin is vs THINKING only, never vs a reranker/IRCoT panel; BASED's own prior = reranker eats selection methods on factoid QA -> the panel may be the max arm on LongBench-v2-flavoured cells",
+    "MECHANISM-REGIME MISMATCH on the PRIMARY benchmark (qTTT is a retrieval mechanism; OOLONG is aggregation)",
+    "no public qTTT code -> re-implementation + LR-sweep reproducibility risk (mitigated by the replication gate)",
+    "per-item TTT latency makes FLOP-matching contestable -> protocol pre-committed",
+    "OOLONG may be clearable by an agentic scaffold at 8B (RAH at frontier scale) -> scope to 'working-scale non-agentic' or add the agentic arm"
+  ],
   "P_clears_section0_estimate_HARNESS": 0.30,
-  "P_clears_note": "0.30 is the UN-DEFLATED harness number; T0 re-estimates after fetching qTTT-at-8B evidence + BASED's reranker/IRCoT priors. Dominated by risks (iii) qTTT@8B non-transfer + (iv) RAH-scaffold collapse.",
-  "verdict_tree": "scripts/c1_ttt_verdict.py (built in T1a, code-bound to these bars)",
-  "reuse": "the O13/SCC composed-panel harness (scripts/eval_o13_arms.py, eval_scc_ladder.py, loong_common.py) supplies BM25/dense/reranker/IRCoT/full/thinking arms"
+  "P_clears_section0_estimate_DEFLATED_T0": 0.12,
+  "P_clears_note": "Deflated 0.30 -> 0.12 (T0). Fable argues 0.10 (defends 0.08); T0 records 0.12 (the 8B-exists upside holds it a hair above Fable's 0.10). Decomposition: P(T-P01 survives) ~0.15-0.20 (no code + mechanism mismatch + full panel, low OOLONG ceiling pushes back) x P(T-RUN F22 adds over qTTT | survived) ~0.55 (BASED's F35: a trained query-aware head added only +0.014; EASE-TTT already occupies evidence-aligned supervision) minus MuSiQue-no-harm risk. Dominant kills: (1) panel ceiling on OOLONG too high (free check 1); (2) mechanism gives no aggregation lever; (3) F22-target does not beat a retriever-target.",
+  "PAPER_FEASIBLE": "YES (conditional) — the pre-registered probe yields a publishable result either way: a positive (TTT beats the composed panel in the aggregation regime AND F22-head targets beat retriever targets), or a clean boundary ('The Panel Is the Ceiling extends to the whole TTT family in its own home regime'). CONDITION: the qTTT re-implementation must first pass the LongBench-v2 replication gate, else a negative reads as failed replication, not a boundary.",
+  "verdict_tree": "scripts/c1_ttt_verdict.py (built in T1a, MECE + ordered, sha256-pinned to THIS meta's kill_probe_bars_FROZEN block; pattern e0_a8_verdict.py)",
+  "reuse": "the O13/SCC composed-panel harness (scripts/eval_o13_arms.py, eval_scc_ladder.py, loong_common.py) supplies BM25/dense/reranker/IRCoT/full/thinking arms + McNemar + wrong-query control; MuSiQue items reused from O13. T1a adds c1_ttt_arm.py (custom HF query-proj + oracle-span TTT) + c1_ttt_verdict.py.",
+  "derisk_MUST_freeze_in_T0_DISCHARGE": {
+    "deflated_P": "DONE -> 0.12 (Fable-checked)",
+    "FLOP_matching_protocol": "DONE -> qTTT T_think~=2*N*k, k=128 N=32 frozen, report equal-N + equal-FLOP",
+    "OOLONG_subset_n": "DONE -> n=100 OOLONG-synth aggregation cells + n=100 MuSiQue (O13), pre-drawn logged ids",
+    "qTTT_reproducibility": "DONE -> no code; re-implement; LR held-out-dev sweep; LongBench-v2 replication gate",
+    "T-P01_no-harm_MuSiQue_bar": "DONE -> >= max(panel) - 0.02, paired; + shuffle-both control",
+    "novelty_firewall_RAH_TTT-NTP": "DONE -> written; RAH forces 'working-scale non-agentic' scoping + optional agentic panel arm; TTT-NTP = generic-NTP control arm"
+  },
+  "fable_amendments_folded": [
+    "e1: LongBench-v2 replication gate (precondition for T-P01 counting as a kill)",
+    "e2: oracle-span TTT arm in T-P01 (diff-in-diff ceiling; kills F22 build if oracle supervision fails)",
+    "e3: paired significance (McNemar/bootstrap), not raw point-difference",
+    "c1: FREE pre-build panel-ceiling baseline on OOLONG (kill-before-GPU if max(panel) >= ~0.50-0.55)",
+    "c2: FREE pre-build EASE-TTT ablation read (reconsider if evidence-supervision adds <=2pp over query-only)"
+  ]
 }
