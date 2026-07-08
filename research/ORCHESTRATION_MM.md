@@ -26,7 +26,7 @@ never ingest the spine**.
 
 | Step | Role | Depends-on | GPU? | Status | Log | Verdict |
 | ---- | ---- | ---------- | ---- | ------ | --- | ------- |
-| MM0 | RESEARCHER | — | no | PENDING | agent_logs/MM0.md | — |
+| MM0 | RESEARCHER | — | no | DONE | agent_logs/MM0.md | **All D1 substrates release-clean (LIVE 2026-07-08): CG-AV-Counting ✅ auto-gate (33 video parts + ref clips + numeric-count gold, no prose-gold trap; ⚠️bytes need HF token+gate), EC-Bench ✅ 1699-row annotations (841 count/858 enum, yt-dlp media), UnAV-100 ✅ raw video+parquet. Rejects still traps: LAT-Chronicle❌ (figs only), VCBench❌ (GH 404), BLAB⚠️ (audio unhosted). BAR-CRITICAL: AV-Reasoner-7B CG-AV Long Acc = 22.30 (re-eval 2025-07-22), NOT 35.8 — the doc's "35.8" is the Ref Acc (35.83, easier reference-clip metric). Bar (iii) must be re-encoded → see MM0 footer.** |
 | MM-D1-FREEZE | ENGINEER | MM0 (bar iii number) | no | PENDING | agent_logs/MM-D1-FREEZE.md | — |
 | MM-D1-PROBE | ENGINEER (build/run) + EVALUATOR (score) | MM-D1-FREEZE + Fable#2 + x-family + GPU-SIGNOFF | YES (~1 GPU-day) | BLOCKED | agent_logs/MM-D1-PROBE.md | — |
 | MM-D1-SFT | ENGINEER (training) | MM-D1-PROBE GREENLIGHT + GPU-SIGNOFF | YES (≤~20 GPU-h) | BLOCKED | agent_logs/MM-D1-SFT.md | — |
