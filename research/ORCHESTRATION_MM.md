@@ -13,10 +13,11 @@ a fork of the closed probe-week record.)
 launch); GPU = RTX PRO 6000 Blackwell, 97 GB, FREE at launch; git on `master`, **commit at every STOP, never push,
 never ingest the spine**.
 
-**AUTONOMY (set at launch):**
-- `GPU-AUTONOMY: <PENDING — awaiting human>` — scoped to the D1 ladder (zero-train 2×2 probe → iff greenlit,
-  LoRA SFT → panel eval) + the shared D2/D3 G1 head-existence probe. One job at a time; detached; no GPU outside
-  this queue.
+**AUTONOMY (set at launch 2026-07-08):**
+- `GPU-AUTONOMY: GRANTED` (human: "permission to use GPU whenever it works for you") — held scoped to the §0
+  queue: the D1 ladder (zero-train 2×2 probe → iff greenlit, LoRA SFT ≤~20 GPU-h → panel eval) + the shared
+  D2/D3 G1 head-existence probe. One job at a time on `.haste_gpu.lock` (don't preempt HASTE-v3); detached; no
+  GPU outside this queue (a new direction / GPU beyond D1–D6 remains a human DEC).
 - `SPINE-INGEST: WITHHELD` (default) — stage deltas, never ingest. `PUSH: NEVER`.
 
 ---
