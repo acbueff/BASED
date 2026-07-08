@@ -1,0 +1,181 @@
+{
+  "lane": "COUNTLEDGER (D1)",
+  "status": "FROZEN",
+  "frozen_by": "MM-D1-FREEZE (2026-07-08)",
+  "frozen_note": "READ-ONLY bar contract for D1 COUNTLEDGER. Encodes the three pre-registered success bars + the zero-train-probe DECISION RULE, with Fable gate#1 MUST-FIX #1-#6 encoded VERBATIM and SHOULD #7-#11 folded, and the MM0-corrected bar-(iii) comparator (AV-Reasoner-7B CG-AV-Counting Long Acc = 22.30 on interface_long_acc.py; 35.83 is Ref Acc and is NEVER the Long-Acc comparator). Bars below are READ-ONLY; the sha256 pin lives in scripts/countledger_verdict.py. A bar mutation must fail the verdict tree's self-test CLOSED (ORCHESTRATION global rule d). A bar change is a human/Fable DEC, not an agent edit. Same-step repin allowance: if a bar text is corrected during THIS freeze step (before handoff), re-pin in the freeze mechanics step 4.",
+
+  "shortlist_ref": "D1 COUNTLEDGER (deep_research_result_multimodal_longcontext_methods_2026-07-08.md §3-D1): a recall-supervised segment-perception fine-tune at the F1 extraction wall, plugged into the already-built executable LEDGER-V ledger, aimed at long-video/audio-visual event counting & enumeration (CG-AV-Counting + EC-Bench). The perception SFT is the contribution; the ledger (segment-wise extraction -> typed records -> executable Python aggregation, oracle 1.000) is already built.",
+  "one_line": "a working-scale (<=9B) segment perceiver, recall-supervised to be exhaustive within a window, feeding an executable ledger, beats the composed video/AV panel AND the published 7B SOTA (AV-Reasoner-7B) on long-video event counting/enumeration -- the frontier is not a competitor (Gemini 2.5 Pro 40.80 << human 85.00 on CG-AV-Counting Long Acc).",
+  "modality_task": "audio-visual long video (>10 min); sparse-event COUNTING + ENUMERATION with machine-checkable numeric gold; headline = CG-AV-Counting Long Acc (interface_long_acc.py), second family = EC-Bench count subset.",
+
+  "win_condition_MUST_FIX_1": {
+    "verbatim": "A DEC1 win requires bars (ii) AND (iii) to pass. Bar (i) is a necessary mechanism gate; passing (i) alone is a mechanism result, not a win.",
+    "semantics": "conjunction. DEC1_WIN iff bar_i(necessary mechanism gate) passes AND bar_ii passes AND bar_iii passes. Bar (i) is necessary-not-sufficient: (a) if bar (i) FAILS, no DEC1 win is possible and even the mechanism claim is unestablished; (b) if bar (i) PASSES but (ii) and/or (iii) do NOT, the result is MECHANISM_ONLY (a within-span-recall mechanism result), NOT a DEC1 win.",
+    "encoded_as": "top-level win_condition field the verdict tree (scripts/countledger_verdict.py) enforces: dec1_verdict() evaluates bar_i first (necessary gate, terminal on fail), then bar_ii, then bar_iii, and only emits DEC1_WIN when all three pass; ordered MECE, first failing gate is terminal."
+  },
+
+  "bars_FROZEN": {
+    "bar_i": {
+      "name": "matched-config trained-vs-frozen diff-in-diff (within-span extraction fidelity)",
+      "label": "necessary_not_sufficient",
+      "fable_ruling": "FAITHFUL-WITH-CHANGE (MUST-FIX #1, #3, #8)",
+      "verbatim_MUST_FIX_3": "Trained and frozen arms run at identical inference configuration (frames/span, audio track, prompt, decoding). The frozen control is the best zero-train cell from the probe. The recall condition is within-span recall >= max(0.70, best-zero-train-cell + 0.10).",
+      "legs": {
+        "matched_inference_config": "trained arm and frozen-control arm run at IDENTICAL inference configuration: frames/span, audio track, prompt, decoding. (Diff-in-diff isolates the training delta; the delta floor below stops dense sampling alone from pre-clearing the absolute 0.70.)",
+        "within_span_recall": {
+          "formula_FROZEN": "within_span_recall >= max(0.70, best_zero_train_cell + 0.10)",
+          "best_zero_train_cell_source": "the FROZEN CONTROL = the best zero-train cell from the MM-D1-PROBE 2x2 (within-span recall of the best {sampling}x{extractor} cell). This CONSTANT is filled AFTER the probe runs, BY FORMULA (pre-committed, non-gameable). Only the constant is filled from the probe; the FORMULA is frozen NOW.",
+          "best_zero_train_cell_VALUE": null,
+          "best_zero_train_cell_filled_by": "MM-D1-PROBE (fills the numeric value by formula from the probe's best-cell within-span recall; not an agent goalpost move)."
+        },
+        "within_span_precision_floor_SHOULD_8": "within_span precision >= 0.90 (the recall-first objective spends precision surplus; this gates the 'exhaustive, not hallucinating' claim directly; per SHOULD #8).",
+        "ecbench_count_question_level": "EC-Bench count question-level exact >= 0.45 (the original frozen LEDGER-V question-level bar; DECISIVE within bar (i))."
+      },
+      "thresholds": {
+        "T_BARI_RECALL_ABS_FLOOR": 0.70,
+        "T_BARI_RECALL_DELTA_OVER_BEST_ZERO_TRAIN": 0.10,
+        "T_BARI_PRECISION_FLOOR": 0.90,
+        "T_BARI_QUESTION_LEVEL": 0.45
+      },
+      "pass_condition": "within_span_recall >= max(0.70, best_zero_train_cell + 0.10) AND within_span_precision >= 0.90 AND ecbench_count_question_level >= 0.45, all on the pinned trial-set (bar_ii_pinned_trial_set), trained arm vs frozen control at identical inference config."
+    },
+
+    "bar_ii": {
+      "name": "decisive composed-panel win on EC-Bench count subset",
+      "fable_ruling": "FAITHFUL-WITH-CHANGE (MUST-FIX #2, #4, SHOULD #7)",
+      "verbatim_MUST_FIX_2": "COUNTLEDGER - max(cascaded+LRM, E2E-full-7B, RAG, Frame, SnapKV, AV-Reasoner-7B) >= +0.10 on EC-Bench count, McNemar/paired-bootstrap 95% CI > 0, AV-Reasoner run from the verified HF checkpoint on identical trials.",
+      "verbatim_MUST_FIX_4": "Freeze a seeded, download-verified EC-Bench count-subset item-ID list BEFORE any SFT; all paired comparisons (bars i and ii) run on exactly that list. Quote N + binomial/bootstrap CI with every threshold (at N~=47 the 0.45 bar is noisy; expand the pinned set if feasible before freezing).",
+      "panel_arms_in_the_max_FROZEN": [
+        "cascaded-caption + LRM (LLoVi-pattern: Qwen2.5-VL/Omni captioner 30-60s windows -> strong LRM aggregate)",
+        "E2E-full-context 7B (Qwen2.5-Omni-7B / Qwen2.5-VL-7B, as many frames as fit)",
+        "RAG-over-captions",
+        "Frame (uniform / query-blind frame pruning)",
+        "SnapKV (attention-based KV eviction)",
+        "AV-Reasoner-7B (published trained SOTA; run from the verified HF checkpoint lulidong/AV-Reasoner-7B on IDENTICAL trials)",
+        "trivial-prior arm SHOULD_7 (constant/mode-count guess; median gold counts ~4-5 make a constant guess nontrivial under exact-integer match) -- INCLUDED in the panel max"
+      ],
+      "controls": {
+        "wrong_query_shuffled_control_SHOULD_7": "MANDATORY. The shuffled-question COUNTLEDGER run must COLLAPSE to <= comparator level (wrong_query_shuffled_acc <= panel_max). If it does not collapse, the win is gamed -> bar (ii) fails the control.",
+        "trivial_prior_arm_SHOULD_7": "a constant/mode-count arm is a required panel arm and is included in the panel max COUNTLEDGER must beat by +0.10."
+      },
+      "thresholds": {
+        "T_BARII_MARGIN": 0.10,
+        "T_BARII_CI_LOWER_GT": 0.0
+      },
+      "significance": "McNemar / paired-bootstrap 95% CI lower bound > 0.",
+      "reporting_MUST_FIX_4": "report N + binomial/bootstrap CI with EVERY threshold. The EC-Bench count subset trial-ID list is PINNED (seeded, download-verified) BEFORE any SFT; both bar (i) and bar (ii) paired comparisons run on EXACTLY that list.",
+      "bar_ii_pinned_trial_set": {
+        "spec": "seeded, download-verified EC-Bench count-subset item-ID list, fixed BEFORE any SFT. Pinned by MM-D1-PROBE (which self-downloads + verifies media availability). Expand the pinned set if feasible before that pin (N~=47 makes the 0.45 bar noisy).",
+        "item_ids_VALUE": null,
+        "seed_VALUE": null,
+        "N_VALUE": null,
+        "pinned_by": "MM-D1-PROBE (download-verifies EC-Bench count items, applies the LINK_ROT_SKIPLIST, seeds + freezes the ID list; MM-D1-FREEZE freezes the CONTRACT that this list exists and is fixed pre-SFT)."
+      },
+      "pass_condition": "(COUNTLEDGER_acc - panel_max_acc) >= +0.10 AND paired-95%-CI lower bound > 0, on the pinned EC-Bench count-subset trial-ID list, AND the wrong-query shuffled control collapses COUNTLEDGER to <= panel_max. panel_max = max over {cascaded+LRM, E2E-full-7B, RAG, Frame, SnapKV, AV-Reasoner-7B, trivial-prior}."
+    },
+
+    "bar_iii": {
+      "name": "external-SOTA win on CG-AV-Counting Long Acc",
+      "fable_ruling": "GAMEABLE as written -> fixed per MUST-FIX #5; then the strongest bar in the set.",
+      "verbatim_MUST_FIX_5": "CG-AV-Counting Long Acc > AV-Reasoner-7B re-run on identical trials AND > caption+LRM on identical trials, both with paired-test 95% CI > 0.",
+      "scope_MUST_FIX_5": "Pre-declared NOW: scope = FULL Long Acc with per-category (event / object / attribute) breakdown reported. NO post-hoc subset rescope (the spatial-counting failure-mode note must NOT become a rescope hatch).",
+      "comparator_MM0_corrected": {
+        "metric": "CG-AV-Counting Long Acc via interface_long_acc.py (black-box, full long video, numeric-count exact-match). COUNTLEDGER MUST be evaluated on this SAME interface as the quoted number.",
+        "av_reasoner_7b_long_acc": 22.30,
+        "comparator_definition": "the comparator is AV-Reasoner-7B RE-RUN on the IDENTICAL trials (interface_long_acc.py); 22.30 is the pinned reference/sanity anchor (re-eval 2025-07-22, av-reasoner.github.io), NOT a quoted leaderboard number to compare against directly.",
+        "NEVER_use_as_comparator": "AV-Reasoner-7B Ref Acc = 35.83 (reference-clue-clip setting, interface_ref_acc.py -- easier, localization-leaking). Comparing a Long-Acc run against 35.83 is apples-to-oranges and sets the bar ~13.5 pts too high. FORBIDDEN."
+      },
+      "thresholds": {
+        "T_BARIII_MARGIN_VS_AVREASONER": 0.0,
+        "T_BARIII_MARGIN_VS_CAPTION_LRM": 0.0,
+        "T_BARIII_CI_LOWER_GT": 0.0
+      },
+      "significance": "both comparisons paired-test 95% CI lower bound > 0.",
+      "pass_condition": "COUNTLEDGER Long Acc > AV-Reasoner-7B (re-run on identical trials, interface_long_acc.py) AND > caption+LRM (identical trials), each with paired-95%-CI lower bound > 0, on the FULL Long-Acc scope with the event/object/attribute per-category breakdown reported."
+    }
+  },
+
+  "decision_rule_MUST_FIX_6": {
+    "applies_to": "the MM-D1-PROBE zero-train 2x2 (+enumeration-prompt arm) BEST CELL within-span recall (best over {12-frame vs 48-frame+audio} x {Qwen2.5-VL-7B vs InternVL3.5-8B}). Pre-registered BEFORE running the probe; MECE.",
+    "verbatim_middle_band_MUST_FIX_6": "If 0.55 < best cell < 0.85: GREENLIGHT SFT with bar (i) re-anchored per change #3 (delta over best zero-train cell).",
+    "bands_MECE": {
+      "RESCOPE": {
+        "condition": "best_zero_train_cell >= 0.85",
+        "action": "RESCOPE -> the wall is (largely) a sampling/model-family artifact; the paper shrinks to a SYSTEM + ANALYSIS result (still a win, but re-scope; do NOT run the perception SFT as the headline)."
+      },
+      "GREENLIGHT_middle": {
+        "condition": "0.55 < best_zero_train_cell < 0.85",
+        "action": "GREENLIGHT SFT with bar (i) re-anchored per MUST-FIX #3 (within-span recall >= max(0.70, best_zero_train_cell + 0.10) -- delta over the best zero-train cell)."
+      },
+      "GREENLIGHT_low": {
+        "condition": "best_zero_train_cell <= 0.55 (across cells, INCLUDING dense sampling)",
+        "action": "GREENLIGHT SFT -> perception headroom is real; the frozen extractor floor is what the SFT must beat by the bar (i) delta floor."
+      }
+    },
+    "boundary_convention": "closed at 0.85 into RESCOPE (>= 0.85), closed at 0.55 into GREENLIGHT_low (<= 0.55); the open interval (0.55, 0.85) is GREENLIGHT_middle. MECE + exhaustive over [0,1].",
+    "family_switch_clause_precedence_MUST_FIX_6": {
+      "verbatim": "State clause precedence: the family-switch clause (non-Qwen >= +0.15 at matched sampling) composes with whichever band fires -- it redirects the extractor, it does not override GREENLIGHT/RESCOPE.",
+      "condition": "a non-Qwen extractor (InternVL3.5-8B) jumps >= +0.15 within-span recall over Qwen at MATCHED sampling.",
+      "effect": "COMPOSES with whichever band fired: redirects the extractor family (switch to the non-Qwen extractor before the SFT / for the analysis). It does NOT override the GREENLIGHT/RESCOPE decision.",
+      "T_FAMILY_SWITCH_DELTA": 0.15
+    },
+    "thresholds": {
+      "T_RESCOPE": 0.85,
+      "T_GREENLIGHT_LOW": 0.55,
+      "T_FAMILY_SWITCH_DELTA": 0.15
+    },
+    "threshold_rationale_fable": "0.85 ~= where q-level 0.45 becomes reachable (0.85^5 ~= 0.44); 0.55 leaves modest headroom over the measured frozen 0.488; +0.15 family jump reasonable. Thresholds defensible + pre-commitment holds (Fable DECISION-RULE ruling AMEND)."
+  },
+
+  "pinned_external_numbers_SHOULD_9": {
+    "note": "load-bearing external numbers pinned at freeze with source URL + date ([PAPER]/[WEB-VERIFIED] via MM0 LIVE re-verification 2026-07-08). The why-use-this repair rests on these.",
+    "source": "av-reasoner.github.io re-evaluated 2025-07-22 leaderboard; checkpoint lulidong/AV-Reasoner-7B; verified LIVE by MM0 (research/design_notes/mm0_release_verification_2026-07-08.md).",
+    "cg_av_counting_long_acc": {
+      "human_full_video": 85.00,
+      "gemini_2_5_pro": 40.80,
+      "gemini_2_5_flash": 36.90,
+      "gpt_4_1": 27.17,
+      "av_reasoner_7b": 22.30,
+      "qwen2_5_omni_7b": 22.30,
+      "av_reasoner_thinking": 21.03,
+      "qwen2_5_vl_7b": 20.84,
+      "ola_7b_avreasoner_base": 17.92
+    },
+    "av_reasoner_ref_acc_DO_NOT_COMPARE_LONG_AGAINST": 35.83,
+    "framing_note_MM0": "AV-Reasoner Long Acc (22.30) sits BELOW Gemini 2.5 Pro (40.80) and GPT-4.1 (27.17), and is essentially flat vs its Ola-7B base (17.92); the headline AV-Reasoner gain (25.33->35.83) is on Ref Acc, not Long Acc. 'beat the published 7B SOTA on Long Acc' is a WEAK bar; report the frontier gap (Gemini 2.5 Pro 40.80 << human 85.00) as the win-story context. Keep bar (iii) as '> AV-Reasoner-7B Long Acc 22.30 AND > caption+LRM on identical trials' but report the frontier gap."
+  },
+
+  "contamination_clause_SHOULD_10": {
+    "verbatim_intent": "synthetic-composition + UnAV-100 training data verified DISJOINT from EC-Bench / CG-AV-Counting source videos.",
+    "rule": "before SFT, verify the training substrate (synthetic-composition clips + UnAV-100 dense-AV-event videos) shares NO source videos with the EC-Bench count subset or the CG-AV-Counting eval set. Report the disjointness check. EC-Bench QA is newly annotated (no answer leakage) but video familiarity is the contamination axis; CG-AV-Counting videos are hosted on HF and must be checked against UnAV-100 source ids.",
+    "substrates": "UnAV-100 (ttgeng233/UnAV-100, raw videos + parquet hosted, ungated) + self-generated synthetic composition; both release-clean per MM0."
+  },
+
+  "probe_cap_clause_SHOULD_11": {
+    "verbatim_intent": "the 2x2 (+enumeration-prompt arm) IS the whole probe; new cells require a new freeze.",
+    "rule": "the MM-D1-PROBE probe is EXACTLY the 2x2 {12-frame vs 48-frame+audio} x {Qwen2.5-VL-7B vs InternVL3.5-8B} PLUS the single enumeration-first-prompt arm. Any NEW cell (new sampling rate, new extractor family, new prompt regime) requires a NEW freeze -- it is NOT an in-scope probe expansion (the retro's 'one more cheap probe' expansion guard). The decision rule reads the best cell of THIS fixed set only."
+  },
+
+  "gold_shapes_MM0": {
+    "cg_av_counting": "machine-checkable NUMERIC count: eval gt is an int, scored by exact-match Acc + off-by-one (OBOA) + MAE + RMSE (eval/black_box_evaluation.py: abs(float(gt)-float(pred))<1e-5). Clues = reference-interval records. NO prose-gold trap.",
+    "ec_bench": "1,699 rows = Counting 841 / Enumeration 858 over 150 videos. Counting answer = integer string; Enumeration answer = comma-list; clips = [H:MM:SS,H:MM:SS] gold spans. Machine-checkable.",
+    "interfaces": "AV-Reasoner eval: interface_long_acc.py (Long Acc, the bar-iii metric) vs interface_ref_acc.py (Ref Acc, easier reference-clip -- NEVER the Long-Acc comparator)."
+  },
+
+  "released_substrates_MM0_2026_07_08": {
+    "cg_av_counting": "CG-Bench/CG-AV-Counting -- RELEASED (gated:auto). videos.zip.part000-032 (~137 GB) + ref_videos.zip.part000-003 + cg-av-counting.json. Bytes need a logged-in HF account that accepted the gate + HF_TOKEN (tree/README public, resolve->401).",
+    "ec_bench": "vai-org/EC-Bench -- RELEASED annotations (ungated, video_info.json 1,699 rows). Media via yt-dlp (~50 KB/s, 4-id LINK_ROT_SKIPLIST) per scripts/ecbench_data.py.",
+    "unav_100": "ttgeng233/UnAV-100 -- RELEASED training substrate (raw videos + parquet, ungated).",
+    "av_reasoner_7b": "lulidong/AV-Reasoner-7B -- checkpoint public (gated:auto); eval code live at github.com/AV-Reasoner/AV-Reasoner.",
+    "rejects_still_traps": "LAT-Chronicle (README+figs only), VCBench (GitHub 404), BLAB (QA-only, audio unhosted) -- used NOWHERE in D1."
+  },
+
+  "verdict_tree": "scripts/countledger_verdict.py -- code-bound MECE + ordered verdict tree, torch-free (CPU), sha256-PINNED to this frozen meta (ORCHESTRATION global rule d). dec1_verdict() enforces win_condition (bar_i necessary -> bar_ii -> bar_iii; DEC1_WIN iff all pass); decision_rule() applies the MECE probe bands + family-switch composition; +/- BAND around any threshold -> HUMAN_REVIEW; the pin check fails CLOSED on any bar mutation. Self-tested in __main__.",
+
+  "provenance": {
+    "plan_of_record": "research/deep_research_result_multimodal_longcontext_methods_2026-07-08.md §3-D1 (packet), §3-D1.5 (bars + decision rule as originally drafted -- AMENDED here), §3-D1.4 (panel arms), §3-D1.6 (failure modes), §3-D1.7 (why-use-this numbers).",
+    "fable_gate1_ruling": "research/design_notes/mm_d1_fable_gate1_ruling_2026-07-08.md -- ADOPT-WITH-CHANGES (P~=0.12-0.15 full DEC1 win). MUST-FIX #1-#6 encoded verbatim above; SHOULD #7-#11 folded.",
+    "mm0_number_correction": "research/agent_logs/MM0.md + research/design_notes/mm0_release_verification_2026-07-08.md -- bar-(iii) comparator corrected to AV-Reasoner-7B Long Acc 22.30 (interface_long_acc.py); Ref Acc 35.83 forbidden as the Long-Acc comparator.",
+    "pattern_mirrored": "research/ledger_v_frozen_meta.json (schema/shape) + scripts/ledger_v_verdict.py (MECE+ordered, torch-free, sha256-pinned, self-tested)."
+  }
+}
