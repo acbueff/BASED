@@ -34,7 +34,7 @@ FROZEN_META = os.path.join(ROOT, "research", "countledger_frozen_meta.json")
 PROBE_PINS = os.path.join(ROOT, "research", "countledger_probe_pins.json")
 
 FROZEN_META_SHA256 = "8f5b28b39023b63ed29d5cd870fe51fcdf4280a3ca84a7f63e986d487436e30a"
-PROBE_PINS_SHA256 = "463ff44688398eaba63436c289e98e655c614bd5cb22758bdc820683e8381aff"
+PROBE_PINS_SHA256 = "a182180ddd28e257e12f4c8d5a0c89c213fe0e8128ca8fb5a4eb87f7dd53a9e1"
 
 BAND = 0.03
 T_BARI_RECALL_ABS_FLOOR = 0.70
@@ -283,6 +283,10 @@ def dec1_verdict(res: dict, pins: dict | None = None):
 
 
 def _base():
+    try:
+        pins = load_probe_pins()
+    except FileNotFoundError:
+        pins = {}
     return {
         "best_zero_train_cell": 0.50, "within_span_recall": 0.80,
         "within_span_precision": 0.95, "ecbench_count_question_level": 0.55,
@@ -290,6 +294,9 @@ def _base():
         "wrong_query_shuffled_acc": 0.20, "panel_max_acc": 0.30,
         "countledger_long_acc": 30.0, "avreasoner_long_acc": 22.30, "caption_lrm_long_acc": 24.0,
         "ci_lower_vs_avreasoner": 3.0, "ci_lower_vs_caption_lrm": 2.0,
+        "trial_id_hash": pins.get("trial_id_hash"),
+        "N": pins.get("N"),
+        "manifest_hash": pins.get("manifest_hash"),
     }
 
 
@@ -318,7 +325,7 @@ def _selftest(check_pin=True):
     v_mech = dec1_verdict({**_base(), "barii_margin": 0.0})
     assert v_mech["terminal"]["gate"] == "MECHANISM_ONLY"
     v = dec1_verdict({**_base(), "within_span_recall": 0.10, "barii_margin": -1.0})
-    assert [o["gate"] for o in v["order"]] == ["bar_i"]
+    assert [o["gate"] for o in v["order"]] == ["trial_integrity", "bar_i"]
 
     pins = {"trial_id_hash": "abc", "N": 47, "manifest_hash": "def"}
     assert dec1_verdict({**_base(), "trial_id_hash": "wrong", "N": 47, "manifest_hash": "def"},
