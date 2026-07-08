@@ -243,6 +243,9 @@ def subset_pins(pins: dict, keep_ids: Sequence[str]) -> dict:
     sub["full_trial_id_hash"] = pins.get("trial_id_hash")
     sub["full_N"] = pins.get("N")
     sub["trial_id_hash"] = trial_id_hash(keep)
+    # recompute the artifact hash for the subset (the inherited full-set hash is now stale).
+    sub.pop("artifact_sha256", None)
+    sub["artifact_sha256"] = pins_file_hash({k: v for k, v in sub.items() if k != "artifact_sha256"})
     return sub
 
 
@@ -427,6 +430,8 @@ def _selftest() -> bool:
     smoke_pins = subset_pins(pins, [item_id(r) for r in smoke_rows])
     assert smoke_pins["N"] == 1 and smoke_pins["smoke_subset"] is True
     assert smoke_pins["full_trial_id_hash"] == pins["trial_id_hash"]
+    assert smoke_pins["artifact_sha256"] == pins_file_hash(
+        {k: v for k, v in smoke_pins.items() if k != "artifact_sha256"}), "subset artifact hash stale"
     smoke_result = run_probe(smoke_rows, extractors, pins=smoke_pins)  # must NOT raise
     assert smoke_result["n_questions"] == 1
 
@@ -490,7 +495,7 @@ def download_coverage(rows: List[dict], log: dict) -> dict:
             partial_ids.append(item_id(r))
         else:
             none_ids.append(item_id(r))
-    manifest = trial_id_hash(sorted(f"{v}|{a}|{b}" for (v, a, b) in ok))
+    manifest = trial_id_hash(sorted(f"{v}|{a:.3f}|{b:.3f}" for (v, a, b) in ok))
     return {
         "n_pinned": len(rows),
         "n_download_complete": len(complete_ids),
@@ -548,6 +553,9 @@ def main():
             # Smoke = K pinned questions × all cells. Slice the pin list to the SAME K rows so
             # run_probe's internal rows_for_pins re-filter stays consistent (was the smoke crash:
             # full pins re-filtered against 2 sliced rows -> 819 "missing").
+            if args.smoke_k >= len(rows):
+                print(f"[warn] --smoke-k={args.smoke_k} >= loaded rows ({len(rows)}); "
+                      f"this smoke covers the FULL set but is still branded smoke_subset.", file=sys.stderr)
             rows = rows[:args.smoke_k]
             pins = subset_pins(pins, [item_id(r) for r in rows])
         run_log: dict = {}
