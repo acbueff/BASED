@@ -1,0 +1,26 @@
+{
+  "lane": "COUNTLEDGER (D1)",
+  "artifact": "MM-D1-PROBE pinned constants (separate from frozen meta — mutating values here does NOT trip the meta sha256 pin)",
+  "status": "SCAFFOLD",
+  "pinned_by": "MM-D1-PROBE (fills numeric/hash fields by formula after download-verify; MM-D1-FREEZE-v2 freezes the CONTRACT + verdict-tree hash pin)",
+  "frozen_note": "Physical landing zone for probe-filled constants referenced by scripts/countledger_verdict.py. best_zero_train_cell + trial_id_hash MUST live here (NOT the null _VALUE fields of countledger_frozen_meta.json). Bars (ii) and (iii) PASS is valid only when reported trial_id_hash, N, and manifest_hash exactly match this artifact.",
+
+  "trials_artifact": "research/countledger_probe_trials.json",
+  "trials_artifact_spec": "seed + sorted EC-Bench count-subset item IDs + N + data-download manifest hash. Written by MM-D1-PROBE BEFORE any SFT.",
+
+  "best_zero_train_cell": null,
+  "best_zero_train_cell_filled_by": "MM-D1-PROBE formula: max within-span recall over the frozen 2x2 {12-frame vs 48-frame+audio} x {Qwen2.5-VL-7B vs InternVL3.5-8B} cells (+ enum-prompt arm excluded from the max unless tied).",
+
+  "trial_id_hash": null,
+  "trial_id_hash_derivation": "sha256 hex of UTF-8 newline-joined sorted item_ids from trials_artifact (deterministic; verdict tree may re-derive to enforce).",
+
+  "N": null,
+  "manifest_hash": null,
+  "manifest_hash_derivation": "sha256 hex of the download-verified media manifest recorded in trials_artifact at pin time.",
+
+  "probe_results_artifact": "research/countledger_probe_results.json",
+  "probe_results_artifact_spec": "post-GPU per-cell within-span recalls + family_switch_delta + decision_rule read-out; references this pins file by sha256.",
+
+  "human_band_repeat_seed_offset": 1,
+  "human_band_repeat_note": "If decision_rule lands in any HUMAN band (incl. family-switch ±0.03), run one pre-registered repeat with seed+offset on the same fixed probe cells, average the two best-cell recalls, re-apply thresholds mechanically (no manual branch picking)."
+}
