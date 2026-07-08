@@ -28,7 +28,7 @@ never ingest the spine**.
 | ---- | ---- | ---------- | ---- | ------ | --- | ------- |
 | MM0 | RESEARCHER | — | no | DONE | agent_logs/MM0.md | **All D1 substrates release-clean (LIVE 2026-07-08): CG-AV-Counting ✅ auto-gate (33 video parts + ref clips + numeric-count gold, no prose-gold trap; ⚠️bytes need HF token+gate), EC-Bench ✅ 1699-row annotations (841 count/858 enum, yt-dlp media), UnAV-100 ✅ raw video+parquet. Rejects still traps: LAT-Chronicle❌ (figs only), VCBench❌ (GH 404), BLAB⚠️ (audio unhosted). BAR-CRITICAL: AV-Reasoner-7B CG-AV Long Acc = 22.30 (re-eval 2025-07-22), NOT 35.8 — the doc's "35.8" is the Ref Acc (35.83, easier reference-clip metric). Bar (iii) must be re-encoded → see MM0 footer.** |
 | MM-D1-FREEZE | ENGINEER | MM0 (bar iii number) | no | DONE | agent_logs/MM-D1-FREEZE.md → **v2:** agent_logs/MM-D1-FREEZE-v2.md | **FROZEN-v2 (gate#2 repin)** — D1 COUNTLEDGER bar contract + dual-pinned verdict tree. `research/countledger_frozen_meta.json` (chmod 444) + `research/countledger_probe_pins.json` (probe constants, hashed separately). Gate#2 folds: bar (ii) bootstrap+McNemar significance, caption+ASR+OCR+LRM + keyframe-retrieval panel arms, trial integrity (trial_id_hash/N/manifest), bar (iii) AVR drift HOLD, HUMAN-band repeat-and-average; R1 family-switch ±0.03→HUMAN. Meta pin **8f5b28b3…** + probe_pins pin **463ff446…**; CPU self-test PASS. |
-| MM-D1-PROBE | ENGINEER (build/run) + EVALUATOR (score) | MM-D1-FREEZE-v2 repin + GPU-SIGNOFF GRANTED | YES (~1 GPU-day) | IN_PROGRESS (GPU smoke) | agent_logs/MM-D1-PROBE.md | BUILD GREEN (N=821 pinned); gate#2 repinned (meta 8f5b28b3…, probe_pins a182180d…). GPU smoke → full 2×2 detached run; then Fable gate#3 decision rule. |
+| MM-D1-PROBE | ENGINEER (build/run) + EVALUATOR (score) | MM-D1-FREEZE-v2 repin + GPU-SIGNOFF GRANTED | YES (~1 GPU-day) | BLOCKED (smoke bug) | agent_logs/MM-D1-PROBE.md | Build green, N=821 pinned, gate#2 repinned (meta 8f5b28b3…, probe_pins a182180d…). **GPU smoke FAILED 2026-07-08 13:xx**: both models loaded (Qwen2.5-VL-7B + InternVL3.5-8B ✅), crash in `rows_for_pins()` — `pinned item_ids missing from loaded rows: ['1003','1005',…]`. The `--run` EC-Bench loader returns a different/smaller row set than `--pin-trials` used (id-key or subset mismatch); smoke must subset pins, or the loader must load the same count-subset superset before filtering. **FIX-FIRST for next session.** Stale `.haste_gpu.lock` released. |
 | MM-D1-SFT | ENGINEER (training) | MM-D1-PROBE GREENLIGHT + GPU-SIGNOFF | YES (≤~20 GPU-h) | BLOCKED | agent_logs/MM-D1-SFT.md | — |
 | MM-D1-EVAL | EVALUATOR | MM-D1-SFT + GPU-SIGNOFF | YES (~2 GPU-day) | BLOCKED | agent_logs/MM-D1-EVAL.md | — |
 | MM-D2D3-G1 | ENGINEER (build/run) + EVALUATOR | MM-D1-PROBE KILL + GPU-SIGNOFF | YES (<1 GPU-day) | BLOCKED | agent_logs/MM-D2D3-G1.md | — |
@@ -36,7 +36,7 @@ never ingest the spine**.
 
 Status values: `PENDING → IN_PROGRESS → PARTIAL(handoff) → DONE(verdict) → KILLED(reason)`.
 
-**Program state:** Phase B (zero-train 2×2 probe) — gate#2 cleared + repinned; GPU smoke launching (~1 GPU-day full run after smoke passes).
+**Program state:** Phase B (zero-train 2×2 probe) — bars FROZEN + gate#1/#2 cleared + repinned; harness built. GPU smoke FAILED on a data-loader id-mismatch bug (models load fine). Next session: FIX `rows_for_pins`/loader, re-smoke, then the full ~1 GPU-day 2×2, then Fable gate#3 decision rule. GPU is FREE, lock released.
 
 ---
 
