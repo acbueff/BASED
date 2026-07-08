@@ -1,0 +1,73 @@
+# ORCHESTRATION — BASED-MM methods-paper program (2026-07-08)
+
+Coordination hub for the **multimodal long-context methods-paper** program that opened after the text/audio/video
+probe-week closed (all lanes negative/blocked — see `ORCHESTRATION.md` + `agent_logs/X-CONS.md`). The plan of
+record is `research/deep_research_result_multimodal_longcontext_methods_2026-07-08.md` (D1 COUNTLEDGER first;
+D2–D6 ranked alternates). This file is a **sibling** of `ORCHESTRATION.md` and **reuses its §0 (global rules),
+§3 (HANDOFF footer schema), and §5 (spine/comms strategy) by reference** — read those there; only the
+program-specific board, cadence, and counter note live here. (Choice recorded per handoff §5: sibling file, not
+a fork of the closed probe-week record.)
+
+**Environment:** rig = fenhabbanis; conda env **`ml`** (`/home/andbu/miniconda3/envs/ml/bin/python`, NOT
+`pii-autoresearch`); force IPv4; `.haste_gpu.lock` (one GPU job; don't preempt HASTE-v3 — FREE + lock absent at
+launch); GPU = RTX PRO 6000 Blackwell, 97 GB, FREE at launch; git on `master`, **commit at every STOP, never push,
+never ingest the spine**.
+
+**AUTONOMY (set at launch):**
+- `GPU-AUTONOMY: <PENDING — awaiting human>` — scoped to the D1 ladder (zero-train 2×2 probe → iff greenlit,
+  LoRA SFT → panel eval) + the shared D2/D3 G1 head-existence probe. One job at a time; detached; no GPU outside
+  this queue.
+- `SPINE-INGEST: WITHHELD` (default) — stage deltas, never ingest. `PUSH: NEVER`.
+
+---
+
+## 1. Status board (each agent updates ONLY its own row)
+
+| Step | Role | Depends-on | GPU? | Status | Log | Verdict |
+| ---- | ---- | ---------- | ---- | ------ | --- | ------- |
+| MM0 | RESEARCHER | — | no | PENDING | agent_logs/MM0.md | — |
+| MM-D1-FREEZE | ENGINEER | MM0 (bar iii number) | no | PENDING | agent_logs/MM-D1-FREEZE.md | — |
+| MM-D1-PROBE | ENGINEER (build/run) + EVALUATOR (score) | MM-D1-FREEZE + Fable#2 + x-family + GPU-SIGNOFF | YES (~1 GPU-day) | BLOCKED | agent_logs/MM-D1-PROBE.md | — |
+| MM-D1-SFT | ENGINEER (training) | MM-D1-PROBE GREENLIGHT + GPU-SIGNOFF | YES (≤~20 GPU-h) | BLOCKED | agent_logs/MM-D1-SFT.md | — |
+| MM-D1-EVAL | EVALUATOR | MM-D1-SFT + GPU-SIGNOFF | YES (~2 GPU-day) | BLOCKED | agent_logs/MM-D1-EVAL.md | — |
+| MM-D2D3-G1 | ENGINEER (build/run) + EVALUATOR | MM-D1-PROBE KILL + GPU-SIGNOFF | YES (<1 GPU-day) | BLOCKED | agent_logs/MM-D2D3-G1.md | — |
+| MM-XCONS | (orchestrator + Fable + x-family) | queue exhausted / stop-rule | no | BLOCKED | agent_logs/MM-XCONS.md | — |
+
+Status values: `PENDING → IN_PROGRESS → PARTIAL(handoff) → DONE(verdict) → KILLED(reason)`.
+
+**Program state:** Phase A (de-risk + freeze D1, no GPU) — MM0 + MM-D1-FREEZE. Nothing GPU-gated may run until
+Fable#2 + the cross-family bar review clear AND `GPU-AUTONOMY` is set.
+
+---
+
+## 2. Fable review cadence (fold each ruling before proceeding; keep this tally current)
+
+Fable = `model: claude-fable-5-thinking-high` (readonly). Cross-family = `model: gpt-5.3-codex-high-fast` (readonly).
+
+1. [ ] **Plan adoption** — Fable reviews D1 scoping + the three bars for faithfulness/gameability BEFORE build.
+2. [ ] **Bar freeze** — Fable instantiation review + **cross-family review of the frozen bars** BEFORE the GPU gate.
+3. [ ] **Probe decision rule** — Fable applies the pre-registered rule to the 2×2 numbers (GREENLIGHT / RESCOPE / SWITCH-FAMILY / KILL). Load-bearing fork.
+4. [ ] **Every verdict-tree leaf** — transfer-test result; final panel result vs each bar.
+5. [ ] **Any SURVIVED / win** — Fable + cross-family before it is banked.
+6. [ ] **Final consolidation (MM-XCONS)** — Fable final review of the whole verdict + paper recommendation.
+
+**Next gate due:** #1 Plan adoption (after MM0/FREEZE draft the scoping + bars).
+
+---
+
+## 3. Spine-id counter note (ONLY MM-XCONS or the human assigns ids)
+
+The live spine tails are UNCHANGED (spine not ingested — human gate). Live counter from `ORCHESTRATION.md` §2:
+`live next-free F1 / O2 / DEC3`, **but X-CONS already STAGED F1–F6 / O2–O4 / DEC3–DEC5** (pending human ingest).
+To avoid collision with that staged set, **MM agents only PROPOSE deltas in their footers**; MM-XCONS assigns
+final ids **from F7 / O5 / DEC6 onward** (treating the X-CONS staged block as reserved) unless the human ingests
+first and re-baselines the counter.
+
+---
+
+## 4. Footer schema & per-step prompt style
+
+Use the HANDOFF footer schema in `ORCHESTRATION.md §3` verbatim (the async message bus). Each dispatched prompt
+names: role, READ-FIRST files (only what it needs — token hygiene), exact deliverable + bar, "commit at STOP /
+never push / never ingest the spine / never move a frozen bar," and `GPU-SIGNOFF: <...>` filled only under
+GPU-AUTONOMY. The next agent's first act is to read the upstream footer(s).
