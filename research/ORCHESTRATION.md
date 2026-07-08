@@ -117,7 +117,7 @@ note §5 ladder.
 | LV-P01 | LEDGER-V                  | LV1a + GPU-SIGNOFF              | YES(light) | KILLED  | agent_logs/LV-P01.md        | **KILLED — `KILL_P1b_WITHIN_SPAN`** (Fable-adjudicated model:fable = clean kill, PARK, NOT human-review). Wired real arms (Qwen2.5-VL-7B extractor + Qwen3-VL-8B thinking eater), self-downloaded EC-Bench videos (~50KB/s cap → section-only DL + K=24 eater). **Substrate FIT** (P-P01 lesson applied): gold spans are genuine temporal intervals, gold-span oracle round-trip = **1.000 on all 1699 items**; fixed a real LV1a `parse_clips` bug (multi-clip `[a,b],[c,d]` = 64% of rows → []) → post-fix count≠#clips 48.4% matches LV0; 20/20 CPU tests green, pin intact. Ordered ladder: ORACLE +0.886/+0.805 PASS ▶ EATER (eater 0.021/0.051, no fire) PASS ▶ **LV_P1b FAIL**. Download-complete subsets (AeEYQ62t8hA excluded, persistent 503): **COUNT N=47** precision 0.984 (PASS) but **question_level 0.298 <0.45** (DECISIVE FAIL) — death = within-span **UNDER-RECALL** (0.488), NOT the pre-registered FP-compounding; **ENUM N=39** precision 0.443 + q_level 0.000 (supporting, metric-strict). Kill SCOPED to the Qwen2.5-VL-7B extractor (a stronger extractor = NEW probe, not an un-kill). LV1b NOT unblocked. NO bar/meta/pin edit; GPU lock released. |
 | LV1b   | LEDGER-V (heavy)          | LV-P01 survived                 | no (CPU)   | BLOCKED | agent_logs/LV1b.md          | — |
 | LV-RUN | LEDGER-V                  | LV1b + GPU-SIGNOFF             | YES        | BLOCKED | agent_logs/LV-RUN.md        | — |
-| X-CONS | all                        | all RUN/killed                   | no         | BLOCKED | agent_logs/X-CONS.md        | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| X-CONS | all                        | all RUN/killed                   | no         | DONE    | agent_logs/X-CONS.md        | **DONE — probe-week CLOSED. Fable FINAL review = ENDORSE-WITH-CHANGES (model:fable, 2026-07-08; 2 framing corrections folded, no STOP overturned).** All 5 lanes negative/blocked (LEDGER-V KILLED LV_P1b; PIXLEDGER KILLED SCC-gate/DocFinQA; C1-TTT lane-triage negative; LEDGER+QRHEAD-A data-BLOCKED). Fallback ladder → the cross-modal "Panel Is the Ceiling" audit paper (3 PENDING rows now RESOLVED-NEG). STAGED spine deltas **F1–F6 / O2–O4 / DEC3–DEC5** (NOT ingested — human gate; all findings tagged `[CONFIRMED-INTERNAL]` pending cross-family review); next-free after ingest **F7 / O5 / DEC6**. Fable folded: F1 Qwen-extractor-family confound inline (+O2 non-Qwen replication as cheapest disambiguator); F2 within-span 12-frame/span sampling + softened attribution + N=47/39; F5 panel=5-arm; F3 `--limit 150` head-slice (not seeded) methodology note. Human handoff: **research/HANDOFF_PROMPT_2026-07-07_RESULTS.md**. NO spine/meta/pin edit; nothing pushed. Housekeeping: removed smoke JSON leftover. |
 
 **Lane status (2026-07-07, updated after T0/P1a/DS0 + reallocation-2 DEC):** **LEDGER-V ACTIVE — NEW LEAD**
 (EC-Bench video revival of the verified-ledger method, P≈0.22 provisional > both other live lanes; LV0 de-risk
@@ -138,9 +138,12 @@ scorer — L0/Q0 decide the cheapest split and record it in their footers.
 
 ### Spine-id counter (ONLY X-CONS or the human increments)
 
-`next-free: F1 / O2 / DEC3` — **advisory only** (Fable MINOR-11): DEC3 is likely consumed by the sign-off that
-adopts this program. The live spine tails (`research/{FINDINGS,OPEN_QUESTIONS,DECISIONS,JOURNAL}.md`) are
-**authoritative**; X-CONS reads them for the true next-free id before assigning.
+`live next-free: F1 / O2 / DEC3` — the live spine tails (`research/{FINDINGS,OPEN_QUESTIONS,DECISIONS,JOURNAL}.md`)
+remain **authoritative and UNCHANGED** because the spine is NOT yet ingested (human gate).
+
+**X-CONS STAGED (2026-07-08, not ingested):** F1–F6 / O2–O4 / DEC3–DEC5 (full blocks in `agent_logs/X-CONS.md`
+§2). **On human ingest, the counter moves to `next-free: F7 / O5 / DEC6`.** Until then the live counter stays
+`F1 / O2 / DEC3`.
 
 ---
 
