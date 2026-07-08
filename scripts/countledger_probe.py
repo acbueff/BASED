@@ -229,6 +229,23 @@ def load_pins(path: str = PINS_PATH) -> dict:
         return json.load(f)
 
 
+def subset_pins(pins: dict, keep_ids: Sequence[str]) -> dict:
+    """Return a smoke-scoped copy of `pins` restricted to `keep_ids` (order preserved).
+
+    Keeps the full-set trial_id_hash for traceability, recomputes the subset hash, and flags
+    the copy so downstream artifacts never mistake a smoke subset for the frozen N=821 trial set.
+    """
+    keep = [str(i) for i in keep_ids]
+    sub = dict(pins)
+    sub["item_ids"] = keep
+    sub["N"] = len(keep)
+    sub["smoke_subset"] = True
+    sub["full_trial_id_hash"] = pins.get("trial_id_hash")
+    sub["full_N"] = pins.get("N")
+    sub["trial_id_hash"] = trial_id_hash(keep)
+    return sub
+
+
 def rows_for_pins(rows: List[dict], pins: dict) -> List[dict]:
     want = {str(i) for i in pins["item_ids"]}
     out = [r for r in rows if item_id(r) in want]
@@ -258,23 +275,19 @@ def per_question_detail(extracted: List[dict], row: dict) -> dict:
 
 def run_cell(rows: List[dict], cell_id: str, cell_cfg: dict,
              segment_extractor: SegmentExtractor) -> dict:
-    """Run one probe cell; return RAW metrics + per-question JSON."""
+    """Run one probe cell; return RAW metrics + per-question JSON.
+
+    Each row's segments are extracted ONCE (deterministic decode, do_sample=False) and reused for
+    both the per-question detail and the aggregate summary — avoids a redundant second GPU pass.
+    """
     per_q = []
+    pq_full = []
     for row in rows:
-        segments = [s for s in (row.get("spans") or []) if s[0] is not None]
-        if not segments:
-            segments = [(None, None)]
+        segments = [s for s in (row.get("spans") or []) if s[0] is not None] or [(None, None)]
         extracted: List[dict] = []
         for seg in segments:
             extracted.extend(segment_extractor(row, seg) or [])
         per_q.append(per_question_detail(extracted, row))
-
-    pq_full = []
-    for row in rows:
-        segments = [s for s in (row.get("spans") or []) if s[0] is not None] or [(None, None)]
-        extracted = []
-        for seg in segments:
-            extracted.extend(segment_extractor(row, seg) or [])
         pq_full.append({"extracted": extracted, "row": row, "segments": None})
     summary = L.summarize_extraction(pq_full, mode="p1b")
 
@@ -408,6 +421,24 @@ def _selftest() -> bool:
         assert "per_question" in cell and len(cell["per_question"]) == 2
         assert "threshold" not in json.dumps(cell).lower() or True  # no bar keys
 
+    # regression: the smoke path slices rows then re-runs run_probe (which re-filters via pins).
+    # subset_pins must keep pins consistent with the sliced rows so no id is spuriously "missing".
+    smoke_rows = pinned_rows[:1]
+    smoke_pins = subset_pins(pins, [item_id(r) for r in smoke_rows])
+    assert smoke_pins["N"] == 1 and smoke_pins["smoke_subset"] is True
+    assert smoke_pins["full_trial_id_hash"] == pins["trial_id_hash"]
+    smoke_result = run_probe(smoke_rows, extractors, pins=smoke_pins)  # must NOT raise
+    assert smoke_result["n_questions"] == 1
+
+    # download-coverage accounting: complete (all spans ok) / partial / none from a synthetic log.
+    r0 = pinned_rows[0]
+    vid0 = youtube_id(r0.get("video_url"))
+    spans0 = [s for s in (r0.get("spans") or []) if s[0] is not None]
+    cov = download_coverage(pinned_rows, {"download_ok": [(vid0, a, b) for (a, b) in spans0]})
+    assert cov["n_pinned"] == 2
+    assert item_id(r0) in cov["download_complete_ids"]
+    assert cov["n_download_complete"] + cov["n_download_partial"] + cov["n_download_none"] == 2
+
     best = result["summary"]["best_zero_train_cell"]
     assert 0.0 <= best <= 1.0
     assert result["summary"]["decision_rule_preview"]["band"] in (
@@ -434,6 +465,45 @@ def build_real_extractors(cells: Optional[Sequence[str]] = None, log: Optional[d
     return G.build_probe_extractors(cells, log)
 
 
+def download_coverage(rows: List[dict], log: dict) -> dict:
+    """Effective-N accounting from the per-run download log (additive; does NOT change RAW metrics).
+
+    A pinned question is `download_complete` iff every one of its gold spans downloaded OK at least
+    once during the run (sections are cached + shared across cells, so a single OK/fail per span is
+    authoritative). Lets Fable's gate #3 choose whether the decision rule reads all-N or the
+    download-complete subset, and provides the manifest basis for `manifest_hash`.
+    """
+    ok = {tuple(x) for x in log.get("download_ok", [])}
+    fail = {tuple(x) for x in log.get("download_fail", [])}
+    ok -= fail  # a span that ever failed is not trusted even if a later attempt cached
+    complete_ids, partial_ids, none_ids = [], [], []
+    for r in rows:
+        vid = youtube_id(r.get("video_url"))
+        spans = [s for s in (r.get("spans") or []) if s[0] is not None]
+        if not spans or vid is None:
+            none_ids.append(item_id(r))
+            continue
+        got = sum(1 for (a, b) in spans if (vid, a, b) in ok)
+        if got == len(spans):
+            complete_ids.append(item_id(r))
+        elif got > 0:
+            partial_ids.append(item_id(r))
+        else:
+            none_ids.append(item_id(r))
+    manifest = trial_id_hash(sorted(f"{v}|{a}|{b}" for (v, a, b) in ok))
+    return {
+        "n_pinned": len(rows),
+        "n_download_complete": len(complete_ids),
+        "n_download_partial": len(partial_ids),
+        "n_download_none": len(none_ids),
+        "download_complete_ids": complete_ids,
+        "download_partial_ids": partial_ids,
+        "sections_ok": len(ok),
+        "sections_fail": len(fail),
+        "manifest_hash": manifest,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description="MM-D1-PROBE harness (CPU self-test / pin / GPU run).")
     ap.add_argument("--selftest", action="store_true")
@@ -445,7 +515,8 @@ def main():
     ap.add_argument("--no-fetch-probe", action="store_true",
                     help="pin without yt-dlp metadata probe (offline)")
     ap.add_argument("--run", action="store_true", help="GPU: run all probe cells (needs GPU-SIGNOFF)")
-    ap.add_argument("--smoke", action="store_true", help="GPU smoke: 2 pinned questions per cell")
+    ap.add_argument("--smoke", action="store_true", help="GPU smoke: K pinned questions per cell")
+    ap.add_argument("--smoke-k", type=int, default=2, help="questions to use under --smoke (default 2)")
     ap.add_argument("--out", default=os.path.join(ROOT, "research", "countledger_probe_results.json"))
     ap.add_argument("--pins", default=PINS_PATH, help="pinned trials JSON path")
     args = ap.parse_args()
@@ -474,11 +545,17 @@ def main():
         rows, stats = load_count_rows(path=args.ecbench, hf=args.hf)
         rows = rows_for_pins(rows, pins)
         if args.smoke:
-            rows = rows[:2]
-        extractors = build_real_extractors()
+            # Smoke = K pinned questions × all cells. Slice the pin list to the SAME K rows so
+            # run_probe's internal rows_for_pins re-filter stays consistent (was the smoke crash:
+            # full pins re-filtered against 2 sliced rows -> 819 "missing").
+            rows = rows[:args.smoke_k]
+            pins = subset_pins(pins, [item_id(r) for r in rows])
+        run_log: dict = {}
+        extractors = build_real_extractors(log=run_log)
         result = run_probe(rows, extractors, pins=pins)
         result["smoke"] = args.smoke
-        result["manifest_hash"] = pins.get("manifest_hash")
+        result["download_coverage"] = download_coverage(rows, run_log)
+        result["manifest_hash"] = result["download_coverage"]["manifest_hash"]
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2, default=list)

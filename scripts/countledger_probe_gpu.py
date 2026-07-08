@@ -113,6 +113,8 @@ def make_extractor(model, proc, family: str, max_frames: int, use_audio: bool,
             if log is not None:
                 log.setdefault("download_fail", []).append((vid, a, b))
             return []
+        if log is not None:
+            log.setdefault("download_ok", []).append((vid, a, b))
         frames = LG.decode_frames(path, max_frames)
         if not frames:
             return []

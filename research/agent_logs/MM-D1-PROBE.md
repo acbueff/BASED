@@ -46,8 +46,48 @@ Decision rule reads **2×2 best-cell within-span recall only** (+ family-switch 
 - **Pin vs verdict-tree pin?** Frozen meta sha256 mismatch observed (`8f5b28b…` on disk vs pinned
   `6bf2ff67…`) — MM-D1-FREEZE-v2 Gate#2 repin in flight; probe does NOT edit frozen meta.
 
+---
+
+## UPDATE 2026-07-08 (v2 session, Opus 4.8 orchestrator) — SMOKE BUG FIXED, GPU smoke GREEN ×2
+
+**Root cause of the smoke crash (`rows_for_pins`: "pinned item_ids missing ['1003','1005',…]"):** a
+**double-filter**. `main()` under `--run --smoke` filtered rows to the pinned 821, sliced `rows[:2]`,
+then passed the FULL `pins` to `run_probe()`, which called `rows_for_pins()` AGAIN on just the 2 sliced
+rows → 819 "missing". The full-set filter at line ~547 succeeds; the crash was purely the re-filter on
+the sliced smoke rows. Reproduced on the CPU fixture before fixing.
+
+**Fix (committed):**
+1. `subset_pins(pins, keep_ids)` — `--smoke` now slices the pin list to the SAME K rows it loads, so
+   run_probe's internal re-filter stays consistent. Preserves `full_trial_id_hash`/`full_N`, sets
+   `smoke_subset=True`, recomputes the subset `trial_id_hash` (a smoke results file can never be mistaken
+   for a decision-grade N=821 result). Added `--smoke-k` (default 2).
+2. `run_cell` now extracts each row's segments **ONCE** (was TWICE — a redundant second GPU inference
+   pass; decode is deterministic, `do_sample=False`) and reuses `extracted` for both the per-question
+   detail and the aggregate summary. Halves the compute-bound cost; identical numbers verified (best-cell
+   recall 0.1935 before/after).
+3. `download_coverage(rows, log)` — additive **effective-N accounting** (download_complete/partial/none
+   per question, sections_ok/fail, `manifest_hash`) threaded via a per-run `log`; GPU extractor now records
+   `download_ok` (already recorded `download_fail`). Does NOT alter RAW metrics — lets Fable's gate #3
+   choose whether the decision rule reads all-N or the download-complete subset, and sets the manifest.
+4. CPU self-test extended: smoke-path regression + download_coverage regression. `--selftest` PASS;
+   verdict `--check-pin` → meta_pin_ok:true, probe_pins_pin_ok:true (FREEZE-v2 repin confirmed landed).
+
+**GPU smoke ×2 GREEN** (fenhabbanis, RTX PRO 6000, `ml` env, IPv4, held `.haste_gpu.lock`): both models
+load (Qwen2.5-VL-7B + InternVL3.5-8B-HF); N=2 pinned questions (`1`,`1001`) × 5 cells end-to-end; RAW
+per-cell recall {12f_qwen 0.194, 12f_internvl 0.065, 48fa_qwen 0.032, 48fa_internvl 0.065}, enum-first
+arm **0.581**; `download_coverage` = 2/2 complete, 17 sections OK / 0 fail. Numbers are n=2 — NOT
+decision-grade; smoke only validates the harness. `decision_rule_preview` band = GREENLIGHT_LOW (preview
+only; gate #3 is Fable's on the FULL 2×2).
+
+**Cache reality:** only 11 unique videos cached (LV-P01 `_p1b` + smoke `_probe`); pinned set spans 146
+YouTube ids → most need fresh section downloads. Retro warned ~50 KB/s / ~47-per-week, but the smoke
+pulled 17 sections in ~3 min, so throughput may have recovered. FULL 821 run launched detached; effective
+N will be whatever `download_coverage` records — the decision rule should read the download-complete
+subset (Fable to ratify at gate #3). `countledger_probe_pins.json` `manifest_hash` stays null until the
+FULL run's coverage manifest is folded in.
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-PROBE            STATUS: PARTIAL (built; awaiting repin+GPU release)
+STEP: MM-D1-PROBE            STATUS: PARTIAL (smoke bug FIXED; GPU smoke green; FULL 2×2 launched detached)
 RAN: extended LEDGER-V harness → scripts/countledger_probe.py (+ countledger_probe_gpu.py); CPU --selftest PASS; --pin-trials --hf pinned N=821 EC-Bench count question_ids (trial_id_hash c45e3301…, manifest_hash null); no GPU, no training, no frozen-meta edit, no spine edit, no push.
 RESULT: BUILD GREEN — harness ready for zero-train 2×2 + enum-first arm on pinned gold spans. RAW per-cell JSON schema wired; decision_rule preview computed from mock self-test only (best_cell=12f_internvl recall=1.000 on fixture). Awaiting MM-D1-FREEZE-v2 repin (verdict-tree pin) + GPU-SIGNOFF before compute.
 FROZEN-META: research/countledger_frozen_meta.json — UNCHANGED (READ-ONLY chmod 444); bars touched: none. On-disk sha256 currently 8f5b28b… (FREEZE-v2 repin pending; verdict pin still 6bf2ff67…).
