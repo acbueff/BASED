@@ -45,14 +45,14 @@ Fable#2 + the cross-family bar review clear AND `GPU-AUTONOMY` is set.
 
 Fable = `model: claude-fable-5-thinking-high` (readonly). Cross-family = `model: gpt-5.3-codex-high-fast` (readonly).
 
-1. [ ] **Plan adoption** — Fable reviews D1 scoping + the three bars for faithfulness/gameability BEFORE build.
+1. [x] **Plan adoption** (2026-07-08) — **ADOPT-WITH-CHANGES** (P≈0.12–0.15). 6 MUST-FIX + 5 SHOULD amendments; bar (iii) GAMEABLE as written; decision rule not-MECE (middle band). Full ruling: `design_notes/mm_d1_fable_gate1_ruling_2026-07-08.md`. Folded into MM-D1-FREEZE.
 2. [ ] **Bar freeze** — Fable instantiation review + **cross-family review of the frozen bars** BEFORE the GPU gate.
 3. [ ] **Probe decision rule** — Fable applies the pre-registered rule to the 2×2 numbers (GREENLIGHT / RESCOPE / SWITCH-FAMILY / KILL). Load-bearing fork.
 4. [ ] **Every verdict-tree leaf** — transfer-test result; final panel result vs each bar.
 5. [ ] **Any SURVIVED / win** — Fable + cross-family before it is banked.
 6. [ ] **Final consolidation (MM-XCONS)** — Fable final review of the whole verdict + paper recommendation.
 
-**Next gate due:** #1 Plan adoption (after MM0/FREEZE draft the scoping + bars).
+**Next gate due:** #2 Bar freeze (Fable instantiation + cross-family) — after MM-D1-FREEZE writes the frozen meta.
 
 ---
 
