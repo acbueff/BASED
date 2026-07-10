@@ -147,9 +147,14 @@ the 310 zero-match undownloadable questions in the denominator.
   bar ii/iii trial integrity reconciliation / possible repin); (3) **family-switch gameability** — the
   InternVL recall win is precision-collapsing (0.354 prec / 0.044 q-level) vs Qwen 12f (0.726 / 0.190),
   i.e. multiset recall inflated by over-generation; is the +0.204 real perception or a precision trade?
-- Substantive direction regardless of band technicality: **GREENLIGHT SFT (low band) + family-switch**;
-  RESCOPE (≥0.85) is far off. Fable ruling pending → then fold + repin `best_zero_train_cell` /
-  `manifest_hash`, GPT-5.5 cross-family check on the family-switch before banking.
+- Substantive direction regardless of band technicality: **GREENLIGHT SFT (low band)**; RESCOPE (≥0.85) far
+  off. **BUT the family-switch is very likely an ARTIFACT** (CPU diagnostic post-scoring): InternVL emits ~3×
+  the records of Qwen (mean extracted_n 8.5–10.3 vs 3.4–3.7; ext/gold ratio 1.3–1.5 vs Qwen 0.5; 28–33% of
+  InternVL questions emit >2× gold vs ~4% Qwen). Multiset count-recall is inflated by over-generation →
+  InternVL's +0.204 recall edge is a precision-trade, not perception. Family-switch should likely HOLD on
+  Qwen; raw-text audit (parse-bug vs genuine-spam) is the last confirm. Fed the qualitative concern to Fable;
+  will hand the quantitative ratios on fold. Then repin `best_zero_train_cell`/`manifest_hash`, GPT-5.5
+  x-family check before banking.
 
 ── HANDOFF FOOTER ─────────────────────────────
 STEP: MM-D1-PROBE            STATUS: DONE (probe ran; RAW scored) → gate #3 (Fable decision rule) IN FLIGHT
