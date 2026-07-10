@@ -86,8 +86,40 @@ N will be whatever `download_coverage` records — the decision rule should read
 subset (Fable to ratify at gate #3). `countledger_probe_pins.json` `manifest_hash` stays null until the
 FULL run's coverage manifest is folded in.
 
+---
+
+## UPDATE 2026-07-10 (v2 session cont.) — first full run STALLED; RESILIENT harness rebuilt + relaunched
+
+**First full 821 run (launched 2026-07-08 13:47) was KILLED at ~41 h.** Two failure modes, both
+predicted at launch:
+- **Dead-video download stall:** progress collapsed to ~151 sections in the last 23 h (~0.1/min) —
+  it was grinding on unreachable YouTube videos, each burning up to 600 s × 3 retry timeouts *per
+  span*. Reached ~2107/3248 sections (~65%).
+- **GPU memory ratchet toward OOM:** 34 GB (9 h) → 46 GB (18 h) → 77 GB (41 h), monotonic; would have
+  hit the 97 GB ceiling and OOM-crashed. **No checkpoint** → an OOM would have lost all 41 h of
+  inference. Human DEC: kill + rebuild resilient (the 2107 downloaded sections are cached + preserved).
+
+**Resilient harness (committed 7c055af), reuses the cached sections:**
+1. **Per-video dead-skip** — after a video hard-fails a download, its remaining spans are skipped for
+   the rest of the run (shared across all cells via the run `log`): one dead video = one timeout, not
+   one-per-span.
+2. **Fail-fast downloads** — `LEDGER_V_DL_TIMEOUT`/`LEDGER_V_DL_RETRIES` env (flags `--dl-timeout 120
+   --dl-retries 2`); dead links cost ~4 min, not ~30.
+3. **Memory fix** — `_cuda_cleanup()` (gc + `torch.cuda.empty_cache`) every `--cleanup-every` (10)
+   questions; smoke confirmed GPU frees to 165 MiB on exit.
+4. **Per-cell atomic checkpoint + auto-resume** (`<out>.ckpt`; `--fresh` restarts; dropped on success)
+   + `--progress-every` heartbeats — a crash now resumes at the last completed cell, never losing all.
+5. **`cache_coverage()`** — authoritative, resume-proof effective-N read straight from the on-disk
+   section cache (run-log kept as `run_download_log` diagnostics).
+
+CPU self-test extended (checkpoint round-trip + cache_coverage). **GPU smoke k=4 GREEN**: 4/4
+download-complete, 26/26 sections, 0 dead videos, per-cell checkpoints + heartbeats, GPU 165 MiB on
+exit. **FULL resilient run relaunched 2026-07-10 07:09** (pid 3692404, `--out
+countledger_probe_results.json`, checkpoint at `.ckpt`); watcher re-armed. Smoke recall previews
+(n≤4, NOT decision-grade): best 2×2 ≈ 0.25 (12f_qwen), enum-first ≈ 0.75.
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-PROBE            STATUS: PARTIAL (smoke bug FIXED; GPU smoke green; FULL 2×2 launched detached)
+STEP: MM-D1-PROBE            STATUS: IN_PROGRESS (first full run stalled+killed; resilient harness relaunched detached)
 RAN: extended LEDGER-V harness → scripts/countledger_probe.py (+ countledger_probe_gpu.py); CPU --selftest PASS; --pin-trials --hf pinned N=821 EC-Bench count question_ids (trial_id_hash c45e3301…, manifest_hash null); no GPU, no training, no frozen-meta edit, no spine edit, no push.
 RESULT: BUILD GREEN — harness ready for zero-train 2×2 + enum-first arm on pinned gold spans. RAW per-cell JSON schema wired; decision_rule preview computed from mock self-test only (best_cell=12f_internvl recall=1.000 on fixture). Awaiting MM-D1-FREEZE-v2 repin (verdict-tree pin) + GPU-SIGNOFF before compute.
 FROZEN-META: research/countledger_frozen_meta.json — UNCHANGED (READ-ONLY chmod 444); bars touched: none. On-disk sha256 currently 8f5b28b… (FREEZE-v2 repin pending; verdict pin still 6bf2ff67…).
