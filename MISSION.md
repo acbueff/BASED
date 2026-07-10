@@ -54,3 +54,27 @@ practitioner would actually reach for — never "you have a weak base" or "retri
 ## First action
 Run the kickoff research prompt: `research/PROMPT_find_a_winning_longcontext_method_2026-07-05.md` — an agent
 generates + ranks method directions under the hard rule; the engineer validates before any build.
+
+---
+
+## Scope amendment — 2026-07-10 (human directive)
+
+**BASED is the MULTIMODAL long-context methods program.** The hard rule above is unchanged; the
+battleground is multimodal (audio / video / audio-visual / documents-as-images) long context, where
+the baseline panel is instantiated per modality (cascaded-caption+LRM, E2E full-context, RAG,
+pruning/eviction, published trained SOTA — see the D1 packet).
+
+- **The text lane is CLOSED in BASED** (2026-07-05→07 results: SCC NO-GO, G0/G0.5, D1-text DEAD,
+  C1-TTT lane-triage negative). Text long-context boundary work continues **only** in HASTE; the
+  BASED text-lane evidence is annexed, provenance-stamped, to the AAAI paper repo at
+  `HASTE/paper/aaai_2027/external_evidence/based_text_lane/`. Do not open new text-only lanes here.
+- **"The Panel Is the Ceiling"** (cross-modal audit paper) remains a BASED deliverable; its text
+  section cites HASTE + the annex rather than restating (anti-double-claiming rule).
+- **No separate KV-cache repo ("KASED"):** M8 ICEBERG is a BASED lane (same bar, same substrates,
+  shared board — see `research/REORG_2026-07-10.md` D-R3).
+- Plan-of-record docs: `research/deep_research_result_multimodal_longcontext_methods_2026-07-08.md`
+  (D1–D6), `research/novel_methods_proposals_multimodal_longcontext_2026-07-09.md` (M1–M7),
+  `research/cache_then_search_multimodal_longcontext_2026-07-10.md` (M8). Dispatch index:
+  `research/ACTION_QUEUE_MM.md`. Live board: `research/ORCHESTRATION_MM.md`.
+- Full decision record + atlas: `research/REORG_2026-07-10.md` and
+  `/home/andbu/Documents/autoresearch/RESEARCH_MAP.md`.

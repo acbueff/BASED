@@ -8,6 +8,13 @@ D2–D6 ranked alternates). This file is a **sibling** of `ORCHESTRATION.md` and
 program-specific board, cadence, and counter note live here. (Choice recorded per handoff §5: sibling file, not
 a fork of the closed probe-week record.)
 
+**2026-07-10 additions:** the plan of record now spans THREE research docs (D1–D6 deep-research;
+M1–M7 novel proposals `novel_methods_proposals_multimodal_longcontext_2026-07-09.md`; M8 ICEBERG
+`cache_then_search_multimodal_longcontext_2026-07-10.md`), compiled into the dispatch index
+**`ACTION_QUEUE_MM.md`** — orchestrators pick next actions there (this board stays the live status of
+dispatched steps). Program-scope decisions (BASED = multimodal-only; text lane annexed to the HASTE
+AAAI paper repo; no KASED repo — M8 is a BASED lane): **`REORG_2026-07-10.md`**.
+
 **Environment:** rig = fenhabbanis; conda env **`ml`** (`/home/andbu/miniconda3/envs/ml/bin/python`, NOT
 `pii-autoresearch`); force IPv4; `.haste_gpu.lock` (one GPU job; don't preempt HASTE-v3 — FREE + lock absent at
 launch); GPU = RTX PRO 6000 Blackwell, 97 GB, FREE at launch; git on `master`, **commit at every STOP, never push,

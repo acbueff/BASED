@@ -1,8 +1,15 @@
-# HASTE — operating rules for agents
+# BASED — operating rules for agents (review-loop mechanics, inherited from HASTE)
 
 *Read this first. Every agent working in this repo — Claude Code (engineer/researcher), Cursor/GPT-5.5
-(reviewer), and any other — obeys these rules so the file-based review loop stays coherent. This is the
-single source of truth; [CLAUDE.md](CLAUDE.md) just points here.*
+(reviewer), and any other — obeys these rules so the file-based review loop stays coherent.*
+
+> **Inheritance note (2026-07-10).** This file was seeded verbatim from HASTE (BASED was founded from
+> the HASTE-v2 tree). The review-loop MECHANICS below (REQ/REV/REBUT files, personas, naming, the
+> manual trigger) apply unchanged with BASED paths. But HASTE-specific STATE mentioned below (AAAI
+> venue, W1–W8, id ranges like F1…F20/DEC1…DEC11) describes HASTE, not BASED. Authoritative BASED
+> docs: `MISSION.md` (charter + hard rule + 2026-07-10 multimodal scope), `research/ORCHESTRATION.md
+> §0` (global agent rules), `research/ORCHESTRATION_MM.md` (live board + spine-id counters),
+> `research/ACTION_QUEUE_MM.md` (dispatch index).
 
 ---
 
@@ -11,11 +18,11 @@ single source of truth; [CLAUDE.md](CLAUDE.md) just points here.*
 A blank Claude Code session is oriented by one line — it reads this file, which points at everything else.
 
 **Cold start (always works):**
-> Read HASTE/AGENTS.md — it's the operating rules for the file-based review loop. We're in the HASTE
+> Read BASED/AGENTS.md — it's the operating rules for the file-based review loop. We're in the BASED
 > project (`research/` is the spine). Then help me **author a review request** / **ingest completed reviews**.
 
 **To commission a review** — name the decision, the persona, the in-scope artifacts, and a tight out-of-scope:
-> Read HASTE/AGENTS.md first. Commission a review.
+> Read BASED/AGENTS.md first. Commission a review.
 > Decision it must inform: `<one sentence>`.
 > Reviewer: `methods` (GPT-5.5) | `code` | `framing`.
 > Artifacts in scope: `<script/result JSON / paper section / git diff>`.
@@ -24,7 +31,7 @@ A blank Claude Code session is oriented by one line — it reads this file, whic
 > me the exact `review_handoff.sh` command — **don't run it** (I trigger it).
 
 **To ingest reviews that came back:**
-> Read HASTE/AGENTS.md. Find unprocessed reviews
+> Read BASED/AGENTS.md. Find unprocessed reviews
 > (`grep -rl "^status: unprocessed" research/reviews/REV_*.md`), summarize each, and fold the findings
 > into FINDINGS/OPEN_QUESTIONS/DECISIONS (and `research/REVIEWER_FEEDBACK.md` for paper-text items).
 > Propose edits for my approval before writing, then flip each review to `status: processed`.
