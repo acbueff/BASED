@@ -25,7 +25,15 @@ program-standard fix (gold-timestamp grounding + paired wrong-input null + calib
 greenlight) in `research/design_notes/cp0_xfamily_sol_review_2026-07-10.md`. Fable (R-7 author) to adjudicate.
 Engineer CP-0 build (background) will finish producing reusable scaffolding (sample-k extractor + runner +
 clustering + selftest); its label-only scorer will be reworked to the grounded+null metric on redesign.
-**Surfaced to the human** (the pattern is strategically material at P(win)~0.08).
+**Surfaced to the human** (the pattern is strategically material at P(win)~0.08). **Human chose (A): fix CP-0
++ Fable adjudicates + run** (not pivot). **CP-0 v2 spec proposed** (`design_notes/cp0_redesign_v2_2026-07-11.md`):
+from the verified gold model, Sol fix #1 (gold-timestamp grounding) is LARGELY INFEASIBLE in the within-span
+protocol (`oracle_records` gives every instance `t=span-start`, no sub-span times; the protocol pre-restricts
+to the shown gold span), so Sol fix #2 (**paired WRONG-INPUT null, gate on the correct−null LIFT**) carries the
+load — it defeats the content-agnostic-emission pump the exact way the program's wrong-query control does.
+**Fable dispatched to adjudicate R-7 vs Sol + bless/revise v2** (7 open Qs incl. null construction, greenlight
+optimism control, LIFT thresholds, still-worth-running). Engineer seams (`cp0_gate.count_fn`, null-frontier
+second arm) are ready to build the blessed v2 on. NO GPU until v2 blessed + config re-frozen.
 
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
