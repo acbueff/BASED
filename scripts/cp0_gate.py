@@ -54,7 +54,8 @@ GREENLIGHT = "GREENLIGHT_TRAIN"
 HUMAN = "HUMAN_FABLE_LEAF"
 
 REASON_CODES = ("borderline-kill", "low-ceiling-but-genuine-signal", "pump-dominated-pass",
-                "unstable-frontier", "tau-flip", "null-anomaly", "mixed")
+                "unstable-frontier", "tau-flip", "null-anomaly", "insufficient-null",
+                "incomplete-arms", "mixed")
 
 _KILL_SCOPE_STRING = ("KILL scoped to the two frozen extraction configs (Qwen2.5-VL-7B, 12f/48fa, "
                       "PROMPT_STANDARD_COUNT, k=8, temp 0.8, top_p 0.95) — NOT the D1 direction.")
@@ -114,6 +115,7 @@ def cp0_params(cfg: dict) -> dict:
         "null_density_factor": float(_need(kr, "null_density_factor")),
         "null_label_exclusion": _need(kr, "null_label_exclusion"),
         "null_anomaly_union_max": float(_need(kr, "null_anomaly_union_max")),
+        "null_min_lift_coverage": int(_need(kr, "null_min_lift_coverage")),
         "wrongq_spotcheck_n": int(_need(kr, "wrongq_spotcheck_n")),
     }
     if p["clustering"] != "anchor-leader":
@@ -155,6 +157,10 @@ def verify_prose_keys(cfg: dict) -> dict:
     chk("green G3 gap<=0.10", "<=0.10" in green, p["green_stability_max_gap"], 0.10)
     chk("null-anomaly R~(1)>0.50", "R~_a(1)>0.50" in human, p["null_anomaly_union_max"], 0.50)
     chk("tau_grid {1,4} recompute", "TAU in {1,4}" in green, p["tau_grid"], [1.0, 2.0, 4.0])
+    refine = json.dumps(pred)  # leading-gate ordering (incl. null_min_lift_coverage) is stated in the predicate
+    chk("null_min_lift_coverage=50", "null_min_lift_coverage" in refine, p["null_min_lift_coverage"], 50)
+    chk("insufficient-null in reasons", "insufficient-null" in human, "insufficient-null", "insufficient-null")
+    chk("incomplete-arms in reasons", "incomplete-arms" in human, "incomplete-arms", "incomplete-arms")
     return {"ok": not mism, "checks": checks, "mismatches": mism}
 
 
@@ -284,7 +290,11 @@ def _reaches_abs_corner(vote: dict, p: dict) -> bool:
 def holdout_split(profiles: List[dict], seed: int, frac: float = 0.5) -> Tuple[set, set]:
     """Split BY VIDEO (never by question), stratified on (duration, gold_n): aggregate per video, sort by
     (mean_duration, mean_gold_n, youtube_id), seeded-shuffle within equal strata, then alternate videos
-    A/B. Returns (set_of_A_youtube_ids, set_of_B_youtube_ids)."""
+    A/B. Only frac=0.5 is implemented (the alternate split IS the 50/50 stratification); a non-0.5 frac
+    has no meaning here and raises rather than silently returning 0.5 (Fable m_selection_C5 uses 0.5).
+    Returns (set_of_A_youtube_ids, set_of_B_youtube_ids)."""
+    if abs(frac - 0.5) > 1e-9:
+        raise ValueError(f"holdout_split implements only frac=0.5 (by-video alternate split); got {frac}")
     by_vid: Dict[str, List[dict]] = {}
     for p in profiles:
         by_vid.setdefault(p["youtube_id"], []).append(p)
@@ -397,26 +407,34 @@ def arm_stats_at_tau(profiles: List[dict], tau: float, k: int, k_sweep: List[int
     resamples = _resample_video_lists(profiles, B_boot, seed)
     boot = bootstrap_arm(profiles, tau, k, k_sweep, p, m_star, resamples)
 
+    # A LIFT-dependent leg is only trustworthy with enough paired null trials. Below the coverage floor the
+    # K4 kill-veto and the G1/G2 greenlight lift-gate are UNAVAILABLE — missing null evidence must NEVER
+    # satisfy K4 (the n_lift==0 -> maxlift_dist=-inf -> boot_lo90=-inf -> K4=True false-KILL). The
+    # insufficient-null leading gate (evaluate_predicate) routes such an arm to HUMAN; these per-leg guards
+    # are the fail-closed backstop if that gate is ever bypassed.
+    lift_available = full["n_lift"] >= p["null_min_lift_coverage"]
     K1 = bestfeas < p["kill_abs_recall"]
     K2 = (U_hi - U_lo < p["kill_plateau_delta_lt"]) and (U_hi <= p["kill_plateau_u8_max"])
     K3 = boot["boot_hi95_bestfeas"] < p["kill_ci_upper_max"]
-    K4 = boot["boot_lo90_maxlift"] <= p["kill_lift_veto_lo90"]
+    K4 = lift_available and (boot["boot_lo90_maxlift"] <= p["kill_lift_veto_lo90"])
 
     G0 = m_star is not None
     G1 = G2 = G3 = False
     if G0:
-        vb, lb = Bf["vote"][m_star], Bf["lift"][m_star]
-        G1 = (vb["recall"] >= p["green_recall"] and vb["precision"] >= p["green_precision"]
-              and lb["LIFT"] >= p["green_lift_min"] and lb["QLIFT"] >= p["green_qlift_min"])
-        G2 = boot.get("boot_lo90_lift_mstar", float("-inf")) > p["green_lift_ci_lo90_min"]
         gapR = abs(A["vote"][m_star]["recall"] - Bf["vote"][m_star]["recall"])
         gapP = abs(A["vote"][m_star]["precision"] - Bf["vote"][m_star]["precision"])
-        G3 = gapR <= p["green_stability_max_gap"] and gapP <= p["green_stability_max_gap"]
+        G3 = gapR <= p["green_stability_max_gap"] and gapP <= p["green_stability_max_gap"]  # not lift-based
+        if lift_available:
+            vb, lb = Bf["vote"][m_star], Bf["lift"][m_star]
+            G1 = (vb["recall"] >= p["green_recall"] and vb["precision"] >= p["green_precision"]
+                  and lb["LIFT"] >= p["green_lift_min"] and lb["QLIFT"] >= p["green_qlift_min"])
+            G2 = boot.get("boot_lo90_lift_mstar", float("-inf")) > p["green_lift_ci_lo90_min"]
 
     return {
         "tau": tau, "bestfeas": bestfeas, "U_lo_k": U_lo, "U_hi_k": U_hi,
         "m_star": m_star, "reaches_abs_corner": _reaches_abs_corner(full["vote"], p),
-        "null_union_m1": (full["lift"][1]["R_null"] if full["n_lift"] else 0.0),
+        "lift_available": lift_available,
+        "null_union_m1": (full["lift"][1]["R_null"] if full["n_lift"] else None),
         "K1": K1, "K2": K2, "K3": K3, "K4": K4, "G0": G0, "G1": G1, "G2": G2, "G3": G3,
         "boot": boot, "n": full["n"], "n_lift": full["n_lift"],
         "vote_m1": full["vote"][1], "lift_m1": (full["lift"][1] if full["n_lift"] else None),
@@ -447,19 +465,47 @@ def _tau_local(stats_by_arm: Dict[str, dict], p: dict) -> Tuple[str, Optional[st
     return (HUMAN, "mixed")
 
 
-def evaluate_predicate(stats_by_tau: Dict[float, Dict[str, dict]], p: dict,
+def _suspicious_null(stats_arm: dict, thr: float) -> bool:
+    r = stats_arm.get("null_union_m1")
+    return r is not None and r > thr
+
+
+def evaluate_predicate(stats_by_tau: Dict[float, Dict[str, dict]], p: dict, expected_arms: List[str],
                        spotcheck_contradicts: bool = False) -> dict:
-    """Apply executable_predicate_FABLE_v2 across the tau grid. tau=2 is primary; G4/tau-flip compares the
-    tau-local decision across {1,2,4}; null-anomaly is a leading validity gate (see module docstring)."""
+    """Apply executable_predicate_FABLE_v2 across the tau grid. Three LEADING VALIDITY GATES fire first,
+    fail-closed (config _orchestrator_refinement_of_fable_ordering_pending_gate4_leaf):
+      (i)   incomplete-arms   — both configured arms required for any terminal KILL/GREENLIGHT;
+      (ii)  insufficient-null — an arm with n_lift < null_min_lift_coverage has no trustworthy LIFT legs;
+      (iii) null-anomaly      — a present-but-corrupt null (R~(1)>0.50) or a spot-check contradiction.
+    Then the ordered KILL -> GREENLIGHT -> HUMAN predicate at tau=2 (primary), with G4/tau-flip comparing
+    the tau-local decision across {1,2,4}."""
     taus = sorted(stats_by_tau)
     tau2 = 2.0 if 2.0 in stats_by_tau else taus[len(taus) // 2]
-    arms = list(stats_by_tau[tau2])
+    present = list(stats_by_tau[tau2])
+
+    # (i) incomplete-arms — never emit a terminal verdict on fewer than both configured arms
+    missing = [a for a in expected_arms if a not in present]
+    if missing:
+        return {"verdict": HUMAN, "reason_code": "incomplete-arms", "null_anomaly": False,
+                "detail": {"expected": list(expected_arms), "present": present, "missing": missing}}
+
+    arms = list(expected_arms)  # drive the decision ONLY off the configured arms
+    stats_by_tau = {t: {a: stats_by_tau[t][a] for a in arms} for t in taus}
+
+    # (ii) insufficient-null — missing null evidence must never satisfy K4 / the greenlight lift-gate
+    under = [a for a in arms if not stats_by_tau[tau2][a].get("lift_available", False)]
+    if under:
+        return {"verdict": HUMAN, "reason_code": "insufficient-null", "null_anomaly": False,
+                "detail": {a: {"n_lift": stats_by_tau[tau2][a].get("n_lift"),
+                               "min_required": p["null_min_lift_coverage"]} for a in under},
+                "per_arm": {a: {kk: stats_by_tau[tau2][a].get(kk)
+                                for kk in ("n_lift", "lift_available", "bestfeas")} for a in arms}}
+
     decisions = {t: _tau_local(stats_by_tau[t], p) for t in taus}
 
+    # (iii) null-anomaly — present but corrupt control
     null_anom = spotcheck_contradicts or any(
-        stats_by_tau[tau2][a]["null_union_m1"] > p["null_anomaly_union_max"] for a in arms)
-
-    # LEADING VALIDITY GATE (flagged deviation): a broken control invalidates K4 + the greenlight lift-gate
+        _suspicious_null(stats_by_tau[tau2][a], p["null_anomaly_union_max"]) for a in arms)
     if null_anom:
         verdict, reason = HUMAN, "null-anomaly"
     else:
@@ -475,14 +521,14 @@ def evaluate_predicate(stats_by_tau: Dict[float, Dict[str, dict]], p: dict,
         "null_anomaly": null_anom,
         "per_arm": {a: {kk: stats_by_tau[tau2][a][kk] for kk in
                         ("K1", "K2", "K3", "K4", "G0", "G1", "G2", "G3", "bestfeas", "m_star",
-                         "reaches_abs_corner", "null_union_m1", "U_lo_k", "U_hi_k")}
+                         "reaches_abs_corner", "null_union_m1", "U_lo_k", "U_hi_k", "n_lift",
+                         "lift_available")}
                     for a in arms},
     }
     if verdict == KILL:
         out["scope"] = _KILL_SCOPE_STRING
-    # loud flag whenever a non-HUMAN(null-anomaly) verdict co-occurs with a suspicious null
     if reason != "null-anomaly" and any(
-            stats_by_tau[tau2][a]["null_union_m1"] > p["null_anomaly_union_max"] for a in arms):
+            _suspicious_null(stats_by_tau[tau2][a], p["null_anomaly_union_max"]) for a in arms):
         out["null_anomaly_warning"] = ("pooled null union recall R~(1) > threshold on an arm — the "
                                        "control may be invalid; review before acting on this verdict")
     return out
@@ -513,8 +559,10 @@ def score_all(raw: dict, cfg: dict, spotcheck_contradicts: bool = False,
         for tau in p["tau_grid"]:
             stats_by_tau[tau][aid] = arm_stats_at_tau(profs, tau, k, k_sweep, p, A_vids, B_vids,
                                                       B_boot, p["seed"])
-    verdict = (evaluate_predicate(stats_by_tau, p, spotcheck_contradicts)
-               if arms_raw else {"verdict": HUMAN, "reason_code": "mixed", "note": "no arms present"})
+    expected_arms = list(_need(cfg, "arms_run_both_kill_on_max"))  # both configured arms required
+    verdict = (evaluate_predicate(stats_by_tau, p, expected_arms, spotcheck_contradicts)
+               if arms_raw else {"verdict": HUMAN, "reason_code": "incomplete-arms",
+                                 "note": "no arms present"})
     return {
         "gate": "CP-0", "version": "v2",
         "status_note": "DIAGNOSTIC ONLY (SHOULD_11 quarantine): never best_zero_train_cell, never a bar.",
@@ -544,7 +592,7 @@ def _q(qid, vid, gold_n, corr_segs, null_segs=None, dur=30.0):
 def _mk_stats(**kw):
     """A minimal per-arm stats dict for predicate-branch tests (defaults = a clean pass-through)."""
     base = {"tau": 2.0, "bestfeas": 0.7, "U_lo_k": 0.5, "U_hi_k": 0.5, "m_star": 1,
-            "reaches_abs_corner": True, "null_union_m1": 0.0,
+            "reaches_abs_corner": True, "null_union_m1": 0.0, "lift_available": True,
             "K1": False, "K2": False, "K3": False, "K4": False,
             "G0": True, "G1": True, "G2": True, "G3": True,
             "boot": {}, "n": 100, "n_lift": 90, "vote_m1": {}, "lift_m1": None}
@@ -614,8 +662,8 @@ def _selftest() -> bool:
     assert rs1 == rs2 and len(rs1) == 50
 
     # ---- predicate branch tests (hand-built per-arm stats at each tau) ----
-    def verdict_of(arms_by_tau, spot=False):
-        return evaluate_predicate(arms_by_tau, p, spotcheck_contradicts=spot)
+    def verdict_of(arms_by_tau, spot=False, expected=("12f", "48fa")):
+        return evaluate_predicate(arms_by_tau, p, list(expected), spotcheck_contradicts=spot)
 
     def taus_same(arm_stats):  # same stats at every tau in the grid
         return {t: {a: dict(s, tau=t) for a, s in arm_stats.items()} for t in p["tau_grid"]}
@@ -671,6 +719,27 @@ def _selftest() -> bool:
     vs = verdict_of(taus_same({"12f": dict(green_arm), "48fa": dict(off_arm)}), spot=True)
     assert vs["verdict"] == HUMAN and vs["reason_code"] == "null-anomaly", vs
 
+    # REGRESSION (item 1, n_lift==0 false-KILL BLOCKER): a would-be KILL where one arm has n_lift below
+    # the coverage floor -> HUMAN(insufficient-null), NEVER KILL. Missing null must never satisfy K4.
+    assert p["null_min_lift_coverage"] == 50
+    low_null = dict(kill_arm)
+    low_null.update({"n_lift": 0, "lift_available": False, "null_union_m1": None, "K4": False})
+    vin = verdict_of(taus_same({"12f": dict(kill_arm), "48fa": low_null}))
+    assert vin["verdict"] == HUMAN and vin["reason_code"] == "insufficient-null", vin
+    # just above the floor stays evaluable; just below routes to insufficient-null
+    ok_arm = dict(kill_arm); ok_arm["n_lift"] = 50; ok_arm["lift_available"] = True
+    assert verdict_of(taus_same({"12f": dict(kill_arm), "48fa": ok_arm}))["verdict"] == KILL
+    just_under = dict(kill_arm); just_under.update({"n_lift": 49, "lift_available": False})
+    assert verdict_of(taus_same({"12f": dict(kill_arm),
+                                 "48fa": just_under}))["reason_code"] == "insufficient-null"
+
+    # REGRESSION (item 2, single-arm terminal MAJOR): only one configured arm present -> incomplete-arms,
+    # never a terminal KILL/GREENLIGHT.
+    vic = evaluate_predicate(taus_same({"12f": dict(kill_arm)}), p, ["12f", "48fa"])
+    assert vic["verdict"] == HUMAN and vic["reason_code"] == "incomplete-arms", vic
+    vic2 = evaluate_predicate(taus_same({"12f": dict(green_arm)}), p, ["12f", "48fa"])
+    assert vic2["verdict"] == HUMAN and vic2["reason_code"] == "incomplete-arms", vic2
+
     # end-to-end score_all on a synthetic 2-arm raw blob (small B); JSON round-trips
     def _mk_arm(aid, n):
         qs = []
@@ -680,9 +749,10 @@ def _selftest() -> bool:
             nul = [[[_rec(0.0)] for _ in range(k)]]             # null: 1 cluster
             qs.append(_q(f"{aid}_q{i}", f"v{i%6}", gold, corr, null_segs=nul, dur=10.0 + i))
         return {"arm_id": aid, "k": k, "questions": qs}
-    raw = {"arms": {"12f_qwen": _mk_arm("12f", 24), "48fa_qwen": _mk_arm("48fa", 24)}}
+    raw = {"arms": {"12f_qwen": _mk_arm("12f", 60), "48fa_qwen": _mk_arm("48fa", 60)}}  # >= coverage floor
     res = score_all(raw, cfg, B_boot=100)
     assert res["verdict"]["verdict"] in (KILL, GREENLIGHT, HUMAN)
+    assert res["verdict"]["reason_code"] not in ("insufficient-null", "incomplete-arms"), res["verdict"]
     json.loads(json.dumps(res, default=str))  # serializable
 
     # fail-loud on a missing threshold

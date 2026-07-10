@@ -299,7 +299,6 @@ def _run_gpu(args) -> None:
     p = G0.cp0_params(cfg)
     arms = dict(G0._need(cfg, "arms_run_both_kill_on_max"))
     base_model = G0._need(cfg, "base_model")
-    assignment = cfg["c6_null_assignment"]["assignment"]
 
     P._ipv4()
     os.environ["LEDGER_V_DL_TIMEOUT"] = str(args.dl_timeout)
@@ -307,6 +306,8 @@ def _run_gpu(args) -> None:
     torch.manual_seed(int(p["seed"]))
 
     import cp0_null as NULLMOD
+    # item 8: the big table lives in a companion file; load it with a fail-closed sha256 verify vs the config
+    assignment = NULLMOD.load_and_verify_companion(cfg, base_dir=os.path.dirname(os.path.abspath(args.cfg)))
     rows_by_qid, all_rows, pinned_qids = NULLMOD.load_pinned_rows()
     rows = [rows_by_qid[q] for q in pinned_qids if q in rows_by_qid]
     if args.smoke:

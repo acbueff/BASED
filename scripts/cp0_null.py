@@ -29,9 +29,11 @@ content lemma after a count-scaffold stoplist; the stoplist is documented + flag
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+import statistics
 import sys
 from typing import Dict, List, Optional, Tuple
 
@@ -40,6 +42,7 @@ import ecbench_data as ED
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CP0_META = os.path.join(ROOT, "research", "countledger_cp0_gate_meta.json")
 PINS = os.path.join(ROOT, "research", "countledger_probe_pins.json")
+COMPANION = os.path.join(ROOT, "research", "cp0_null_assignment.json")  # the big table lives here (item 8)
 
 # Count-scaffold + function words stripped before lemma overlap. Documented interpretation of C2a's
 # "normalized token/lemma overlap" — flagged for the Opus-4.6 reviewer (tune conservatively: too aggressive
@@ -95,8 +98,35 @@ def event_lemmas(text: str) -> frozenset:
     return frozenset(out)
 
 
+# Curated near-duplicate groups (C2a MAJOR3): map obviously-synonymous EC-Bench event lemmas to a shared
+# canonical so e.g. car~automobile~vehicle count as overlapping in the label-exclusion. Deliberately
+# conservative (clear near-dups only). The RUNTIME BACKSTOP for residual semantic leakage is the
+# null-anomaly gate (R~(1)>0.50 -> HUMAN) — this map reduces, not eliminates, E'~E leakage.
+_SYNONYM_GROUPS_RAW = [
+    ["car", "automobile", "vehicle", "truck", "suv", "van", "sedan", "taxi", "cab"],
+    ["kid", "child", "children", "boy", "girl", "baby", "toddler"],
+    ["person", "people", "man", "woman", "men", "women", "human", "pedestrian"],
+    ["dog", "puppy"], ["cat", "kitten"],
+    ["plane", "airplane", "aircraft", "jet", "airliner"],
+    ["bike", "bicycle", "cyclist", "biker"],
+    ["phone", "cellphone", "smartphone", "mobile"],
+    ["dance", "dancer", "dancing"], ["jump", "jumping", "leap"],
+    ["goal", "score"], ["kick", "kicking"], ["punch", "punching"],
+]
+_LEMMA_TO_GROUP: Dict[str, str] = {}
+for _gi, _words in enumerate(_SYNONYM_GROUPS_RAW):
+    for _w in _words:
+        _LEMMA_TO_GROUP[_lem(_w)] = f"grp{_gi}"
+
+
+def _canon(lemset: frozenset) -> frozenset:
+    """Map each lemma to its synonym-group canonical (ungrouped lemmas map to themselves)."""
+    return frozenset(_LEMMA_TO_GROUP.get(x, x) for x in lemset)
+
+
 def labels_overlap(a: frozenset, b: frozenset) -> bool:
-    return bool(a & b)
+    """True iff the two event-lemma sets share a lemma OR a curated synonym group (near-dup aware)."""
+    return bool(_canon(a) & _canon(b))
 
 
 def span_durations(spans: List[Tuple[float, float]]) -> List[float]:
@@ -154,6 +184,8 @@ def build_null_assignment(rows_by_qid: Dict[str, dict], all_rows: List[dict], pi
     qid_map: Dict[str, str] = {}
     n_full = n_partial = n_none = 0
     n_excl_hits = 0
+    n_span_dropped = 0          # correct spans dropped for end=None (item 3)
+    null_use: Dict[tuple, int] = {}   # (null_yid, a, b) -> assignment count (item 5 reuse report)
     for qid in pinned_qids:
         row = rows_by_qid.get(str(qid))
         if row is None:
@@ -163,7 +195,10 @@ def build_null_assignment(rows_by_qid: Dict[str, dict], all_rows: List[dict], pi
         qid_map[str(qid)] = yid
         E = event_lemmas(row.get("question", ""))
         dq = question_density(row["gold"]["n"], row.get("spans") or [])
-        spans = [(float(s), float(e)) for (s, e) in (row.get("spans") or []) if s is not None]
+        raw_spans = row.get("spans") or []
+        # item 3: an end=None span would crash float(e); drop it (and log) instead of raising
+        spans = [(float(s), float(e)) for (s, e) in raw_spans if s is not None and e is not None]
+        n_span_dropped += sum(1 for (s, e) in raw_spans if s is None or e is None)
         # videos whose ENTIRE question set is label-disjoint from E (and != own video)
         excluded_ok = set()
         for vid, lems in video_lemmas.items():
@@ -190,6 +225,8 @@ def build_null_assignment(rows_by_qid: Dict[str, dict], all_rows: List[dict], pi
             use.sort(key=lambda c: (abs(c[3] - d), abs((c[4] / dq) - 1.0) if (dq and c[4]) else 9e9,
                                     c[0], c[2]))
             c = use[0]
+            key = (c[1], round(c[5][0], 3), round(c[5][1], 3))
+            null_use[key] = null_use.get(key, 0) + 1
             per_span.append({"null_qid": c[0], "null_youtube_id": c[1], "null_span": [c[5][0], c[5][1]],
                              "null_dur": round(c[3], 3), "dur_ratio": round(c[3] / d, 3),
                              "density_ratio": round((c[4] / dq), 3) if (dq and c[4]) else None,
@@ -210,15 +247,26 @@ def build_null_assignment(rows_by_qid: Dict[str, dict], all_rows: List[dict], pi
             "null_eligible": eligible,
             "per_span_null": per_span,
         }
+    # item 5: null-span reuse distribution (heavy many-to-one reuse biases the null; flag > 20x)
+    reuse_counts = sorted(null_use.values(), reverse=True)
+    reuse_max = reuse_counts[0] if reuse_counts else 0
+    reuse_median = float(statistics.median(reuse_counts)) if reuse_counts else 0.0
+    n_reused_gt20 = sum(1 for v in reuse_counts if v > 20)
+    top_reused = [[k[0], k[1], k[2], v] for k, v in
+                  sorted(null_use.items(), key=lambda kv: -kv[1])[:5]]
     return {
         "assignment": assignment,
         "qid_youtube_map": qid_map,
         "report": {"n_pinned": len(pinned_qids), "n_full_null": n_full, "n_partial_null": n_partial,
                    "n_no_null": n_none, "n_label_exclusion_hits": n_excl_hits,
-                   "n_unique_videos": len(set(qid_map.values())), "lemma_backend": LEMMA_BACKEND},
+                   "n_unique_videos": len(set(qid_map.values())), "lemma_backend": LEMMA_BACKEND,
+                   "n_correct_spans_dropped_end_none": n_span_dropped,
+                   "n_distinct_null_spans_used": len(null_use), "null_reuse_max": reuse_max,
+                   "null_reuse_median": reuse_median, "n_null_spans_reused_gt20": n_reused_gt20,
+                   "null_reuse_gt20_flag": n_reused_gt20 > 0, "top_reused_null_spans": top_reused},
         "params": {"duration_tol": tol, "duration_hard": hard, "density_factor": density_factor,
-                   "seed": seed, "label_exclusion": "whole-question-set shared-content-lemma",
-                   "scaffold_stoplist_size": len(_SCAFFOLD)},
+                   "seed": seed, "label_exclusion": "whole-question-set shared-content-lemma+synonyms",
+                   "synonym_groups": len(_SYNONYM_GROUPS_RAW), "scaffold_stoplist_size": len(_SCAFFOLD)},
     }
 
 
@@ -228,21 +276,66 @@ def ED_item_id(row: dict) -> str:
 
 # ───────────────────────────── config write (C6; never chmod) ─────────────────────────────
 
-def write_to_config(cfg_path: str, built: dict) -> None:
-    """Add c6_null_assignment (+ qid_youtube_map + report + params) to the config JSON in place.
-    Content edit only — does NOT chmod (the orchestrator freezes after review)."""
+def _companion_blob(built: dict) -> str:
+    """Deterministic serialization of the companion (sort_keys so the sha256 is reproducible at seed 0)."""
+    payload = {
+        "_note": "ENGINEER-BUILT (cp0_null.py --build --write, seed 0, deterministic) CP-0 v2 wrong-input "
+                 "null assignment (Fable C2/C6). Companion to countledger_cp0_gate_meta.json; its sha256 is "
+                 "pinned there. VERIFY label-exclusion + coverage + null-reuse before the chmod-444 freeze.",
+        "params": built["params"], "report": built["report"],
+        "qid_youtube_map": built["qid_youtube_map"], "assignment": built["assignment"],
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+def write_to_config(cfg_path: str, built: dict, companion_path: str = COMPANION) -> str:
+    """Write the big assignment table to a COMPANION file and record only report+params+companion_file+
+    companion_sha256 in the config (item 8, freeze prep). Keeps the frozen pre-registration human-auditable.
+    Content edits only — does NOT chmod. Returns the companion sha256."""
+    blob = _companion_blob(built)
+    with open(companion_path, "w", encoding="utf-8") as f:
+        f.write(blob)
+    sha = hashlib.sha256(blob.encode("utf-8")).hexdigest()
     with open(cfg_path, encoding="utf-8") as f:
         cfg = json.load(f)
     cfg["c6_null_assignment"] = {
         "_note": "ENGINEER-BUILT (cp0_null.py) deterministic 1:1 wrong-input null assignment (Fable C2/C6). "
-                 "VERIFY the label-exclusion stoplist + coverage before the chmod-444 freeze.",
+                 "The full qid<->youtube map + per-span assignment table live in the companion file (kept "
+                 "out of this config so the frozen pre-registration stays human-auditable). VERIFY coverage "
+                 "+ null-reuse before the chmod-444 freeze; the companion sha256 is pinned below.",
         "report": built["report"],
         "params": built["params"],
-        "qid_youtube_map": built["qid_youtube_map"],
-        "assignment": built["assignment"],
+        "companion_file": os.path.relpath(companion_path, os.path.dirname(os.path.abspath(cfg_path))),
+        "companion_sha256": sha,
     }
     with open(cfg_path, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
+    return sha
+
+
+_CFG_DIR = os.path.dirname(CP0_META)  # companion_file is stored relative to the config's directory
+
+
+def companion_path_from_cfg(cfg: dict, base_dir: str = _CFG_DIR) -> Optional[str]:
+    rel = (cfg.get("c6_null_assignment") or {}).get("companion_file")
+    return os.path.join(base_dir, rel) if rel else None
+
+
+def load_and_verify_companion(cfg: dict, base_dir: str = _CFG_DIR) -> dict:
+    """Read the companion assignment file and VERIFY its sha256 against the config (fail-closed). Returns
+    the `assignment` dict. cp0_run.py calls this before the GPU run so a tampered/regenerated companion
+    can't silently drive a different null."""
+    c6 = cfg.get("c6_null_assignment") or {}
+    path = companion_path_from_cfg(cfg, base_dir)
+    if not path or not os.path.isfile(path):
+        raise FileNotFoundError(f"c6 companion file missing: {path!r} (run cp0_null.py --build --write)")
+    with open(path, "rb") as f:
+        raw = f.read()
+    actual = hashlib.sha256(raw).hexdigest()
+    expected = c6.get("companion_sha256")
+    if expected and actual != expected:
+        raise ValueError(f"STOP: c6 companion sha256 mismatch ({actual} != pinned {expected}).")
+    return json.loads(raw.decode("utf-8"))["assignment"]
 
 
 # ───────────────────────────── data loading (offline) ─────────────────────────────
@@ -314,8 +407,48 @@ def _selftest() -> bool:
     b2 = build_null_assignment({"9": qX}, only_air, ["9"], 0.25, [0.5, 2.0], 2.0, 0)
     assert b2["assignment"]["9"]["null_eligible"] is False and b2["report"]["n_no_null"] == 1
 
-    print(f"cp0_null self-test: PASS (lemma backend={LEMMA_BACKEND}; label-exclusion + duration/density "
-          f"match + deterministic 1:1 + drop-no-null all verified)")
+    # REGRESSION (item 3): an end=None span is DROPPED (not a crash) and counted
+    qEnd = _mkrow("11", "vidA", 1, [(0.0, None), (5.0, 8.0)], "How many airplanes appear?")
+    bEnd = build_null_assignment({"11": qEnd}, [qEnd, only_air[1]], ["11"], 0.25, [0.5, 2.0], 2.0, 0)
+    assert bEnd["report"]["n_correct_spans_dropped_end_none"] == 1, bEnd["report"]
+    assert bEnd["assignment"]["11"]["correct_spans"] == [[5.0, 8.0]], bEnd["assignment"]["11"]
+
+    # item 6: near-dup synonym exclusion (car~automobile~vehicle, kid~child) — car != dog
+    assert labels_overlap(event_lemmas("how many cars"), event_lemmas("how many automobiles pass"))
+    assert labels_overlap(event_lemmas("how many cars"), event_lemmas("how many vehicles pass"))
+    assert labels_overlap(event_lemmas("how many kids"), event_lemmas("how many children playing"))
+    assert not labels_overlap(event_lemmas("how many cars"), event_lemmas("how many dogs bark"))
+
+    # item 5: null-reuse report present (5 "car" questions forced onto one lone allowed null span)
+    reusers = [_mkrow(f"r{i}", "vidR", 1, [(0.0, 3.0)], "how many cars pass") for i in range(5)]
+    lone = _mkrow("solo", "vidS", 1, [(0.0, 3.0)], "how many dogs bark")  # only label-excludable null
+    bre = build_null_assignment({r["question_id"]: r for r in reusers}, reusers + [lone],
+                                [r["question_id"] for r in reusers], 0.25, [0.5, 2.0], 2.0, 0)
+    assert bre["report"]["null_reuse_max"] == 5 and "top_reused_null_spans" in bre["report"], bre["report"]
+    assert "null_reuse_median" in bre["report"] and "null_reuse_gt20_flag" in bre["report"]
+
+    # item 8: companion write + fail-closed sha verify (temp files; no real config touched)
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        cfgp = os.path.join(td, "cfg.json")
+        comp = os.path.join(td, "cp0_null_assignment.json")
+        json.dump({"gate": "CP-0"}, open(cfgp, "w"))
+        sha = write_to_config(cfgp, built, companion_path=comp)
+        cfg2 = json.load(open(cfgp))
+        assert "assignment" not in cfg2["c6_null_assignment"], "big table not externalized"
+        assert cfg2["c6_null_assignment"]["companion_sha256"] == sha and os.path.isfile(comp)
+        assert load_and_verify_companion(cfg2, base_dir=td) == built["assignment"]
+        with open(comp, "a") as f:
+            f.write(" ")  # tamper
+        try:
+            load_and_verify_companion(cfg2, base_dir=td)
+            raise AssertionError("companion sha mismatch not caught")
+        except ValueError:
+            pass
+
+    print(f"cp0_null self-test: PASS (lemma backend={LEMMA_BACKEND}; label-exclusion + synonyms + "
+          f"duration/density match + deterministic 1:1 + drop-no-null + end=None-drop + reuse-report + "
+          f"companion write/verify all verified)")
     return True
 
 
@@ -343,8 +476,9 @@ def main():
                 json.dump(built, f, ensure_ascii=False, indent=2)
             print(f"[cp0_null] wrote assignment dump -> {args.out}")
         if args.write:
-            write_to_config(args.cfg, built)
-            print(f"[cp0_null] wrote c6_null_assignment into {args.cfg} (NOT chmod'd)")
+            sha = write_to_config(args.cfg, built)
+            print(f"[cp0_null] wrote companion {os.path.relpath(COMPANION, ROOT)} "
+                  f"(sha256={sha}) + slim c6_null_assignment into {args.cfg} (NOT chmod'd)")
         sys.exit(0)
     ap.print_help(); sys.exit(2)
 
