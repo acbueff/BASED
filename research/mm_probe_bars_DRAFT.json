@@ -1,0 +1,97 @@
+{
+  "_status": "DRAFT — NOT FROZEN. Consolidated pre-registered bar sketches copied from the three MM research docs. At dispatch of each probe: split its block into <lane>_frozen_meta.json, engineer re-verifies every number against the source doc + live substrate, Fable + cross-family review, then freeze (git + chmod 444 + sha256 pin in the verdict script). Nothing in this file authorizes a run.",
+  "_sources": {
+    "deep": "research/deep_research_result_multimodal_longcontext_methods_2026-07-08.md",
+    "novel": "research/novel_methods_proposals_multimodal_longcontext_2026-07-09.md",
+    "cache": "research/cache_then_search_multimodal_longcontext_2026-07-10.md"
+  },
+  "_house_rules": "Wrong-query control mandatory on any query-awareness claim (F36/O13 lesson); full-cache/full-context competence screen before crediting selection; paired-bootstrap/McNemar CI>0 for any win; never average across task families; report per family.",
+
+  "AQ-3_G1_audio_head_existence": {
+    "source": "deep §3-D2.5 / §3-D3.5",
+    "substrate": "AudioMarathon SED/SLUE spans, Qwen2.5-Omni-3B (non-Qwen arm AF3 per Q0 heritage)",
+    "pass": "query-conditioned retrieval heads rank gold task-relevant spans AUC >= 0.75",
+    "control": "wrong-query AUC <= 0.55",
+    "kill": "no heads at <=8B in audio -> D2/D3/M3 die cheaply; M8 scorer falls back to uncalibrated bounds",
+    "cost": "<1 GPU-day", "code": "scripts/mm_census.py::g1_head_existence_gate"
+  },
+  "AQ-6_M1_collision_probe": {
+    "source": "novel §2.1.5",
+    "pass": "zero-train random-feature count readout on gold-span windows within +/-10% of gold at D=8192 (frozen CLAP/SigLIP embeddings)",
+    "secondary": "gate-on vs gate-off double-count rate on composed streams with known instance continuations",
+    "kill": "collisions blur distinct-but-similar event types beyond +/-10% -> M1 flagship dies for ~0.5 GPU-day",
+    "cost": "~0.5 GPU-day", "code": "scripts/tallyflow.py --collision-probe (synthetic arm CPU-done; real-embedding arm gated)"
+  },
+  "AQ-7_M2_head_only_probe": {
+    "source": "novel §2.2.4",
+    "pass": "head-only training (UnAV-100 only, frozen 3B base) moves within-span recall >= +0.10 over the frozen 0.488 floor on held-out EC-Bench gold spans (open-vocab)",
+    "kill": "recall does not move -> the wall is not objective-shaped; M2 dies",
+    "downstream_bar": "within-span recall >= 0.70 at precision >= 0.80; then D1's frozen bars (countledger_frozen_meta.json is authoritative)",
+    "cost": "~1 GPU-day", "code": "scripts/exhaust_set.py"
+  },
+  "AQ-8_M8_P1_av_census": {
+    "source": "cache §4.6-P1",
+    "deliverables": "top-x% mass curves per modality/layer; % heads carrying retrieval mass for audio needles; wrong-query control; audio-sink check",
+    "kill": "audio top-5% of tokens < 50% of attention mass AND stays so under query conditioning -> top-k retrieval cannot hold accuracy at small audio budgets; M8 rescopes to video+AV-joint or dies",
+    "note": "citable standalone regardless of outcome; de-risks D2 + M3 (shared head machinery)",
+    "cost": "~1 GPU-day", "code": "scripts/mm_census.py (extractor gated)"
+  },
+  "AQ-9_M8_P2_oracle_budget_curves": {
+    "source": "cache §4.6-P2",
+    "protocol": "offline exact-attention oracle top-k at budgets {0.5,1.5,5,15}% on needle + counting cells, AFTER the full-cache competence screen",
+    "fork": "oracle top-k ~ full cache on counting -> dispersion story dead in AV (drop SNIS leg, report negative); MagicPIG-style collapse -> coverage fix has measured headroom",
+    "cost": "~1 GPU-day", "code": "scripts/iceberg_probes.py (P2)"
+  },
+  "AQ-10_M8_P3_P4": {
+    "source": "cache §4.6-P3/P4 + §4.8 risk 1",
+    "P3": "measurement, no kill bar: Quest bound tightness per modality; mean-key sinc loss vs span; pure-vs-mixed pages -> decides default representative",
+    "P4_kill": "if eviction (SnapKV-lite) already matches full cache on second questions (AudioMarathon RACE Q2-after-Q1) at matched budget -> recallability headline has no headroom (checks the D2 collision BEFORE committing M8)",
+    "cost": "~0.5 GPU-day each", "code": "scripts/iceberg_probes.py (P3, P4)"
+  },
+  "AQ-11a_M4_oracle_allocation": {
+    "source": "novel §2.4.3",
+    "protocol": "100 CG-AV items: audio-only / video-only / uniform 50-50 / ARBITER / oracle-modality at matched total token budget, frozen Qwen2.5-Omni-3B",
+    "kill": "oracle allocation <= uniform + 2 pts -> modality arbitration has no headroom on this family; M4 dies for nothing",
+    "downstream_bar": "at 25%/50% budget: ARBITER - max(Frame_a+uniform_v, SnapKV, single-best-modality) >= +2.0 acc, CI > 0, >= 0 on every family",
+    "cost": "<1 GPU-day", "code": "scripts/av_arbiter.py::oracle_allocation_probe"
+  },
+  "AQ-11b_M7_oracle_voi": {
+    "source": "novel §2.7",
+    "protocol": "compute true VOI (answer-KL) for 50 items x 20 segments; oracle-VOI ranking",
+    "pass": "restoring top-oracle-VOI 20% of segments recovers >= 90% of full-fidelity accuracy (the ceiling exists)",
+    "fold": "if relevance-ranking ~ VOI-ranking (spearman >= 0.8 DRAFT) -> M7 reduces to D2; report and fold",
+    "cost": "~1 GPU-day", "code": "scripts/earshot_voi.py::run_oracle_voi_probe"
+  },
+  "AQ-12_M5_encoder_probe": {
+    "source": "novel §2.5.3 + deep §3-D5",
+    "pass_DRAFT": "some encoder layer carries the cues linearly at 1 Hz pooling: F0 R^2 >= 0.5, speaker AUC >= 0.70, emotion AUC >= 0.70 (thresholds TBD at freeze)",
+    "kill": "no layer carries a cue -> a connector cannot rescue it; PRISM dies for a CPU-day",
+    "second_probe": "gold-attribute-augmented captions close >= 0.8 (DRAFT) of the ER/SAR/SER gap -> family is caption-fixable, connector story dies",
+    "cost": "CPU-day (features precomputed once on GPU)", "code": "scripts/prism_probe.py"
+  },
+  "M3_student_feasibility_gate": {
+    "source": "novel §2.3.3",
+    "pass": "distilled scanner Spearman(student, teacher) >= 0.8 on held-out (1k-item mini-distill)",
+    "control": "wrong-query margin: a query-invariant student is a content-salience artifact -> report and stop",
+    "depends": "AQ-3/G1 PASS (teacher heads must exist)",
+    "code": "scripts/scout_scanner.py"
+  },
+  "D2_query_keep_bar": {
+    "source": "deep §3-D2.5",
+    "bar": "at 60% and 90% compression: QUERY-KEEP - max(Frame, SnapKV) >= +2.0 F1 avg on speech-sensitive AudioMarathon groups AND >= 0 on every family, CI > 0, matched measured latency/memory",
+    "validity": "win must collapse under wrong-query retention",
+    "depends": "AQ-3/G1 PASS",
+    "code": "scripts/query_keep.py"
+  },
+  "M8_full_bars": {
+    "source": "cache §4.7 (freeze verbatim from doc at dispatch)",
+    "bars": [
+      "1 budget-accuracy: <=5% budget >= 95% of full-cache acc on LVOmniBench + Video-MME-long AND >= max(StreamingLLM,SnapKV,TOVA,random) at matched budget, CI>0",
+      "2 recallable-vs-evicted: multi-query protocol, ICEBERG - best-eviction >= +5 pts at matched GPU-memory budget, CI>0",
+      "3 coverage-vs-top-k: hybrid - pure-top-k >= +5 on CG-AV-Counting/MLVU-Count (competence-screened cells), CI>0",
+      "4 query-conditioning: wrong-query drops retrieval-recall+accuracy >= 50% of the gain over random-pages",
+      "5 serving: amortized per-question wall-clock at N>=3 q/video <= 1/5 of re-prefill-per-question at bar-1 accuracy"
+    ],
+    "code": "scripts/iceberg_cache.py (+ probes)"
+  }
+}

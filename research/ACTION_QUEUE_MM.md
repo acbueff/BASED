@@ -25,7 +25,7 @@ update + HANDOFF footer.
 
 | ID | Action | Status |
 |---|---|---|
-| AQ-0 | **MM-D1-PROBE full 2×2 run** (821 pinned EC-Bench count trials; 5 cells; resilient harness w/ per-cell checkpoint) | RUNNING since 2026-07-10 07:09 (pid 3692404, watcher armed, checkpoint `research/countledger_probe_results.json.ckpt`). On land → AQ-1. If it dies: resume from checkpoint (harness is resume-proof), do NOT restart from scratch. |
+| AQ-0 | **MM-D1-PROBE full 2×2 run** (821 pinned EC-Bench count trials; 5 cells; resilient harness w/ per-cell checkpoint) | Launched 2026-07-10 07:09; **COMPLETED + SCORED same day (~13:01) — see the board (`ORCHESTRATION_MM.md §1/Program state`) for the live thread**: effective N 505, best cell 0.539 (48fa_internvl), HUMAN band + family-switch fires, gate #3 with Fable in flight. AQ-1 is that thread. |
 
 ## §B ON PROBE LANDING (pre-authorized: the D1 ladder)
 
@@ -73,3 +73,25 @@ controls on anything claiming query-awareness** (the F36/O13 lesson); full-cache
 competence screens before crediting a selection method; cross-family review before believing any
 Claude-judged positive; one GPU job via `.haste_gpu.lock`; commit at STOP; never push; never ingest
 the spine; never move a frozen bar.
+
+## §F Code (built 2026-07-10 — CPU cores COMPLETE + self-tested; GPU/data halves gated)
+
+**Full map + interfaces + fixture-limit notes: `CODE_MAP_MM.md`.** One-command validation:
+`cd scripts && /home/andbu/miniconda3/envs/ml/bin/python test_mm_cpu.py` (12/12 pass, ~80 s,
+GPU-job-polite). DRAFT bars per probe: `mm_probe_bars_DRAFT.json` (freeze at dispatch).
+
+| Action | Code |
+|---|---|
+| AQ-3 / G1 | `scripts/mm_census.py::g1_head_existence_gate` (+ gated `extract_attn_qwen_omni`) |
+| AQ-6 | `scripts/tallyflow.py --collision-probe` (synthetic arm done; real embeddings gated) |
+| AQ-7 | `scripts/exhaust_set.py` (SlotHead + asymmetric set loss + count calibration) |
+| AQ-8 / P1 | `scripts/mm_census.py` (census + kill-condition evaluator; extractor gated) |
+| AQ-9 / P2 | `scripts/iceberg_probes.py` (oracle curves + competence screen + dispersion signature) |
+| AQ-10 / P3+P4 | `scripts/iceberg_probes.py` (sinc/bound-tightness; recallable-vs-evicted) |
+| AQ-11a | `scripts/av_arbiter.py::oracle_allocation_probe` |
+| AQ-11b | `scripts/earshot_voi.py` (oracle VOI + ceiling gate + fold-into-D2 check) |
+| AQ-12 | `scripts/prism_probe.py` (layer probes + D5 caption scaffold) |
+| M3 gate | `scripts/scout_scanner.py` (O(T) scanner; doc gate PASSES on the smooth fixture) |
+| D2 | `scripts/query_keep.py` (retention policy + arms + Pareto + validity check) |
+| M8 core | `scripts/iceberg_cache.py` (paged lossless store; 100%-budget acceptance test green) |
+| M6 substrate | `scripts/forge_compose.py` (exact-gold composer + UCB1 curriculum + losses) |
