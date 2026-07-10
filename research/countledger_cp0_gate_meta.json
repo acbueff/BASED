@@ -33,6 +33,7 @@
   },
 
   "union_and_vote_definition": {
+    "tau_seconds": 2.0,
     "why_not_naive": "count matching (ledger_v.event_precision_recall) is LABEL-ONLY multiset (all count instances share COUNT_INSTANCE_LABEL, no timestamp in the key). So raw concatenation of k samples pumps recall->1.0 by emission volume WITHOUT perceiving more events. CP-0 must dedup distinct temporal instances first.",
     "distinct_instance_clustering": "pool all count records across the k samples for a segment, sort by timestamp t, greedily cluster instances whose t are within TAU=2.0 s into one distinct instance. A cluster's sample-support = # of the k samples that contributed >=1 record to it.",
     "union_recall": "recall of the UNION (m>=1) = min(#distinct_clusters_across_all_k, gold_n)/gold_n, scored via the existing pooled within-span protocol. This is bounded by temporal COVERAGE, not emission volume.",
@@ -53,6 +54,18 @@
     "KILL_D1": "on BOTH arms: the sampling-oracle vote frontier's best simultaneously-feasible point stays BELOW the RELAXED pre-bar corner (recall 0.60 AND precision 0.85) AND union distinct-instance recall@k=8 is PLATEAUED (recall@8 - recall@4 < 0.03) at <= 0.575. -> the events are not in the base's output distribution at this frame budget; a same-base/same-budget SFT is unlikely to break the ceiling -> KILL D1, pivot to H-3 with evidence (a citable negative).",
     "GREENLIGHT_TRAIN": "SOME arm's vote frontier reaches >= (recall 0.65 AND precision 0.90) at some m -> the base CAN surface the events with adequate precision under sampling; an SFT to concentrate probability mass on those emissions is plausible -> proceed to the FULL SFT (freeze the 6-MUST-FIX mini-config).",
     "HUMAN_FABLE_LEAF": "anything between the two -> Fable gate #4 leaf (ambiguous frontier; consult before committing the ~20 GPU-h LoRA)."
+  },
+
+  "kill_rule_thresholds": {
+    "_note": "ENGINEER-ADDED machine-readable mirror of the LABEL-ONLY kill_rule_PRE_REGISTERED prose (+ tau in union_and_vote_definition.tau_seconds), so scripts/cp0_gate.py loads thresholds instead of hardcoding them and freezing this file binds the code. VERIFY these transcribed corners against the prose before any freeze. NOTE: the label-only design is BLOCKED_PENDING_REDESIGN (see blocker_2026_07_10); if the Sol gold-timestamp-grounded + wrong-input-null redesign is adopted, BOTH these corners AND the scoring definition change — this block will need revising with the blessed spec.",
+    "kill_relaxed_recall": 0.60,
+    "kill_relaxed_precision": 0.85,
+    "kill_plateau_lo_k": 4,
+    "kill_plateau_hi_k": 8,
+    "kill_plateau_delta_lt": 0.03,
+    "kill_plateau_recall_hi_k_max": 0.575,
+    "greenlight_recall": 0.65,
+    "greenlight_precision": 0.90
   },
 
   "peek_budget_MF4": "CP-0 is a 505 read and COUNTS against the SFT-MF-4 peek budget; logged as adaptive exposure. Its kill threshold is FROZEN in this file (chmod 444 + sha256) BEFORE running, so CP-0 is a clean pre-registered kill gate, not a fishing read.",

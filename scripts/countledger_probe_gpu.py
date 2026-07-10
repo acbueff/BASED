@@ -99,6 +99,29 @@ def _prompt_for(style: str, a: float, b: float, q: str, audio_note: str = "") ->
     return txt
 
 
+def _records_from_text(text: str, row: dict, segment: Tuple, a: float) -> List[dict]:
+    """Parse one model completion into ledger event records. Shared by the greedy make_extractor and the
+    sample-k make_sampling_extractor so both parse IDENTICALLY (count rows -> COUNT_INSTANCE_LABEL records
+    with a parsed/fallback timestamp; enum rows -> normalized label records). `a` is the segment start,
+    used as the timestamp fallback when a line has no parseable seconds."""
+    recs = []
+    for ln in _parse_lines(text):
+        if row["gold"]["kind"] != "count":
+            lab = _norm(ln.split("|")[0])
+            if lab:
+                recs.append({"segment": segment, "event": lab, "t": a, "span": ln[:120]})
+            continue
+        desc, _, ts = ln.partition("|")
+        t = ED._hms_to_sec(ts.strip()) if ":" in ts else None
+        try:
+            t = float(re.search(r"[\d.]+", ts).group()) if t is None and ts.strip() else t
+        except Exception:
+            t = None
+        recs.append({"segment": segment, "event": L.COUNT_INSTANCE_LABEL,
+                     "t": (a if t is None else t), "span": desc.strip()[:120]})
+    return recs
+
+
 def make_extractor(model, proc, family: str, max_frames: int, use_audio: bool,
                    prompt_style: str = "standard", log: Optional[dict] = None):
     run_fn = _run_qwen if family == "qwen" else _run_internvl
@@ -126,24 +149,109 @@ def make_extractor(model, proc, family: str, max_frames: int, use_audio: bool,
         audio_txt = _extract_audio_text(path) if use_audio else ""
         prompt = _prompt_for(prompt_style, a, b, row.get("question", ""), audio_txt)
         text = run_fn(model, proc, frames, prompt)
-        recs = []
-        for ln in _parse_lines(text):
-            if row["gold"]["kind"] != "count":
-                lab = _norm(ln.split("|")[0])
-                if lab:
-                    recs.append({"segment": segment, "event": lab, "t": a, "span": ln[:120]})
-                continue
-            desc, _, ts = ln.partition("|")
-            t = ED._hms_to_sec(ts.strip()) if ":" in ts else None
-            try:
-                t = float(re.search(r"[\d.]+", ts).group()) if t is None and ts.strip() else t
-            except Exception:
-                t = None
-            recs.append({"segment": segment, "event": L.COUNT_INSTANCE_LABEL,
-                         "t": (a if t is None else t), "span": desc.strip()[:120]})
-        return recs
+        return _records_from_text(text, row, segment, a)
 
     return segment_extractor
+
+
+# ─────────────────────────── CP-0 sample-k arm (GPU; wired but NOT run here) ───────────────────────────
+
+def _run_qwen_sample(model, proc, images, prompt: str, k: int, temperature: float, top_p: float,
+                     log: Optional[dict] = None) -> List[str]:
+    """ONE batched sampling generate per segment: num_return_sequences=k, do_sample=True, in a SINGLE
+    generate() call so the expensive visual prefill (12-48 frames) is shared across the k samples (config
+    efficiency_note — a k-loop of separate generates is ~k*prefill and blows the ~4-6 GPU-h budget).
+    Returns k decoded completion strings.
+
+    (Nuance: HF `num_return_sequences=k` expands the batch to k identical prompts, so this is ONE batched
+    kernel-parallel generate — not a KV-prefix-shared decode; that would need custom cache handling, out
+    of scope for CP-0. The one-generate() form is exactly what the config mandates.)
+
+    OOM FALLBACK: on CUDA OOM the batched call drops to a k-loop of num_return_sequences=1 generates
+    (lower peak memory, higher wall) and logs it. Reproducibility: the caller seeds torch once at run
+    start (config seed); per-sample determinism across resume is not guaranteed under sampling (accepted
+    for a ceiling probe)."""
+    import torch
+    content = [{"type": "image", "image": im} for im in images] + [{"type": "text", "text": prompt}]
+    messages = [{"role": "user", "content": content}]
+    text = proc.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = proc(text=[text], images=images if images else None, return_tensors="pt").to(model.device)
+    plen = inputs["input_ids"].shape[1]
+    gen_kwargs = dict(max_new_tokens=MAX_NEW, do_sample=True, temperature=temperature, top_p=top_p)
+    try:
+        with torch.no_grad():
+            out = model.generate(**inputs, num_return_sequences=k, **gen_kwargs)
+        # out: (k, plen+gen). The single prompt is expanded to k identical rows, so all share plen.
+        return [proc.decode(out[i][plen:], skip_special_tokens=True).strip() for i in range(out.shape[0])]
+    except Exception as e:  # noqa: BLE001 — only OOM is swallowed; everything else re-raises below
+        oom_cls = getattr(torch.cuda, "OutOfMemoryError", None)
+        is_oom = (oom_cls is not None and isinstance(e, oom_cls)) or "out of memory" in str(e).lower()
+        if not is_oom:
+            raise
+        if log is not None:
+            log["oom_fallback_segments"] = log.get("oom_fallback_segments", 0) + 1
+        print(f"[cp0] WARN: batched k={k} sampling OOM; falling back to a k-loop for this segment", flush=True)
+        torch.cuda.empty_cache()
+        outs = []
+        for _ in range(k):
+            with torch.no_grad():
+                o = model.generate(**inputs, num_return_sequences=1, **gen_kwargs)
+            outs.append(proc.decode(o[0][plen:], skip_special_tokens=True).strip())
+        return outs
+
+
+def make_sampling_extractor(model, proc, family: str, max_frames: int, use_audio: bool,
+                            k: int, temperature: float, top_p: float, log: Optional[dict] = None):
+    """CP-0 sample-k extractor (Qwen only), mirroring make_extractor's download/decode/audio plumbing but
+    returning, PER SEGMENT, a LIST OF k record-lists — one parsed record-list per returned sample sequence
+    (each record keeps event/t/span exactly as make_extractor builds them). Uses ONE batched generate
+    (`_run_qwen_sample`; OOM -> k-loop). Prompt is PROMPT_STANDARD_COUNT verbatim (config MF-6; NOT enum-
+    first). Not run here — importable/gated; the orchestrator runs it on GPU via cp0_run.py.
+
+    A dead/empty segment returns k empty lists so downstream clustering sees a consistent k-wide shape."""
+    if family != "qwen":
+        raise ValueError(f"CP-0 sampling extractor is Qwen-only (config base_model); got family={family!r}")
+
+    def segment_extractor(row: dict, segment: Tuple) -> List[List[dict]]:
+        empty = [[] for _ in range(k)]
+        a, b = segment
+        vid = LG.youtube_id(row.get("video_url"))
+        if a is None or vid is None:
+            return empty
+        # Per-video dead-skip shared via `log` (one dead video costs one timeout, not one-per-span).
+        if log is not None and vid in log.get("dead_videos", set()):
+            return empty
+        path = LG.download_section(vid, row.get("video_url"), a, b, tag="_probe")
+        if not path:
+            if log is not None:
+                log.setdefault("download_fail", []).append((vid, a, b))
+                log.setdefault("dead_videos", set()).add(vid)
+            return empty
+        if log is not None:
+            log.setdefault("download_ok", []).append((vid, a, b))
+        frames = LG.decode_frames(path, max_frames)
+        if not frames:
+            return empty
+        audio_txt = _extract_audio_text(path) if use_audio else ""
+        prompt = _prompt_for("standard", a, b, row.get("question", ""), audio_txt)
+        texts = _run_qwen_sample(model, proc, frames, prompt, k, temperature, top_p, log=log)
+        return [_records_from_text(t, row, segment, a) for t in texts]
+
+    return segment_extractor
+
+
+def build_cp0_extractors(arms: Dict[str, dict], base_model: str, k: int, temperature: float,
+                         top_p: float, log: Optional[dict] = None) -> Dict[str, Callable]:
+    """Load the frozen Qwen base ONCE and build one sample-k extractor per CP-0 arm (both arms share the
+    same model; only frames/audio differ). GPU only; called lazily by cp0_run.py under --run. `arms` maps
+    arm_id -> {"frames": int, "audio": bool} (from the CP-0 config arms_run_both_kill_on_max)."""
+    model, proc = load_qwen(base_model)
+    out: Dict[str, Callable] = {}
+    for arm_id, acfg in arms.items():
+        out[arm_id] = make_sampling_extractor(
+            model, proc, "qwen", int(acfg["frames"]), bool(acfg.get("audio", False)),
+            int(k), float(temperature), float(top_p), log=log)
+    return out
 
 
 def build_probe_extractors(cells: Optional[List[str]] = None,
