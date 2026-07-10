@@ -1,0 +1,67 @@
+{
+  "gate": "CP-0",
+  "status": "BLOCKED_PENDING_REDESIGN",
+  "blocker_2026_07_10": "Cross-family (GPT-5.6-Sol-xhigh) design review BLOCKED this spec: count scoring is LABEL-ONLY (no gold-timestamp match), so the timestamp-cluster union is a TIMESTAMP-DIVERSITY PUMP, not a perception test — a count-prior + spread timestamps scores recall=P/G, precision=1.0 with zero perception (the known blind policy is 0.613/0.990, adjacent to the 0.65/0.90 greenlight). DO NOT FREEZE OR RUN as-is. Required redesign (Sol, program-standard): (1) GROUND detections on EC-Bench gold-span timestamps (one-to-one predicted<->gold temporal match), not label-only; (2) add a PAIRED WRONG-INPUT null (identical protocol on mismatched video/audio matched for label/duration/count-prior) and gate on the correct-input LIFT over the null, not absolute score; (3) kill on oracle-m failure OK, but greenlight needs a calibration/locked split or simultaneous bounds (oracle-over-m greenlight is optimism-biased); (4) executable kill rule ('no m satisfies both'); (5) resample VIDEOS for CIs; include q-level in the rule; scope any kill to 'these frozen extraction configs', not 'the whole direction'. Full review: research/design_notes/cp0_xfamily_sol_review_2026-07-10.md. Fable (R-7 author) to adjudicate vs its recommendation + bless the revision.",
+  "purpose": "Zero-train sampling-oracle PERCEPTION-CEILING probe on the frozen Qwen2.5-VL-7B over the pinned 505 EC-Bench count trials. The pre-LoRA KILL gate (Fable SFT plan-review R-7): if even a sampling oracle cannot surface the events, an SFT on the same base/frame-budget is unlikely to break a true perception ceiling -> KILL before any training GPU-h.",
+  "ratified_by": "Fable SFT plan-review ADOPT-WITH-CHANGES (2026-07-10) R-7; human 'proceed to CP-0 (near-free kill first)' (2026-07-10).",
+  "frozen_meta_untouched": "countledger_frozen_meta.json (chmod 444, pin 8f5b28b3...) is NOT touched. This is an SFT-lane PRE-REGISTRATION, not a frozen bar. The 2x2+enum-first probe freeze (SHOULD_11) is unchanged.",
+  "quarantine_SHOULD_11": "CP-0 numbers are DIAGNOSTIC ONLY. They do NOT become best_zero_train_cell and do NOT re-anchor any bar (same discipline as the quarantined enum-first arm). CP-0 does not expand the frozen probe.",
+
+  "trial_set": {
+    "pins": "research/countledger_probe_pins.json",
+    "N": 505,
+    "trial_id_hash": "c5a4587cab2e38db28e77316501926fe6c413b701e13d867914f6d72fe5689ec",
+    "manifest_hash": "e9faac932bef531e847dca0cf4a340caef7e114abaa309764a8675e0c3053feb"
+  },
+
+  "base_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "arms_run_both_kill_on_max": {
+    "12f_qwen": {"frames": 12, "audio": false, "note": "higher greedy recall/precision (0.396/0.726)"},
+    "48fa_qwen": {"frames": 48, "audio": true, "note": "most-generous perception input (max frames + audio); the fairer ceiling"}
+  },
+  "no_primary_arm": "CP-0 runs BOTH Qwen arms and reads the MAX frontier across them; the SFT primary-arm choice (MF-6) is a separate, later freeze. KILL fires only if BOTH arms plateau.",
+
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "num_return_sequences_k": 8,
+    "k_sweep_reported": [1, 2, 4, 8],
+    "seed": 0,
+    "prompt": "PROMPT_STANDARD_COUNT (verbatim; MF-6). NOT enum-first (MF-E quarantine).",
+    "efficiency_note": "MUST use num_return_sequences=k in ONE generate() per segment so the expensive visual prefill (12-48 image frames) is shared across the k samples; a k-loop of separate generates ~k*prefill and blows the ~4-6 GPU-h budget. Fallback if batched sampling OOMs: reduce batch, accept higher wall."
+  },
+
+  "union_and_vote_definition": {
+    "why_not_naive": "count matching (ledger_v.event_precision_recall) is LABEL-ONLY multiset (all count instances share COUNT_INSTANCE_LABEL, no timestamp in the key). So raw concatenation of k samples pumps recall->1.0 by emission volume WITHOUT perceiving more events. CP-0 must dedup distinct temporal instances first.",
+    "distinct_instance_clustering": "pool all count records across the k samples for a segment, sort by timestamp t, greedily cluster instances whose t are within TAU=2.0 s into one distinct instance. A cluster's sample-support = # of the k samples that contributed >=1 record to it.",
+    "union_recall": "recall of the UNION (m>=1) = min(#distinct_clusters_across_all_k, gold_n)/gold_n, scored via the existing pooled within-span protocol. This is bounded by temporal COVERAGE, not emission volume.",
+    "vote_frontier": "for m in 1..k keep clusters with sample-support >= m; report the (recall, precision, q-level) frontier over m. m=1 = union (max recall / min precision); m=k = intersection (max precision / min recall). This is the sampling-oracle precision-lift read.",
+    "also_report_bar_metric": "ALSO report the label-only bar-metric union (max record-count per segment across the k samples, capped by gold) for direct comparability to how bar (i) will score; flag it as the gameable-by-emission read.",
+    "silence_subset": "report the frontier restricted to the greedy-SILENCE questions (the 25.5%/31.1% where greedy Qwen emitted 0 records at 12f/48fa) — does sampling break the silence, or is it a true perception gap?"
+  },
+
+  "metrics_reported": [
+    "per-arm union_recall(k) for k in {1,2,4,8} (both the distinct-instance and the label-only bar metric)",
+    "per-arm vote-m (recall, precision, q-level) frontier",
+    "ext/gold per k",
+    "greedy-silence-subset frontier",
+    "per-question JSON (question_id, gold_n, per-k distinct-cluster count, sample-support histogram)"
+  ],
+
+  "kill_rule_PRE_REGISTERED": {
+    "KILL_D1": "on BOTH arms: the sampling-oracle vote frontier's best simultaneously-feasible point stays BELOW the RELAXED pre-bar corner (recall 0.60 AND precision 0.85) AND union distinct-instance recall@k=8 is PLATEAUED (recall@8 - recall@4 < 0.03) at <= 0.575. -> the events are not in the base's output distribution at this frame budget; a same-base/same-budget SFT is unlikely to break the ceiling -> KILL D1, pivot to H-3 with evidence (a citable negative).",
+    "GREENLIGHT_TRAIN": "SOME arm's vote frontier reaches >= (recall 0.65 AND precision 0.90) at some m -> the base CAN surface the events with adequate precision under sampling; an SFT to concentrate probability mass on those emissions is plausible -> proceed to the FULL SFT (freeze the 6-MUST-FIX mini-config).",
+    "HUMAN_FABLE_LEAF": "anything between the two -> Fable gate #4 leaf (ambiguous frontier; consult before committing the ~20 GPU-h LoRA)."
+  },
+
+  "peek_budget_MF4": "CP-0 is a 505 read and COUNTS against the SFT-MF-4 peek budget; logged as adaptive exposure. Its kill threshold is FROZEN in this file (chmod 444 + sha256) BEFORE running, so CP-0 is a clean pre-registered kill gate, not a fishing read.",
+
+  "compute": "~4-6 GPU-h with shared-prefill batched sampling (num_return_sequences=k), 2 arms, 505 questions over the ~2118 cached sections. Reuse the resilient harness: per-video dead-skip, per-cell checkpoint+resume, cuda empty_cache, fail-fast downloads. One GPU job on .haste_gpu.lock (don't preempt HASTE-v3).",
+
+  "provenance": {
+    "plan": "research/design_notes/mm_d1_sft_plan_2026-07-10.md (FABLE PLAN-REVIEW RULING section, R-7 + operative sequencing)",
+    "code": "scripts/countledger_probe.py (run_cell/summarize_extraction) + scripts/countledger_probe_gpu.py (make_extractor/_run_qwen) extended with a sample-k arm; a torch-free CP-0 scorer with a --selftest on a mock extractor.",
+    "artifact_sha256": null
+  }
+}

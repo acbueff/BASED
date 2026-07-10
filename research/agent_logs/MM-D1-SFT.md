@@ -15,6 +15,18 @@ the SFT mini-config must be frozen (git + chmod 444 + sha256 + cross-family) bef
   0.613 / prec 0.990 / q-level 0.503, zero perception; ext/gold guard never fires). Fixes are gate-#4 VALIDITY
   controls — no frozen bar moves. Next-gate cadence: #4 (verdict-tree leaves) begins at CP-0/CP-A.
 
+## CP-0 cross-family BLOCKER (2026-07-10)
+The CP-0 gate config (`countledger_cp0_gate_meta.json`) was authored + sent for a cross-family design review
+(GPT-5.6-Sol-xhigh, the concept slot). **Sol BLOCKED it:** count scoring is label-only, so the timestamp-
+cluster union is a timestamp-diversity PUMP — a count-prior + spread timestamps scores ~1.0/1.0 with zero
+perception (blind policy 0.613/0.990 sits next to the 0.65/0.90 greenlight). **This is the SECOND blind-passable
+D1 instrument** (Fable: bar (i); Sol: CP-0). Config → `BLOCKED_PENDING_REDESIGN`; full review +
+program-standard fix (gold-timestamp grounding + paired wrong-input null + calibration/locked split for
+greenlight) in `research/design_notes/cp0_xfamily_sol_review_2026-07-10.md`. Fable (R-7 author) to adjudicate.
+Engineer CP-0 build (background) will finish producing reusable scaffolding (sample-k extractor + runner +
+clustering + selftest); its label-only scorer will be reworked to the grounded+null metric on redesign.
+**Surfaced to the human** (the pattern is strategically material at P(win)~0.08).
+
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
   `exhaust_set.py` asymmetric set loss + `forge_compose.py` synthetic gold.
