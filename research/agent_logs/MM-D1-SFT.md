@@ -35,6 +35,20 @@ load — it defeats the content-agnostic-emission pump the exact way the program
 optimism control, LIFT thresholds, still-worth-running). Engineer seams (`cp0_gate.count_fn`, null-frontier
 second arm) are ready to build the blessed v2 on. NO GPU until v2 blessed + config re-frozen.
 
+**Fable v2 adjudication (2026-07-11): BLESS-WITH-CHANGES / GO.** Conceded R-7's flaw fully (and owned that its
+own plan-review missing-item #2 already flagged label-only matching — it failed to propagate it); confirmed
+gold-grounding infeasible (EC-Bench has NO per-instance timestamps — verified in `ecbench_data.py`). **Reversed
+the v2 draft's kill polarity:** KILL core = ABSOLUTE label-only frontier failure (upper bound → robust
+evidence-of-absence); the LIFT gates the GREENLIGHT + vetoes a false-kill. Delivered a full executable predicate
++ frozen keys (kill: K1 abs-corner-fail ∧ K2 plateau ∧ K3 CI ∧ K4 lift-veto, both arms; greenlight: held-out-
+half m-selection + LIFT≥0.20 + CI-lo90>0.10 + QLIFT≥0.10 + stability + TAU-invariance; HUMAN reason-codes incl.
+`pump-dominated-pass` = the pump-share-of-bar-(i) finding that OUTRANKS CP-0). Null: density-matched +
+label-excluded wrong-input (C2); wrong-query demoted to a 60-q report-only spot-check. **C6 precondition
+VERIFIED by orchestrator** (93 videos, all multi-question). **Config rewritten to v2**
+(`countledger_cp0_gate_meta.json`); **engineer resumed to build v2** on its scaffolding. ~9–12.5 GPU-h, GO.
+NEXT: engineer v2 build → Opus-4.6 code review → freeze (chmod+sha256) → run → Fable gate-#4 leaf (+ Sol
+cross-family if GREENLIGHT) → beat.
+
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
   `exhaust_set.py` asymmetric set loss + `forge_compose.py` synthetic gold.

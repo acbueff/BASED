@@ -1,11 +1,17 @@
 {
   "gate": "CP-0",
-  "status": "BLOCKED_PENDING_REDESIGN",
-  "blocker_2026_07_10": "Cross-family (GPT-5.6-Sol-xhigh) design review BLOCKED this spec: count scoring is LABEL-ONLY (no gold-timestamp match), so the timestamp-cluster union is a TIMESTAMP-DIVERSITY PUMP, not a perception test — a count-prior + spread timestamps scores recall=P/G, precision=1.0 with zero perception (the known blind policy is 0.613/0.990, adjacent to the 0.65/0.90 greenlight). DO NOT FREEZE OR RUN as-is. Required redesign (Sol, program-standard): (1) GROUND detections on EC-Bench gold-span timestamps (one-to-one predicted<->gold temporal match), not label-only; (2) add a PAIRED WRONG-INPUT null (identical protocol on mismatched video/audio matched for label/duration/count-prior) and gate on the correct-input LIFT over the null, not absolute score; (3) kill on oracle-m failure OK, but greenlight needs a calibration/locked split or simultaneous bounds (oracle-over-m greenlight is optimism-biased); (4) executable kill rule ('no m satisfies both'); (5) resample VIDEOS for CIs; include q-level in the rule; scope any kill to 'these frozen extraction configs', not 'the whole direction'. Full review: research/design_notes/cp0_xfamily_sol_review_2026-07-10.md. Fable (R-7 author) to adjudicate vs its recommendation + bless the revision.",
-  "purpose": "Zero-train sampling-oracle PERCEPTION-CEILING probe on the frozen Qwen2.5-VL-7B over the pinned 505 EC-Bench count trials. The pre-LoRA KILL gate (Fable SFT plan-review R-7): if even a sampling oracle cannot surface the events, an SFT on the same base/frame-budget is unlikely to break a true perception ceiling -> KILL before any training GPU-h.",
-  "ratified_by": "Fable SFT plan-review ADOPT-WITH-CHANGES (2026-07-10) R-7; human 'proceed to CP-0 (near-free kill first)' (2026-07-10).",
-  "frozen_meta_untouched": "countledger_frozen_meta.json (chmod 444, pin 8f5b28b3...) is NOT touched. This is an SFT-lane PRE-REGISTRATION, not a frozen bar. The 2x2+enum-first probe freeze (SHOULD_11) is unchanged.",
-  "quarantine_SHOULD_11": "CP-0 numbers are DIAGNOSTIC ONLY. They do NOT become best_zero_train_cell and do NOT re-anchor any bar (same discipline as the quarantined enum-first arm). CP-0 does not expand the frozen probe.",
+  "version": "v2",
+  "status": "REDESIGN_V2_BLESSED — PENDING ENGINEER BUILD + prose<->keys verify + chmod-444 freeze",
+  "history": {
+    "v1_blocked_2026_07_10": "Cross-family GPT-5.6-Sol BLOCKED v1: count scoring is LABEL-ONLY (ledger_v.event_precision_recall, all count instances share COUNT_INSTANCE_LABEL), so the sample-k union is a count-prior/timestamp-diversity PUMP — emit P<=G records with any timestamps -> precision 1.0, recall P/G, zero perception (blind policy 0.613/0.990). See research/design_notes/cp0_xfamily_sol_review_2026-07-10.md.",
+    "v2_blessed_2026_07_11": "Fable (R-7 author) adjudicated (BLESS-WITH-CHANGES, GO): conceded R-7's flaw in full; confirmed gold-timestamp grounding is INFEASIBLE in the within-span protocol (EC-Bench has NO per-instance timestamps — ecbench_data.py; oracle_records assigns t=span-start round-robin; run_cell shows only the gold span, so span-membership grounding is vacuous). The paired WRONG-INPUT null carries the load. Fable REVERSED the v2 draft's kill polarity: the KILL core is the ABSOLUTE label-only frontier failure (a strict upper bound -> failure is robust evidence-of-absence); the LIFT gates the GREENLIGHT and acts as a false-kill VETO. Full ruling in research/design_notes/cp0_redesign_v2_2026-07-11.md + the MM-D1-SFT log. Human directive: fix-and-run (not pivot)."
+  },
+  "purpose": "Zero-train sampling-oracle PERCEPTION probe on frozen Qwen2.5-VL-7B over the pinned 505 EC-Bench count trials, with a paired wrong-input null. The pre-LoRA gate: does correct-input recall exceed a matched count-prior null (genuine perception) enough to justify the SFT — or is the base's apparent recall a prior/emission artifact (KILL), or is bar (i)'s own metric pump-dominated (HUMAN, a finding that outranks CP-0)?",
+  "ratified_by": "Fable SFT plan-review R-7 (2026-07-10) + Fable CP-0 v2 adjudication BLESS-WITH-CHANGES (2026-07-11); human 'fix CP-0 + Fable adjudicates + run' (2026-07-11).",
+
+  "frozen_meta_untouched": "countledger_frozen_meta.json (chmod 444, pin 8f5b28b3...) NOT touched. SFT-lane pre-registration, not a frozen bar. SHOULD_11 probe freeze unchanged.",
+  "quarantine_SHOULD_11": "CP-0 numbers are DIAGNOSTIC ONLY — never best_zero_train_cell, never re-anchor a bar.",
+  "peek_budget_MF4": "CP-0 reads the 505 -> counts against MF-4 as ONE exposure event (the correct + null + wrong-query-spotcheck passes are one CP-0 read; the held-out-half m-selection reuses the same read, no extra exposure).",
 
   "trial_set": {
     "pins": "research/countledger_probe_pins.json",
@@ -14,67 +20,79 @@
     "manifest_hash": "e9faac932bef531e847dca0cf4a340caef7e114abaa309764a8675e0c3053feb"
   },
 
+  "c6_precondition_VERIFIED_2026_07_11": {
+    "claim": "all 505 sit on multi-question videos so the wrong-input null needs zero new downloads",
+    "result": "VERIFIED from countledger_probe_results.json per_question: 93 unique youtube_ids, ALL multi-question (min 2 / median 6 / mean 5.43 / max 6 questions per video), 505/505 covered, 0 missing video ids.",
+    "engineer_todo": "record the deterministic question_id<->youtube_id map + the null assignment table in this artifact before freeze (Fable C6)."
+  },
+
   "base_model": "Qwen/Qwen2.5-VL-7B-Instruct",
   "arms_run_both_kill_on_max": {
     "12f_qwen": {"frames": 12, "audio": false, "note": "higher greedy recall/precision (0.396/0.726)"},
-    "48fa_qwen": {"frames": 48, "audio": true, "note": "most-generous perception input (max frames + audio); the fairer ceiling"}
+    "48fa_qwen": {"frames": 48, "audio": true, "note": "most-generous perception input; the fairer ceiling"}
   },
-  "no_primary_arm": "CP-0 runs BOTH Qwen arms and reads the MAX frontier across them; the SFT primary-arm choice (MF-6) is a separate, later freeze. KILL fires only if BOTH arms plateau.",
+  "no_primary_arm": "run BOTH arms; KILL requires BOTH to fail; GREENLIGHT requires SOME arm to pass.",
 
   "sampling": {
-    "do_sample": true,
-    "temperature": 0.8,
-    "top_p": 0.95,
-    "num_return_sequences_k": 8,
-    "k_sweep_reported": [1, 2, 4, 8],
-    "seed": 0,
-    "prompt": "PROMPT_STANDARD_COUNT (verbatim; MF-6). NOT enum-first (MF-E quarantine).",
-    "efficiency_note": "MUST use num_return_sequences=k in ONE generate() per segment so the expensive visual prefill (12-48 image frames) is shared across the k samples; a k-loop of separate generates ~k*prefill and blows the ~4-6 GPU-h budget. Fallback if batched sampling OOMs: reduce batch, accept higher wall."
+    "do_sample": true, "temperature": 0.8, "top_p": 0.95,
+    "num_return_sequences_k": 8, "k_sweep_reported": [1, 2, 4, 8], "seed": 0,
+    "prompt": "PROMPT_STANDARD_COUNT (verbatim; MF-6). NOT enum-first (MF-E).",
+    "efficiency_note": "num_return_sequences=k in ONE generate() per segment (shared visual prefill); k-loop fallback on OOM with a logged flag."
   },
 
-  "union_and_vote_definition": {
+  "scoring": {
+    "clustering": "anchor-leader (sort by t; new cluster when t - t_anchor > TAU; anchor = first t in the current cluster) — bounds cluster width to TAU, kills the 0/1.9/3.8 single-linkage chaining defect (Fable C7).",
     "tau_seconds": 2.0,
-    "why_not_naive": "count matching (ledger_v.event_precision_recall) is LABEL-ONLY multiset (all count instances share COUNT_INSTANCE_LABEL, no timestamp in the key). So raw concatenation of k samples pumps recall->1.0 by emission volume WITHOUT perceiving more events. CP-0 must dedup distinct temporal instances first.",
-    "distinct_instance_clustering": "pool all count records across the k samples for a segment, sort by timestamp t, greedily cluster instances whose t are within TAU=2.0 s into one distinct instance. A cluster's sample-support = # of the k samples that contributed >=1 record to it.",
-    "union_recall": "recall of the UNION (m>=1) = min(#distinct_clusters_across_all_k, gold_n)/gold_n, scored via the existing pooled within-span protocol. This is bounded by temporal COVERAGE, not emission volume.",
-    "vote_frontier": "for m in 1..k keep clusters with sample-support >= m; report the (recall, precision, q-level) frontier over m. m=1 = union (max recall / min precision); m=k = intersection (max precision / min recall). This is the sampling-oracle precision-lift read.",
-    "also_report_bar_metric": "ALSO report the label-only bar-metric union (max record-count per segment across the k samples, capped by gold) for direct comparability to how bar (i) will score; flag it as the gameable-by-emission read.",
-    "silence_subset": "report the frontier restricted to the greedy-SILENCE questions (the 25.5%/31.1% where greedy Qwen emitted 0 records at 12f/48fa) — does sampling break the silence, or is it a true perception gap?"
+    "tau_grid": [1, 2, 4],
+    "union_recall": "U_a(k') = min(#distinct clusters over the first k' samples, gold_n)/gold_n, pooled per summarize_extraction. Correct arm only needs the k-sweep; the null needs k=8 only.",
+    "vote_frontier": "for m in 1..8 keep clusters with sample-support >= m; report pooled (recall R, precision P, q-level Q) per m. m=1 union / m=8 intersection.",
+    "also_report_bar_metric": "label-only bar-metric union (max record count/segment across k, capped by gold) reported + flagged gameable-by-emission (this is the pump-share diagnostic vs the absolute frontier).",
+    "greedy_silence_subset": "frontier + LIFT restricted to greedy-silence questions (0 records from sample-0 proxy, or the frozen probe's silence ids via --greedy-silence).",
+    "precision_note": "under label-only scoring null precision saturates at 1.0 whenever P<=G, so a precision-LIFT is uninformative — precision stays ABSOLUTE on the correct arm only (Fable C4)."
   },
 
-  "metrics_reported": [
-    "per-arm union_recall(k) for k in {1,2,4,8} (both the distinct-instance and the label-only bar metric)",
-    "per-arm vote-m (recall, precision, q-level) frontier",
-    "ext/gold per k",
-    "greedy-silence-subset frontier",
-    "per-question JSON (question_id, gold_n, per-k distinct-cluster count, sample-support histogram)"
-  ],
+  "wrong_input_null_C2": {
+    "construct": "for each (video V, span-segment [a,b], event E): a duration-matched span from a DIFFERENT video, SAME question E, same sampling/parser/TAU. Scored against the ORIGINAL question's gold N.",
+    "label_exclusion_C2a": "the null video's ENTIRE question set must contain NO event label equal or near-duplicate to E (normalized token/lemma overlap); log every exclusion. (Nulls are other questions' gold spans -> they contain THEIR events; if E'~E an honest perceiver counts them and null recall inflates -> false-kill pressure.)",
+    "density_matching_C2b_REQUIRED": "match duration within +/-25% (hard fallback x[0.5,2.0] with a logged flag) AND an events-per-minute proxy (null question n' / its total span duration) within x2 where computable. Required (not 'E-absent OR density'): defeats an input-conditioned generic-activity transcriber that a quiet null would not.",
+    "assignment_C2c": "deterministic 1:1 per (question, span-segment), seed 0; the assignment table is written into this artifact. Bootstrap resamples CORRECT-arm videos and each question carries its fixed null; null-source videos are NOT independently resampled.",
+    "no_candidate_handling": "trials with no label-excludable null after widening: kept in the ABSOLUTE metrics, DROPPED from LIFT, counted in the report.",
+    "labels_durations_source": "EC-Bench annotations via scripts/ecbench_data.py (the results per_question has gold_n/n_gold_spans but NOT labels/durations)."
+  },
 
-  "kill_rule_PRE_REGISTERED": {
-    "KILL_D1": "on BOTH arms: the sampling-oracle vote frontier's best simultaneously-feasible point stays BELOW the RELAXED pre-bar corner (recall 0.60 AND precision 0.85) AND union distinct-instance recall@k=8 is PLATEAUED (recall@8 - recall@4 < 0.03) at <= 0.575. -> the events are not in the base's output distribution at this frame budget; a same-base/same-budget SFT is unlikely to break the ceiling -> KILL D1, pivot to H-3 with evidence (a citable negative).",
-    "GREENLIGHT_TRAIN": "SOME arm's vote frontier reaches >= (recall 0.65 AND precision 0.90) at some m -> the base CAN surface the events with adequate precision under sampling; an SFT to concentrate probability mass on those emissions is plausible -> proceed to the FULL SFT (freeze the 6-MUST-FIX mini-config).",
-    "HUMAN_FABLE_LEAF": "anything between the two -> Fable gate #4 leaf (ambiguous frontier; consult before committing the ~20 GPU-h LoRA)."
+  "wrong_query_spotcheck_C3": "report-ONLY (no gate role, no multiplicity cost): n=60 stratified questions, 48fa arm only, query swapped to a label-excluded distant-video event (~0.3 GPU-h). If it contradicts the main read (wrong-query recall ~ correct recall at m*) -> HUMAN reason-code null-anomaly.",
+
+  "m_selection_C5": "held-out video-halves: split BY VIDEO (never by question), stratified on duration + gold_n, seed 0, frozen pre-run. m*_a = argmax LIFT on half A s.t. R>=0.65 and P>=0.90 on A; confirm all greenlight conditions on half B at m*_a. Stability guard: |R_A(m*)-R_B(m*)|>0.10 or |P_A-P_B|>0.10 -> HUMAN(unstable-frontier). (Blessed over Bonferroni over the 16-pt grid — halving costs less power at ~93 clusters.)",
+  "bootstrap_C6": "video-level bootstrap B>=2000 (resample source videos w/ replacement, recompute all pooled stats per resample, pairing preserved); report 95% CIs for R,P,LIFT at m in {1,m*}, both arms.",
+
+  "executable_predicate_FABLE_v2": {
+    "definitions": "per arm a in {12f,48fa}, m in 1..8, pooled per summarize_extraction: R_a(m)/P_a(m)/Q_a(m) = correct recall/precision/q-level at vote m; R~_a(m)/Q~_a(m) = null; LIFT_a(m)=R_a(m)-R~_a(m); QLIFT_a(m)=Q_a(m)-Q~_a(m); U_a(k)=union(m=1) distinct-instance recall over first k samples; bestfeas_a=max{R_a(m):P_a(m)>=0.85} (-inf if none). A/B superscripts = video-halves. boot_lo90/boot_hi95 = one-sided video-bootstrap bounds. Evaluate in order; first match wins.",
+    "KILL_D1": "for BOTH arms a: K1 no m with (R_a(m)>=0.60 and P_a(m)>=0.85); K2 U_a(8)-U_a(4)<0.03 and U_a(8)<=0.575; K3 boot_hi95(bestfeas_a)<0.60; K4 boot_lo90(max_m LIFT_a(m))<=0.10. Verdict string MUST read: 'KILL scoped to the two frozen extraction configs (Qwen2.5-VL-7B, 12f/48fa, PROMPT_STANDARD_COUNT, k=8, temp 0.8, top_p 0.95) — NOT the D1 direction.' If K1&K2 hold both arms but K3 fails on either -> HUMAN(borderline-kill); if K1&K2 hold both arms but K4 fails on either -> HUMAN(low-ceiling-but-genuine-signal).",
+    "GREENLIGHT_TRAIN": "SOME arm a: G0 m*_a=argmax LIFT_a^A(m) s.t. R_a^A(m)>=0.65 and P_a^A(m)>=0.90 (exists on half A); G1 on half B at m*_a: R>=0.65 and P>=0.90 and LIFT>=0.20 and QLIFT>=0.10; G2 full-505: boot_lo90(LIFT_a(m*_a))>0.10; G3 |R_a^A(m*)-R_a^B(m*)|<=0.10 and |P_a^A(m*)-P_a^B(m*)|<=0.10; G4 verdict unchanged under TAU in {1,4} recompute.",
+    "HUMAN_FABLE_LEAF": "else, with a machine-emitted reason code in {borderline-kill, low-ceiling-but-genuine-signal, pump-dominated-pass (some m reaches the absolute greenlight corner but G1/G2 fail — the pump-share finding), unstable-frontier, tau-flip, null-anomaly (pooled null union recall R~_a(1)>0.50, or wrong-query spotcheck contradicts), mixed}."
   },
 
   "kill_rule_thresholds": {
-    "_note": "ENGINEER-ADDED machine-readable mirror of the LABEL-ONLY kill_rule_PRE_REGISTERED prose (+ tau in union_and_vote_definition.tau_seconds), so scripts/cp0_gate.py loads thresholds instead of hardcoding them and freezing this file binds the code. VERIFY these transcribed corners against the prose before any freeze. NOTE: the label-only design is BLOCKED_PENDING_REDESIGN (see blocker_2026_07_10); if the Sol gold-timestamp-grounded + wrong-input-null redesign is adopted, BOTH these corners AND the scoring definition change — this block will need revising with the blessed spec.",
-    "kill_relaxed_recall": 0.60,
-    "kill_relaxed_precision": 0.85,
-    "kill_plateau_lo_k": 4,
-    "kill_plateau_hi_k": 8,
-    "kill_plateau_delta_lt": 0.03,
-    "kill_plateau_recall_hi_k_max": 0.575,
-    "greenlight_recall": 0.65,
-    "greenlight_precision": 0.90
+    "_note": "Fable v2 executable keys (REPLACES the v1 label-only block). ENGINEER: transcribe, verify prose<->keys against executable_predicate_FABLE_v2, then chmod-444 + sha256 BEFORE GPU.",
+    "kill_abs_recall": 0.60, "kill_abs_precision": 0.85,
+    "kill_plateau_lo_k": 4, "kill_plateau_hi_k": 8, "kill_plateau_delta_lt": 0.03, "kill_plateau_u8_max": 0.575,
+    "kill_ci_upper_max": 0.60, "kill_lift_veto_lo90": 0.10,
+    "green_recall": 0.65, "green_precision": 0.90, "green_lift_min": 0.20, "green_qlift_min": 0.10,
+    "green_lift_ci_lo90_min": 0.10, "green_stability_max_gap": 0.10,
+    "tau_seconds": 2.0, "tau_grid": [1, 2, 4], "clustering": "anchor-leader", "bootstrap_B": 2000,
+    "holdout_split": "by-video, stratified duration+gold_n, seed 0, frac 0.5",
+    "null_duration_tol": 0.25, "null_duration_hard": [0.5, 2.0], "null_density_factor": 2.0,
+    "null_label_exclusion": "whole question set, normalized token/lemma", "null_anomaly_union_max": 0.50,
+    "wrongq_spotcheck_n": 60
   },
 
-  "peek_budget_MF4": "CP-0 is a 505 read and COUNTS against the SFT-MF-4 peek budget; logged as adaptive exposure. Its kill threshold is FROZEN in this file (chmod 444 + sha256) BEFORE running, so CP-0 is a clean pre-registered kill gate, not a fishing read.",
+  "compute": "~9-12.5 GPU-h: correct k=8 both arms (~4-6) + null both arms (~4-6) + wrong-query spotcheck (~0.3). Inside the D1-ladder budget. Resilient harness (dead-skip, checkpoint+resume, cuda cleanup); one GPU job on .haste_gpu.lock, no HASTE-v3 preemption.",
 
-  "compute": "~4-6 GPU-h with shared-prefill batched sampling (num_return_sequences=k), 2 arms, 505 questions over the ~2118 cached sections. Reuse the resilient harness: per-video dead-skip, per-cell checkpoint+resume, cuda empty_cache, fail-fast downloads. One GPU job on .haste_gpu.lock (don't preempt HASTE-v3).",
+  "still_worth_running_FABLE": "GO. Three informative exits vs v1's one gameable one: (a) KILL is CI-guarded + lift-vetoed -> a solid ~10-GPU-h citable negative preventing a ~20+-GPU-h LoRA; (b) likeliest outcome given the 0.613/0.990 datum is pump-dominated-pass -> HUMAN, which is the FIRST direct measurement of the pump-share of bar (i)'s metric (a finding that OUTRANKS CP-0: bar (i) needs grounded scoring or D1 rescoping — before any training spend); (c) a lift-gated greenlight is genuine surfaced-perception evidence.",
 
   "provenance": {
-    "plan": "research/design_notes/mm_d1_sft_plan_2026-07-10.md (FABLE PLAN-REVIEW RULING section, R-7 + operative sequencing)",
-    "code": "scripts/countledger_probe.py (run_cell/summarize_extraction) + scripts/countledger_probe_gpu.py (make_extractor/_run_qwen) extended with a sample-k arm; a torch-free CP-0 scorer with a --selftest on a mock extractor.",
+    "rulings": ["research/design_notes/cp0_xfamily_sol_review_2026-07-10.md", "research/design_notes/cp0_redesign_v2_2026-07-11.md", "research/agent_logs/MM-D1-SFT.md"],
+    "code": "scripts/cp0_gate.py (torch-free scorer — extend _score_pooled count_fn + apply_kill_rule to the v2 predicate + null second-arm + LIFT + held-out-half + video-bootstrap + anchor-leader) ; scripts/cp0_run.py (add the null + spotcheck passes) ; scripts/countledger_probe_gpu.py (make_sampling_extractor exists).",
     "artifact_sha256": null
   }
 }
