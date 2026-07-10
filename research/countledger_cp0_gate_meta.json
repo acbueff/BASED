@@ -1,7 +1,7 @@
 {
   "gate": "CP-0",
   "version": "v2",
-  "status": "REDESIGN_V2_BLESSED — PENDING ENGINEER BUILD + prose<->keys verify + chmod-444 freeze",
+  "status": "FROZEN v2 2026-07-11 (chmod-444; prose<->keys 19/19; companion cp0_null_assignment.json sha256 2d04e951… pinned + fail-closed verified; this file's own file-bytes sha256 recorded in the freeze commit). Pre-registered before the CP-0 run per MF-4. Unfreeze = deliberate chmod+w + a logged DEC.",
   "history": {
     "v1_blocked_2026_07_10": "Cross-family GPT-5.6-Sol BLOCKED v1: count scoring is LABEL-ONLY (ledger_v.event_precision_recall, all count instances share COUNT_INSTANCE_LABEL), so the sample-k union is a count-prior/timestamp-diversity PUMP — emit P<=G records with any timestamps -> precision 1.0, recall P/G, zero perception (blind policy 0.613/0.990). See research/design_notes/cp0_xfamily_sol_review_2026-07-10.md.",
     "v2_blessed_2026_07_11": "Fable (R-7 author) adjudicated (BLESS-WITH-CHANGES, GO): conceded R-7's flaw in full; confirmed gold-timestamp grounding is INFEASIBLE in the within-span protocol (EC-Bench has NO per-instance timestamps — ecbench_data.py; oracle_records assigns t=span-start round-robin; run_cell shows only the gold span, so span-membership grounding is vacuous). The paired WRONG-INPUT null carries the load. Fable REVERSED the v2 draft's kill polarity: the KILL core is the ABSOLUTE label-only frontier failure (a strict upper bound -> failure is robust evidence-of-absence); the LIFT gates the GREENLIGHT and acts as a false-kill VETO. Full ruling in research/design_notes/cp0_redesign_v2_2026-07-11.md + the MM-D1-SFT log. Human directive: fix-and-run (not pivot)."
