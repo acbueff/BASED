@@ -185,6 +185,32 @@ Fable verified all numbers from the raw artifacts + ran diagnostics I hadn't. Ru
 
 `best_zero_train_cell` = **0.539** (family-agnostic best 2×2 cell; re-anchor invariant to it).
 
+## REPIN 2026-07-10 (orchestrator, claude-code) — N=821 → 505 download-verified (MUST-FIX A/B/E)
+
+Executed the gate #3-ratified repin (handoff v3 §3a). Deterministic `scratchpad/repin_505.py` built the new
+pins with the SAME module functions the verdict tree verifies with (`countledger_probe.trial_id_hash` /
+`pins_file_hash`); cross-checked `countledger_verdict.derive_trial_id_hash` agrees. **The chmod-444
+`countledger_frozen_meta.json` bars were NOT touched** (meta pin stays `8f5b28b3…`).
+
+- **Source of truth:** `countledger_probe_results.json::download_coverage.download_complete_ids` (505),
+  `manifest_hash = e9faac93…` (was `null` PLACEHOLDER — the MUST-FIX #4 violation this repin cures).
+- **New pins:** `N=505`, `trial_id_hash = c5a4587c…`, `manifest_hash = e9faac93…`,
+  `best_zero_train_cell = 0.539`, `artifact_sha256(internal) = 5670d167…`. Mirror `countledger_probe_trials.json`
+  rewritten identically.
+- **Verdict pin updated:** `PROBE_PINS_SHA256` (raw file-bytes) `a182180d…` → **`d05438f8…`** in
+  `countledger_verdict.py`. `--check-pin` → `meta_pin_ok:true` (unchanged) + `probe_pins_pin_ok:true`;
+  `countledger_verdict.py --selftest` PASS; `countledger_probe.py --selftest` PASS.
+- **316 dropped** (310 download-none + 6 partial) — dropped ids recorded in `pins.repin_provenance.dropped_item_ids`.
+- **MUST-FIX B (gold_n sanity):** repinned 505 gold_n median=5 mean=6.73 **max=77 (CLEAN)**; the pathological
+  `gold_n=30000/3000` items are in the dropped 310-none set. Bias audit: dropped-none median gold_n=4 (mean 114
+  inflated only by the two pathologies) — **no difficulty skew on the robust median (5 vs 4)**, so 0.539 is not
+  an optimistic-denominator artifact (resolves the retro's open worry). Recorded in `repin_provenance`.
+- **MUST-FIX E (enum-first quarantine):** enum-first 0.725 is NOT `best_zero_train_cell` (same over-emission
+  signature); `best_zero_train_cell_note` in the pins states this explicitly. Must not leak into the SFT prompt
+  regime without a new freeze.
+- MUST-FIX C (anti-pump precision/ext-gold) + D (frozen Qwen control at matched config) are SFT-time guards —
+  carried into the MM-D1-SFT plan, not this repin.
+
 ── HANDOFF FOOTER ─────────────────────────────
 STEP: MM-D1-PROBE            STATUS: DONE — gate #3 CLEARED: GREENLIGHT_LOW (Qwen; bar-i re-anchor 0.70; repin-to-505 pre-SFT; 5 MUST-FIX)
 RAN: extended LEDGER-V harness → scripts/countledger_probe.py (+ countledger_probe_gpu.py); CPU --selftest PASS; --pin-trials --hf pinned N=821 EC-Bench count question_ids (trial_id_hash c45e3301…, manifest_hash null); no GPU, no training, no frozen-meta edit, no spine edit, no push.

@@ -34,7 +34,7 @@ FROZEN_META = os.path.join(ROOT, "research", "countledger_frozen_meta.json")
 PROBE_PINS = os.path.join(ROOT, "research", "countledger_probe_pins.json")
 
 FROZEN_META_SHA256 = "8f5b28b39023b63ed29d5cd870fe51fcdf4280a3ca84a7f63e986d487436e30a"
-PROBE_PINS_SHA256 = "a182180ddd28e257e12f4c8d5a0c89c213fe0e8128ca8fb5a4eb87f7dd53a9e1"
+PROBE_PINS_SHA256 = "d05438f8d5c7e8b0be5c9d7e68169ec091f6d0d0f04d5913a8466408ab21d31e"  # repin N=821->505 (gate#3, 2026-07-10)
 
 BAND = 0.03
 T_BARI_RECALL_ABS_FLOOR = 0.70
