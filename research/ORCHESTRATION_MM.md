@@ -36,7 +36,7 @@ never ingest the spine**.
 | MM0 | RESEARCHER | — | no | DONE | agent_logs/MM0.md | **All D1 substrates release-clean (LIVE 2026-07-08): CG-AV-Counting ✅ auto-gate (33 video parts + ref clips + numeric-count gold, no prose-gold trap; ⚠️bytes need HF token+gate), EC-Bench ✅ 1699-row annotations (841 count/858 enum, yt-dlp media), UnAV-100 ✅ raw video+parquet. Rejects still traps: LAT-Chronicle❌ (figs only), VCBench❌ (GH 404), BLAB⚠️ (audio unhosted). BAR-CRITICAL: AV-Reasoner-7B CG-AV Long Acc = 22.30 (re-eval 2025-07-22), NOT 35.8 — the doc's "35.8" is the Ref Acc (35.83, easier reference-clip metric). Bar (iii) must be re-encoded → see MM0 footer.** |
 | MM-D1-FREEZE | ENGINEER | MM0 (bar iii number) | no | DONE | agent_logs/MM-D1-FREEZE.md → **v2:** agent_logs/MM-D1-FREEZE-v2.md | **FROZEN-v2 (gate#2 repin)** — D1 COUNTLEDGER bar contract + dual-pinned verdict tree. `research/countledger_frozen_meta.json` (chmod 444) + `research/countledger_probe_pins.json` (probe constants, hashed separately). Gate#2 folds: bar (ii) bootstrap+McNemar significance, caption+ASR+OCR+LRM + keyframe-retrieval panel arms, trial integrity (trial_id_hash/N/manifest), bar (iii) AVR drift HOLD, HUMAN-band repeat-and-average; R1 family-switch ±0.03→HUMAN. Meta pin **8f5b28b3…** + probe_pins pin **463ff446…**; CPU self-test PASS. |
 | MM-D1-PROBE | ENGINEER (build/run) + EVALUATOR (score) | MM-D1-FREEZE-v2 repin + GPU-SIGNOFF GRANTED | YES (~1 GPU-day) | **DONE — GREENLIGHT_LOW (Qwen; gate#3 2026-07-10)** | agent_logs/MM-D1-PROBE.md | **Smoke bug ROOT-CAUSED + FIXED (v2 session):** double-filter — `main --run --smoke` filtered to pinned 821, sliced `rows[:2]`, then passed FULL pins to `run_probe`→`rows_for_pins` re-filtered on the 2 sliced rows → 819 "missing". NOT a loader mismatch (full-set filter succeeds). Fix: `subset_pins` (smoke slices pin list too; `smoke_subset` flag preserves full hash), `run_cell` single-pass (was 2× GPU inference), additive `download_coverage` effective-N accounting (+`manifest_hash`), `--smoke-k`. CPU `--selftest` PASS; `--check-pin` meta+probe_pins OK. **GPU smoke ×2 GREEN**: both models load, N=2 × 5 cells end-to-end, RAW recall {12f_qwen .194 / 12f_internvl .065 / 48fa_qwen .032 / 48fa_internvl .065}, enum-first .581, coverage 2/2 complete 17 sect OK. **FULL 821 2×2 launched detached** (cache=11 vids of 146; effective N per coverage). Opus-4.6 code review folded (CLEAR-WITH-CHANGES, bc7d133). **UPDATE 07-10:** first full run stalled at ~41 h (dead-video DL timeouts + GPU mem ratchet to OOM, no checkpoint) → killed (human DEC); **resilient harness rebuilt** (dead-skip, fail-fast DL, cuda empty_cache, per-cell checkpoint+resume, resume-proof cache_coverage; 7c055af) + smoke k=4 green → **FULL 2×2 RELAUNCHED 07-10 07:09** (pid 3692404, reuses 2107 cached sections, checkpoint at `.ckpt`, watcher armed). |
-| MM-D1-SFT | ENGINEER (training) | MM-D1-PROBE GREENLIGHT ✅ + repin(505) ✅ + GPU-SIGNOFF | YES (≤~20 GPU-h) | IN_PROGRESS (plan) — human go GRANTED (proceed cheap-kill-first, 2026-07-10); plan = `design_notes/mm_d1_sft_plan_2026-07-10.md`; **Fable plan-review dispatched** (bg); build NOT started, NO GPU yet | agent_logs/MM-D1-SFT.md | Base = **Qwen2.5-VL-7B** (family-switch HELD). Objective = recall-first LoRA on ≤3B perceiver, UnAV-100 + synthetic-composition, omission≫hallucination. Bar (i) re-anchor: within-span recall ≥ 0.70, precision ≥ 0.90, q-level ≥ 0.45. MF-C: report precision + ext/gold every checkpoint (anti-pump); MF-D: frozen Qwen control at matched config. Held-out OOD kill-check on untrained EC-Bench gold spans BEFORE full-pipeline build. |
+| MM-D1-SFT | ENGINEER (training) | MM-D1-PROBE GREENLIGHT ✅ + repin(505) ✅ + GPU-SIGNOFF | YES (CP-0 ~4–6 GPU-h; SFT ≤~20 GPU-h) | IN_PROGRESS — plan-review CLEARED (Fable ADOPT-WITH-CHANGES, 6 MUST-FIX + CP-0 folded); **P(DEC1 win)≈0.06–0.10**. NEXT = freeze CP-0-gate config → build CP-0 code → run CP-0 kill (near-free) → human beat before LARGE spend. NO GPU until CP-0 config frozen + CPU-selftest green | agent_logs/MM-D1-SFT.md | Base = **Qwen2.5-VL-7B** (family-switch HELD). Objective = recall-first LoRA on ≤3B perceiver, UnAV-100 + synthetic-composition, omission≫hallucination. Bar (i) re-anchor: within-span recall ≥ 0.70, precision ≥ 0.90, q-level ≥ 0.45. MF-C: report precision + ext/gold every checkpoint (anti-pump); MF-D: frozen Qwen control at matched config. Held-out OOD kill-check on untrained EC-Bench gold spans BEFORE full-pipeline build. |
 | MM-D1-EVAL | EVALUATOR | MM-D1-SFT + GPU-SIGNOFF | YES (~2 GPU-day) | BLOCKED | agent_logs/MM-D1-EVAL.md | — |
 | MM-D2D3-G1 | ENGINEER (build/run) + EVALUATOR | MM-D1-PROBE KILL + GPU-SIGNOFF | YES (<1 GPU-day) | BLOCKED | agent_logs/MM-D2D3-G1.md | — |
 | MM-XCONS | (orchestrator + Fable + x-family) | queue exhausted / stop-rule | no | BLOCKED | agent_logs/MM-XCONS.md | — |
@@ -79,15 +79,25 @@ Fable = `model: claude-fable-5-thinking-high` (readonly).
    pathological gold_n=30000/3000 items live in the dropped 316). 5 MUST-FIXes (repin; gold_n sanity cap;
    anti-pump precision/ext-gold guard on SFT; frozen-control config; enum-first quarantine). No GPT-5.5 check
    needed to bank. Full ruling in the MM-D1-PROBE log + Fable transcript.
-4. [ ] **Every verdict-tree leaf** — transfer-test result; final panel result vs each bar.
+   • **[x] SFT PLAN-REVIEW** (plan/architecture gate, 2026-07-10) — **ADOPT-WITH-CHANGES** (6 pre-GPU MUST-FIX
+     + CP-0; folded into `design_notes/mm_d1_sft_plan_2026-07-10.md`). Fable MEASURED a blocker (bar-(i)
+     within-span instrument is BLIND-PASSABLE: emit-1-per-window → 0.613/0.990/0.503, zero perception) →
+     decoy-window + blind-floor VALIDITY controls (no frozen bar moves). **P(bar i honest) ≈ 0.20; P(DEC1 win)
+     ≈ 0.06–0.10.** Also: re-derive the stale 0.984-anchored β map in `exhaust_set.py`; 505 peek budget;
+     paraphrase text-axis hygiene; pin eval prompt/config; CP-C split (bar ii before CG-AV bar iii).
+4. [ ] **Every verdict-tree leaf** — CP-0 kill read; transfer-test (CP-A/CP-B); final panel result vs each bar.
 5. [ ] **Any SURVIVED / win** — Fable + cross-family before it is banked.
 6. [ ] **Final consolidation (MM-XCONS)** — Fable final review of the whole verdict + paper recommendation.
 
-**Next gate due:** #4 (every verdict-tree leaf) — the MM-D1-SFT held-out OOD transfer-test result + the panel
-result vs each bar. Gate #3 CLEARED (GREENLIGHT_LOW / Qwen / repin-to-505). Immediate next actions (pre-SFT,
-pending human go): **repin `countledger_probe_pins.json` → 505 download-verified** (N=505, new trial_id_hash,
-manifest e9faac93…, best_zero_train_cell=0.539; update `PROBE_PINS_SHA256` in countledger_verdict.py) + apply
-MUST-FIX B/E, then MM-D1-SFT (recall-first LoRA, Qwen base) with the MF-C anti-pump guard.
+**Next gate due:** #4 (verdict-tree leaves), starting with the **CP-0 near-free kill read**. Gate #3 CLEARED
+(GREENLIGHT_LOW / Qwen / repin-505 — DONE); SFT PLAN-REVIEW CLEARED (ADOPT-WITH-CHANGES, folded). **Immediate
+next actions (claude-code orchestrator, 2026-07-10):** freeze the CP-0-gate mini-config (sample-k union/vote
+spec + numeric kill threshold; quarantine per SHOULD_11) → build CP-0 code (small `countledger_probe`
+extension, CPU-selftest) → run CP-0 (~4–6 GPU-h zero-train) → **human beat with CP-0 result before the LARGE
+training spend.** Full SFT mini-config (6 MUST-FIX) + `countledger_sft.py` build only iff CP-0 survives.
+**Honest read sharpened: P(DEC1 win) ≈ 0.06–0.10** — the ladder is front-loaded with cheap kills so the
+expected GPU cost stays modest even though P(win) is low; a clean KILL is itself a citable methods result and
+evidence-bases the H-3 pivot.
 
 ---
 

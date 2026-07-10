@@ -100,3 +100,89 @@ NOT reproduce it — Qwen precision is 0.66–0.73.** There is **no precision su
 3. Freeze the SFT mini-config (LoRA r/α, β precision-budget, data mix, paraphrase set) per protocol
    (git + chmod 444 + sha256) BEFORE the GPU run; cross-family review of the config bar.
 4. `agent_logs/MM-D1-SFT.md` — the run log + HANDOFF footer.
+
+---
+
+## FABLE PLAN-REVIEW RULING (2026-07-10) — ADOPT-WITH-CHANGES (operative spec; supersedes §5/§8 above)
+
+Verdict **ADOPT-WITH-CHANGES**; every §2 number verified against raw artifacts. **P(bar (i) passes honestly)
+≈ 0.20; P(DEC1 win) ≈ 0.06–0.10** (below gate #1's 0.12–0.15 — the vanished precision surplus is real bad
+news; the plan is honest about it). The spine (stale-surplus diagnosis, asymmetric+floor objective, cheap-
+kill-first, full-505 at CP-A) is verified-correct. Six pre-GPU MUST-FIXes + CP-0; **no frozen bar moves** — the
+instrument fixes are gate-#4 VALIDITY controls, same pattern as the gate-#3 family-switch artifact ruling.
+
+**BLOCKER Fable measured (not hypothesized): bar (i)'s within-span instrument is BLIND-PASSABLE.** Matching
+(`ledger_v.py::event_precision_recall`) is multiset count-capped on the normalized event LABEL only (no
+timestamp); the query supplies the label; the within-span protocol shows only gold (all-positive) windows.
+`gold_n == n_gold_spans` for 50.3% of the 505, so the zero-perception policy "emit exactly one queried-label
+record per shown window" scores **recall 0.613 / precision 0.990 / q-level 0.503** — clears the decisive
+q-level (≥0.45) and the precision floor, at ext/gold ≈ 0.62 so **the ext/gold>1.25 guard NEVER fires** (guards
+the over-emission side only). MF-C alone does NOT cover this. The SFT corpus as specified (windows built around
+events → always ≥1 instance) would TRAIN this prior.
+
+### The six MUST-FIXes (all pre-GPU; all land in the chmod-444 SFT mini-config BEFORE any GPU)
+- **SFT-MF-1 (instrument hardening — decoy windows + blind-floor control):**
+  (a) Add **zero-count decoy windows** to the within-span read — cross-question sections from the SAME cached
+  videos (all 505 sit on multi-question videos: 93 videos × ~5–6 q → **zero new downloads**; machine-exact
+  negatives because EC-Bench count gold is exhaustive per question). Pre-register a decoy false-emission
+  red-flag (**≥0.10 → CP-A ambiguous-kill**); decoy-INCLUDED pooled precision must also hold ≥0.90.
+  (b) Report the **blind 1-per-span floor (0.613/0.990/0.503)** beside CP-B as a gate-#4 VALIDITY control: a
+  bar-(i) "pass" that does NOT beat the blind floor on recall AND q-level, or trips the decoy red-flag, is
+  **INVALID_INSTRUMENT, not PASS** (frozen bar text untouched).
+- **SFT-MF-2 (training negatives):** the forge_compose/UnAV mix MUST include, at a FROZEN rate, (a) target-
+  absent windows (confusable event present, queried event absent → gold NONE) and (b) wrong-label queries over
+  positive windows (→ NONE). Else P(count=0 | window) ≈ 0 is learned and SFT-MF-1 kills at CP-A.
+- **SFT-MF-3 (re-derive the stale β map — bug in the mandated-reuse module):**
+  `exhaust_set.py::precision_budget_to_beta` is anchored to `MEASURED_PRECISION=0.984 / TARGET=0.85` (lines
+  64–65) and clips β to a floor of 10 → at the true (NEGATIVE) surplus (0.726 measured vs 0.90 target) it still
+  prices misses ≥10× over false-alarms = exactly the recall-only objective we forswear; its docstring also says
+  "NOT tuned on dev" (contradicts β-on-dev). Reuse the matching/count machinery (gIoU-1D, Hungarian, Poisson-
+  binomial — all fine); **re-derive the β map for (measured 0.726, target 0.90, surplus<0), discard the [10,30]
+  clip band**, and write the β-selection procedure (pre-registered, DEV-only, NEVER the 505) into the config.
+- **SFT-MF-4 (505 peek budget + numeric CP-A kills):** pre-register — CP-A reads ≤2 checkpoints; ALL selection
+  (checkpoint, β, data mix, paraphrase set) on DEV; the 505 is **kill-only until CP-B**; CP-B runs once per
+  frozen config; extra reads logged as adaptive exposure (protects bars ii/iii too). Freeze **numeric** CP-A
+  thresholds (proposed: kill if recall<0.55 OR precision<0.85 OR ext/gold>1.25 OR decoy-emission≥0.15 — exact
+  values mine to set, pre-GPU + immutable).
+- **SFT-MF-5 (paraphrase text-axis hygiene):** SHOULD_10 covers only the VIDEO axis — extend to TEXT. The
+  paraphrase set is generated from UnAV/synthetic gold labels ONLY; NO EC-Bench/CG-AV question text, templates,
+  or event vocabulary in any data-construction prompt (no EC-Bench few-shots to the paraphrasing LLM). Run +
+  report an n-gram/vocab overlap check vs EC-Bench question text beside the §4 disjointness check.
+- **SFT-MF-6 (pin the eval inference config):** the frozen config pins frames/audio arm (pre-declare the
+  PRIMARY), decode params, and eval prompt = `PROMPT_STANDARD_COUNT` **verbatim** (no COUNT-scaffold / enum-
+  style eval prompt without a new freeze; TRAINING prompts free). MF-D's control runs at exactly this config.
+
+### CP-0 (R-7, strongly recommended — the only kill that costs ZERO training; run FIRST)
+Zero-train **sample-k union/vote** on frozen Qwen over the 505 (~4–6 GPU-h, no training; small extension of the
+existing `countledger_probe` harness). Probes the 25–31% question-level SILENCE mass: if union-of-k within-span
+recall **plateaus ≤ ~0.55–0.60**, the events are not in the base model's output distribution at this frame
+budget → a perception ceiling SFT on the same base/budget is unlikely to break → **KILL before ANY training.**
+The vote/intersection direction is simultaneously the zero-train precision-lift read. **Pre-register CP-0's spec
++ numeric kill threshold in the mini-config BEFORE running** (it IS a 505 read → counts against the peek
+budget); **quarantine its numbers exactly like enum-first** (diagnostic + honesty baseline; NOT
+best_zero_train_cell, NOT a bar anchor — stays clean of SHOULD_11).
+
+### Sequencing upgrades (revise §5)
+- **CP-0 before any LoRA** (above).
+- **Split CP-C:** run the **EC-Bench panel (bar ii) BEFORE** the CG-AV ~100 GB download + AV-Reasoner rerun
+  (bar iii) — bars are conjunctive, so a bar-ii fail makes CG-AV moot; saves ~1 GPU-day + the download on the
+  most likely CP-C failure. (CG-AV OOD transfer is the only kill that inherently waits to CP-C — acceptable.)
+
+### Four missing items to add (revise §8)
+1. **Define + freeze a video-disjoint UnAV/synthetic DEV split** — β-tuning, checkpoint selection, and the
+   precision floor all depend on it; it is currently undefined (required by MF-3/MF-4).
+2. **Timestamp honesty:** matching is LABEL-only → bar (i) certifies COUNT fidelity, not localization. Add a
+   report-only timestamp-fidelity diagnostic at CP-B (on synthetic dev, timestamps machine-exact); keep the
+   paper claim to counting/enumeration-by-count unless it passes (conservative-claims discipline).
+3. **Data-rot artifact (actionable now, CPU):** tar + sha256 the 2118 cached sections as the reproducibility
+   artifact for the 505.
+4. **Mini-config freeze list (§8.3):** eval prompt+arm (MF-6), DEV split, numeric CP-A kills + peek budget
+   (MF-4), decoy spec + blind-floor control (MF-1), training-negative rates (MF-2), re-derived β procedure
+   (MF-3), CP-0 spec + kill threshold (R-7). ALL in the chmod-444 config BEFORE GPU; cross-family review before
+   freeze (gpt-5.3-codex-high for the code-bound verdict/β semantics; gpt-5.6-sol-xhigh for the design).
+
+### Operative sequencing (lean cheap-kill-first)
+freeze CP-0-gate config → build CP-0 code (CPU-selftest) → **run CP-0** (near-free) → [survives?] → freeze the
+FULL SFT mini-config → build `countledger_sft.py`+eval (CPU-first, Opus-4.6 review) → LoRA → **CP-A** (decoy-
+hardened) → **CP-B** (blind-floor control + MF-D diff-in-diff) → **CP-C: bar ii then bar iii**. Human beat
+before the LARGE training spend (post-CP-0).

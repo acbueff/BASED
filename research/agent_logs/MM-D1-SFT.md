@@ -9,9 +9,11 @@ the SFT mini-config must be frozen (git + chmod 444 + sha256 + cross-family) bef
   `trial_id_hash c5a4587c…`, manifest `e9faac93…`; both selftests PASS). Human pre-GPU beat GRANTED:
   "proceed SFT, cheap-kill-first" (2026-07-10).
 - **Plan of record:** `research/design_notes/mm_d1_sft_plan_2026-07-10.md` (drafted this session).
-- **Fable plan-review:** DISPATCHED (background, claude-fable-5-thinking-high) — the plan/architecture gate.
-  Awaiting ruling (ADOPT / ADOPT-WITH-CHANGES / REVISE + MUST-FIXes). Next-gate cadence: #4 (verdict-tree
-  leaves) begins at CP-A.
+- **Fable plan-review:** DONE (2026-07-10) — **ADOPT-WITH-CHANGES**, 6 pre-GPU MUST-FIXes + CP-0, all folded
+  into the design note's operative-spec section. **P(bar i honest) ≈ 0.20; P(DEC1 win) ≈ 0.06–0.10.** Fable
+  MEASURED a blocker: the bar (i) within-span instrument is BLIND-PASSABLE (emit-1-per-shown-window → recall
+  0.613 / prec 0.990 / q-level 0.503, zero perception; ext/gold guard never fires). Fixes are gate-#4 VALIDITY
+  controls — no frozen bar moves. Next-gate cadence: #4 (verdict-tree leaves) begins at CP-0/CP-A.
 
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
@@ -40,9 +42,11 @@ RESULT: plan of record = design_notes/mm_d1_sft_plan_2026-07-10.md. Objective re
         wall (no surplus on the 505); cheap-kill-first sequencing (CP-A/B/C) with Fable gate #4 at each leaf.
 FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). Repin touched only the pins artifact
         (d05438f8…) — bars NOT moved.
-NEXT: fold Fable's ruling → freeze the SFT mini-config (git+chmod+sha256+cross-family) → dispatch ENGINEER
-        build (CPU-first `countledger_sft.py` + eval; Opus-4.6 code review) → GPU: first LoRA → CP-A kill-check.
-BLOCKERS: Fable plan-review ruling pending; SFT mini-config freeze pending; NO GPU until CPU selftests green +
-        config frozen.
+NEXT (revised per Fable): freeze the CP-0-gate mini-config → build CP-0 code (sample-k union/vote on frozen
+        Qwen; CPU-selftest) → run CP-0 (~4–6 GPU-h, near-free zero-train KILL gate) → human beat with CP-0
+        result → iff survives: freeze FULL SFT mini-config (6 MUST-FIX) + build countledger_sft.py+eval
+        (Opus-4.6 review) → LoRA → CP-A(decoy-hardened) → CP-B(blind-floor + MF-D) → CP-C(bar ii then iii).
+BLOCKERS: CP-0-gate config freeze pending; NO GPU until CP-0 config frozen + its CPU selftest green. LARGE
+        training spend gated on CP-0 survival + a human beat.
 SPINE-DELTAS-PROPOSED: none yet (plan phase).
 ───────────────────────────────────────────────
