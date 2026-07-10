@@ -276,22 +276,41 @@ def per_question_detail(extracted: List[dict], row: dict) -> dict:
     }
 
 
+def _cuda_cleanup() -> None:
+    """Release cached/reserved CUDA memory between rows so peak-ratcheting doesn't OOM a long run."""
+    try:
+        import gc
+        import torch
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
 def run_cell(rows: List[dict], cell_id: str, cell_cfg: dict,
-             segment_extractor: SegmentExtractor) -> dict:
+             segment_extractor: SegmentExtractor,
+             cleanup_every: int = 0, progress_every: int = 0) -> dict:
     """Run one probe cell; return RAW metrics + per-question JSON.
 
     Each row's segments are extracted ONCE (deterministic decode, do_sample=False) and reused for
     both the per-question detail and the aggregate summary — avoids a redundant second GPU pass.
+    `cleanup_every` calls `_cuda_cleanup()` every N rows (0=off); `progress_every` prints a heartbeat.
     """
     per_q = []
     pq_full = []
-    for row in rows:
+    n = len(rows)
+    for i, row in enumerate(rows):
         segments = [s for s in (row.get("spans") or []) if s[0] is not None] or [(None, None)]
         extracted: List[dict] = []
         for seg in segments:
             extracted.extend(segment_extractor(row, seg) or [])
         per_q.append(per_question_detail(extracted, row))
         pq_full.append({"extracted": extracted, "row": row, "segments": None})
+        if cleanup_every and (i + 1) % cleanup_every == 0:
+            _cuda_cleanup()
+        if progress_every and (i + 1) % progress_every == 0:
+            print(f"[probe] {cell_id}: {i + 1}/{n} questions", flush=True)
     summary = L.summarize_extraction(pq_full, mode="p1b")
 
     return {
@@ -328,23 +347,55 @@ def family_switch_delta(cells: Dict[str, dict]) -> float:
     return max(deltas) if deltas else 0.0
 
 
+def _save_checkpoint(path: Optional[str], payload: dict) -> None:
+    if not path:
+        return
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, default=list)
+    os.replace(tmp, path)  # atomic
+
+
+def _load_checkpoint(path: Optional[str]) -> dict:
+    if path and os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except (ValueError, OSError):
+            return {}
+    return {}
+
+
 def run_probe(rows: List[dict], extractors: Dict[str, SegmentExtractor],
-              pins: Optional[dict] = None) -> dict:
+              pins: Optional[dict] = None, checkpoint_path: Optional[str] = None,
+              cleanup_every: int = 0, progress_every: int = 0) -> dict:
     if pins:
         rows = rows_for_pins(rows, pins)
 
-    cells_2x2 = {}
+    ckpt = _load_checkpoint(checkpoint_path)
+    cells_2x2 = ckpt.get("cells_2x2", {})
     for cid, cfg in PROBE_CELLS_2X2.items():
+        if cid in cells_2x2:
+            print(f"[probe] resume: cell {cid} already in checkpoint — skipping", flush=True)
+            continue
         ext = extractors.get(cid)
         if ext is None:
             raise KeyError(f"missing extractor for cell {cid}")
-        cells_2x2[cid] = run_cell(rows, cid, cfg, ext)
+        cells_2x2[cid] = run_cell(rows, cid, cfg, ext,
+                                  cleanup_every=cleanup_every, progress_every=progress_every)
+        _save_checkpoint(checkpoint_path, {"cells_2x2": cells_2x2})
+        print(f"[probe] cell {cid} DONE (recall={cells_2x2[cid]['recall']}); checkpoint saved", flush=True)
 
     eid = ENUM_FIRST_ARM["cell_id"]
-    enum_ext = extractors.get(eid) or extractors.get("enum_first")
-    if enum_ext is None:
-        raise KeyError("missing extractor for enum-first arm")
-    enum_res = run_cell(rows, eid, ENUM_FIRST_ARM, enum_ext)
+    enum_res = ckpt.get("enum_first_arm")
+    if enum_res is None:
+        enum_ext = extractors.get(eid) or extractors.get("enum_first")
+        if enum_ext is None:
+            raise KeyError("missing extractor for enum-first arm")
+        enum_res = run_cell(rows, eid, ENUM_FIRST_ARM, enum_ext,
+                            cleanup_every=cleanup_every, progress_every=progress_every)
+        _save_checkpoint(checkpoint_path, {"cells_2x2": cells_2x2, "enum_first_arm": enum_res})
+        print(f"[probe] enum-first arm DONE (recall={enum_res['recall']}); checkpoint saved", flush=True)
 
     best_id, best_r = best_2x2_cell(cells_2x2)
     fs_delta = family_switch_delta(cells_2x2)
@@ -444,6 +495,26 @@ def _selftest() -> bool:
     assert item_id(r0) in cov["download_complete_ids"]
     assert cov["n_download_complete"] + cov["n_download_partial"] + cov["n_download_none"] == 2
 
+    # cache_coverage: authoritative on-disk probe (resume-proof). Fake one section file for r0.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        for (a, b) in spans0:
+            with open(os.path.join(td, f"{vid0}_{int(a)}_{int(b)}_probe.mp4"), "wb") as fh:
+                fh.write(b"0" * 2048)
+        cc = cache_coverage(pinned_rows, td, tag="_probe")
+        assert cc["source"] == "on-disk section cache"
+        assert item_id(r0) in cc["download_complete_ids"]
+        assert cc["sections_ok"] == len(spans0)
+
+        # checkpoint round-trip: first run writes it; a second run resumes (skips done cells).
+        ckpt = os.path.join(td, "ck.json")
+        run_probe(pinned_rows, extractors, pins=pins, checkpoint_path=ckpt)
+        assert os.path.exists(ckpt)
+        saved = json.load(open(ckpt))
+        assert len(saved["cells_2x2"]) == 4 and "enum_first_arm" in saved
+        again = run_probe(pinned_rows, extractors, pins=pins, checkpoint_path=ckpt)
+        assert len(again["cells_2x2"]) == 4
+
     best = result["summary"]["best_zero_train_cell"]
     assert 0.0 <= best <= 1.0
     assert result["summary"]["decision_rule_preview"]["band"] in (
@@ -509,6 +580,48 @@ def download_coverage(rows: List[dict], log: dict) -> dict:
     }
 
 
+def cache_coverage(rows: List[dict], cache_dir: str, tag: str = "_probe") -> dict:
+    """Authoritative, resume-proof effective-N: probe the on-disk section cache directly (mirrors
+    ledger_v_gpu.download_section naming `{vid}_{int(a)}_{int(b)}{tag}.mp4`) rather than trusting a
+    per-process log. A question is `download_complete` iff every gold span has a cached section.
+    """
+    complete, partial, none_ids = [], [], []
+    ok_sections = total_sections = 0
+    ok_keys: List[str] = []
+    for r in rows:
+        vid = youtube_id(r.get("video_url"))
+        spans = [s for s in (r.get("spans") or []) if s[0] is not None]
+        if not spans or vid is None:
+            none_ids.append(item_id(r))
+            continue
+        got = 0
+        for (a, b) in spans:
+            total_sections += 1
+            f = os.path.join(cache_dir, f"{vid}_{int(a)}_{int(b)}{tag}.mp4")
+            if os.path.exists(f) and os.path.getsize(f) > 1024:
+                got += 1
+                ok_sections += 1
+                ok_keys.append(f"{vid}|{a:.3f}|{b:.3f}")
+        if got == len(spans):
+            complete.append(item_id(r))
+        elif got > 0:
+            partial.append(item_id(r))
+        else:
+            none_ids.append(item_id(r))
+    return {
+        "source": "on-disk section cache",
+        "n_pinned": len(rows),
+        "n_download_complete": len(complete),
+        "n_download_partial": len(partial),
+        "n_download_none": len(none_ids),
+        "download_complete_ids": complete,
+        "download_partial_ids": partial,
+        "sections_ok": ok_sections,
+        "sections_total": total_sections,
+        "manifest_hash": trial_id_hash(sorted(ok_keys)),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description="MM-D1-PROBE harness (CPU self-test / pin / GPU run).")
     ap.add_argument("--selftest", action="store_true")
@@ -524,6 +637,11 @@ def main():
     ap.add_argument("--smoke-k", type=int, default=2, help="questions to use under --smoke (default 2)")
     ap.add_argument("--out", default=os.path.join(ROOT, "research", "countledger_probe_results.json"))
     ap.add_argument("--pins", default=PINS_PATH, help="pinned trials JSON path")
+    ap.add_argument("--fresh", action="store_true", help="ignore any existing checkpoint and restart")
+    ap.add_argument("--dl-timeout", type=int, default=120, help="per-attempt yt-dlp section timeout (s)")
+    ap.add_argument("--dl-retries", type=int, default=2, help="yt-dlp section download attempts")
+    ap.add_argument("--cleanup-every", type=int, default=10, help="cuda empty_cache every N questions")
+    ap.add_argument("--progress-every", type=int, default=25, help="print a heartbeat every N questions")
     args = ap.parse_args()
 
     if args.selftest:
@@ -546,6 +664,8 @@ def main():
         if not os.path.isfile(args.pins):
             sys.exit(f"--run requires pinned trials at {args.pins} (run --pin-trials first).")
         _ipv4()
+        os.environ["LEDGER_V_DL_TIMEOUT"] = str(args.dl_timeout)
+        os.environ["LEDGER_V_DL_RETRIES"] = str(args.dl_retries)
         pins = load_pins(args.pins)
         rows, stats = load_count_rows(path=args.ecbench, hf=args.hf)
         rows = rows_for_pins(rows, pins)
@@ -558,16 +678,30 @@ def main():
                       f"this smoke covers the FULL set but is still branded smoke_subset.", file=sys.stderr)
             rows = rows[:args.smoke_k]
             pins = subset_pins(pins, [item_id(r) for r in rows])
+        checkpoint_path = None if args.smoke else args.out + ".ckpt"
+        if args.fresh and checkpoint_path and os.path.exists(checkpoint_path):
+            os.remove(checkpoint_path)
+            print(f"[probe] --fresh: removed {checkpoint_path}", flush=True)
         run_log: dict = {}
         extractors = build_real_extractors(log=run_log)
-        result = run_probe(rows, extractors, pins=pins)
+        result = run_probe(rows, extractors, pins=pins, checkpoint_path=checkpoint_path,
+                           cleanup_every=args.cleanup_every, progress_every=args.progress_every)
         result["smoke"] = args.smoke
-        result["download_coverage"] = download_coverage(rows, run_log)
+        # authoritative effective-N from the on-disk cache (resume-proof); run-log stats kept as diagnostics.
+        import ledger_v_gpu as _LG
+        result["download_coverage"] = cache_coverage(rows, _LG.VID_CACHE)
+        result["run_download_log"] = {
+            "sections_ok": len({tuple(x) for x in run_log.get("download_ok", [])}),
+            "sections_fail": len({tuple(x) for x in run_log.get("download_fail", [])}),
+            "dead_videos": len(run_log.get("dead_videos", set())),
+        }
         result["manifest_hash"] = result["download_coverage"]["manifest_hash"]
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2, default=list)
         print(f"[probe] wrote {args.out}", flush=True)
+        if checkpoint_path and os.path.exists(checkpoint_path):
+            os.remove(checkpoint_path)  # success -> drop the checkpoint
         sys.exit(0)
 
     ap.print_help()

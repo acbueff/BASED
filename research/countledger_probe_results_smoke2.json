@@ -1,0 +1,405 @@
+{
+  "probe": "MM-D1-PROBE zero-train 2×2 + enum-first arm",
+  "frozen_meta": "research/countledger_frozen_meta.json (READ-ONLY; constants NOT written back)",
+  "trial_pins": "6a42690a98094a148bea3aa7468200c3a77d0bb8a6ae013aeb657024f6c79a82",
+  "n_questions": 4,
+  "cells_2x2": {
+    "12f_qwen": {
+      "cell_id": "12f_qwen",
+      "config": {
+        "sampling": "12-frame",
+        "frames": 12,
+        "audio": false,
+        "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "model_family": "qwen",
+        "prompt_style": "standard"
+      },
+      "recall": 0.2549,
+      "precision": 1.0,
+      "question_level": 0.0,
+      "n_questions": 4,
+      "per_question": [
+        {
+          "question_id": "1",
+          "video_id": 1,
+          "youtube_id": "Cm73ma6Ibcs",
+          "recall": 0.0,
+          "precision": 0.0,
+          "question_correct": false,
+          "gold_n": 2,
+          "extracted_n": 0,
+          "n_gold_spans": 2
+        },
+        {
+          "question_id": "1001",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.2069,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 29,
+          "extracted_n": 6,
+          "n_gold_spans": 15
+        },
+        {
+          "question_id": "1003",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.75,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 8,
+          "extracted_n": 6,
+          "n_gold_spans": 8
+        },
+        {
+          "question_id": "1005",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0833,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 12,
+          "extracted_n": 1,
+          "n_gold_spans": 1
+        }
+      ],
+      "raw_summary": {
+        "mode": "p1b",
+        "n_questions": 4,
+        "precision": 1.0,
+        "recall": 0.2549,
+        "question_level": 0.0,
+        "mean_k": 12.75,
+        "coverage_localization_ok_frac": 0.0,
+        "question_level_independent_pred": 1.0,
+        "errors_correlated": false
+      }
+    },
+    "12f_internvl": {
+      "cell_id": "12f_internvl",
+      "config": {
+        "sampling": "12-frame",
+        "frames": 12,
+        "audio": false,
+        "model_id": "OpenGVLab/InternVL3_5-8B-HF",
+        "model_family": "internvl",
+        "prompt_style": "standard"
+      },
+      "recall": 0.1961,
+      "precision": 0.8333,
+      "question_level": 0.0,
+      "n_questions": 4,
+      "per_question": [
+        {
+          "question_id": "1",
+          "video_id": 1,
+          "youtube_id": "Cm73ma6Ibcs",
+          "recall": 1.0,
+          "precision": 0.6667,
+          "question_correct": false,
+          "gold_n": 2,
+          "extracted_n": 3,
+          "n_gold_spans": 2
+        },
+        {
+          "question_id": "1001",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0,
+          "precision": 0.0,
+          "question_correct": false,
+          "gold_n": 29,
+          "extracted_n": 0,
+          "n_gold_spans": 15
+        },
+        {
+          "question_id": "1003",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 1.0,
+          "precision": 0.8889,
+          "question_correct": false,
+          "gold_n": 8,
+          "extracted_n": 9,
+          "n_gold_spans": 8
+        },
+        {
+          "question_id": "1005",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0,
+          "precision": 0.0,
+          "question_correct": false,
+          "gold_n": 12,
+          "extracted_n": 0,
+          "n_gold_spans": 1
+        }
+      ],
+      "raw_summary": {
+        "mode": "p1b",
+        "n_questions": 4,
+        "precision": 0.8333,
+        "recall": 0.1961,
+        "question_level": 0.0,
+        "mean_k": 12.75,
+        "coverage_localization_ok_frac": 0.0,
+        "question_level_independent_pred": 0.2611,
+        "errors_correlated": false
+      }
+    },
+    "48fa_qwen": {
+      "cell_id": "48fa_qwen",
+      "config": {
+        "sampling": "48-frame+audio",
+        "frames": 48,
+        "audio": true,
+        "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "model_family": "qwen",
+        "prompt_style": "standard"
+      },
+      "recall": 0.1373,
+      "precision": 1.0,
+      "question_level": 0.0,
+      "n_questions": 4,
+      "per_question": [
+        {
+          "question_id": "1",
+          "video_id": 1,
+          "youtube_id": "Cm73ma6Ibcs",
+          "recall": 0.0,
+          "precision": 0.0,
+          "question_correct": false,
+          "gold_n": 2,
+          "extracted_n": 0,
+          "n_gold_spans": 2
+        },
+        {
+          "question_id": "1001",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0345,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 29,
+          "extracted_n": 1,
+          "n_gold_spans": 15
+        },
+        {
+          "question_id": "1003",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.625,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 8,
+          "extracted_n": 5,
+          "n_gold_spans": 8
+        },
+        {
+          "question_id": "1005",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0833,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 12,
+          "extracted_n": 1,
+          "n_gold_spans": 1
+        }
+      ],
+      "raw_summary": {
+        "mode": "p1b",
+        "n_questions": 4,
+        "precision": 1.0,
+        "recall": 0.1373,
+        "question_level": 0.0,
+        "mean_k": 12.75,
+        "coverage_localization_ok_frac": 0.0,
+        "question_level_independent_pred": 1.0,
+        "errors_correlated": false
+      }
+    },
+    "48fa_internvl": {
+      "cell_id": "48fa_internvl",
+      "config": {
+        "sampling": "48-frame+audio",
+        "frames": 48,
+        "audio": true,
+        "model_id": "OpenGVLab/InternVL3_5-8B-HF",
+        "model_family": "internvl",
+        "prompt_style": "standard"
+      },
+      "recall": 0.0588,
+      "precision": 0.75,
+      "question_level": 0.0,
+      "n_questions": 4,
+      "per_question": [
+        {
+          "question_id": "1",
+          "video_id": 1,
+          "youtube_id": "Cm73ma6Ibcs",
+          "recall": 1.0,
+          "precision": 0.6667,
+          "question_correct": false,
+          "gold_n": 2,
+          "extracted_n": 3,
+          "n_gold_spans": 2
+        },
+        {
+          "question_id": "1001",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0,
+          "precision": 0.0,
+          "question_correct": false,
+          "gold_n": 29,
+          "extracted_n": 0,
+          "n_gold_spans": 15
+        },
+        {
+          "question_id": "1003",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.125,
+          "precision": 1.0,
+          "question_correct": false,
+          "gold_n": 8,
+          "extracted_n": 1,
+          "n_gold_spans": 8
+        },
+        {
+          "question_id": "1005",
+          "video_id": 84,
+          "youtube_id": "oZEVgDXJwCc",
+          "recall": 0.0,
+          "precision": 0.0,
+          "question_correct": false,
+          "gold_n": 12,
+          "extracted_n": 0,
+          "n_gold_spans": 1
+        }
+      ],
+      "raw_summary": {
+        "mode": "p1b",
+        "n_questions": 4,
+        "precision": 0.75,
+        "recall": 0.0588,
+        "question_level": 0.0,
+        "mean_k": 12.75,
+        "coverage_localization_ok_frac": 0.0,
+        "question_level_independent_pred": 0.1736,
+        "errors_correlated": false
+      }
+    }
+  },
+  "enum_first_arm": {
+    "cell_id": "enum_first_12f_qwen",
+    "config": {
+      "cell_id": "enum_first_12f_qwen",
+      "sampling": "12-frame",
+      "frames": 12,
+      "audio": false,
+      "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "model_family": "qwen",
+      "prompt_style": "enum_first",
+      "note": "single enumeration-first-prompt arm (supplementary; decision rule reads 2×2 only)"
+    },
+    "recall": 0.7451,
+    "precision": 0.7451,
+    "question_level": 0.0,
+    "n_questions": 4,
+    "per_question": [
+      {
+        "question_id": "1",
+        "video_id": 1,
+        "youtube_id": "Cm73ma6Ibcs",
+        "recall": 0.5,
+        "precision": 1.0,
+        "question_correct": false,
+        "gold_n": 2,
+        "extracted_n": 1,
+        "n_gold_spans": 2
+      },
+      {
+        "question_id": "1001",
+        "video_id": 84,
+        "youtube_id": "oZEVgDXJwCc",
+        "recall": 0.5862,
+        "precision": 1.0,
+        "question_correct": false,
+        "gold_n": 29,
+        "extracted_n": 17,
+        "n_gold_spans": 15
+      },
+      {
+        "question_id": "1003",
+        "video_id": 84,
+        "youtube_id": "oZEVgDXJwCc",
+        "recall": 1.0,
+        "precision": 0.8,
+        "question_correct": false,
+        "gold_n": 8,
+        "extracted_n": 10,
+        "n_gold_spans": 8
+      },
+      {
+        "question_id": "1005",
+        "video_id": 84,
+        "youtube_id": "oZEVgDXJwCc",
+        "recall": 1.0,
+        "precision": 0.5217,
+        "question_correct": false,
+        "gold_n": 12,
+        "extracted_n": 23,
+        "n_gold_spans": 1
+      }
+    ],
+    "raw_summary": {
+      "mode": "p1b",
+      "n_questions": 4,
+      "precision": 0.7451,
+      "recall": 0.7451,
+      "question_level": 0.0,
+      "mean_k": 12.75,
+      "coverage_localization_ok_frac": 0.0,
+      "question_level_independent_pred": 0.1699,
+      "errors_correlated": false
+    }
+  },
+  "summary": {
+    "best_zero_train_cell": 0.2549,
+    "best_cell_id": "12f_qwen",
+    "family_switch_delta": -0.0588,
+    "decision_rule_preview": {
+      "band": "GREENLIGHT_LOW",
+      "action": "GREENLIGHT SFT (best cell <= 0.55 across cells incl. dense) -> perception headroom is real; the frozen extractor floor is what the SFT must beat by the bar (i) delta floor.",
+      "family_switch": false
+    }
+  },
+  "note": "RAW metrics only — no bar thresholds applied here (verdict tree is separate).",
+  "smoke": true,
+  "download_coverage": {
+    "source": "on-disk section cache",
+    "n_pinned": 4,
+    "n_download_complete": 4,
+    "n_download_partial": 0,
+    "n_download_none": 0,
+    "download_complete_ids": [
+      "1",
+      "1001",
+      "1003",
+      "1005"
+    ],
+    "download_partial_ids": [],
+    "sections_ok": 26,
+    "sections_total": 26,
+    "manifest_hash": "39dca30a0ef7b066c00c2710902bb1ef2ccb586057edc89c7134906fe5c61c96"
+  },
+  "run_download_log": {
+    "sections_ok": 26,
+    "sections_fail": 0,
+    "dead_videos": 0
+  },
+  "manifest_hash": "39dca30a0ef7b066c00c2710902bb1ef2ccb586057edc89c7134906fe5c61c96"
+}

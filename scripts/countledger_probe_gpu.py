@@ -108,10 +108,15 @@ def make_extractor(model, proc, family: str, max_frames: int, use_audio: bool,
         vid = LG.youtube_id(row.get("video_url"))
         if a is None or vid is None:
             return []
+        # Per-video dead-skip: once a video hard-fails a download, skip its remaining spans this run
+        # (shared across all cells via `log`) so one dead video costs one timeout, not one-per-span.
+        if log is not None and vid in log.get("dead_videos", set()):
+            return []
         path = LG.download_section(vid, row.get("video_url"), a, b, tag="_probe")
         if not path:
             if log is not None:
                 log.setdefault("download_fail", []).append((vid, a, b))
+                log.setdefault("dead_videos", set()).add(vid)
             return []
         if log is not None:
             log.setdefault("download_ok", []).append((vid, a, b))

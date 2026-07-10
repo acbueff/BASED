@@ -65,19 +65,23 @@ def download_section(vid, url, start, end, tag=""):
            "--download-sections", section, "--merge-output-format", "mp4",
            "-o", out.replace(".mp4", ".%(ext)s"), "--no-playlist", "-q", "--no-warnings", str(url)]
     # googlevideo CDN throws transient 503s on range requests; a retry usually lands a healthy node.
-    for attempt in range(3):
+    # Timeout/retries are env-tunable so a long detached run can fail fast on dead links instead of
+    # burning the full 600s x 3 per unreachable span (LEDGER_V_DL_TIMEOUT / LEDGER_V_DL_RETRIES).
+    timeout = int(os.environ.get("LEDGER_V_DL_TIMEOUT", "600"))
+    retries = max(1, int(os.environ.get("LEDGER_V_DL_RETRIES", "3")))
+    for attempt in range(retries):
         try:
-            subprocess.run(cmd, timeout=600, check=True,
+            subprocess.run(cmd, timeout=timeout, check=True,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
-            if attempt < 2:
+            if attempt < retries - 1:
                 import time
                 time.sleep(3)
                 continue
             return None
         if os.path.exists(out) and os.path.getsize(out) > 1024:
             return out
-        if attempt < 2:
+        if attempt < retries - 1:
             import time
             time.sleep(3)
     return out if os.path.exists(out) and os.path.getsize(out) > 1024 else None
