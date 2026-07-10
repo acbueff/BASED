@@ -156,8 +156,37 @@ the 310 zero-match undownloadable questions in the denominator.
   will hand the quantitative ratios on fold. Then repin `best_zero_train_cell`/`manifest_hash`, GPT-5.5
   x-family check before banking.
 
+## GATE #3 RULING (Fable, 2026-07-10) — GREENLIGHT_LOW / Qwen / repin-to-505
+
+Fable verified all numbers from the raw artifacts + ran diagnostics I hadn't. Ruling:
+- **(a) Band: HUMAN-resolved-to-GREENLIGHT_LOW.** decision_rule(0.539) routes to HUMAN (|0.539−0.55|=0.011);
+  the seed-repeat tiebreak is degenerate under greedy decode. Resolved by re-anchor invariance: bar-(i) recall
+  bar = max(0.70, 0.539+0.10) = **0.70** in BOTH adjacent bands (and across the bootstrap CI [0.483,0.596]).
+  Recorded as a Fable DEC (bar-adjacent interpretation, not a bar edit); tiebreak text to be amended for future
+  lanes (deterministic-decode → trial-resampling bootstrap + re-anchor-invariance instead of seed-repeat).
+- **(b) Family-switch: HELD → Qwen2.5-VL-7B.** The +0.204 fires mechanically (CI [0.153,0.256]) but is a
+  precision-traded over-emission artifact: count-recall = min(extracted_n, gold_n)/gold_n is monotone in
+  emission volume; InternVL emits 1.5×/gold vs Qwen 0.5×; on the 267 non-over-generating questions the delta
+  is **+0.036** (no-fire), on the 238 over-generating ones +0.454. Pooled F1 + q-level both favor Qwen; the
+  12-frame matched read (+0.116) is a clean no-fire. Clause to be amended (new-freeze): void recall-only family
+  comparisons when the higher-recall family's ext/gold > 1.
+- **(c) Effective-N: proceed on 505; REPIN REQUIRED pre-SFT.** The 821-pin violated MUST-FIX #4 (never
+  download-verified; manifest was a PLACEHOLDER) — repinning to the download-verified 505 FULFILLS the contract.
+  All-821 pooled recall is meaningless (two pathological gold_n=30000/3000 items, ~10× the 505 gold mass, live
+  in the dropped set). Bias check: median gold_n 5 (complete) vs 4 (dropped) — no gross skew.
+- **(d) 5 MUST-FIX (pre-SFT unless noted):** A repin to 505 (N, new trial_id_hash, manifest e9faac93…, update
+  PROBE_PINS_SHA256, log the 316 drop); B gold_n sanity cap on the pinned set (repinned 505 max is 77 — clean);
+  C anti-pump — SFT reports precision + ext/gold every checkpoint from step 0 (ext/gold>1.25 on dev = red flag,
+  not progress); D frozen Qwen control re-run at the trained arm's exact config on the repinned 505; E enum-
+  first (0.725, same over-emission signature) quarantined — must not leak into best_zero_train_cell or the SFT
+  prompt regime without a new freeze.
+- **(e) GPT-5.5 cross-family: NOT needed to bank** (probe-cap SHOULD #11; a frontier model is ineligible as
+  best_zero_train_cell for the matched-config diff-in-diff; family-switch settled by internal evidence).
+
+`best_zero_train_cell` = **0.539** (family-agnostic best 2×2 cell; re-anchor invariant to it).
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-PROBE            STATUS: DONE (probe ran; RAW scored) → gate #3 (Fable decision rule) IN FLIGHT
+STEP: MM-D1-PROBE            STATUS: DONE — gate #3 CLEARED: GREENLIGHT_LOW (Qwen; bar-i re-anchor 0.70; repin-to-505 pre-SFT; 5 MUST-FIX)
 RAN: extended LEDGER-V harness → scripts/countledger_probe.py (+ countledger_probe_gpu.py); CPU --selftest PASS; --pin-trials --hf pinned N=821 EC-Bench count question_ids (trial_id_hash c45e3301…, manifest_hash null); no GPU, no training, no frozen-meta edit, no spine edit, no push.
 RESULT: BUILD GREEN — harness ready for zero-train 2×2 + enum-first arm on pinned gold spans. RAW per-cell JSON schema wired; decision_rule preview computed from mock self-test only (best_cell=12f_internvl recall=1.000 on fixture). Awaiting MM-D1-FREEZE-v2 repin (verdict-tree pin) + GPU-SIGNOFF before compute.
 FROZEN-META: research/countledger_frozen_meta.json — UNCHANGED (READ-ONLY chmod 444); bars touched: none. On-disk sha256 currently 8f5b28b… (FREEZE-v2 repin pending; verdict pin still 6bf2ff67…).
