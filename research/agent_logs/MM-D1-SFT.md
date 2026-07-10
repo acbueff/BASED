@@ -49,6 +49,19 @@ VERIFIED by orchestrator** (93 videos, all multi-question). **Config rewritten t
 NEXT: engineer v2 build → Opus-4.6 code review → freeze (chmod+sha256) → run → Fable gate-#4 leaf (+ Sol
 cross-family if GREENLIGHT) → beat.
 
+**CP-0 v2 EXECUTION (2026-07-11).** Engineer built v2 (`6ca5eea`) → cross-family **codex** code review
+(core math CONFIRMED: bootstrap/held-out/pooling/predicate; 2 BLOCKER + 4 MAJOR + 1 MINOR, all latent/
+happy-path-safe) → engineer folded all 8 (`28fefc1`: n_lift=0 false-KILL guard + single-arm guard + end=None
+fix + leading-gate codification + `insufficient-null`/`incomplete-arms` reason codes + near-dup synonyms +
+null-reuse report + companion-file split, config 1 MB→15 KB) → orchestrator re-verified (verify-keys 19/19,
+all selftests green) → **FROZEN** (`0505d03`, chmod-444; config sha `5aa2f54d…`, companion `2d04e951…`). Null
+coverage 475 full / 12 partial / 18 none over 505; 3/925 null spans reused >20× (flagged, non-blocking).
+**GPU smoke GREEN** (both models load, both arms run, scorer clean, no falsy-0.0; 2q → HUMAN(insufficient-null)
+= the guard firing correctly). **FULL RUN LAUNCHED** 2026-07-11 (pid 2464976, cache-warm pure inference,
+checkpoint+resume, watcher `bo8800ve1`); GPU lock held. ~9–12.5 GPU-h. Three exits: KILL (scoped, citable neg)
+/ pump-dominated-pass→HUMAN (bar-(i)-metric finding, outranks CP-0) / lift-gated GREENLIGHT (real perception).
+Result → Fable gate-#4 leaf; a GREENLIGHT also needs Sol cross-family before banking.
+
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
   `exhaust_set.py` asymmetric set loss + `forge_compose.py` synthetic gold.
