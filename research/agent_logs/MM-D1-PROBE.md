@@ -118,8 +118,41 @@ exit. **FULL resilient run relaunched 2026-07-10 07:09** (pid 3692404, `--out
 countledger_probe_results.json`, checkpoint at `.ckpt`); watcher re-armed. Smoke recall previews
 (n≤4, NOT decision-grade): best 2×2 ≈ 0.25 (12f_qwen), enum-first ≈ 0.75.
 
+---
+
+## RESULT 2026-07-10 13:01 — resilient full 2×2 COMPLETE; scored; gate #3 dispatched to Fable
+
+Resilient run finished cleanly in ~6 h (no stall, no OOM; GPU freed to 175 MiB; checkpoint auto-dropped
+on success). `research/countledger_probe_results.json` written (821 questions × 5 cells, RAW).
+
+**Effective N (cache_coverage, authoritative):** 505 download-COMPLETE / 6 partial / **310 none**
+(undownloadable YouTube videos) of the pinned 821; 2118/3248 gold sections cached; run manifest_hash
+`e9faac93…` (pinned manifest was null at freeze). The all-821 pooled recall is deflated (~0.03–0.05) by
+the 310 zero-match undownloadable questions in the denominator.
+
+**Decision-grade numbers — canonical pooled within-span recall on the 505 download-complete subset**
+(reconstructed to match `summarize_extraction` pooling; probe-week frozen reference was 0.488):
+| cell | recall | precision | q-level |
+|---|---|---|---|
+| 12f_qwen | 0.396 | 0.726 | 0.190 |
+| 12f_internvl | 0.512 | 0.403 | 0.051 |
+| 48fa_qwen | 0.335 | 0.661 | 0.170 |
+| **48fa_internvl (best 2×2)** | **0.539** | 0.354 | 0.044 |
+| enum-first_12f_qwen (supp.) | 0.725 | 0.497 | 0.101 |
+
+- `decision_rule(0.539, +0.204)` → **band = HUMAN** (0.539 within ±0.03 of the 0.55 GREENLIGHT-low
+  boundary); **family_switch = TRUE** (InternVL−Qwen at 48f+audio = +0.204).
+- **Three load-bearing issues escalated to Fable (gate #3):** (1) HUMAN-band + the frozen seed-repeat
+  tiebreak is degenerate under greedy decoding; (2) effective-N validity (821→505; null→new manifest;
+  bar ii/iii trial integrity reconciliation / possible repin); (3) **family-switch gameability** — the
+  InternVL recall win is precision-collapsing (0.354 prec / 0.044 q-level) vs Qwen 12f (0.726 / 0.190),
+  i.e. multiset recall inflated by over-generation; is the +0.204 real perception or a precision trade?
+- Substantive direction regardless of band technicality: **GREENLIGHT SFT (low band) + family-switch**;
+  RESCOPE (≥0.85) is far off. Fable ruling pending → then fold + repin `best_zero_train_cell` /
+  `manifest_hash`, GPT-5.5 cross-family check on the family-switch before banking.
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-PROBE            STATUS: IN_PROGRESS (first full run stalled+killed; resilient harness relaunched detached)
+STEP: MM-D1-PROBE            STATUS: DONE (probe ran; RAW scored) → gate #3 (Fable decision rule) IN FLIGHT
 RAN: extended LEDGER-V harness → scripts/countledger_probe.py (+ countledger_probe_gpu.py); CPU --selftest PASS; --pin-trials --hf pinned N=821 EC-Bench count question_ids (trial_id_hash c45e3301…, manifest_hash null); no GPU, no training, no frozen-meta edit, no spine edit, no push.
 RESULT: BUILD GREEN — harness ready for zero-train 2×2 + enum-first arm on pinned gold spans. RAW per-cell JSON schema wired; decision_rule preview computed from mock self-test only (best_cell=12f_internvl recall=1.000 on fixture). Awaiting MM-D1-FREEZE-v2 repin (verdict-tree pin) + GPU-SIGNOFF before compute.
 FROZEN-META: research/countledger_frozen_meta.json — UNCHANGED (READ-ONLY chmod 444); bars touched: none. On-disk sha256 currently 8f5b28b… (FREEZE-v2 repin pending; verdict pin still 6bf2ff67…).

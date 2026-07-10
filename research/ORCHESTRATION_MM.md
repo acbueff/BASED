@@ -43,7 +43,7 @@ never ingest the spine**.
 
 Status values: `PENDING → IN_PROGRESS → PARTIAL(handoff) → DONE(verdict) → KILLED(reason)`.
 
-**Program state:** Phase B (zero-train 2×2 probe) — bars FROZEN + gate#1/#2 cleared + repinned; harness built + smoke bug FIXED + GPU smoke green. **First full 821 run STALLED at ~41 h** (dead-video download timeouts + a GPU memory ratchet toward OOM, no checkpoint) → killed on human DEC; **resilient harness rebuilt** (per-video dead-skip, fail-fast downloads, `cuda empty_cache`, per-cell checkpoint+resume, resume-proof `cache_coverage`) and **FULL 2×2 RELAUNCHED detached 2026-07-10 07:09** (reuses the 2107 cached sections; checkpoint at `countledger_probe_results.json.ckpt`; watcher armed). NEXT: when it lands, EVALUATOR scores RAW per-cell numbers → **Fable gate#3 decision rule** on the download-complete subset (GREENLIGHT/RESCOPE/SWITCH-FAMILY/KILL) → fold + repin `best_zero_train_cell`/`manifest_hash`. GPU held on `.haste_gpu.lock` (this job).
+**Program state:** Phase B (zero-train 2×2 probe) — **PROBE COMPLETE + SCORED (2026-07-10 13:01)**; gate #3 in flight. First full run stalled at 41 h → resilient harness rebuilt (dead-skip, checkpoint, mem fix) → resilient full run finished clean in ~6 h. Effective N = 505 download-complete / 310 none (of 821). Decision-grade pooled within-span recall (505-subset): best 2×2 = **0.539 (48fa_internvl)**, family_switch **+0.204** → `decision_rule` = **HUMAN band + family-switch fires**. **Gate #3 dispatched to Fable** with 3 load-bearing issues (HUMAN-band degenerate tiebreak; effective-N 821→505 validity/manifest; **family-switch gameability** — InternVL recall win is precision-collapsing 0.354/q0.044 vs Qwen 0.726/q0.190). Direction ≈ GREENLIGHT-low + family-switch pending Fable. NEXT: fold Fable ruling → repin `best_zero_train_cell`/`manifest_hash` → GPT-5.5 cross-family check on the family-switch → (if GREENLIGHT) MM-D1-SFT. GPU FREE, lock released.
 
 ---
 
@@ -58,7 +58,9 @@ Fable = `model: claude-fable-5-thinking-high` (readonly). Cross-family = `model:
 5. [ ] **Any SURVIVED / win** — Fable + cross-family before it is banked.
 6. [ ] **Final consolidation (MM-XCONS)** — Fable final review of the whole verdict + paper recommendation.
 
-**Next gate due:** #3 Probe decision rule — after MM-D1-PROBE returns 2×2 numbers.
+**Next gate due:** #3 Probe decision rule — **IN FLIGHT** (dispatched to Fable 2026-07-10 on the 505-subset
+2×2: best cell 0.539, family-switch +0.204 → decision_rule = HUMAN band + family-switch; 3 load-bearing
+issues flagged incl. family-switch precision-trade gameability). Fold ruling → repin → GPT-5.5 x-family.
 
 ---
 
