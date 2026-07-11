@@ -92,6 +92,37 @@ of the sampling coverage) vs the prior P(DEC1)≈0.06–0.10, but the q-level ga
 **Fable gate-#4 leaf dispatched** (interpret + P re-estimate + SFT go/no-go + bless the leading-gate ordering).
 The verdict is HUMAN (not GREENLIGHT) so Sol gate-#5 not yet triggered.
 
+### FABLE GATE-#4 RULING (2026-07-11) — verdict FAITHFUL (bit-identical re-score); GO-STAGED
+Fable re-scored from raw (bit-identical), verified both hashes, and **corrected the orchestrator's over-claim**:
+- **Pump REFUTED = the strong, real result** (LIFT +0.67/+0.43 over a valid null; content-agnostic pump dead).
+- **BUT "union 0.71 reachable" OVER-CLAIMED:** at union@8 the model emits **1.85× gold** clusters (spray);
+  label-only min-cap converts query-conditioned timestamp SPRAY into fake coverage, which the wrong-input null
+  is structurally blind to (null video lacks the events → LIFT stays huge). Honest samplable coverage ∈
+  **[0.42, 0.71], top end optimistic**; K2=F means "can't kill on plateau," NOT "0.71 is in-distribution."
+  48fa ≈ 12f (no input-side headroom).
+- **Q-leg is the binding wall** (I under-weighted it): Q 0.176→0.45 exact-count; oracle ceiling ~0.68
+  (160/505 under-emit even at union@8; only 50/505 land exactly-N now). Strictly harder than the recall leg.
+- **Re-estimates (DOWN): P(bar i honest) ≈ 0.04–0.05; P(DEC1 win) ≈ 0.02 (0.01–0.03)**, contra my "updates
+  toward." What updated UP is interpretability/info-value (a trained result is readable; SFT trains on real
+  signal). **P(MECHANISM_ONLY) ≈ 0.08–0.10 = the modal positive** (but MECHANISM_ONLY is NOT a DEC1 win).
+- **GO — STAGED, not the unstaged 20 GPU-h:** **CP-A after the first LoRA (~5–7 GPU-h) is the next kill** — eval
+  greedy on the 505 at matched config + re-run the paired null; KILL unless (a) greedy recall @P≥0.85 closed
+  ≥1/3 of the 0.42→0.70 gap (**≥~0.51**), (b) **Q ≥ 0.25**, (c) LIFT held (null recall < 0.15). Pre-register
+  exact CP-A numbers (MF-4) before GPU.
+- **RIDER (Fable DEC, HUMAN to ratify):** bar-(i) certification REQUIRES the paired wrong-input LIFT control,
+  **BINDING not report-only** (floor: null recall ≤ 0.15 at the certification decode, else bar (i) = INVALID) —
+  the S8/A8 asymmetric loss pushes toward over-emission that label-only precision can't police. This AMENDS the
+  frozen bar (i) → a deliberate re-freeze of `countledger_frozen_meta.json` iff the human ratifies.
+- **Leading-gate ordering (incomplete-arms→insufficient-null→null-anomaly, fail-closed before KILL/GREENLIGHT):
+  BLESSED** (fixes a real defect in Fable's original trailing placement; `pending` tag superseded by this
+  ruling — recorded here; the frozen config is left as the immutable pre-registration record).
+- **Bookkeeping (non-blocking):** run_log `sections_ok 2077/fail 55` vs cache `2104/2104` — reconcile the
+  section arithmetic in the run record (verdict inputs unaffected: n=505/505, n_lift=475 exact); spotcheck ran
+  58/60 (report-only, fine); null_reuse_max=33 on 3 spans immaterial to the K4-veto/anomaly role here.
+
+**DECISION → HUMAN:** fund the staged SFT (CP-A first-LoRA kill + ratify the rider) vs pivot to M8 vs write-up
+now. At P(DEC1)≈0.02 with a cheap definitive staged path + a citable pump/ceiling adjudication regardless.
+
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
   `exhaust_set.py` asymmetric set loss + `forge_compose.py` synthetic gold.
