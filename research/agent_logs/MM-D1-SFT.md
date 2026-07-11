@@ -62,6 +62,36 @@ checkpoint+resume, watcher `bo8800ve1`); GPU lock held. ~9–12.5 GPU-h. Three e
 / pump-dominated-pass→HUMAN (bar-(i)-metric finding, outranks CP-0) / lift-gated GREENLIGHT (real perception).
 Result → Fable gate-#4 leaf; a GREENLIGHT also needs Sol cross-family before banking.
 
+## CP-0 v2 RESULT (2026-07-11) — VERDICT = HUMAN_FABLE_LEAF / mixed
+Run finished clean (~12 GPU-h wall incl. a session boundary the nohup'd run survived; per-question checkpoint;
+memory cleanup worked — peaked ~92 GB, recovered to ~52; GPU lock released). Both arms (12f_qwen, 48fa_qwen),
+n=505, n_lift=475, **null VALID** (null union recall ~0.06–0.08 ≪ 0.50), tau-invariant {1,2,4}, wrong-query
+spotcheck no-contradict. `research/cp0_v2_results.json` (verdict) + `.raw.json` (records, re-scorable via
+`cp0_gate.py --score`).
+
+Vote-m frontier (12f_qwen; 48fa within ±0.02):
+```
+ m   R      P      Q       LIFT     QLIFT
+ 1   0.712  0.384  0.099   +0.671   +0.091   (union)
+ 2   0.550  0.731  0.160   +0.553   +0.152
+ 3   0.420  0.908  0.176   +0.427   +0.171   (precision elbow)
+ 4   0.308  0.977  0.133   +0.314   +0.131
+union recall by k: 0.397 / 0.520 / 0.635 / 0.712  (k=1/2/4/8; CLIMBING, not plateaued)
+bestfeas (max R @ P>=0.85) = 0.420 / 0.401;  reaches (R>=0.65 & P>=0.90) = False
+```
+Legs (both arms): K1=T, **K2=F** (union not plateaued), K3=T, **K4=F** (significant LIFT), G0–G3=F, m*=null,
+reaches_abs_corner=F → not KILL, not GREENLIGHT → HUMAN/mixed.
+
+**Substantive read (three hypotheses adjudicated):** (1) count-prior/emission PUMP **REFUTED** — LIFT +0.67
+(union) / +0.43 (elbow) over a valid null ~0.06; the model genuinely perceives the queried events. (2)
+perception-ceiling KILL **REFUTED** — union recall 0.71 at k=8 and climbing → events ARE in the base's output
+distribution, surfaceable by sampling. (3) NO greenlight — single-decode frontier tops at ~(0.42, 0.91); no
+(0.65, 0.90) point. Classic "does under sampling, not greedily"; union ceiling 0.71 ≈ recall bar 0.70 (zero
+margin), q-level peaks ~0.18 vs bar 0.45. Updates modestly TOWARD the SFT (precision-preserving concentration
+of the sampling coverage) vs the prior P(DEC1)≈0.06–0.10, but the q-level gap + zero recall-margin are the risks.
+**Fable gate-#4 leaf dispatched** (interpret + P re-estimate + SFT go/no-go + bless the leading-gate ordering).
+The verdict is HUMAN (not GREENLIGHT) so Sol gate-#5 not yet triggered.
+
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
   `exhaust_set.py` asymmetric set loss + `forge_compose.py` synthetic gold.

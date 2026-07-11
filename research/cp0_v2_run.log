@@ -1,0 +1,93 @@
+Using the latest cached version of the dataset since vai-org/EC-Bench couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/andbu/.cache/huggingface/datasets/vai-org___ec-bench/default/0.0.0/0091fb82034f9297fec49dbb97fa54b5cf891c7d (last modified on Tue Jul  7 14:36:21 2026).
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<03:04,  3.94it/s]Loading weights:   4%|▍         | 28/729 [00:00<00:07, 95.98it/s]Loading weights:   6%|▌         | 43/729 [00:00<00:06, 111.02it/s]Loading weights:   9%|▉         | 64/729 [00:00<00:04, 140.67it/s]Loading weights:  12%|█▏        | 88/729 [00:00<00:03, 166.83it/s]Loading weights:  15%|█▌        | 112/729 [00:00<00:03, 180.83it/s]Loading weights:  18%|█▊        | 132/729 [00:00<00:03, 182.72it/s]Loading weights:  21%|██        | 152/729 [00:01<00:03, 173.20it/s]Loading weights:  24%|██▎       | 172/729 [00:01<00:03, 177.58it/s]Loading weights:  27%|██▋       | 197/729 [00:01<00:02, 189.63it/s]Loading weights:  30%|███       | 220/729 [00:01<00:02, 194.17it/s]Loading weights:  33%|███▎      | 240/729 [00:01<00:02, 187.70it/s]Loading weights:  36%|███▌      | 259/729 [00:01<00:02, 183.26it/s]Loading weights:  39%|███▊      | 281/729 [00:01<00:02, 189.34it/s]Loading weights:  42%|████▏     | 304/729 [00:01<00:02, 191.90it/s]Loading weights:  44%|████▍     | 324/729 [00:01<00:02, 183.31it/s]Loading weights:  59%|█████▉    | 429/729 [00:02<00:00, 418.25it/s]Loading weights:  88%|████████▊ | 641/729 [00:02<00:00, 889.57it/s]Loading weights: 100%|██████████| 729/729 [00:02<00:00, 332.73it/s]
+[cp0] 12f_qwen correct: 25/505
+[cp0] 12f_qwen correct: 50/505
+[cp0] 12f_qwen correct: 75/505
+[cp0] 12f_qwen correct: 100/505
+[cp0] 12f_qwen correct: 125/505
+[cp0] 12f_qwen correct: 150/505
+[cp0] 12f_qwen correct: 175/505
+[cp0] 12f_qwen correct: 200/505
+[cp0] 12f_qwen correct: 225/505
+[cp0] 12f_qwen correct: 250/505
+[cp0] 12f_qwen correct: 275/505
+[cp0] 12f_qwen correct: 300/505
+[cp0] 12f_qwen correct: 325/505
+[cp0] 12f_qwen correct: 350/505
+[cp0] 12f_qwen correct: 375/505
+[cp0] 12f_qwen correct: 400/505
+[cp0] 12f_qwen correct: 425/505
+[cp0] 12f_qwen correct: 450/505
+moov atom not found
+[cp0] 12f_qwen correct: 475/505
+mmco: unref short failure
+[cp0] 12f_qwen correct: 500/505
+[cp0] 12f_qwen null: 25/475
+[cp0] 12f_qwen null: 50/475
+[cp0] 12f_qwen null: 75/475
+[cp0] 12f_qwen null: 100/475
+[cp0] 12f_qwen null: 125/475
+[cp0] 12f_qwen null: 150/475
+[cp0] 12f_qwen null: 175/475
+[cp0] 12f_qwen null: 200/475
+[cp0] 12f_qwen null: 225/475
+[cp0] 12f_qwen null: 250/475
+[cp0] 12f_qwen null: 275/475
+[cp0] 12f_qwen null: 300/475
+[cp0] 12f_qwen null: 325/475
+[cp0] 12f_qwen null: 350/475
+[cp0] 12f_qwen null: 375/475
+[cp0] 12f_qwen null: 400/475
+[cp0] 12f_qwen null: 425/475
+[cp0] 12f_qwen null: 450/475
+[cp0] 12f_qwen null: 475/475
+[cp0] arm 12f_qwen DONE (correct 505 / null 475)
+[cp0] 48fa_qwen correct: 25/505
+[cp0] 48fa_qwen correct: 50/505
+[cp0] 48fa_qwen correct: 75/505
+[cp0] 48fa_qwen correct: 100/505
+[cp0] 48fa_qwen correct: 125/505
+[cp0] 48fa_qwen correct: 150/505
+[cp0] 48fa_qwen correct: 175/505
+[cp0] 48fa_qwen correct: 200/505
+[cp0] 48fa_qwen correct: 225/505
+[cp0] 48fa_qwen correct: 250/505
+[cp0] 48fa_qwen correct: 275/505
+[cp0] 48fa_qwen correct: 300/505
+[cp0] 48fa_qwen correct: 325/505
+[cp0] 48fa_qwen correct: 350/505
+[cp0] 48fa_qwen correct: 375/505
+[cp0] 48fa_qwen correct: 400/505
+[cp0] 48fa_qwen correct: 425/505
+[cp0] 48fa_qwen correct: 450/505
+mmco: unref short failure
+ (repeated 11 more times)
+moov atom not found
+[cp0] 48fa_qwen correct: 475/505
+mmco: unref short failure
+[cp0] 48fa_qwen correct: 500/505
+[cp0] 48fa_qwen null: 25/475
+[cp0] 48fa_qwen null: 50/475
+[cp0] 48fa_qwen null: 75/475
+[cp0] 48fa_qwen null: 100/475
+[cp0] 48fa_qwen null: 125/475
+[cp0] 48fa_qwen null: 150/475
+[cp0] 48fa_qwen null: 175/475
+[cp0] 48fa_qwen null: 200/475
+[cp0] 48fa_qwen null: 225/475
+[cp0] 48fa_qwen null: 250/475
+[cp0] 48fa_qwen null: 275/475
+[cp0] 48fa_qwen null: 300/475
+[cp0] 48fa_qwen null: 325/475
+[cp0] 48fa_qwen null: 350/475
+[cp0] 48fa_qwen null: 375/475
+[cp0] 48fa_qwen null: 400/475
+[cp0] 48fa_qwen null: 425/475
+[cp0] 48fa_qwen null: 450/475
+[cp0] 48fa_qwen null: 475/475
+[cp0] arm 48fa_qwen DONE (correct 505 / null 475)
+[cp0] spotcheck: 25/58
+[cp0] spotcheck: 50/58
+[cp0] wrote raw records -> research/cp0_v2_results.json.raw.json
+[cp0] wrote scored results -> research/cp0_v2_results.json  VERDICT=HUMAN_FABLE_LEAF reason=mixed
