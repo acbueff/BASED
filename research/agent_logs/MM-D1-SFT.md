@@ -157,18 +157,73 @@ now. At P(DEC1)≈0.02 with a cheap definitive staged path + a citable pump/ceil
 3. Frozen SFT mini-config (LoRA r/α, β, data mix, paraphrase set) — git+chmod+sha256 + cross-family review.
 4. This log + HANDOFF footer.
 
+## MM-D1-SFT BUILD (2026-07-11, Opus 4.8 orchestrator/engineer) — Option A, CPU-first (STOP at GPU gate)
+**Architecture fork resolved (human-ratified).** Reading the reuse modules surfaced a genuine spec gap: the
+plan says "reuse exhaust_set's set loss" AND "greedy-decode at CP-A via countledger_probe_gpu + PROMPT_STANDARD_
+COUNT (MF-6)." Those are incompatible — exhaust_set's augmented-Hungarian set loss is a STRUCTURED SlotHead loss
+that cannot backprop through generated text; and for CP-A ("greedy decode") to test the TRAINED LoRA, training
+MUST move the greedy TEXT output, i.e. a token-CE SFT. Surfaced to the human (AskUserQuestion) → chose **Option A:
+Generative CE + structural β** (recommended). exhaust_set's gIoU/Hungarian/Poisson-binomial is reused for
+canonical target ordering + scoring ONLY.
+
+**Built (all CPU-selftest GREEN; GPU parts lazy-gated, 505 never read):**
+- `scripts/countledger_sft.py` (7/7): `precision_budget_to_beta_v2` (SFT-MF-3 re-derivation — monotone, ratio=1
+  at zero surplus, ratio<1 at the true negative surplus 0.726-vs-0.90, caps at 4.0 not the buggy [10,30] band;
+  kills the stale 0.984/0.85 anchor) + `select_beta_ratio` (PRE-REGISTERED DEV-only grid selection, recall-first
+  under the 0.90 precision floor + ext/gold≤1.25 anti-pump, precision-first fallback); target construction with
+  round-trip fidelity through the eval parser (`_records_from_text`); `build_sft_examples` (SFT-MF-2 negatives —
+  neg_absent + neg_wrong — at the frozen 0.35 rate via bounded retry; positive windows anchored on a real target
+  instance); `paraphrase_query`/`paraphrase_vocab_ok` (SFT-MF-5 hygiene, gold-label-only); `masked_weighted_ce`
+  (next-token-shift CE, ignore_index prompt mask, per-example asymmetric weight = β ratio); `within_span_pooled`
+  (MF-C DEV read: precision/recall/q/ext_gold). GPU-gated: `build_lora_model` (Qwen2.5-VL-7B + PEFT LoRA on the
+  language/cross-modal projections, vision tower frozen), `realize_frames`, `train()`.
+- `scripts/countledger_sft_eval.py` (9/9): `cpa_metrics` (DECOY-INCLUDED precision = Fable's blocker fix +
+  gold-only recall/q + LIFT null recall + blind-floor diagnostic); `cpa_verdict` (FROZEN ordered predicate:
+  decoy red-flag → recall≥0.51 ∧ decoy-incl precision≥0.90 → Q≥0.25 → null recall<0.15); `cpb_bari_verdict`
+  (bar-(i) certification: numeric legs 0.70/0.90/0.45 → the ratified BINDING wrong-input rider + decoy red-flag
+  + SFT-MF-1b blind-floor as INVALID gates; blind-floor binds HERE not at CP-A because 0.613 > the 0.51 CP-A
+  gate); `build_decoy_windows` (machine-exact zero-count decoys from the same cached videos: same video,
+  label-disjoint question, non-overlapping E's exhaustive gold). GPU-gated: `run_within_span_505`,
+  `run_null_greedy` (reuses the FROZEN cp0_null_assignment.json), `run_decoys`, `run_frozen_control` (MF-D).
+- `research/countledger_sft_meta.json` (status **DRAFT_PENDING_XFAMILY_REVIEW**): the pre-registration of record
+  — MF-6 primary arm 12f_qwen + PROMPT_STANDARD_COUNT verbatim + greedy; LoRA r16/α32/drop0.05 on q/k/v/o+MLP,
+  vision frozen; the re-derived β map + DEV selection; MF-2 rates; MF-5 hygiene; DEV split; the FROZEN CP-A
+  thresholds; the CP-B rider; SHOULD_10 disjointness; MF-4 peek budget. Verified CONSISTENT with the module
+  constants. NOT chmod-444/sha256-frozen yet (freeze is AFTER the cross-family review, per the protocol).
+- Regressions intact: exhaust_set 6/6, forge_compose 6/6, ledger_v 20, mm_common 6/6.
+
+**Cross-family review DONE + FOLDED (before freeze, HANDOFF §3):** gpt-5.3-codex-high (code) + gpt-5.6-sol-xhigh
+(design/config) via cursor-agent from an isolated dir; both self-ID'd non-Claude (OpenAI).
+- **codex = BLOCK** (1 BLOCKER + 3 MAJOR + 1 MINOR), ALL folded: within_span_pooled zip-without-length-check
+  (→ fail-loud assert); silent negative→positive fallback (→ counted + WARN); decoy None-endpoint bypass
+  (→ conservative unbounded extents); one-decoy-per-Q not enforced (→ enforced); unescaped newline/pipe in
+  description (→ sanitised). Confirmed OK: β map, DEV selection, weighted-CE shift/mask, verdict ordering.
+- **Sol = BLOCK**, all CPU-testable findings folded: RAW-metric decisions (no 4dp gaming); non-empty
+  control-COVERAGE gate (empty decoy/null → INVALID, no auto-pass); **Q-AWARE DEV β selection** (Q is the
+  binding wall); grid coherence (<1 ratios in, 5.0>cap out); label-disjoint decoy = content-stem overlap (not
+  exact-question equality) + skip None video_id; MF-5 hygiene checker INVOKED at construction; fail-closed
+  `disjointness_gate` + media fingerprints; **honest relabel** (recall-tilted example-weight, NOT record-level
+  β) + count_scale lever; CP-A header blind-floor wording; one-checkpoint CP-A peek. Sol DEFERRED (its
+  "executable paths"): the GPU train/eval runners + real UnAV bank + artifact/SHOULD_10/MF-5 real-data checks —
+  the GPU-dispatch phase. **Sol: do NOT freeze/fund until those are built.** Post-fold selftests: sft 8/8,
+  eval 10/10; regressions intact. Reviews: scratchpad/sft_review/{codex_review.txt,sol_review.txt}.
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-SFT            STATUS: PLAN drafted; Fable plan-review dispatched; NOT built, NO GPU yet
-RAN: nothing on GPU; wrote the plan design note; dispatched Fable (background) for the plan/architecture gate.
-RESULT: plan of record = design_notes/mm_d1_sft_plan_2026-07-10.md. Objective re-designed around the precision
-        wall (no surplus on the 505); cheap-kill-first sequencing (CP-A/B/C) with Fable gate #4 at each leaf.
-FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). Repin touched only the pins artifact
-        (d05438f8…) — bars NOT moved.
-NEXT (revised per Fable): freeze the CP-0-gate mini-config → build CP-0 code (sample-k union/vote on frozen
-        Qwen; CPU-selftest) → run CP-0 (~4–6 GPU-h, near-free zero-train KILL gate) → human beat with CP-0
-        result → iff survives: freeze FULL SFT mini-config (6 MUST-FIX) + build countledger_sft.py+eval
-        (Opus-4.6 review) → LoRA → CP-A(decoy-hardened) → CP-B(blind-floor + MF-D) → CP-C(bar ii then iii).
-BLOCKERS: CP-0-gate config freeze pending; NO GPU until CP-0 config frozen + its CPU selftest green. LARGE
-        training spend gated on CP-0 survival + a human beat.
-SPINE-DELTAS-PROPOSED: none yet (plan phase).
+STEP: MM-D1-SFT            STATUS: CPU-first build DONE + xfamily-reviewed + CPU-fixes FOLDED (sft 8/8, eval 10/10); NO GPU yet
+RAN: nothing on GPU. Built countledger_sft.py (8/8) + countledger_sft_eval.py (10/10) + the mini-config
+        (DRAFT_XFAMILY_REVIEWED_CPU_FIXES_FOLDED, consistent w/ module constants). Ran codex + Sol reviews
+        (both BLOCK) and folded every CPU-testable finding. Regressions intact.
+RESULT: Option A (generative token-CE + recall-tilted example-weight) ratified by the human; CP-A/CP-B
+        predicates + 6 MUST-FIXes code-bound + hardened; objective HONESTLY relabelled per Sol. The build STOPS
+        at the GPU gate per the CP-0 pattern; Sol says do NOT freeze/fund until the GPU executable paths +
+        real-data gates exist.
+FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). The mini-config is DRAFT (not frozen).
+NEXT (GPU-dispatch phase — needs a human GO): build the GPU train()/eval runners (still CPU-smoke-testable
+        where possible) → forge the UnAV clip bank + artifact probe + real SHOULD_10/MF-5 overlap reports →
+        β pilot sweep (DEV) → freeze the mini-config (chmod-444 + sha256 + repin PROBE_PINS) → GPU smoke the
+        full path → first LoRA → CP-A (cpa_verdict) → Fable gate-#4 leaf → [pass] beat → CP-B (rider re-freeze)
+        → CP-C (bar ii then iii) + Sol gate #5.
+BLOCKERS: NO GPU until the GPU executable paths + real-data fail-closed gates are built + the config is frozen.
+        The FULL panel spend needs a human beat (funded: first LoRA + CP-A only, ~5-7 GPU-h).
+SPINE-DELTAS-PROPOSED: none yet (build phase; PROPOSE-only per HANDOFF §6).
 ───────────────────────────────────────────────

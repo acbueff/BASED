@@ -1,0 +1,164 @@
+{
+  "lane": "COUNTLEDGER (D1) — MM-D1-SFT mini-config",
+  "status": "DRAFT_XFAMILY_REVIEWED_CPU_FIXES_FOLDED",
+  "status_note": "Pre-registration OF RECORD for the MM-D1-SFT first-LoRA + CP-A. NOT frozen. Cross-family review DONE (codex code = BLOCK, 1 BLOCKER+3 MAJOR+1 MINOR — all folded; Sol design = BLOCK — all CPU-testable findings folded). Per Sol, DO NOT freeze/fund until the GPU EXECUTABLE paths (train/eval runners) + the real-data fail-closed gates (UnAV clip bank + artifact probe + SHOULD_10 disjointness + MF-5 overlap) are built; those are the GPU-DISPATCH phase (this build STOPS at the GPU gate, matching CP-0). Values here MUST equal the module defaults in scripts/countledger_sft.py and scripts/countledger_sft_eval.py (checked at freeze).",
+  "authored_by": "MM-D1-SFT engineer (Opus 4.8 orchestrator), 2026-07-11",
+  "frozen_meta_untouched": true,
+  "frozen_meta_note": "research/countledger_frozen_meta.json (DEC1 bars, pin 8f5b28b3...) is READ-ONLY and UNCHANGED by this config. This mini-config pins the SFT/CP-A INSTRUMENT, not the bars. The one deliberate bar-touch is the ratified BINDING wrong-input RIDER, which AMENDS bar (i) ONLY at CP-B certification via a separate deliberate re-freeze of countledger_frozen_meta.json (rm+rewrite+re-chmod+repin), done ONLY IF CP-A passes.",
+
+  "architecture_OPTION_A": {
+    "ratified_by": "human 2026-07-11 (AskUserQuestion: 'Generative CE + structural beta')",
+    "one_line": "a GENERATIVE Qwen2.5-VL-7B LoRA that emits typed count records as TEXT and is greedy-decoded at CP-A through the EXISTING decode path (countledger_probe_gpu.make_extractor -> _records_from_text -> LEDGER-V). NOT a SlotHead.",
+    "why_not_slothead": "exhaust_set's augmented-Hungarian set loss is a STRUCTURED-head loss; it cannot backprop through generated text. MF-6/CP-A pin a generative greedy decode with PROMPT_STANDARD_COUNT verbatim, so only a token-CE SFT can move the metric CP-A reads. exhaust_set's gIoU/Hungarian/Poisson-binomial is reused ONLY for canonical target ordering + scoring.",
+    "objective": "token cross-entropy (teacher-forced) on EXHAUSTIVE gold-record targets, with recall-asymmetry realised STRUCTURALLY: (1) the SFT-MF-2 negative mix (NONE targets) at a frozen rate; (2) a RECALL-TILTED EXAMPLE WEIGHT ratio selected DEV-only. See scripts/countledger_sft.py header.",
+    "honest_label_SOL": "This is a 'recall-tilted example-weighted exact-text SFT', NOT a literal record-level beta_miss/beta_fa loss (Sol): per-example MEAN CE weights a 7-instance and a 1-instance target equally, so misses are not priced per record. `example_loss_weight(count_scale=True)` is a documented dispatch lever to price misses closer to per-record IFF DEV shows undercounting on high-count windows. The paper mechanism claim must use this honest label, not 'an objective that prices omission per record'."
+  },
+
+  "base_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "family_held": "Qwen (gate #3): the +0.204 InternVL delta was a verified over-emission artifact; NO family switch.",
+
+  "MF6_eval_config_PRIMARY_ARM": {
+    "arm_id": "12f_qwen",
+    "pre_declared_reason": "CP-0 showed 48fa ~= 12f everywhere (union 0.709 vs 0.712) — audio + 4x frames buy nothing; 12f is cheaper, had marginally better greedy P/R, and is CP-A's matched eval config.",
+    "frames": 12,
+    "audio": false,
+    "eval_prompt": "PROMPT_STANDARD_COUNT (countledger_probe.PROMPT_STANDARD_COUNT) VERBATIM — NO enum-first / COUNT-scaffold eval prompt without a new freeze (MF-6). TRAINING prompts are FREE.",
+    "decode": {"do_sample": false, "num_beams": 1, "max_new_tokens": 256},
+    "eval_path": "countledger_probe_gpu.make_extractor(model, proc, 'qwen', 12, False, 'standard') -> countledger_probe.run_cell; the trained arm and the MF-D frozen control run at EXACTLY this config."
+  },
+
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "bias": "none",
+    "task_type": "CAUSAL_LM",
+    "target_modules_language_and_crossmodal": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "vision_tower": "FROZEN first (plan §3: freeze the vision tower; requires_grad=False on visual.* params). An unfreeze-tower ablation is a FOLLOW-UP, not this first LoRA.",
+    "save": "adapters + a run summary ONLY; the eval loads base + adapters at the MF-6 config.",
+    "note": "r/alpha/dropout are the plan §3 'to be pinned in the config' values; conservative for a cheap first LoRA."
+  },
+
+  "SFT_MF3_beta_rederived": {
+    "bug_fixed": "exhaust_set.precision_budget_to_beta is anchored to MEASURED_PRECISION=0.984/TARGET=0.85 and clips to [10,30]; at the TRUE Qwen-on-505 surplus (measured 0.726 vs target 0.90, NEGATIVE) it still prices misses >=10x over false alarms = the recall-only objective we forswear.",
+    "map": "scripts/countledger_sft.py::precision_budget_to_beta_v2 — ratio = clip(exp(GAIN*surplus), 0.5, 4.0), surplus = measured-target, GAIN = ln(4.0)/0.134; monotone; ratio==1.0 at zero surplus; <1 at negative surplus. The ORIGINAL positive surplus (0.984 vs 0.85) caps at 4.0, NOT 30.",
+    "measured_operating_point": {"measured_precision_505": 0.726, "target_precision": 0.90, "surplus": -0.174, "anchor_ratio": "~0.16 -> clipped to RATIO_ANCHOR_MIN 0.5 (protect precision)"},
+    "anchor_honesty_SOL": "the map INPUT (measured precision 0.726) is historical-505-pilot-INFORMED (from CP-0/the probe). The anchor is DOCUMENTATION ONLY (not read during the SFT); the operative ratio is the DEV pilot-sweep selection. 'the 505 is never read for SELECTION' is precise; the DESIGN is 505-informed — stated plainly.",
+    "selection_procedure_DEV_ONLY": {
+      "grid": [0.5, 0.75, 1.0, 1.5, 2.0, 3.0],
+      "grid_note": "Sol fix: INCLUDES precision-protecting ratios < 1 (the honest anchor ~0.5) and the max (3.0) stays <= RATIO_ANCHOR_MAX 4.0 (the old grid had no <1 and a 5.0 > cap).",
+      "pilot_sweep_protocol": "Sol: selecting a ratio 'before training' requires a CHEAP PILOT SWEEP — one SHORT LoRA per grid ratio on the DEV split, measure DEV within-span (precision/recall/q/ext_gold), then select_beta_ratio picks; the FULL first LoRA uses the selected ratio. The pilot sweep is DEV-only (never the 505) and is part of the GPU dispatch, budgeted within the funded 5-7 GPU-h.",
+      "rule_Q_AWARE": "feasible = ratios with DEV precision >= dev_precision_floor AND DEV ext/gold <= ext_gold_redflag AND DEV q_level >= dev_q_floor; pick argmax (q_level, recall) over feasible (Q BINDS — Sol: a recall-max ratio that tanks Q must not win; tiebreak higher precision, lower ratio); if feasible EMPTY -> precision-first fallback (argmax precision) flagged regime='precision_fallback' + floor_cleared (a fallback below the floor is a pre-CP-A KILL signal, recorded).",
+      "dev_precision_floor": 0.90,
+      "dev_q_floor": 0.20,
+      "ext_gold_redflag": 1.25,
+      "the_505_is_NEVER_read_for_selection": true,
+      "impl": "scripts/countledger_sft.py::select_beta_ratio (Q-aware)"
+    }
+  },
+
+  "SFT_MF2_training_negatives": {
+    "neg_rate": 0.35,
+    "wrong_label_frac_of_neg": 0.5,
+    "types": {
+      "neg_absent": "target-absent window (confusable class present, queried event absent) -> gold NONE.",
+      "neg_wrong": "wrong-label query over a window (a class present in the STREAM but not this window) -> gold NONE."
+    },
+    "why": "without negatives P(count=0 | window) ~= 0 is learned and the SFT-MF-1 blind emit-1-per-window prior clears the within-span instrument with zero perception. The realized rate is measured + reported (build_sft_examples retries to hit the frozen rate).",
+    "impl": "scripts/countledger_sft.py::build_sft_examples"
+  },
+
+  "SFT_MF5_paraphrase_hygiene": {
+    "rule": "query paraphrases are generated from UnAV/synthetic GOLD LABELS ONLY. NO EC-Bench / CG-AV question text, templates, event vocabulary, or few-shots in ANY data-construction prompt. The dispatch paraphraser (an LLM) is fed the gold LABEL only.",
+    "templates": "scripts/countledger_sft.py::PARAPHRASE_TEMPLATES (generic count frame + {x} label slot).",
+    "hygiene_check": "paraphrase_vocab_ok (every query word token must come from the templates or the gold label; no denylisted EC-Bench token unless it is part of the gold label).",
+    "dispatch_report": "run + report an n-gram / vocab overlap check of the generated queries vs EC-Bench question text, beside the SHOULD_10 disjointness check."
+  },
+
+  "data": {
+    "substrate": "UnAV-100 (ttgeng233/UnAV-100, ungated) + self-generated synthetic composition (forge_compose.compose). DESED/AudioSet-Strong audio substrate is DEFERRED (the primary arm 12f_qwen is no-audio).",
+    "clip_bank_at_dispatch": "forge_compose.load_clip_bank('unav-100') — cut atomic clips per UnAV event span; emb from the gated extractor. render_plan -> ffmpeg -> ledger_v_gpu.decode_frames realizes window frames (countledger_sft.realize_frames).",
+    "training_scale": "segment scale (<=60 s windows); NO long-context training (the LEDGER-V ledger carries length).",
+    "artifact_probe": "forge_compose.train_boundary_discriminator on RENDERED features BEFORE trusting curriculum gains (composer artifact check; AUC ~0.5 required)."
+  },
+
+  "SHOULD_10_disjointness_BEFORE_training": {
+    "rule": "verify UnAV-100 + synthetic source videos share NO source videos with the EC-Bench count 505 or the CG-AV-Counting eval set (video familiarity is the contamination axis; EC-Bench QA is newly annotated). CG-AV videos are HF-hosted — check ids against UnAV-100. A FAILED check BLOCKS the SFT.",
+    "report": "publish the disjointness check beside the MF-5 vocab-overlap check."
+  },
+
+  "DEV_split": {
+    "definition": "a video-DISJOINT held-out split of the UnAV/synthetic source videos, frozen by seed. Used for beta selection, checkpoint selection, and the DEV precision floor (MF-C). NEVER overlaps the training videos or the 505.",
+    "seed": 0,
+    "held_out_fraction": 0.15
+  },
+
+  "MF_C_anti_pump": {
+    "rule": "report within-span precision AND ext/gold at EVERY checkpoint from step 0 (DEV). ext/gold > 1.25 on DEV = a RED FLAG, not progress.",
+    "impl": "scripts/countledger_sft.py::within_span_pooled (DEV read)."
+  },
+
+  "CP_A_kill_FROZEN": {
+    "pre_registered_by": "human DECISION 2026-07-11 (agent_logs/MM-D1-SFT.md 'HUMAN DECISION'), Fable gate-#4 numbers. IMMUTABLE — do NOT tune to the result.",
+    "read": "GREEDY within-span read of the trained arm on the pinned 505 at the MF-6 config + a re-run of the paired wrong-input null; the 505 is KILL-ONLY (MF-4).",
+    "CONTINUE_iff_all": {
+      "a_recall_at_precision": "within-span recall >= 0.51 AND decoy-INCLUDED within-span precision >= 0.90 (closes >=1/3 of the frozen 0.42->0.70 gap; the decoy-included precision is Fable's measured blocker fix).",
+      "b_q_level": "within-span count question-level exact >= 0.25.",
+      "c_lift_held": "paired wrong-input null within-span recall < 0.15."
+    },
+    "thresholds": {"recall": 0.51, "precision": 0.90, "q": 0.25, "null_recall_max": 0.15, "decoy_redflag": 0.10},
+    "else": "KILL D1 — a complete, citable trained-negative.",
+    "impl": "scripts/countledger_sft_eval.py::cpa_verdict (ordered: decoy red-flag -> recall/precision -> q -> lift).",
+    "ruled_by": "Fable gate-#4 leaf."
+  },
+
+  "SFT_MF1_instrument_validity": {
+    "decoy_windows": {
+      "construct": "machine-exact zero-count decoys from the SAME cached videos (zero new downloads): for each 505 question Q (event E, gold spans S_Q on video V) a decoy = a gold span of a DIFFERENT, label-disjoint question on V that does NOT overlap S_Q -> E-absent by EC-Bench's per-question exhaustive count gold.",
+      "impl": "scripts/countledger_sft_eval.py::build_decoy_windows",
+      "red_flag": "decoy false-emission (fraction of decoy windows emitting >=1 record) >= 0.10 -> CP-A ambiguous-kill; decoy-INCLUDED pooled precision must also hold >= 0.90."
+    },
+    "blind_floor_control": {
+      "policy": "emit exactly ONE queried-label record per SHOWN gold window (zero perception).",
+      "measured_ec_bench": "recall 0.613 / precision 0.990 / q-level 0.503 (Fable) because gold_n == n_gold_spans for 50.3% of the 505.",
+      "binds_at": "CP-B bar-(i) CERTIFICATION (recall >= 0.70 DOES beat 0.613), NOT CP-A (whose recall gate 0.51 is below the blind floor). A bar-(i) numeric pass that does NOT beat the blind floor on recall AND q-level = INVALID_INSTRUMENT.",
+      "impl": "scripts/countledger_sft.py::blind_one_per_window + within_span_pooled."
+    }
+  },
+
+  "CP_B_bar_i_certification": {
+    "predicate": "scripts/countledger_sft_eval.py::cpb_bari_verdict — numeric legs first (recall >= 0.70, decoy-incl precision >= 0.90, within-span q-level >= 0.45; fail -> BAR_I_FAIL), THEN the gate-#4 VALIDITY controls make a numeric pass INVALID: the ratified BINDING wrong-input rider (null recall <= 0.15), the decoy red-flag (< 0.10), the SFT-MF-1b blind-floor (beat it on recall AND q). Bar (i) is NECESSARY-not-sufficient (MECHANISM_ONLY until bars ii/iii).",
+    "authoritative_bar_tree": "scripts/countledger_verdict.dec1_verdict() is the authority for the bars; cpb_bari_verdict layers the validity controls the frozen tree does not yet encode.",
+    "ratified_rider": "bar (i) certification REQUIRES the paired wrong-input LIFT control, BINDING (null within-span recall <= 0.15 at the certification decode, else bar (i) = INVALID, not failed). This AMENDS the DEC1 frozen bar (i) -> a deliberate re-freeze of countledger_frozen_meta.json done AT certification time, ONLY IF CP-A passes.",
+    "MF_D_diff_in_diff": "the FROZEN base Qwen (NO adapters) is re-run at the IDENTICAL MF-6 config on the 505 (run_frozen_control); reported for the diff-in-diff (the frozen bar's recall condition is the ABSOLUTE 0.70, which already embeds the +0.10 delta over best_zero_train_cell 0.539)."
+  },
+
+  "MF4_peek_budget": {
+    "rule": "CP-A reads EXACTLY ONE pre-registered checkpoint — the DEV-selected FINAL adapter of the first LoRA (Sol: '<=2, either passes' would be selection on the 505). A 2nd read is logged as adaptive exposure and does NOT earn a fresh CONTINUE. ALL selection (checkpoint, beta, data mix, paraphrase set) is DEV-only; the 505 is KILL-ONLY until CP-B; CP-B runs ONCE per frozen config.",
+    "cp_a_checkpoint_id": "PIN AT FREEZE: the adapter path/sha of the DEV-selected final checkpoint (filled when the first LoRA + DEV selection complete, before the CP-A read).",
+    "cp0_note": "CP-0 already spent a 505 read (quarantined). This budget covers the SFT phase forward."
+  },
+
+  "XFAMILY_REVIEW_FOLD_2026_07_11": {
+    "codex_gpt_5_3_high": "VERDICT BLOCK. FOLDED ALL: BLOCKER within_span_pooled zip w/o length check (now fail-loud assert); MAJOR negative-retry silent positive fallback (now counted + WARN); MAJOR build_decoy_windows None-endpoint bypass (now conservative unbounded extents); MAJOR one-decoy-per-Q not enforced (now enforced); MINOR unescaped newline/pipe in description (now sanitised). Confirmed OK: beta map monotonicity, DEV selection, masked_weighted_ce shift/mask/normalization, verdict ordering + blind-floor-at-CP-B.",
+    "sol_gpt_5_6_xhigh": "VERDICT BLOCK. FOLDED (CPU-testable): raw-metric decisions (no 4dp rounding gaming); non-empty control-coverage gate (empty decoy/null -> INVALID); Q-AWARE DEV selection (Q binds); grid coherence (<1 ratios, cap<=anchor); label-disjoint decoy = content-stem overlap (not exact-question equality) + skip None video_id; MF-5 hygiene checker INVOKED at construction; fail-closed disjointness_gate w/ media fingerprints; honest 'recall-tilted example-weight' relabel; CP-A header blind-floor wording fixed; one-checkpoint CP-A peek. DEFERRED to GPU dispatch (Sol's 'executable paths'): train()/eval GPU runners, real UnAV bank + artifact probe + real SHOULD_10/MF-5 overlap reports. Sol: DO NOT freeze/fund until those are built.",
+    "review_artifacts": "scratchpad/sft_review/{codex_review.txt,sol_review.txt,CONTEXT.md}; both models self-ID'd non-Claude (OpenAI)."
+  },
+
+  "quarantine_SHOULD_11": "enum-first (0.725) + CP-0 numbers stay QUARANTINED: diagnostic/honesty baselines, NOT best_zero_train_cell, NOT a bar anchor. best_zero_train_cell = 0.539 (frozen). No new probe cell without a new freeze.",
+
+  "compute": {
+    "staged": "first LoRA + CP-A ~5-7 GPU-h (human-FUNDED). The FULL panel eval (bars ii/iii) is a FURTHER step after CP-A passes — surface a beat first.",
+    "gpu_discipline": "offline flags (HF_DATASETS_OFFLINE=1, HF_HUB_OFFLINE=1), IPv4, POLITE threads, one GPU job on .haste_gpu.lock (currently FREE — do NOT preempt HASTE-v3), detached + per-step checkpoint+resume, _cuda_cleanup memory guard."
+  },
+
+  "sequencing": "freeze THIS config (chmod-444 + sha256 + repin) AFTER cross-family review -> forge UnAV clip bank + artifact probe + SHOULD_10/MF-5 checks -> GPU smoke the full train path -> DEV beta selection -> first LoRA -> CP-A (cpa_verdict) -> Fable gate-#4 leaf -> [pass] surface a beat -> CP-B (cpb_bari_verdict + rider re-freeze) -> CP-C panel (bars ii then iii) + Sol gate #5.",
+
+  "provenance": {
+    "plan_of_record": "research/design_notes/mm_d1_sft_plan_2026-07-10.md (FABLE PLAN-REVIEW RULING = operative spec; 6 MUST-FIXes SFT-MF-1..6 + CP-0).",
+    "cp0_result": "research/agent_logs/MM-D1-SFT.md (FABLE GATE-#4 RULING): pump REFUTED (LIFT +0.67), ceiling REFUTED (union climbing 0.71), no single-decode (0.65,0.90) point, Q-wall binding; P(DEC1)~=0.02; GO-STAGED.",
+    "human_decision": "research/agent_logs/MM-D1-SFT.md 'HUMAN DECISION (2026-07-11): FUND THE STAGED SFT'; CP-A pre-registered; rider RATIFIED.",
+    "null_assignment": "research/cp0_null_assignment.json (FROZEN CP-0 C2 paired wrong-input; reused GREEDY at CP-A).",
+    "modules": ["scripts/countledger_sft.py", "scripts/countledger_sft_eval.py"]
+  }
+}
