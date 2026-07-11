@@ -123,6 +123,20 @@ Fable re-scored from raw (bit-identical), verified both hashes, and **corrected 
 **DECISION → HUMAN:** fund the staged SFT (CP-A first-LoRA kill + ratify the rider) vs pivot to M8 vs write-up
 now. At P(DEC1)≈0.02 with a cheap definitive staged path + a citable pump/ceiling adjudication regardless.
 
+### HUMAN DECISION (2026-07-11): FUND THE STAGED SFT (CP-A first-kill). Rider RATIFIED.
+- **CP-A first-LoRA kill — PRE-REGISTERED NOW (before any training; MF-4):** after the first LoRA checkpoint,
+  eval GREEDY on the pinned 505 at the SFT's matched inference config + re-run the paired wrong-input null.
+  **CONTINUE only iff all three:** (a) greedy within-span recall @P≥0.90 ≥ **0.51** (closes ≥⅓ of the frozen
+  0.42→0.70 gap), (b) EC-Bench count **Q ≥ 0.25**, (c) **LIFT held** (null within-span recall < 0.15). Else
+  KILL D1 (a complete trained-negative). These thresholds are FROZEN here; the SFT build pins the matched config.
+- **Wrong-input rider RATIFIED (applies at bar-(i) CERTIFICATION, not CP-A):** bar (i) certification REQUIRES
+  the paired wrong-input LIFT control, BINDING — null within-span recall ≤ 0.15 at the certification decode,
+  else bar (i) = INVALID (not failed). This AMENDS the DEC1 frozen bar (i) → a deliberate re-freeze of
+  `countledger_frozen_meta.json` (chmod-444 root:root: rm+rewrite+re-chmod+repin verdict sha) done AT
+  certification time, only if CP-A passes. Recorded ratified now; applied later.
+- **NEXT ARC = MM-D1-SFT build** (S8/A8 asymmetric-loss LoRA per `design_notes/mm_d1_sft_plan_2026-07-10.md`
+  + its 6 MUST-FIXes) → first LoRA → CP-A kill. See `HANDOFF_PROMPT_2026-07-11_MM_ORCHESTRATOR_v4.md`.
+
 ## Plan summary (full detail in the design note)
 - Base Qwen2.5-VL-7B (family HELD); LoRA on the segment perceiver; reuse `countledger_probe_gpu.py` decode +
   `exhaust_set.py` asymmetric set loss + `forge_compose.py` synthetic gold.
