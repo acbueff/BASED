@@ -4,7 +4,8 @@
 > methods-paper program in claude-code.** Phases done: D1 bars FROZEN (gate #1/#2), zero-train 2×2 probe →
 > GREENLIGHT_LOW (gate #3), repin→505, and the decisive **CP-0 v2 zero-train gate has RUN + been ruled**
 > (gate #4). **The human has FUNDED the staged SFT.** Your job (Phase C, staged): build **MM-D1-SFT**
-> (S8/A8 asymmetric-loss LoRA) → first LoRA → the pre-registered **CP-A** first-LoRA kill → iff it passes,
+> (a recall-first, precision-preserving asymmetric-loss LoRA) → first LoRA → the pre-registered **CP-A**
+> first-LoRA kill → iff it passes,
 > the panel eval with the ratified wrong-input rider. Predecessors: `..._v3.md` (repin→SFT leg), `..._v2/_.md`.
 
 ## 0. AUTONOMY (carry forward)
@@ -27,11 +28,14 @@ CP-0 v2 (paired-wrong-input-null perception gate; frozen `research/countledger_c
   cp0_redesign_v2_2026-07-11.md` + `cp0_xfamily_sol_review_2026-07-10.md`.
 
 ## 2. IMMEDIATE next actions (in order)
-### 2a. BUILD MM-D1-SFT (ENGINEER; Fable already plan-reviewed, ADOPT-WITH-CHANGES)
+### 2a. BUILD MM-D1-SFT (ENGINEER; Fable already plan-reviewed, ADOPT-WITH-CHANGES — do NOT re-dispatch the
+plan review; Fable's next role is the CP-A leaf)
 Plan of record = `design_notes/mm_d1_sft_plan_2026-07-10.md` (the "FABLE PLAN-REVIEW RULING" block is the
-operative spec — the 6 MUST-FIXes SFT-MF-1..6). Base **Qwen2.5-VL-7B** (family HELD). **Recall-first,
-precision-PRESERVING** asymmetric set loss (reuse `scripts/exhaust_set.py`; **re-derive the β map — the stale
-0.984/0.85 anchor is a bug, SFT-MF-3**). Substrate UnAV-100 + synthetic composition (`scripts/forge_compose.py`),
+operative spec — the 6 MUST-FIXes SFT-MF-1..6). Base **Qwen2.5-VL-7B** (family HELD). **PRIMARY ARM (MF-6):
+pre-declare `12f_qwen`** (12 frames, no audio) — CP-0 showed 48fa ≈ 12f everywhere (union 0.709 vs 0.712) so
+audio+4× frames buy nothing, and 12f is cheaper + had marginally better greedy P/R; this is also CP-A's matched
+eval config. **Recall-first, precision-PRESERVING** asymmetric set loss (reuse `scripts/exhaust_set.py`;
+**re-derive the β map — the stale 0.984/0.85 anchor is a bug, SFT-MF-3**). Substrate UnAV-100 + synthetic composition (`scripts/forge_compose.py`),
 with **training negatives (SFT-MF-2)** + **paraphrase text-axis hygiene (SFT-MF-5)** + a frozen **DEV split**.
 Reuse the decode path in `scripts/countledger_probe_gpu.py`, LoRA pattern in `scripts/run_lora_adaptation.py`.
 CPU-first (`--selftest`), Opus-4.6/codex code review before GPU. Report precision + ext/gold every checkpoint
@@ -61,7 +65,7 @@ scorer bugs). Opus-4.6 not selectable here → codex covers code review. Full no
 
 ## 4. Guardrails
 - **Precision + Q are the walls, not recall** — the frontier proves it. The anti-pump ext/gold + the binding
-  wrong-input LIFT rider are load-bearing; the S8/A8 loss pushes toward the exact over-emission label-only
+  wrong-input LIFT rider are load-bearing; the asymmetric loss pushes toward the exact over-emission label-only
   precision can't police.
 - Frozen artifacts read-only (`countledger_frozen_meta.json` DEC1 bars; `countledger_cp0_gate_meta.json` +
   companion CP-0). Bar changes = a Fable/human DEC (rm+rewrite+re-chmod+repin). Released-data-only; never push;
@@ -85,7 +89,8 @@ CP-0 build · `ddb6576`/`9bc6d5c`/`8154409` v2 spec+Fable · `dc35b70` repin-505
 (re-scorable via `cp0_gate.py --score`).
 
 **One-line orientation:** CP-0 proved the model perceives (pump dead) but can't produce it precisely
-(frontier ~(0.42,0.91), Q-wall) → P(DEC1)≈0.02; human funded the STAGED SFT → build the S8/A8 precision-
-preserving LoRA (6 MUST-FIXes) → the PRE-REGISTERED CP-A first-LoRA kill (recall≥0.51@P≥0.90 ∧ Q≥0.25 ∧ LIFT
+(frontier ~(0.42,0.91), Q-wall) → P(DEC1)≈0.02; human funded the STAGED SFT → build the recall-first,
+precision-preserving asymmetric-loss LoRA (6 MUST-FIXes, primary arm 12f_qwen) → the PRE-REGISTERED CP-A
+first-LoRA kill (recall≥0.51@P≥0.90 ∧ Q≥0.25 ∧ LIFT
 held) → iff pass, panel eval with the ratified binding wrong-input rider. Cheap, staged, definitive; a clean
 CP-A kill is itself a strong trained-negative.
