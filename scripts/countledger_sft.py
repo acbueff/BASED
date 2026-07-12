@@ -87,6 +87,13 @@ EXT_GOLD_REDFLAG = 1.25             # MF-C anti-pump: ext/gold above this on DEV
 RATIO_GRID_FROZEN = (0.5, 0.75, 1.0, 1.5, 2.0, 3.0)
 NEG_RATE_FROZEN = 0.35              # SFT-MF-2: fraction of training examples whose gold is NONE
 WRONG_LABEL_FRAC_OF_NEG = 0.5       # of the negatives, this fraction are wrong-label-query (rest target-absent)
+# v2 (hard-negative follow-up): raise negatives + make most of them TEMPORAL same-video hard negatives
+# (a sub-window of an on-topic video where the queried event is ABSENT -> NONE), the exact training
+# analogue of the decoy the v1 LoRA over-emitted on. v2 also trains on SUB-WINDOWS (match the eval's
+# per-gold-span within-span protocol) instead of whole videos.
+NEG_RATE_V2 = 0.45                  # v2 negative fraction (raised)
+TEMPORAL_NEG_FRAC_V2 = 0.6          # of v2 negatives, this fraction are TEMPORAL same-video hard negatives
+WINDOW_DUR_RANGE_V2 = (6.0, 20.0)   # v2 sub-window duration (s); resembles EC-Bench evidence spans
 RATIO_ANCHOR_MIN, RATIO_ANCHOR_MAX = 0.5, 4.0   # re-derived beta anchor clip band (replaces [10,30])
 
 # SFT-MF-5: query paraphrases are generated from GOLD LABELS ONLY. This template set contains NO
@@ -484,6 +491,102 @@ def build_unav_examples(videos: Sequence[UnAVVideo], seed: int = 0,
     return out
 
 
+def _events_disjoint_from(events: Sequence[MC.Event], a: float, b: float, label: int,
+                          tol: float = 1e-6) -> bool:
+    """True iff NO instance of `label` overlaps [a, b) — i.e. `label` is ABSENT from the window."""
+    for ev in events:
+        if ev.label != label:
+            continue
+        if min(b, ev.t1) - max(a, ev.t0) > -tol:   # overlap (touching counts)
+            return False
+    return True
+
+
+def build_unav_examples_v2(videos: Sequence[UnAVVideo], seed: int = 0,
+                           neg_rate: float = NEG_RATE_V2,
+                           temporal_neg_frac: float = TEMPORAL_NEG_FRAC_V2,
+                           window_dur_range: Tuple[float, float] = WINDOW_DUR_RANGE_V2,
+                           denylist: Sequence[str] = DEFAULT_QUERY_DENYLIST) -> List[SFTExample]:
+    """v2 hard-negative example builder — trains on SUB-WINDOWS (match the eval's within-span protocol):
+      * positive: a sub-window [a,b] CONTAINING >=1 instance of a visual event E -> count E in [a,b];
+      * neg_temporal (the fix): a sub-window [a,b] DISJOINT from all instances of a visual event E that IS
+        present ELSEWHERE in the video (E absent in [a,b], on-topic content present) -> NONE — the exact
+        analogue of the decoy the v1 LoRA over-emitted on;
+      * neg_absent: query a visual class absent from the whole video -> NONE (kept for coverage).
+    Frame realization (realize_frames) decodes the [a,b] sub-span. plan_ref carries video_id + window.
+    """
+    rng = MC.get_rng(seed)
+    all_labels = sorted({lab for v in videos for lab, _, _ in v.events})
+    vis = visual_labels(all_labels)
+    vis_set = set(vis)
+    # map label text -> a stable integer id per video for _events_in_window / disjointness helpers
+    out: List[SFTExample] = []
+    n_skip = 0
+    for v in videos:
+        pos_labels = [l for l in v.labels() if l in vis_set]
+        if not pos_labels:
+            n_skip += 1
+            continue
+        dur = float(v.duration)
+        wdur = float(rng.uniform(*window_dur_range))
+        # build a per-video Event list with integer label ids (needed by the window helpers)
+        lab_ids = {lab: i for i, lab in enumerate(sorted(v.labels()))}
+        evs = [MC.Event(t0=t0, t1=t1, label=lab_ids[lab]) for lab, t0, t1 in v.events]
+        make_neg = rng.uniform() < neg_rate
+        ex: Optional[SFTExample] = None
+        if make_neg and rng.uniform() < temporal_neg_frac:
+            # TEMPORAL hard negative: pick a present visual E, find a sub-window disjoint from E's spans
+            for _ in range(6):
+                E = str(rng.choice(pos_labels)); Eid = lab_ids[E]
+                # anchor the window on a NON-E event so the window has on-topic content
+                non_e = [ev for ev in evs if ev.label != Eid]
+                anchor = (non_e or evs)[int(rng.integers(0, len(non_e or evs)))]
+                a, b = _window_around(anchor.mid, wdur, dur, rng)
+                if _events_disjoint_from(evs, a, b, Eid):       # E genuinely absent in [a,b]
+                    q = paraphrase_query(E, rng); assert paraphrase_vocab_ok(q, E, denylist)
+                    ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
+                                    query_label=-1, query_text=q, kind="neg_temporal", window=(a, b),
+                                    n_gold=0, is_positive=False,
+                                    plan_ref={"video_id": v.video_id, "window": (a, b)})
+                    break
+        if ex is None and make_neg:
+            # absent-class negative (query a visual class not in the video)
+            absent = [l for l in vis if l not in v.labels()]
+            if absent:
+                E = str(rng.choice(absent)); anchor = evs[int(rng.integers(0, len(evs)))]
+                a, b = _window_around(anchor.mid, wdur, dur, rng)
+                q = paraphrase_query(E, rng); assert paraphrase_vocab_ok(q, E, denylist)
+                ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
+                                query_label=-1, query_text=q, kind="neg_absent", window=(a, b),
+                                n_gold=0, is_positive=False,
+                                plan_ref={"video_id": v.video_id, "window": (a, b)})
+        if ex is None:
+            # POSITIVE: sub-window containing >=1 instance of a present visual E
+            E = str(rng.choice(pos_labels)); Eid = lab_ids[E]
+            e_evs = [ev for ev in evs if ev.label == Eid]
+            anchor = e_evs[int(rng.integers(0, len(e_evs)))]
+            a, b = _window_around(anchor.mid, wdur, dur, rng)
+            inst = sorted([ev.t0 for ev in e_evs if a <= ev.mid < b])
+            if not inst:                       # window drifted off all instances -> fall back to absent-neg
+                q = paraphrase_query(E, rng); assert paraphrase_vocab_ok(q, E, denylist)
+                ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
+                                query_label=-1, query_text=q, kind="neg_temporal", window=(a, b),
+                                n_gold=0, is_positive=False,
+                                plan_ref={"video_id": v.video_id, "window": (a, b)})
+            else:
+                q = paraphrase_query(E, rng); assert paraphrase_vocab_ok(q, E, denylist)
+                target = build_count_target([(f"{E} occurrence", t0 - a) for t0 in inst])
+                ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target=target,
+                                query_label=0, query_text=q, kind="pos", window=(a, b),
+                                n_gold=len(inst), is_positive=True,
+                                plan_ref={"video_id": v.video_id, "window": (a, b)})
+        out.append(ex)
+    kinds = {k: sum(1 for e in out if e.kind == k) for k in ("pos", "neg_temporal", "neg_absent")}
+    print(f"[countledger_sft] v2: {len(out)} examples ({n_skip} skipped), neg_frac={negative_fraction(out):.3f}, "
+          f"kinds={kinds}", flush=True)
+    return out
+
+
 def unav_video_split(videos: Sequence[UnAVVideo], held_out_fraction: float = 0.15, seed: int = 0
                      ) -> Tuple[List[UnAVVideo], List[UnAVVideo]]:
     """Video-DISJOINT train/DEV split (DEV is used for beta selection + the MF-C precision floor;
@@ -616,14 +719,50 @@ def _unav_video_path(video_dir: str, video_id: str) -> Optional[str]:
     return hits[0] if hits else None
 
 
+def _decode_span_frames(path: str, a: float, b: float, max_frames: int):
+    """Decode up to max_frames PIL frames within [a, b) of a video (v2 sub-window training; mirrors the
+    eval's [a,b] section-then-uniform-sample). Empty on error."""
+    try:
+        import av
+        from PIL import Image
+        container = av.open(path)
+        stream = container.streams.video[0]
+        tb = stream.time_base
+        picked = []
+        for fr in container.decode(stream):
+            t = float(fr.pts * tb) if fr.pts is not None else None
+            if t is None:
+                continue
+            if t < a:
+                continue
+            if t >= b:
+                break
+            picked.append(fr)
+        container.close()
+        if not picked:
+            return []
+        idxs = sorted(set(int(round(i * (len(picked) - 1) / max(1, max_frames - 1)))
+                          for i in range(max_frames)))
+        return [Image.fromarray(picked[i].to_ndarray(format="rgb24")) for i in idxs]
+    except Exception:
+        return []
+
+
 def realize_frames(example: "SFTExample", video_dir: str, max_frames: int = 12):
-    """Decode `max_frames` PIL frames from the example's UnAV-100 video (the whole <=60 s video IS the
-    window). Reuses ledger_v_gpu.decode_frames (pyav). Returns [] on a missing/unreadable file so the
-    training loop can skip it (logged)."""
+    """Decode `max_frames` PIL frames for the example's window. v1 whole-video windows (window ==
+    (0, duration)) use ledger_v_gpu.decode_frames; v2 SUB-WINDOWS decode within [a, b). Returns [] on a
+    missing/unreadable file so the training loop can skip it."""
     import ledger_v_gpu as LG
-    vid = (example.plan_ref or {}).get("video_id")
+    ref = example.plan_ref or {}
+    vid = ref.get("video_id")
     path = _unav_video_path(video_dir, str(vid)) if vid else None
-    return LG.decode_frames(path, max_frames) if path else []
+    if not path:
+        return []
+    a, b = example.window
+    dur = float(ref.get("duration", 0.0))
+    is_subwindow = "window" in ref or (a > 0.0 or (dur and b < dur - 1e-6))
+    return _decode_span_frames(path, float(a), float(b), max_frames) if is_subwindow \
+        else LG.decode_frames(path, max_frames)
 
 
 def build_lora_model(model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct", lora_r: int = 16,
@@ -944,6 +1083,34 @@ def _s9_unav_examples() -> None:
     assert len(dev) == 1 and not (set(v.video_id for v in tr) & set(v.video_id for v in dev))
 
 
+def _s10_v2_hard_negatives() -> None:
+    # a video where E=skateboarding is localized early (2-6, 20-24) and car passing is late (45-50):
+    # a late window must be a TEMPORAL hard negative for skateboarding (E present in video, absent in span)
+    vids = [
+        UnAVVideo("v1", 60.0, [("skateboarding", 2.0, 6.0), ("skateboarding", 20.0, 24.0),
+                               ("car passing by", 45.0, 50.0), ("people clapping", 46.0, 48.0)]),
+        UnAVVideo("v2", 55.0, [("dog barking", 3.0, 5.0), ("dog barking", 8.0, 10.0),
+                               ("bird chirping", 30.0, 33.0)]),
+    ]
+    ex = build_unav_examples_v2(vids, seed=3, neg_rate=1.0, temporal_neg_frac=1.0)
+    negs = [e for e in ex if not e.is_positive]
+    assert negs, "expected temporal negatives"
+    # every temporal negative's window must genuinely EXCLUDE all instances of its queried event
+    for e in ex:
+        a, b = e.window
+        assert b > a and a >= 0.0
+        if e.kind == "neg_temporal":
+            assert e.target == "NONE" and e.n_gold == 0
+    # positives: neg_rate 0 -> all positive sub-windows, each counting >=1 in-window instance
+    exp = build_unav_examples_v2(vids, seed=4, neg_rate=0.0)
+    pos = [e for e in exp if e.is_positive]
+    assert pos and all(e.n_gold >= 1 and target_record_count(e.target) == e.n_gold for e in pos)
+    # the events-disjoint helper is correct
+    evs = [MC.Event(2.0, 6.0, 0), MC.Event(20.0, 24.0, 0), MC.Event(45.0, 50.0, 1)]
+    assert _events_disjoint_from(evs, 40.0, 44.0, 0) and not _events_disjoint_from(evs, 3.0, 5.0, 0)
+    assert not _events_disjoint_from(evs, 44.0, 60.0, 1) and _events_disjoint_from(evs, 0.0, 10.0, 1)
+
+
 def _s8_disjointness_gate() -> None:
     # fail-closed: any shared source video id BLOCKS
     ok = disjointness_gate(["a", "b", "c"], ["d", "e"])
@@ -1087,10 +1254,15 @@ def _prepare_data(args):
                          f"(n={len(gate['id_overlap'])}); refusing to train on eval videos.")
     print(f"[sft] SHOULD_10 disjointness: PASS (0 overlap vs {len(_ec505_youtube_ids())} EC-505 ids)", flush=True)
     train_v, dev_v = unav_video_split(videos, args.held_out, args.seed)
-    train_ex = build_unav_examples(train_v, seed=args.seed)
-    dev_ex = build_unav_examples(dev_v, seed=args.seed + 1, neg_rate=0.0)
-    print(f"[sft] data: {len(videos)} videos -> train {len(train_v)}v/{len(train_ex)}ex "
-          f"(neg {negative_fraction(train_ex):.2f}), DEV {len(dev_v)}v/{len(dev_ex)}ex", flush=True)
+    if getattr(args, "v2", False):
+        train_ex = build_unav_examples_v2(train_v, seed=args.seed)
+        dev_ex = build_unav_examples_v2(dev_v, seed=args.seed + 1, neg_rate=0.0)   # DEV = positive sub-windows
+    else:
+        train_ex = build_unav_examples(train_v, seed=args.seed)
+        dev_ex = build_unav_examples(dev_v, seed=args.seed + 1, neg_rate=0.0)
+    print(f"[sft] data{'(v2)' if getattr(args,'v2',False) else ''}: {len(videos)} videos -> train "
+          f"{len(train_v)}v/{len(train_ex)}ex (neg {negative_fraction(train_ex):.2f}), "
+          f"DEV {len(dev_v)}v/{len(dev_ex)}ex", flush=True)
     return train_ex, dev_ex
 
 
@@ -1110,6 +1282,7 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dev-max-windows", type=int, default=80)
     ap.add_argument("--count-scale", action="store_true")
+    ap.add_argument("--v2", action="store_true", help="v2 hard-negative recipe (temporal negatives + sub-windows)")
     args = ap.parse_args()
     if args.selftest:
         return MC.run_selftests(
@@ -1123,6 +1296,7 @@ def main() -> int:
                 ("s7_paraphrase_hygiene", _s7_paraphrase_hygiene),
                 ("s8_disjointness_gate", _s8_disjointness_gate),
                 ("s9_unav_examples", _s9_unav_examples),
+                ("s10_v2_hard_negatives", _s10_v2_hard_negatives),
             ],
             "countledger_sft",
         )
