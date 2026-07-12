@@ -235,8 +235,23 @@ canonical target ordering + scoring ONLY.
 - **NEXT:** extract videos (66GB, ~85% down) → GPU smoke (2-step train + 2-window CP-A) → β pilot sweep (DEV) →
   freeze config → first LoRA → CP-A. GPU lock FREE; offline flags + IPv4 + one job.
 
+## GPU SMOKE + FREEZE + FIRST-LORA LAUNCH (2026-07-12)
+- **GPU smoke GREEN** (both paths). Train smoke caught a REAL bug: LoRA target suffix list `gate/up/down_proj`
+  matched the VISION tower MLP too → OOM. Fixed = language-ONLY LoRA regex (`.*language_model.*`) + gradient
+  checkpointing + a hard 0-vision-adapter assert (392 lang / 0 vision adapters, 56.8GB peak). CP-A smoke green
+  (within-span + decoys + null + decode-coverage + verdict + JSON write).
+- **Timing measured:** train 10.6s/micro-step (gc REQUIRED — gc-off OOMs at ~94GB), greedy gen 3.24s. At this
+  rate the funded ~5-7h buys ~960 training examples + CP-A ~1.7h. Held resolution/12f at the frozen-probe
+  default (faithfulness to the 0.42 base). Single **β=1.5** for the cheap first LoRA; the DEV β sweep DEFERRED
+  to pre-CP-B (a ~100-example/ratio sweep at 10.6s/ex = noise; training depth > β-tuning for a fair first kill).
+  **Undertraining caveat recorded** (Fable gate-#4 must weigh it).
+- **CONFIG FROZEN** `research/countledger_sft_meta.json` (sha256 `8ea37d3d…`, chmod-444, status
+  FROZEN_PRE_FIRST_LORA_2026_07_12; CP-A predicate immutable + code-bound). Results go in separate files.
+- **FIRST LORA LAUNCHED:** steps 240 × accum 4 = ~960 examples, β=1.5, DEV eval every 60 → best-by-(q,recall)@P
+  checkpoint feeds CP-A. Detached + checkpoint/resume; .haste_gpu.lock held; offline + IPv4.
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-SFT            STATUS: GPU-dispatch code BUILT + pre-GPU-workflow-verified (sft 9/9, eval 10/10); videos downloading; smoke next
+STEP: MM-D1-SFT            STATUS: config FROZEN (8ea37d3d); GPU smoke GREEN; FIRST LORA running (~960 ex, β=1.5); CP-A next
 RAN: on GPU — nothing yet (videos still downloading). Built the GPU-dispatch code (UnAV substrate direct;
         LoRA train + CP-A eval runners + CLIs), ran the Ultracode pre-GPU adversarial workflow (11 CONFIRMED
         findings incl. 1 BLOCKER — the inert recall-tilt), folded ALL. SHOULD_10 + MF-5 real-data checks PASS.

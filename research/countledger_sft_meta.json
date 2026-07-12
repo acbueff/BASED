@@ -1,7 +1,7 @@
 {
   "lane": "COUNTLEDGER (D1) — MM-D1-SFT mini-config",
-  "status": "DRAFT_XFAMILY_REVIEWED_CPU_FIXES_FOLDED",
-  "status_note": "Pre-registration OF RECORD for the MM-D1-SFT first-LoRA + CP-A. NOT frozen. Cross-family review DONE (codex code = BLOCK, 1 BLOCKER+3 MAJOR+1 MINOR — all folded; Sol design = BLOCK — all CPU-testable findings folded). Per Sol, DO NOT freeze/fund until the GPU EXECUTABLE paths (train/eval runners) + the real-data fail-closed gates (UnAV clip bank + artifact probe + SHOULD_10 disjointness + MF-5 overlap) are built; those are the GPU-DISPATCH phase (this build STOPS at the GPU gate, matching CP-0). Values here MUST equal the module defaults in scripts/countledger_sft.py and scripts/countledger_sft_eval.py (checked at freeze).",
+  "status": "FROZEN_PRE_FIRST_LORA_2026_07_12",
+  "status_note": "Pre-registration OF RECORD for the MM-D1-SFT first-LoRA + CP-A. FROZEN (chmod-444 + sha256) before the funded GPU run. Sol's gate cleared: the GPU executable paths + real-data fail-closed gates are BUILT + GPU-smoke-verified (see GPU_DISPATCH_RUN_2026_07_12), and the Ultracode pre-GPU adversarial workflow's 11 findings are folded. The CP-A predicate + thresholds are IMMUTABLE + code-bound in countledger_sft_eval.py. RESULTS go in SEPARATE files (train_summary.json, countledger_cpa_result.json); a change here = rm+rewrite+re-chmod+re-sha. The DEV beta sweep is DEFERRED to pre-CP-B (single beta=1.5 for the cheap first LoRA; see run_sizing_BUDGET_FIT).",
   "authored_by": "MM-D1-SFT engineer (Opus 4.8 orchestrator), 2026-07-11",
   "frozen_meta_untouched": true,
   "frozen_meta_note": "research/countledger_frozen_meta.json (DEC1 bars, pin 8f5b28b3...) is READ-ONLY and UNCHANGED by this config. This mini-config pins the SFT/CP-A INSTRUMENT, not the bars. The one deliberate bar-touch is the ratified BINDING wrong-input RIDER, which AMENDS bar (i) ONLY at CP-B certification via a separate deliberate re-freeze of countledger_frozen_meta.json (rm+rewrite+re-chmod+repin), done ONLY IF CP-A passes.",
@@ -137,6 +137,29 @@
     "rule": "CP-A reads EXACTLY ONE pre-registered checkpoint — the DEV-selected FINAL adapter of the first LoRA (Sol: '<=2, either passes' would be selection on the 505). A 2nd read is logged as adaptive exposure and does NOT earn a fresh CONTINUE. ALL selection (checkpoint, beta, data mix, paraphrase set) is DEV-only; the 505 is KILL-ONLY until CP-B; CP-B runs ONCE per frozen config.",
     "cp_a_checkpoint_id": "PIN AT FREEZE: the adapter path/sha of the DEV-selected final checkpoint (filled when the first LoRA + DEV selection complete, before the CP-A read).",
     "cp0_note": "CP-0 already spent a 505 read (quarantined). This budget covers the SFT phase forward."
+  },
+
+  "GPU_DISPATCH_RUN_2026_07_12": {
+    "status": "the executable phase Sol gated on; built + GPU-smoke-verified (train path + CP-A path both green).",
+    "substrate_REALIZED": "UnAV-100 raw videos (ttgeng233/UnAV-100, 66GB tar, 10790 videos). Each video is already <=60s = ONE segment-scale window (forge synthetic-composition render DEFERRED to optional augmentation). 18123 train event-instances / 6489 videos / 100 labels; 74 VISUAL labels after filtering 26 AUDIO_PRIMARY (the 12f arm is no-audio; CP-0 showed 48fa~=12f so visual-only MATCHES the eval).",
+    "SHOULD_10_result": "PASS — 0 overlap of UnAV video ids vs the EC-Bench 505 (research/countledger_contamination_check.json). disjointness_gate is wired FAIL-CLOSED into _prepare_data.",
+    "MF5_result": "PASS — 0 verbatim EC questions in training queries; shared bigrams only the generic count scaffold.",
+    "gpu_config_pinned": {
+      "base": "Qwen/Qwen2.5-VL-7B-Instruct", "lora_target": "LANGUAGE-model projections ONLY (regex; the vision tower MLP reuses gate/up/down_proj so a bare suffix list LoRA'd it -> OOM, caught by the smoke; now a hard 0-vision-adapter assert)", "vision_tower": "FROZEN", "lora": "r16/a32/drop0.05 = 40.4M trainable, 392 language adapters",
+      "gradient_checkpointing": "REQUIRED (gc-off OOMs at ~94GB on the ~12-image sequence; gc-on peak 56.8GB)",
+      "frames": 12, "resolution": "processor DEFAULT (match the frozen-probe base frontier; NOT capped)",
+      "decode_eval": "greedy do_sample=False, PROMPT_STANDARD_COUNT verbatim (MF-6)"
+    },
+    "measured_timing": {"train_micro_step_s": 10.6, "greedy_gen_s": 3.24, "mem_peak_gb": 56.8,
+      "cp_a_gens_estimate": "~2100 (505 within-span spans + ~505 decoys + ~900 null spans), ~1.7 GPU-h, cache-warm from CP-0's 2607 sections"},
+    "run_sizing_BUDGET_FIT": {
+      "envelope": "the funded first-LoRA + CP-A ~5-7 GPU-h. At 10.6s/example + CP-A ~1.7h, ~5h buys ~1000 training examples.",
+      "first_lora": "steps 240 x accum 4 = ~960 examples (~2.8 GPU-h) + DEV eval every 60 (dev_max_windows 64); best-by-(q_level,recall)@P>=floor checkpoint feeds CP-A.",
+      "beta": 1.5,
+      "beta_rationale": "SINGLE recall-tilt for the cheap first LoRA — the 35% MF-2 negatives + NONE targets carry the precision floor, so a loss-level tilt >1 is coherent (the anchor 0.5 assumes loss-only precision control). The full DEV beta pilot sweep (select_beta_ratio over the frozen grid) is DEFERRED to pre-CP-B; a ~100-example/ratio sweep at 10.6s/example would be noise, and training DEPTH matters more for a fair first kill.",
+      "UNDERTRAINING_CAVEAT": "~960 examples is MODEST for a 7B VLM to move a hard within-span metric. A CP-A KILL at this scale is a cheap-first-look kill (possibly 'undertrained', not definitively 'ceiling'); the staged design escalates (more GPU-h / the deferred sweep) iff CP-A shows movement. Fable gate-#4 must weigh this in interpreting the verdict. NO movement toward recall 0.51 is still citable signal."
+    },
+    "workflow_fold": "Ultracode pre-GPU adversarial workflow (wf_0df5565d-813, 20 agents): 11 confirmed findings ALL folded incl. the BLOCKER (recall-tilt was inert at B=1 - masked_weighted_ce normalised by w.sum()) + the false-CONTINUE null-decode-coverage gate + the unenforced trial-integrity raise. sft 9/9, eval 10/10."
   },
 
   "XFAMILY_REVIEW_FOLD_2026_07_11": {

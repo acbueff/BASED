@@ -602,10 +602,11 @@ def blind_one_per_window(gold_n_by_window: Sequence[int]) -> List[List[dict]]:
 
 
 # ───────────────────────────────────────── GPU dispatch (real; lazy imports) ─────────────────────
-# Language/cross-modal LoRA targets. Qwen2.5-VL's vision tower uses different proj names (attn.qkv/
-# attn.proj/mlp.fc1/fc2), so these suffixes match ONLY the language model — the vision tower is left
-# untouched (and additionally frozen in build_lora_model).
-LORA_TARGET_MODULES = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+# Language-ONLY LoRA target regex. Qwen2.5-VL's VISION tower MLP reuses gate_proj/up_proj/down_proj
+# (verified: 32 vision blocks) — a bare suffix list would LoRA the vision tower too (violates "vision
+# frozen" + OOMs on 12-image gradients, caught by the GPU smoke). PEFT treats a str target_modules as
+# a re.fullmatch regex; requiring `language_model` in the path excludes the vision tower.
+LORA_TARGET_REGEX = r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
 
 
 def _unav_video_path(video_dir: str, video_id: str) -> Optional[str]:
@@ -627,15 +628,16 @@ def realize_frames(example: "SFTExample", video_dir: str, max_frames: int = 12):
 
 def build_lora_model(model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct", lora_r: int = 16,
                      lora_alpha: int = 32, lora_dropout: float = 0.05,
-                     target_modules: Sequence[str] = LORA_TARGET_MODULES, adapter_dir: Optional[str] = None):
-    """Load Qwen2.5-VL-7B + attach a PEFT LoRA on the language/cross-modal projections, VISION TOWER
+                     target_modules: str = LORA_TARGET_REGEX, adapter_dir: Optional[str] = None,
+                     grad_checkpoint: bool = True):
+    """Load Qwen2.5-VL-7B + attach a PEFT LoRA on the LANGUAGE-MODEL projections ONLY, VISION TOWER
     FROZEN (plan §3). If adapter_dir is given, load those adapters (resume/eval) instead of fresh LoRA.
     Returns (peft_model_or_model, proc). Lazy imports; never called on CPU."""
     import torch
     from peft import LoraConfig, get_peft_model, PeftModel
     import countledger_probe_gpu as PG
     model, proc = PG.load_qwen(model_id)
-    # freeze the vision tower explicitly (belt-and-suspenders vs target_modules already skipping it)
+    # freeze the vision tower base params explicitly (belt-and-suspenders; LoRA already excludes it)
     n_frozen = 0
     for name, p in model.named_parameters():
         if "visual" in name or "vision" in name:
@@ -645,12 +647,21 @@ def build_lora_model(model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct", lora_r: int 
         model = PeftModel.from_pretrained(model, adapter_dir, is_trainable=True)
     else:
         cfg = LoraConfig(r=lora_r, lora_alpha=lora_alpha, lora_dropout=lora_dropout,
-                         target_modules=list(target_modules), bias="none", task_type="CAUSAL_LM")
+                         target_modules=target_modules, bias="none", task_type="CAUSAL_LM")
         model = get_peft_model(model, cfg)
+    # HARD ASSERT: no vision module may carry a LoRA adapter (the GPU-smoke OOM guard)
+    n_lang_lora = sum(1 for n, _ in model.named_modules() if "lora_A" in n and "language_model" in n)
+    n_vis_lora = sum(1 for n, _ in model.named_modules()
+                     if "lora_A" in n and ("visual" in n or "vision" in n))
+    assert n_vis_lora == 0, f"LoRA leaked onto {n_vis_lora} VISION modules — target regex is wrong"
+    if grad_checkpoint and hasattr(model, "gradient_checkpointing_enable"):
+        model.gradient_checkpointing_enable()
+        if hasattr(model, "enable_input_require_grads"):
+            model.enable_input_require_grads()   # required so GC works with a frozen base + LoRA
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    n_lora_mods = sum(1 for n, _ in model.named_modules() if "lora_A" in n)
-    print(f"[sft] LoRA r={lora_r} a={lora_alpha}: {n_train:,} trainable params, {n_lora_mods} adapted "
-          f"modules, {n_frozen} vision params frozen", flush=True)
+    print(f"[sft] LoRA r={lora_r} a={lora_alpha}: {n_train:,} trainable params, {n_lang_lora} LANGUAGE "
+          f"adapters, {n_vis_lora} vision adapters, {n_frozen} vision params frozen, gc={grad_checkpoint}",
+          flush=True)
     return model, proc
 
 
@@ -1093,6 +1104,7 @@ def main() -> int:
     ap.add_argument("--out"); ap.add_argument("--out-root")
     ap.add_argument("--ratio", type=float, default=1.5)
     ap.add_argument("--steps", type=int, default=1200)
+    ap.add_argument("--accum", type=int, default=8)
     ap.add_argument("--pilot-steps", type=int, default=200)
     ap.add_argument("--held-out", type=float, default=0.15)
     ap.add_argument("--seed", type=int, default=0)
@@ -1133,7 +1145,7 @@ def main() -> int:
     if args.train:
         train_ex, dev_ex = _prepare_data(args)
         train(train_ex, dev_ex, args.video_dir, ratio=args.ratio, out_dir=args.out,
-              steps=args.steps, eval_every=max(args.steps // 4, 1), seed=args.seed,
+              steps=args.steps, accum=args.accum, eval_every=max(args.steps // 4, 1), seed=args.seed,
               dev_max_windows=args.dev_max_windows, count_scale=args.count_scale)
         return 0
     ap.print_help()

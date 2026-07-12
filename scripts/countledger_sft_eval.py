@@ -364,7 +364,7 @@ def _load_model(adapter_dir: Optional[str], model_id="Qwen/Qwen2.5-VL-7B-Instruc
     import countledger_probe_gpu as PG
     if adapter_dir:
         import countledger_sft as CS
-        model, proc = CS.build_lora_model(model_id=model_id, adapter_dir=adapter_dir)
+        model, proc = CS.build_lora_model(model_id=model_id, adapter_dir=adapter_dir, grad_checkpoint=False)
     else:
         model, proc = PG.load_qwen(model_id)
     model.eval()
