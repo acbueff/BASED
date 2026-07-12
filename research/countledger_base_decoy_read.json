@@ -1,0 +1,6 @@
+{
+  "base_decoy_false_emission": 0.23125,
+  "trained_decoy_false_emission": 0.66875,
+  "n_decoys": 480,
+  "base_decoy_decode_frac": 1.0
+}

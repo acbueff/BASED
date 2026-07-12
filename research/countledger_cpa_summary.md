@@ -27,12 +27,14 @@ wrong-VIDEO null (recall 0.052) and UNDER-emits on gold (ext/gold 0.59). So abst
 the VIDEO level but not the EVENT level. Substantively a KILL on decoy-precision/over-emission; formally
 INVALID due to null data-rot. NOT a recall/Q ceiling.
 
-**ATTRIBUTION CAVEAT (Fable):** "the training negatives did not transfer" is NOT yet established — there is
-no base-model decoy read, so we cannot distinguish (i) SFT failed to fix pre-existing BASE over-emission
-from (ii) the β=1.5 recall tilt (vs the honest anchor ~0.5) INDUCED it. A base-model decoy read (480 gens,
-cached) is running to resolve this BEFORE the accept-KILL-vs-fund-hard-negatives fork. The failed leg is the
-one leg the run was BIASED AGAINST (recall-tilt + thin domain-shifted negatives) — so the KILL is a
-cheap-first-look kill on an undefended leg, not a certified ceiling.
+**ATTRIBUTION RESOLVED (base-model decoy read, 480 decoys, 100% decoded):** **base decoy false-emission =
+0.231 vs trained 0.669.** The SFT **INDUCED** the over-emission (nearly TRIPLED it) — it is NOT a pre-existing
+base ceiling. The β=1.5 recall tilt (vs the honest anchor ~0.5) + thin domain-shifted negatives traded
+decoy-precision for the +0.16 recall gain. This is well BELOW Fable's 0.6 "deep-wall" downgrade threshold →
+the failure is FIXABLE and the hard-negative follow-up (b) is well-supported. **Sharpened citable finding:
+recall-tilted SFT on a working-scale VLM buys within-window recall at the cost of over-emission on absent-event
+windows; video-level abstention survives (null 0.052) but event-level abstention degrades (base 0.23→0.67).**
+Result: research/countledger_base_decoy_read.json.
 
 ---
 

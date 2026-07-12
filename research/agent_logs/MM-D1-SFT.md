@@ -271,8 +271,11 @@ integrity OK, cache-warm). `research/countledger_cpa_result.json` + `..._summary
   AGAINST). **Rec:** ~1.5 GPU-h close-out (null completion + base-decoy) → FORK: (b) fund hard-negative
   follow-up (same-video absent-event negatives + deferred β sweep + 2-4× examples, ~6-10 GPU-h; Fable lean
   ~0.55) vs (a) accept the citable trained-negative (~0.40). CP-B blind-floor ambiguity (0.503 vs 0.45) to pin.
-- **Base-decoy read RUNNING** (480 gens, cached) → resolves the attribution → then a HUMAN beat for the fork
-  (a hard-negative follow-up is NEW funding beyond the ~5-7h first-LoRA+CP-A envelope).
+- **Base-decoy read DONE (attribution):** base decoy fe **0.231** vs trained **0.669** → the SFT **INDUCED**
+  the over-emission (tripled it), NOT a base ceiling. Well below Fable's 0.6 "deep-wall" threshold → the
+  hard-negative fork (b) is well-supported; the recall-tilt (β=1.5 vs anchor 0.5) + weak negatives are the
+  culprit. **Sharpened finding:** recall-tilted SFT buys recall at the cost of event-level over-emission;
+  video-level abstention survives, event-level degrades (0.23→0.67). GPU lock released; all reads done.
 
 ── HANDOFF FOOTER ─────────────────────────────
 STEP: MM-D1-SFT            STATUS: CP-A ruled (INVALID formal / substantive KILL on decoy over-emission); base-decoy attribution running; HUMAN fork next
@@ -285,10 +288,11 @@ RESULT: CP-A = INVALID_INSTRUMENT (null data-rot coverage) / substantive KILL on
         0.669). Fable: P(bar-i|hard-neg follow-up)≈0.10 (up), P(DEC1)≈0.03-0.04 (up). A citable, informative
         trained-negative — NOT a recall/Q ceiling.
 FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). Mini-config FROZEN (sha 8ea37d3d, 444).
-NEXT: [base-decoy read completes → attribution] → HUMAN FORK (Fable rec): (b) fund a hard-negative follow-up
-        (same-video absent-event negatives + deferred β sweep + 2-4× examples, ~6-10 GPU-h NEW; lean ~0.55)
-        vs (a) accept the citable trained-negative KILL (~0.40). Optionally complete the null (~1 GPU-h) for a
-        formally clean KILL. If (b)/CP-B: pin the blind-floor ambiguity (0.503 vs 0.45) in the rider re-freeze.
+NEXT: HUMAN FORK (attribution FAVOURS b — base 0.23 << trained 0.67, SFT-induced/fixable): (b) fund a
+        hard-negative follow-up (same-video absent-event negatives + β<1 / deferred sweep + 2-4× examples,
+        ~6-10 GPU-h NEW; Fable lean ~0.55, now well-supported) vs (a) accept the citable trained-negative KILL
+        (~0.40). Optionally complete the null (~1 GPU-h) for a formally clean KILL. If (b)/CP-B: pin the
+        blind-floor ambiguity (0.503 vs 0.45) in the rider re-freeze. AWAITING the human's fork call.
 BLOCKERS: the hard-negative follow-up = NEW funding beyond the ~5-7h envelope → HUMAN beat required. The FULL
         panel (bars ii/iii) still needs a separate human beat.
 SPINE-DELTAS-PROPOSED: none yet (build/kill phase; PROPOSE-only per HANDOFF §6). CP-A = a trained-negative
