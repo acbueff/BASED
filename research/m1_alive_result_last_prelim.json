@@ -1,0 +1,87 @@
+{
+  "probe": "m1_alive_frozen_feature_separability",
+  "pooling": "last",
+  "features_npz": "research/m1_alive_features.npz",
+  "extract_meta": {
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "max_frames": 12,
+    "n_rows": 505,
+    "n_triples": 480,
+    "n_unique_windows": 1246,
+    "n_windows_decoded": 1230,
+    "n_windows_dead": 16,
+    "n_windows_no_visual": 0,
+    "n_kept_triples": 470,
+    "image_token_id": 151655,
+    "video_token_id": 151656,
+    "smoke_k": 0
+  },
+  "per_layer_auc": [
+    0.5,
+    0.5236,
+    0.5307,
+    0.5332,
+    0.5273,
+    0.5592,
+    0.6934,
+    0.6923,
+    0.6898,
+    0.6824,
+    0.6591,
+    0.6714,
+    0.6606,
+    0.765,
+    0.7884,
+    0.7987,
+    0.8326,
+    0.8492,
+    0.8725,
+    0.8837,
+    0.8818,
+    0.8798,
+    0.8795,
+    0.869,
+    0.867,
+    0.866,
+    0.8628,
+    0.8551,
+    0.8507
+  ],
+  "metrics": {
+    "best_auc": 0.8837,
+    "best_layer": 19,
+    "null_p95": 0.5595,
+    "null_mean": 0.5325,
+    "random_feature_auc": 0.5524,
+    "wrongq_gap": 0.4913,
+    "wrongq_meanprob": 0.2731,
+    "present_meanprob": 0.7644,
+    "absent_meanprob": 0.2708
+  },
+  "controls": {
+    "permutation_null_B": 50,
+    "null_mean": 0.5325,
+    "null_p95": 0.5595,
+    "random_feature_auc": 0.5524,
+    "wrong_query": {
+      "present_meanprob": 0.7644,
+      "absent_meanprob": 0.2708,
+      "wrongq_meanprob": 0.2731,
+      "gap_present_minus_wrongq": 0.4913
+    }
+  },
+  "thresholds": {
+    "T_ALIVE_AUC": 0.8,
+    "T_ALIVE_MARGIN": 0.1,
+    "T_DEAD_AUC": 0.6,
+    "T_WRONGQ_GAP": 0.15,
+    "T_WRONGQ_ABS": 0.5,
+    "T_RANDFEAT_MAX": 0.62,
+    "T_NULL_P95_MAX": 0.68
+  },
+  "verdict": {
+    "verdict": "M1_ALIVE_DECODER_WALL",
+    "reason": "best-layer AUC 0.884 >= 0.8 and >= null_p95+0.1; query-conditioned (gap 0.491, wrongq 0.273)",
+    "query_conditioned": true
+  }
+}

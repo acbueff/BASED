@@ -2,6 +2,7 @@
 checkpoints/
 *.pt
 *.pth
+*.npz
 paper_results_*.json
 *_corpus*.json
 *_labels_*.json
