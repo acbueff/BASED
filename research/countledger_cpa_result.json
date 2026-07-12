@@ -1,0 +1,59 @@
+{
+  "phase": "CP-A",
+  "adapter_dir": "data/sft_runs/first_lora/adapter_best",
+  "smoke_k": 0,
+  "trial_integrity": {
+    "ok": true,
+    "n": 505,
+    "trial_id_hash": "c5a4587cab2e38db28e77316501926fe6c413b701e13d867914f6d72fe5689ec",
+    "expected_trial_id_hash": "c5a4587cab2e38db28e77316501926fe6c413b701e13d867914f6d72fe5689ec",
+    "N_pin": 505
+  },
+  "n_decoys": 480,
+  "n_null_spans_attempted": 1938,
+  "null_decode_frac": 0.6084,
+  "decoy_decode_frac": 1.0,
+  "metrics": {
+    "recall": 0.5824757424286975,
+    "precision_decoy_incl": 0.8487574978577549,
+    "precision_gold_only": 0.9845924453280318,
+    "q_level": 0.44356435643564357,
+    "ext_gold": 0.5915907086151132,
+    "decoy_false_emission": 0.66875,
+    "null_recall": 0.05153617443012884,
+    "blind_recall": 0.14672155248456337,
+    "blind_q_level": 0.08712871287128712,
+    "n_gold_windows": 505,
+    "n_decoy_windows": 480,
+    "n_null_spans": 475,
+    "null_decode_frac": 0.608359133126935,
+    "decoy_decode_frac": 1.0
+  },
+  "verdict": {
+    "verdict": "INVALID_INSTRUMENT",
+    "reason": "controls-not-decoded",
+    "legs": {
+      "recall_ge": [
+        true,
+        0.5824757424286975,
+        0.51
+      ],
+      "precision_ge": [
+        false,
+        0.8487574978577549,
+        0.9
+      ],
+      "q_ge": [
+        true,
+        0.44356435643564357,
+        0.25
+      ],
+      "lift_held": [
+        true,
+        0.05153617443012884,
+        0.15
+      ]
+    },
+    "beats_blind_floor": true
+  }
+}

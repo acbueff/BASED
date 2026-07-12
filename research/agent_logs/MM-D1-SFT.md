@@ -250,19 +250,47 @@ canonical target ordering + scoring ONLY.
 - **FIRST LORA LAUNCHED:** steps 240 × accum 4 = ~960 examples, β=1.5, DEV eval every 60 → best-by-(q,recall)@P
   checkpoint feeds CP-A. Detached + checkpoint/resume; .haste_gpu.lock held; offline + IPv4.
 
+## CP-A RESULT + FABLE GATE-#4 (2026-07-12)
+**First LoRA** completed (best step 120, DEV P=1.0/R=0.60/Q=0.64). **CP-A** ran on the pinned 505 (trial
+integrity OK, cache-warm). `research/countledger_cpa_result.json` + `..._summary.md`.
+- **FORMAL VERDICT: INVALID_INSTRUMENT** (controls-not-decoded) — the paired wrong-input NULL arm decoded only
+  0.61 (< 0.80); ~759/1938 null spans uncached wrong-input videos (DATA-ROT; ~51 re-downloadable). The exact
+  coverage gate the pre-GPU workflow added (F5) fired.
+- **SUBSTANTIVE: a KILL on decoy over-emission**, robust to the null coverage (the KILL legs live on the
+  100%-decoded DECOY arm). Metrics: recall **0.582** (≥0.51 ✓, base 0.42), Q **0.444** (≥0.25 ✓, base 0.18;
+  just under bar-i 0.45), gold-only precision **0.985**, decoy-incl precision **0.849** (<0.90 ✗), decoy
+  false-emission **0.669** (≥0.10 red-flag), null recall **0.052** (LIFT held ✓). **The wall MOVED from Q
+  (CP-0) to PRECISION-ON-ABSENT-WINDOWS**: abstention is content-gated at the VIDEO level (null 0.052) but not
+  the EVENT level (decoy 0.669). Recall + Q both moved HARD on a ~960-example undertrained LoRA — far more than
+  P(DEC1)≈0.02 implied.
+- **FABLE GATE-#4 (claude-fable-5, numbers re-verified vs raw JSON):** accept INVALID formally (don't waive the
+  gate); a null completion → clean KILL, NEVER CONTINUE (peek-safe). Substantive KILL, pump-free, instrument
+  NOT blind-passable. **P(bar-i | hard-negative follow-up) ≈ 0.10 (up from 0.04-0.05); P(DEC1) ≈ 0.03-0.04;
+  P(MECHANISM_ONLY) ≈ 0.15-0.20.** Caught my causal over-claim → **base-model decoy read MANDATORY** before the
+  fork (SFT-induced vs pre-existing base over-emission; the failed leg is the one the β=1.5 tilt was biased
+  AGAINST). **Rec:** ~1.5 GPU-h close-out (null completion + base-decoy) → FORK: (b) fund hard-negative
+  follow-up (same-video absent-event negatives + deferred β sweep + 2-4× examples, ~6-10 GPU-h; Fable lean
+  ~0.55) vs (a) accept the citable trained-negative (~0.40). CP-B blind-floor ambiguity (0.503 vs 0.45) to pin.
+- **Base-decoy read RUNNING** (480 gens, cached) → resolves the attribution → then a HUMAN beat for the fork
+  (a hard-negative follow-up is NEW funding beyond the ~5-7h first-LoRA+CP-A envelope).
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-SFT            STATUS: config FROZEN (8ea37d3d); GPU smoke GREEN; FIRST LORA running (~960 ex, β=1.5); CP-A next
-RAN: on GPU — nothing yet (videos still downloading). Built the GPU-dispatch code (UnAV substrate direct;
-        LoRA train + CP-A eval runners + CLIs), ran the Ultracode pre-GPU adversarial workflow (11 CONFIRMED
-        findings incl. 1 BLOCKER — the inert recall-tilt), folded ALL. SHOULD_10 + MF-5 real-data checks PASS.
-RESULT: Option A GPU-executable path built + adversarially hardened. sft 9/9 + eval 10/10 + regressions green.
-        The recall-tilt BLOCKER (weight cancelled at B=1) is fixed + regression-guarded — the objective is now
-        actually applied. Substrate = real UnAV-100 (disjoint from the 505); 74 visual labels.
-FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). The mini-config is DRAFT (not frozen).
-NEXT: extract 66GB videos → GPU smoke (2-step train + 2-window CP-A path check) → β pilot sweep (DEV-only) →
-        freeze the mini-config (chmod-444 + sha256 + repin) → first LoRA → CP-A (cpa_verdict) → Fable gate-#4
-        leaf → [pass] beat → CP-B (rider re-freeze) → CP-C panel + Sol gate #5.
-BLOCKERS: GPU smoke must pass before the funded first-LoRA spend; config frozen before the first LoRA.
-        The FULL panel spend still needs a human beat (funded: first LoRA + CP-A only, ~5-7 GPU-h).
-SPINE-DELTAS-PROPOSED: none yet (build phase; PROPOSE-only per HANDOFF §6).
+STEP: MM-D1-SFT            STATUS: CP-A ruled (INVALID formal / substantive KILL on decoy over-emission); base-decoy attribution running; HUMAN fork next
+RAN (GPU, funded first-LoRA+CP-A ~5-7h envelope): first LoRA (~960 ex, β=1.5, ~2.8h) → CP-A on the pinned
+        505 (~1.7h) → Fable gate-#4 leaf → base-decoy attribution read (running). Pre-GPU: Ultracode workflow
+        (11 findings folded incl. the inert-recall-tilt BLOCKER) + GPU smoke (fixed a vision-LoRA OOM).
+RESULT: CP-A = INVALID_INSTRUMENT (null data-rot coverage) / substantive KILL on decoy over-emission. BUT the
+        training WORKED: recall 0.42→0.58, Q 0.18→0.44 (both passed CP-A), gold precision →0.985. The wall
+        MOVED from Q to precision-on-absent-windows (video-level abstention intact 0.052, event-level fails
+        0.669). Fable: P(bar-i|hard-neg follow-up)≈0.10 (up), P(DEC1)≈0.03-0.04 (up). A citable, informative
+        trained-negative — NOT a recall/Q ceiling.
+FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). Mini-config FROZEN (sha 8ea37d3d, 444).
+NEXT: [base-decoy read completes → attribution] → HUMAN FORK (Fable rec): (b) fund a hard-negative follow-up
+        (same-video absent-event negatives + deferred β sweep + 2-4× examples, ~6-10 GPU-h NEW; lean ~0.55)
+        vs (a) accept the citable trained-negative KILL (~0.40). Optionally complete the null (~1 GPU-h) for a
+        formally clean KILL. If (b)/CP-B: pin the blind-floor ambiguity (0.503 vs 0.45) in the rider re-freeze.
+BLOCKERS: the hard-negative follow-up = NEW funding beyond the ~5-7h envelope → HUMAN beat required. The FULL
+        panel (bars ii/iii) still needs a separate human beat.
+SPINE-DELTAS-PROPOSED: none yet (build/kill phase; PROPOSE-only per HANDOFF §6). CP-A = a trained-negative
+        finding candidate for F-id assignment by MM-XCONS at ingest.
 ───────────────────────────────────────────────
