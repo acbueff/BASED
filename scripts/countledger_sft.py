@@ -989,6 +989,10 @@ def train(examples: Sequence["SFTExample"], dev_examples: Sequence["SFTExample"]
             history.append({"step": step + 1, "dev": dev})
             adir = os.path.join(out_dir, "adapter_step")
             model.save_pretrained(adir)
+            # ALSO persist a per-eval checkpoint to a DISTINCT dir so the DEV trajectory survives for an
+            # inference-only recall<->fe sweep later (adapter_step is overwritten each eval — the v2 run
+            # lost steps 250/375 this way; each LoRA adapter is ~80MB).
+            model.save_pretrained(os.path.join(out_dir, f"adapter_eval_{step + 1}"))
             score = (dev["q_level"], dev["recall"]) if dev["precision"] >= DEV_PRECISION_FLOOR else \
                     (-1.0 + dev["precision"], dev["recall"])   # sub-floor ranked below any floor-holder
             if score > best["score"]:

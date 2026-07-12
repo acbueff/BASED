@@ -93,3 +93,14 @@ DEV recall was VOLATILE across steps (0.90→0.60→0.28→0.77) = training inst
   fe per checkpoint → a controlled SINGLE-RUN recall↔fe curve (retires the step-125 selection confound; tests
   the discrimination hedge). ~2 GPU-h, inference-only, no retrain, peek-safe. Optional-but-recommended; the
   accept-and-write verdict does not depend on it.
+
+## CHECKPOINT SWEEP (in-domain, controlled) — the coupling holds WITHIN a single run
+Two saved v2 checkpoints, same adapter family + same DEV domain, varying only the checkpoint:
+- step-125 (adapter_best): in-domain recall 0.897, in-domain fe 0.821
+- step-500 (adapter_step): in-domain recall 0.792, in-domain fe 0.490
+As recall drops 0.897→0.792, fe drops 0.821→0.490 — recall and false-emission move TOGETHER **within a single
+run** (retires Fable's confound that the cross-adapter scatter mixes adapters/domains). Full coupling now:
+controlled in-domain (v2/DEV) {(0.90,0.82),(0.79,0.49)} + cross-adapter 505 {base(0.42,0.23), v1(0.58,0.67),
+v2(0.40,0.26)} — all monotone. LIMITATION: only 2 in-domain points survived (train() overwrote adapter_step
+each eval; steps 250/375 lost — now FIXED via per-eval `adapter_eval_{step}` saving for any future run). The
+(recall≥0.58, fe<0.15) corner sits off every version of the curve. D1 verdict + the mandate are unchanged.

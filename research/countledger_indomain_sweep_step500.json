@@ -1,0 +1,10 @@
+{
+  "adapter": "data/sft_runs/v2_lora/adapter_step",
+  "tag": "step500",
+  "in_domain_fe": 0.4897959183673469,
+  "in_domain_recall": 0.791970802919708,
+  "n_neg": 245,
+  "n_pos": 250,
+  "cp_a_prime_505_decoy_fe": 0.256,
+  "base_505_decoy_fe": 0.231
+}
