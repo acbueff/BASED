@@ -208,22 +208,46 @@ canonical target ordering + scoring ONLY.
   the GPU-dispatch phase. **Sol: do NOT freeze/fund until those are built.** Post-fold selftests: sft 8/8,
   eval 10/10; regressions intact. Reviews: scratchpad/sft_review/{codex_review.txt,sol_review.txt}.
 
+## GPU-DISPATCH BUILD (2026-07-12, Opus 4.8, GPU permissions GRANTED) — data + runners + pre-GPU workflow
+**Human: "Continue, you have GPU permissions."** Built the GPU-executable phase (Sol's gate) CPU-first + verified.
+- **Substrate = UnAV-100 (ttgeng233/UnAV-100, 66GB raw-video tar + parquet).** Two decisive facts: (a) **SHOULD_10
+  PASS** — UnAV videos are DISJOINT from the EC-Bench 505 (0 overlap vs 158 EC youtube ids); (b) **UnAV videos are
+  already ≤60s** (max 60, median 44) → each video IS a segment-scale window; train DIRECTLY on real UnAV (the forge
+  render pipeline is deferred to optional augmentation). 100 labels; **74 visual after filtering 26 audio-primary**
+  (the 12f arm is no-audio + CP-0 showed 48fa≈12f, so filtering positives to visual events MATCHES the eval).
+- **MF-5 report PASS** (`research/countledger_contamination_check.json`): 0 verbatim EC questions in training
+  queries; shared bigrams are only the generic count scaffold; no event-specific phrasing leakage.
+- **Code:** `countledger_sft.py` (+UnAV loader/`build_unav_examples`/`realize_frames`/split; `build_lora_model`
+  [Qwen2.5-VL-7B + PEFT LoRA on language proj, vision frozen]; `train()` [masked weighted-CE, checkpoint/resume,
+  DEV within-span eval + best-ckpt selection]; `beta_pilot_sweep`; `disjointness_gate` wired into `_prepare_data`;
+  CLIs --smoke/--sweep/--train). `countledger_sft_eval.py` (`run_cpa` reusing the FROZEN `cp0_null.load_pinned_rows`
+  + null assignment for exact trial integrity; per-arm decode logs; CLI --cpa). 2607 CP-0 video sections cached →
+  CP-A eval cache-warm.
+- **Pre-GPU adversarial verification WORKFLOW (Ultracode; wf_0df5565d-813, 20 agents, 6 dims → verify each):** 14
+  raw, 3 refuted, **11 CONFIRMED — ALL FOLDED.** **BLOCKER:** the recall-tilt was a NO-OP — `masked_weighted_ce`
+  normalised by `w.sum()` which CANCELS the weight at B=1 (the real call site); s5 masked it by using B=4. Fixed
+  (`denom=has_tok.sum()`) + a B=1 regression guard. **MAJORs:** optimizer-state discarded on resume; DEV empty-read
+  KeyError crash; `disjointness_gate` was dead code (now fail-closed in `_prepare_data`); control-coverage checked
+  CONSTRUCTED not DECODED spans → a link-rotted null arm auto-passed LIFT vacuously (now per-arm decode-fraction
+  gate → INVALID); `trial_ok` computed but never enforced → immutable verdict on a subset read (now fail-closed
+  raise); `best` not persisted across resume → `adapter_best` (what CP-A reads) clobbered (now persisted). **MINOR:**
+  run_cpa write had no makedirs + print-after-write. Post-fold: sft 9/9, eval 10/10, regressions intact.
+- **NEXT:** extract videos (66GB, ~85% down) → GPU smoke (2-step train + 2-window CP-A) → β pilot sweep (DEV) →
+  freeze config → first LoRA → CP-A. GPU lock FREE; offline flags + IPv4 + one job.
+
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-SFT            STATUS: CPU-first build DONE + xfamily-reviewed + CPU-fixes FOLDED (sft 8/8, eval 10/10); NO GPU yet
-RAN: nothing on GPU. Built countledger_sft.py (8/8) + countledger_sft_eval.py (10/10) + the mini-config
-        (DRAFT_XFAMILY_REVIEWED_CPU_FIXES_FOLDED, consistent w/ module constants). Ran codex + Sol reviews
-        (both BLOCK) and folded every CPU-testable finding. Regressions intact.
-RESULT: Option A (generative token-CE + recall-tilted example-weight) ratified by the human; CP-A/CP-B
-        predicates + 6 MUST-FIXes code-bound + hardened; objective HONESTLY relabelled per Sol. The build STOPS
-        at the GPU gate per the CP-0 pattern; Sol says do NOT freeze/fund until the GPU executable paths +
-        real-data gates exist.
+STEP: MM-D1-SFT            STATUS: GPU-dispatch code BUILT + pre-GPU-workflow-verified (sft 9/9, eval 10/10); videos downloading; smoke next
+RAN: on GPU — nothing yet (videos still downloading). Built the GPU-dispatch code (UnAV substrate direct;
+        LoRA train + CP-A eval runners + CLIs), ran the Ultracode pre-GPU adversarial workflow (11 CONFIRMED
+        findings incl. 1 BLOCKER — the inert recall-tilt), folded ALL. SHOULD_10 + MF-5 real-data checks PASS.
+RESULT: Option A GPU-executable path built + adversarially hardened. sft 9/9 + eval 10/10 + regressions green.
+        The recall-tilt BLOCKER (weight cancelled at B=1) is fixed + regression-guarded — the objective is now
+        actually applied. Substrate = real UnAV-100 (disjoint from the 505); 74 visual labels.
 FROZEN-META: countledger_frozen_meta.json UNCHANGED (pin 8f5b28b3…). The mini-config is DRAFT (not frozen).
-NEXT (GPU-dispatch phase — needs a human GO): build the GPU train()/eval runners (still CPU-smoke-testable
-        where possible) → forge the UnAV clip bank + artifact probe + real SHOULD_10/MF-5 overlap reports →
-        β pilot sweep (DEV) → freeze the mini-config (chmod-444 + sha256 + repin PROBE_PINS) → GPU smoke the
-        full path → first LoRA → CP-A (cpa_verdict) → Fable gate-#4 leaf → [pass] beat → CP-B (rider re-freeze)
-        → CP-C (bar ii then iii) + Sol gate #5.
-BLOCKERS: NO GPU until the GPU executable paths + real-data fail-closed gates are built + the config is frozen.
-        The FULL panel spend needs a human beat (funded: first LoRA + CP-A only, ~5-7 GPU-h).
+NEXT: extract 66GB videos → GPU smoke (2-step train + 2-window CP-A path check) → β pilot sweep (DEV-only) →
+        freeze the mini-config (chmod-444 + sha256 + repin) → first LoRA → CP-A (cpa_verdict) → Fable gate-#4
+        leaf → [pass] beat → CP-B (rider re-freeze) → CP-C panel + Sol gate #5.
+BLOCKERS: GPU smoke must pass before the funded first-LoRA spend; config frozen before the first LoRA.
+        The FULL panel spend still needs a human beat (funded: first LoRA + CP-A only, ~5-7 GPU-h).
 SPINE-DELTAS-PROPOSED: none yet (build phase; PROPOSE-only per HANDOFF §6).
 ───────────────────────────────────────────────

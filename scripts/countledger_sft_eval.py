@@ -59,6 +59,7 @@ T_CPA_PRECISION = 0.90         # (a) decoy-included within-span precision floor 
 T_CPA_Q = 0.25                 # (b) within-span count question-level exact floor
 T_CPA_NULL_RECALL_MAX = 0.15   # (c) LIFT held: null within-span recall must stay BELOW this
 T_DECOY_REDFLAG = 0.10         # SFT-MF-1a: decoy false-emission at/above this -> ambiguous-kill
+COVERAGE_MIN = 0.80            # a control arm whose spans mostly failed to DECODE is not a valid control
 
 CONTINUE = "CONTINUE_TO_CPB"
 KILL = "KILL_D1"
@@ -68,12 +69,15 @@ INVALID = "INVALID_INSTRUMENT"
 # ─────────────────────────────────── CP-A metrics (CPU-real) ─────────────────────────────────────
 def cpa_metrics(gold_preds: Sequence[Sequence[dict]], gold_n: Sequence[int],
                 decoy_preds: Sequence[Sequence[dict]],
-                null_preds: Sequence[Sequence[dict]], null_gold_n: Sequence[int]) -> Dict[str, float]:
+                null_preds: Sequence[Sequence[dict]], null_gold_n: Sequence[int],
+                null_decode_frac: float = 1.0, decoy_decode_frac: float = 1.0) -> Dict[str, float]:
     """Pool the trained arm's extracted record lists into the CP-A legs.
 
     gold_preds/gold_n : per gold-span (the pinned-505 within-span read) — recall, q-level, ext/gold.
     decoy_preds       : per zero-count decoy window (gold_n == 0) — pooled with gold for PRECISION.
     null_preds/null_gold_n : per wrong-input null span, scored vs the ORIGINAL gold N — LIFT recall.
+    *_decode_frac : fraction of that control arm's spans that actually DECODED (a non-empty-by-count
+    but all-empty-by-decode control auto-passes its leg vacuously — pre-GPU review MAJOR).
     """
     gold = CS.within_span_pooled(gold_preds, gold_n)                       # gold-only recall/q/ext-gold
     pooled = CS.within_span_pooled(list(gold_preds) + list(decoy_preds),
@@ -94,6 +98,8 @@ def cpa_metrics(gold_preds: Sequence[Sequence[dict]], gold_n: Sequence[int],
         "n_gold_windows": gold["n_windows"],
         "n_decoy_windows": len(decoy_preds),
         "n_null_spans": len(null_preds),
+        "null_decode_frac": float(null_decode_frac),
+        "decoy_decode_frac": float(decoy_decode_frac),
     }
 
 
@@ -120,10 +126,14 @@ def cpa_verdict(m: Dict[str, float], thresholds: Optional[Dict[str, float]] = No
     }
     beats_blind = (m["recall"] > m["blind_recall"]) and (m["q_level"] > m["blind_q_level"])
 
-    # 0. CONTROL COVERAGE (Sol): an EMPTY control arm auto-passes its leg -> a missing control is
-    # INVALID_INSTRUMENT, never a CONTINUE. Both the decoy arm and the null arm must be non-empty.
+    # 0. CONTROL COVERAGE: a control arm that is empty BY COUNT, or non-empty by count but mostly
+    # failed to DECODE (link-rot / cache-miss at CP-A -> vacuous null recall), auto-passes its leg ->
+    # INVALID_INSTRUMENT, never a CONTINUE (pre-GPU review: Sol + the decoded-vs-constructed MAJOR).
     if m.get("n_gold_windows", 0) == 0 or m.get("n_decoy_windows", 0) == 0 or m.get("n_null_spans", 0) == 0:
         return {"verdict": INVALID, "reason": "controls-missing", "legs": legs,
+                "beats_blind_floor": beats_blind}
+    if m.get("null_decode_frac", 1.0) < COVERAGE_MIN or m.get("decoy_decode_frac", 1.0) < COVERAGE_MIN:
+        return {"verdict": INVALID, "reason": "controls-not-decoded", "legs": legs,
                 "beats_blind_floor": beats_blind}
     # 1. decoy red-flag (SFT-MF-1a) — over-emission on zero-count windows is an ambiguous-kill
     if m["decoy_false_emission"] >= t_decoy:
@@ -169,9 +179,12 @@ def cpb_bari_verdict(m: Dict[str, float], thresholds: Optional[Dict[str, float]]
         "q_ge": (m["q_level"] >= t_q, m["q_level"], t_q),
     }
     beats_blind = (m["recall"] > m["blind_recall"]) and (m["q_level"] > m["blind_q_level"])
-    # control coverage (as CP-A): missing decoy/null/gold arm -> INVALID, not a certification
+    # control coverage (as CP-A): missing OR mostly-undecoded decoy/null/gold arm -> INVALID
     if m.get("n_gold_windows", 0) == 0 or m.get("n_decoy_windows", 0) == 0 or m.get("n_null_spans", 0) == 0:
         return {"verdict": INVALID, "reason": "controls-missing", "legs": legs,
+                "beats_blind_floor": beats_blind}
+    if m.get("null_decode_frac", 1.0) < COVERAGE_MIN or m.get("decoy_decode_frac", 1.0) < COVERAGE_MIN:
+        return {"verdict": INVALID, "reason": "controls-not-decoded", "legs": legs,
                 "beats_blind_floor": beats_blind}
     for name in ("recall_ge", "precision_ge", "q_ge"):
         if not legs[name][0]:
@@ -283,36 +296,167 @@ def build_decoy_windows(rows: Sequence[dict]) -> List[dict]:
     return uniq
 
 
-# ───────────────────────────────────── GPU dispatch (gated) ──────────────────────────────────────
-def run_within_span_505(adapter_dir: str, rows_505: Sequence[dict], max_frames: int = 12):
-    """GPU-DISPATCH-GATED: greedy within-span read of the trained arm on the pinned 505 at MF-6 config
-    (12f_qwen, PROMPT_STANDARD_COUNT, do_sample=False). Reuses countledger_probe_gpu.make_extractor +
-    countledger_probe.run_cell. Returns per-window (extracted records, gold_n). Lazy; never on CPU."""
-    raise NotImplementedError(
-        "GPU-dispatch-gated: load base Qwen2.5-VL-7B + LoRA adapters, greedy 12f extract on the 505 "
-        "(reuse countledger_probe_gpu.make_extractor + countledger_probe.run_cell). See CP-A spec.")
+# ───────────────────────────────────── GPU dispatch (real; lazy imports) ─────────────────────────
+def _yt_url(youtube_id: str) -> str:
+    return f"https://www.youtube.com/watch?v={youtube_id}"
 
 
-def run_null_greedy(adapter_dir: str, rows_505: Sequence[dict], assignment_path: str,
-                    max_frames: int = 12):
-    """GPU-DISPATCH-GATED: re-run the FROZEN CP-0 paired wrong-input null (research/
-    cp0_null_assignment.json) GREEDY with the trained model; return per-null-span extracted records +
-    the ORIGINAL gold N (LIFT recall = pooled within-span recall on these). Mirrors cp0_run._run_null
-    with a greedy (not sample-k) extractor."""
-    raise NotImplementedError(
-        "GPU-dispatch-gated: greedy null re-run over the frozen cp0_null_assignment (see cp0_run._run_null).")
+def _extract_within_span(ext, rows: Sequence[dict]) -> Tuple[List[List[dict]], List[int]]:
+    """Per-ROW within-span extraction (segments = gold spans, records concatenated), mirroring
+    countledger_probe.run_cell. Returns (per-row record lists, per-row gold_n)."""
+    preds, gold_n = [], []
+    for row in rows:
+        segs = [s for s in (row.get("spans") or []) if s[0] is not None] or [(None, None)]
+        recs: List[dict] = []
+        for seg in segs:
+            recs.extend(ext(row, seg) or [])
+        preds.append(recs)
+        gold_n.append(int(row["gold"]["n"]))
+    return preds, gold_n
 
 
-def run_decoys(adapter_dir: str, decoys: Sequence[dict], max_frames: int = 12):
-    """GPU-DISPATCH-GATED: greedy extract on the machine-exact decoy windows (build_decoy_windows);
-    return per-decoy extracted records (gold_n == 0). Zero new downloads (same cached videos)."""
-    raise NotImplementedError("GPU-dispatch-gated: greedy extract on the decoy windows (build_decoy_windows).")
+def _extract_null(ext, assignment: dict, rows_by_qid: dict) -> Tuple[List[List[dict]], List[int], int]:
+    """Greedy re-run of the FROZEN CP-0 paired wrong-input null: the ORIGINAL question on each assigned
+    wrong-input span, scored vs the ORIGINAL gold N (mirrors cp0_run._run_null, greedy not sample-k).
+    Returns (preds, gold_n, n_spans_attempted) — the attempted span count feeds the decode-coverage gate."""
+    preds, gold_n, n_attempted = [], [], 0
+    for qid, entry in assignment.items():
+        if not entry.get("null_eligible"):
+            continue
+        row = rows_by_qid.get(str(qid)) or rows_by_qid.get(qid)
+        if row is None:
+            continue
+        recs: List[dict] = []
+        for ps in entry.get("per_span_null", []) or []:
+            nr = {"video_url": _yt_url(ps["null_youtube_id"]), "question": row.get("question", ""),
+                  "gold": {"kind": "count", "n": 0}}
+            a, b = ps["null_span"]
+            n_attempted += 1
+            recs.extend(ext(nr, (float(a), float(b))) or [])
+        preds.append(recs)
+        gold_n.append(int(entry.get("gold_n", 0)))
+    return preds, gold_n, n_attempted
 
 
-def run_frozen_control(rows_505: Sequence[dict], max_frames: int = 12):
-    """GPU-DISPATCH-GATED (MF-D; CP-B): the FROZEN base Qwen (NO adapters) at the identical MF-6 config
-    for the diff-in-diff. CP-A gates on the trained arm's ABSOLUTE numbers; CP-B uses this control."""
-    raise NotImplementedError("GPU-dispatch-gated: frozen-control within-span read (MF-D, CP-B).")
+def _extract_decoys(ext, decoys: Sequence[dict]) -> List[List[dict]]:
+    """Greedy extraction on the machine-exact zero-count decoy windows (gold_n == 0)."""
+    out: List[List[dict]] = []
+    for d in decoys:
+        out.append(ext(d, tuple(d["decoy_span"])) or [])
+    return out
+
+
+def _load_505_rows_and_null():
+    """Reuse the FROZEN CP-0 loaders so CP-A runs on EXACTLY the pinned 505 + the same null assignment
+    (trial integrity). Returns (rows_ordered, rows_by_qid, assignment, cfg)."""
+    import cp0_null as NULLMOD
+    import cp0_gate as G0
+    rows_by_qid, all_rows, pinned_qids = NULLMOD.load_pinned_rows()
+    rows = [rows_by_qid[q] for q in pinned_qids if q in rows_by_qid]
+    cfg = G0.load_cfg()
+    base_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research")
+    assignment = NULLMOD.load_and_verify_companion(cfg, base_dir=base_dir)
+    return rows, rows_by_qid, assignment, cfg
+
+
+def _load_model(adapter_dir: Optional[str], model_id="Qwen/Qwen2.5-VL-7B-Instruct"):
+    """Load the trained arm (base + LoRA adapters) or the FROZEN base control (adapter_dir None)."""
+    import countledger_probe_gpu as PG
+    if adapter_dir:
+        import countledger_sft as CS
+        model, proc = CS.build_lora_model(model_id=model_id, adapter_dir=adapter_dir)
+    else:
+        model, proc = PG.load_qwen(model_id)
+    model.eval()
+    return model, proc
+
+
+def _mk_ext(model, proc, max_frames: int, log: Optional[dict] = None):
+    """One MF-6 greedy extractor (12f_qwen, PROMPT_STANDARD_COUNT verbatim, do_sample=False). A per-arm
+    `log` dict captures download_ok/download_fail so the decode-coverage gate can see vacuous controls."""
+    import countledger_probe_gpu as PG
+    return PG.make_extractor(model, proc, "qwen", max_frames, False, "standard", log=log)
+
+
+def _build_extractor(adapter_dir: Optional[str], max_frames: int, model_id="Qwen/Qwen2.5-VL-7B-Instruct"):
+    """Back-compat thin wrapper (single extractor + model) for the standalone run_* wrappers."""
+    model, proc = _load_model(adapter_dir, model_id)
+    return _mk_ext(model, proc, max_frames), model
+
+
+def run_cpa(adapter_dir: str, out_path: str, max_frames: int = 12, smoke_k: int = 0,
+            with_frozen_control: bool = False) -> Dict[str, object]:
+    """Orchestrate the CP-A read on the pinned 505 (trained arm) at the MF-6 config: within-span +
+    decoys + paired wrong-input null (all cache-warm from CP-0), then cpa_metrics + cpa_verdict. Writes
+    the result JSON. Trained arm loaded once; frozen control optional (MF-D, reported for CP-B).
+
+    The 505 is KILL-ONLY (MF-4): this reads it exactly ONCE per adapter. Manage the .haste_gpu.lock in
+    the caller. Returns the result dict."""
+    import json
+    import countledger_probe as P
+    rows, rows_by_qid, assignment, _cfg = _load_505_rows_and_null()
+    if smoke_k:
+        rows = rows[:smoke_k]
+        keep = {P.item_id(r) for r in rows}
+        assignment = {q: a for q, a in assignment.items() if q in keep}
+    # trial integrity (MF-4 / gate-2): FAIL-CLOSED before touching the model / the KILL-ONLY 505 —
+    # an immutable verdict must never be emitted on a non-pinned or subset read (pre-GPU review MAJOR).
+    pins = P.load_pins()
+    tid = P.trial_id_hash([P.item_id(r) for r in rows])
+    trial_ok = bool(smoke_k) or (len(rows) == int(pins.get("N", -1)) and tid == pins.get("trial_id_hash"))
+    if not trial_ok:
+        raise SystemExit(f"CP-A trial-integrity FAIL: n={len(rows)} N_pin={pins.get('N')} "
+                         f"tid={tid} expected={pins.get('trial_id_hash')} — refusing the immutable read.")
+    P._ipv4()
+    model, proc = _load_model(adapter_dir)
+    # per-arm extractors sharing the model, each with its own log so decode-coverage is per-arm
+    gold_preds, gold_n = _extract_within_span(_mk_ext(model, proc, max_frames), rows)
+    decoys = build_decoy_windows(rows)
+    decoy_log: Dict[str, object] = {}
+    decoy_preds = _extract_decoys(_mk_ext(model, proc, max_frames, decoy_log), decoys)
+    null_log: Dict[str, object] = {}
+    null_preds, null_gold_n, n_null_attempted = _extract_null(
+        _mk_ext(model, proc, max_frames, null_log), assignment, rows_by_qid)
+    null_frac = len(null_log.get("download_ok", [])) / max(n_null_attempted, 1)
+    decoy_frac = len(decoy_log.get("download_ok", [])) / max(len(decoys), 1)
+    m = cpa_metrics(gold_preds, gold_n, decoy_preds, null_preds, null_gold_n,
+                    null_decode_frac=null_frac, decoy_decode_frac=decoy_frac)
+    v = cpa_verdict(m)
+    result = {"phase": "CP-A", "adapter_dir": adapter_dir, "smoke_k": smoke_k,
+              "trial_integrity": {"ok": trial_ok, "n": len(rows), "trial_id_hash": tid,
+                                  "expected_trial_id_hash": pins.get("trial_id_hash"), "N_pin": pins.get("N")},
+              "n_decoys": len(decoys), "n_null_spans_attempted": n_null_attempted,
+              "null_decode_frac": round(null_frac, 4), "decoy_decode_frac": round(decoy_frac, 4),
+              "metrics": m, "verdict": v}
+    if with_frozen_control:
+        cg_preds, cg_n = _extract_within_span(_mk_ext(*_load_model(None), max_frames), rows)
+        result["frozen_control"] = CS_within(cg_preds, cg_n)
+    # emit the verdict to stdout BEFORE the write (a write failure must not lose the one-and-only read)
+    print(f"[cpa] VERDICT={v['verdict']} reason={v['reason']} "
+          f"R={m['recall']:.3f} P(decoy)={m['precision_decoy_incl']:.3f} Q={m['q_level']:.3f} "
+          f"null={m['null_recall']:.3f} decoy_fe={m['decoy_false_emission']:.3f} "
+          f"null_dec={null_frac:.2f} decoy_dec={decoy_frac:.2f}", flush=True)
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(result, f, indent=2, default=str)
+    print(f"[cpa] wrote -> {out_path}", flush=True)
+    return result
+
+
+def CS_within(preds, gold_n):
+    import countledger_sft as CS
+    return CS.within_span_pooled(preds, gold_n)
+
+
+# public thin wrappers (load + run one arm) — run_cpa is the efficient shared-model path
+def run_within_span_505(adapter_dir, rows_505, max_frames: int = 12):
+    ext, _ = _build_extractor(adapter_dir, max_frames)
+    return _extract_within_span(ext, rows_505)
+
+
+def run_frozen_control(rows_505, max_frames: int = 12):
+    ext, _ = _build_extractor(None, max_frames)
+    return _extract_within_span(ext, rows_505)
 
 
 # ────────────────────────────────────────────── selftests ────────────────────────────────────────
@@ -453,14 +597,24 @@ def _e10_control_coverage_gate() -> None:
     assert cpa_verdict(m_no_decoy)["verdict"] == INVALID and cpa_verdict(m_no_decoy)["reason"] == "controls-missing"
     m_no_null = dict(m_ok, n_null_spans=0)
     assert cpa_verdict(m_no_null)["verdict"] == INVALID
-    # same guard on CP-B certification
+    # a control that is non-empty by COUNT but mostly failed to DECODE -> INVALID (not a vacuous pass)
+    m_rot = dict(m_ok, null_decode_frac=0.5)
+    assert cpa_verdict(m_rot)["verdict"] == INVALID and cpa_verdict(m_rot)["reason"] == "controls-not-decoded"
+    assert cpa_verdict(dict(m_ok, decoy_decode_frac=0.4))["verdict"] == INVALID
+    # same guards on CP-B certification
     m_cert = _metrics(0.74, 0.92, 0.55, 0.05, 0.02, blind_recall=0.613, blind_q=0.503)
     assert cpb_bari_verdict(dict(m_cert, n_null_spans=0))["verdict"] == INVALID
+    assert cpb_bari_verdict(dict(m_cert, null_decode_frac=0.5))["verdict"] == INVALID
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--cpa", action="store_true", help="run the CP-A read on the pinned 505")
+    ap.add_argument("--adapter", help="LoRA adapter dir (the trained arm)")
+    ap.add_argument("--out", default="research/countledger_cpa_result.json")
+    ap.add_argument("--smoke", type=int, default=0, help="CP-A on the first K rows only (path check)")
+    ap.add_argument("--frozen-control", action="store_true")
     args = ap.parse_args()
     if args.selftest:
         return MC.run_selftests(
@@ -478,6 +632,11 @@ def main() -> int:
             ],
             "countledger_sft_eval",
         )
+    if args.cpa:
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
+        run_cpa(args.adapter, args.out, smoke_k=args.smoke, with_frozen_control=args.frozen_control)
+        return 0
     ap.print_help()
     return 0
 

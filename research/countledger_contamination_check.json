@@ -1,0 +1,23 @@
+{
+  "check": "SHOULD_10 + SFT-MF-5 contamination report (MM-D1-SFT, 2026-07-12)",
+  "SHOULD_10_video_disjointness": {
+    "rule": "UnAV-100 training source videos share NO source video with the EC-Bench count 505 (CG-AV check deferred to CP-C).",
+    "unav_videos": 10790,
+    "ec_bench_505_youtube_ids_checked": 158,
+    "overlap": 0,
+    "result": "PASS (disjoint)",
+    "note": "UnAV video_ids are YouTube ids; checked vs pins fetchability metadata_ok+fail youtube ids (superset of the 93 pinned-505 videos)."
+  },
+  "SFT_MF5_query_overlap": {
+    "rule": "training queries generated from UnAV visual labels + fixed templates ONLY; NO EC-Bench question text/phrasing.",
+    "unav_visual_labels": 74,
+    "audio_primary_labels_filtered": 26,
+    "training_queries_sampled": 222,
+    "verbatim_ec_questions_copied": 0,
+    "shared_bigrams_with_ec": ["how many", "number of", "the number", "times does", "of people", "of water", "is the", "are there", "many people", "many times", "what is"],
+    "shared_bigrams_note": "all shared bigrams are the GENERIC count scaffold (both are 'how many ... count' questions); NO event-specific phrasing leakage.",
+    "label_words_in_ec_questions": 35,
+    "label_words_note": "shared NATURAL event vocabulary (car, dog, people, playing, drum...), not phrasing leakage.",
+    "result": "PASS"
+  }
+}
