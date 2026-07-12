@@ -30,12 +30,17 @@ INDUCES event-level over-emission (v1 fe 0.669 vs base 0.231, attributed); (2) m
 FAILS to transfer UnAV→EC-Bench (DEV 0.897 → 505 0.397) where whole-video-trained recall transferred cleanly
 (v1 DEV 0.60 → 505 0.58). v2 is NOT blind-passable (recall 0.397/Q 0.257 vs blind floor 0.147/0.087, ~2.7-3×).
 
-**The capacity-vs-transfer FORK (one cheap number decides the headline):** because DEV is gold-ONLY, v2's
-IN-DOMAIN fe was never measured. If in-domain fe is LOW, then in-domain v2 is jointly exhaustive+abstaining
-(R 0.897 + low fe) → the wall is OOD-TRANSFER, not extractor CAPACITY. If in-domain fe ≈ 0.26 (like the 505)
-→ CAPACITY wall. A v2-on-DEV-temporal-neg read (~1-2 GPU-h, inference-only, DEV not 505) is RUNNING to decide.
-Do NOT write "the ≤9B extractor provably cannot" — write "two pre-registered arms bracket the corner and
-neither reaches it," WITH the OOD/instability/unmapped-interior-β caveats.
+**IN-DOMAIN fe RESULT (research/countledger_indomain_fe.json): 0.821** (n=229 held-out DEV temporal hard
+negatives, step-125 adapter) — vs 505 decoy fe 0.256, base-505 0.231. This is HIGHER than the 505, refuting a
+clean transfer-wall (in-domain the model over-emits MORE, not less). The four operating points (recall,
+false-emission) — base (0.42, 0.23), v1 β=1.5 (0.58, 0.67), v2-505 (0.40, 0.26), v2-DEV (0.90, 0.82) — are
+MONOTONE: recall and false-emission move TOGETHER. Read: a single global EMISSION DIAL (set by β / checkpoint
+/ OOD-suppression); the model cannot decouple emit-when-present from abstain-when-absent → an EVENT-LEVEL
+EMISSION-DISCRIMINATION wall; the (recall≥0.58, fe<0.15) corner sits far off the recall↔fe curve. The 505's
+low fe (0.26) is OOD emission-suppression (recall 0.40), not learned abstention. Caveat (Fable): step-125 was
+picked by a gold-only negative-blind DEV metric (the high-recall end); the coupling is 4 points, not a traced
+curve (a checkpoint sweep would trace it). HEADLINE finalization -> Fable (resumed). Do NOT write "the ≤9B
+extractor provably cannot"; write "recall and false-emission are coupled; the corner is off the curve."
 
 **CONFOUND to weigh (Fable):** v2 DEV gold-subwindow recall 0.897 vs 505 recall 0.397 = a large OOD-transfer
 drop (UnAV sub-windows -> EC-Bench 505). v1's DEV→505 gap was small (0.60→0.58). So v2's recall collapse is
@@ -70,3 +75,21 @@ DEV recall was VOLATILE across steps (0.90→0.60→0.28→0.77) = training inst
   same seed/frac, differs due to a construction edit between the pre-freeze measurement and the run; the RUN
   mix governs); null-recall denominator (n_null_spans 475 per-trial vs ~1180 decoded per-span) to pin;
   precision margin thin (0.9066 ≈ +10 emissions over the 0.90 bar of ~1488).
+
+## FABLE HEADLINE FINALIZATION (2026-07-12) — in-domain fe 0.82 resolves the fork
+- **HEADLINE (confirmed, stronger than transfer/capacity):** at ≤9B/12f the model **cannot independently set
+  its emit-when-present and emit-when-absent rates** on this counting task — recall and false-emission are
+  COUPLED along one monotone curve driven by a global emission propensity (moved by β / checkpoint / domain);
+  the (recall≥0.58, fe<0.15) corner sits OFF that curve. The in-domain fe 0.82 kills the benign transfer-wall
+  (a transfer wall needed in-domain LOW fe; observed 0.82 = over-emits on the exact negative shape trained 595×
+  to abstain on → abstention NEVER learned). The 505's low fe 0.26 is global emission-suppression under domain
+  shift (drags recall to 0.40). Word it "insufficient/too-weak event-level discrimination," not "none."
+- **Confounds INFLATE the 0.82 (neither rescues the corner/transfer-wall):** DEV-neg hardness (busy on-topic
+  E-absent gaps — but trained-shape, seen 595×, so a floor on the problem) + boundary-leakage (fuzzy UnAV
+  boundaries may clip real E). Cite "in-domain fe HIGH (≫0.26, ≫0.15)", not the precise 0.82.
+- **D1 DONE + accept-and-write REINFORCED + SHARPENED.** P(bar-i)→~0.03, P(DEC1)→~0.01.
+- **Checkpoint sweep RECOMMENDED (cartographic pre-write figure, NOT gate-reopening):** re-score saved v2
+  checkpoints (step 125/250/375; DEV recall 0.90/0.60/0.28 already logged) on the DEV temporal negs → in-domain
+  fe per checkpoint → a controlled SINGLE-RUN recall↔fe curve (retires the step-125 selection confound; tests
+  the discrimination hedge). ~2 GPU-h, inference-only, no retrain, peek-safe. Optional-but-recommended; the
+  accept-and-write verdict does not depend on it.
