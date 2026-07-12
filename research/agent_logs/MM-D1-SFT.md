@@ -277,8 +277,30 @@ integrity OK, cache-warm). `research/countledger_cpa_result.json` + `..._summary
   culprit. **Sharpened finding:** recall-tilted SFT buys recall at the cost of event-level over-emission;
   video-level abstention survives, event-level degrades (0.23→0.67). GPU lock released; all reads done.
 
+## v2 RESULT + CP-A' + FABLE GATE-#4 (2026-07-12) — D1 DONE at the gate
+Human funded fork (b). Built the v2 hard-negative recipe (581-595 temporal same-video hard negatives +
+sub-window training + β=0.75 precision-protect) → pre-GPU workflow (BLOCKER: CP-A' thresholds unwired, fixed
++ e11) → v2 LoRA (DEV gold-subwindow P=1.0/R=0.897/Q=0.906) → **CP-A'** on the pinned 505.
+- **CP-A' = INVALID_INSTRUMENT (null coverage 0.61; the ~55 wrong-input videos are PERMANENTLY dead —
+  prefetch ok=0) / substantive KILL.** v2 vs v1: recall 0.582→**0.397** (<0.58 ✗), decoy-incl precision
+  0.849→**0.907** (≥0.90 ✓), decoy fe 0.669→**0.256** (<0.15 ✗), Q 0.444→**0.257** (<0.40 ✗), null 0.052→0.011.
+- **Fable gate-#4 (claude-fable-5, verified):** KILL certified; my "F1/extractor wall / frontier" framing
+  OVER-CLAIMED. KEY reframe: **v2 REVERTED to the BASE operating point** (fe 0.256≈base 0.231 n.s.; recall
+  0.397≈base 0.42 n.s.) — the hard negatives removed the SFT-INDUCED over-emission but only to the base
+  abstention floor; below-base abstention was NEVER shown. The two arms BRACKET the corner (v1 exhaustive/
+  over-emits; v2 abstains/under-recalls) but that proves it UNREACHED, not UNREACHABLE. Confounds: OOD-transfer
+  (v2 DEV 0.897→505 0.397 vs v1 0.60→0.58; in-domain fe UNMEASURED), training instability, unmapped interior β.
+  **P(bar-i|one more exp)≈0.05 (down from 0.10); P(DEC1)≈0.01-0.02.** 3 clean citable claims (induced
+  over-emission; matched-hard-negs revert to base; sub-window recall fails UnAV→EC transfer). v2 NOT
+  blind-passable (0.397/0.257 vs 0.147/0.087).
+- **D1 DONE at the gate.** Fable REC: (~0.65) ACCEPT the KILL + a ~1-2 GPU-h inference-only close-out (v2
+  IN-DOMAIN fe on DEV temporal negs — picks the capacity-vs-transfer HEADLINE; RUNNING) + write the two-arm
+  trained-negative paper; (~0.25) one interior-β frontier figure (descriptive); (~0.10) gate-reopening (NOT
+  rec). Then a HUMAN beat. Summaries: research/countledger_cpa_prime_summary.md + countledger_cpa_summary.md.
+
+## CP-A RESULT + FABLE GATE-#4 (2026-07-12)  [v1 — see above for v2]
 ── HANDOFF FOOTER ─────────────────────────────
-STEP: MM-D1-SFT            STATUS: CP-A ruled (INVALID formal / substantive KILL on decoy over-emission); base-decoy attribution running; HUMAN fork next
+STEP: MM-D1-SFT            STATUS: v2 CP-A' ruled (KILL / reverted-to-base, D1 DONE at the gate); in-domain fe diagnostic running; HUMAN fork (accept+write vs interior-β figure)
 RAN (GPU, funded first-LoRA+CP-A ~5-7h envelope): first LoRA (~960 ex, β=1.5, ~2.8h) → CP-A on the pinned
         505 (~1.7h) → Fable gate-#4 leaf → base-decoy attribution read (running). Pre-GPU: Ultracode workflow
         (11 findings folded incl. the inert-recall-tilt BLOCKER) + GPU smoke (fixed a vision-LoRA OOM).
