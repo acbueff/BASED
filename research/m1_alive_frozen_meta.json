@@ -1,0 +1,58 @@
+{
+  "probe_id": "MM-D1-M1ALIVE",
+  "name": "M1-alive frozen-feature separability probe",
+  "handoff": "research/HANDOFF_PROMPT_2026-07-12_MM_METHOD_MANDATE.md §3.0.1 (de-risk #1)",
+  "authority": "GPU-AUTONOMY: GRANTED (cheap kill/go probe on the D1 rig ladder; human-approved, <0.5 GPU-h, reuses D1 cache/base/505)",
+  "frozen_utc": "2026-07-12 (pre-registered BEFORE any real AUC observed)",
+  "code": {
+    "script": "scripts/m1_alive_probe.py",
+    "sha256_at_freeze": "1cd4cb64e87737dc3174a461ad42c130ca9a5bce4f4de233cef550a470785a51",
+    "note": "If the GPU smoke forces a code fix, re-stamp sha256_at_dispatch below and re-commit BEFORE the full extract. Thresholds/design are IMMUTABLE from this freeze."
+  },
+  "question": "Does a FROZEN Qwen2.5-VL-7B's per-window representation LINEARLY carry query-conditioned event-PRESENT vs event-ABSENT? HIGH AUC => the D1 recall<->false-emission wall is the DECODER/production (features carry the signal) => M1 TALLYFLOW by-construction readout is the live method shot. CHANCE AUC => the wall is REPRESENTATIONAL => M1 dead, pivot the cell.",
+  "adjudicates": [
+    "D1 fork: fund M1 (aggregation-by-construction) vs pivot the cell (scale / new task)",
+    "cross-family codex red-team #1: 'the coupling is a DECODER/calibration artifact, not a representational wall' -> HIGH AUC CONFIRMS codex (representation carries it); CHANCE AUC REFUTES codex on this axis"
+  ],
+  "design": {
+    "base_model": "Qwen/Qwen2.5-VL-7B-Instruct (frozen; the exact D1 base)",
+    "data": "the pinned 505 EC-Bench counting questions (research/countledger_probe_pins.json) + build_probe_triples (mirrors countledger_sft_eval.build_decoy_windows EXACTLY)",
+    "unit": "one triple per 505 question with a same-video, label-disjoint, span-disjoint decoy partner",
+    "present_label_1": "(video V, first concrete gold span of Q_r, ask Q_r) -- Q_r event OCCURS",
+    "absent_label_0": "(video V, a gold span of partner Q_o, ask Q_r) -- Q_r event ABSENT (== the CP-A' decoy set)",
+    "wrong_query_control": "(video V, first gold span of Q_r, ask Q_o) -- SAME present frames, WRONG question; Q_o event absent here. A QUERY-CONDITIONED present-signal must score this ABSENT; a query-INVARIANT eventful-window detector scores it PRESENT (F36/O13 discipline).",
+    "feature": "one FROZEN forward (output_hidden_states=True, NO generation) per unique (video,span,question) window; per layer pool (primary) MEAN over visual tokens, (secondary) LAST-token hidden state",
+    "prompt": "PROMPT_STANDARD_COUNT verbatim (the D1 config), 12 frames (MF-6)",
+    "probe": "StandardScaler -> PCA(<=128, fold-safe) -> L2 LogisticRegression(C=1.0); GROUP-K-fold by video_id (no video leaks across folds); pooled out-of-fold ROC AUC PER LAYER; headline = best-layer OOF AUC on the PRIMARY (visual_mean) pooling"
+  },
+  "controls": {
+    "permutation_null": "label shuffle, B=200, with the SAME max-over-layers selection applied under the null (guards multiple-layer selection); report null mean + p95",
+    "random_feature_floor": "Gaussian features (same N/dim/group-CV/max-selection) MUST be ~0.5 (instrument sanity)",
+    "wrong_query_gap": "present_meanprob - wrongq_meanprob (query-conditioning); wrongq windows must read ABSENT"
+  },
+  "thresholds_IMMUTABLE": {
+    "T_ALIVE_AUC": 0.80,
+    "T_ALIVE_MARGIN": 0.10,
+    "T_DEAD_AUC": 0.60,
+    "T_WRONGQ_GAP": 0.15,
+    "T_WRONGQ_ABS": 0.50,
+    "T_RANDFEAT_MAX": 0.62,
+    "T_NULL_P95_MAX": 0.68
+  },
+  "verdict_tree_ORDERED": [
+    "0. INVALID_INSTRUMENT if random_feature_auc > 0.62 (leak) OR permutation-null p95 > 0.68 (broken CV/labels)",
+    "1. M1_DEAD_REPRESENTATIONAL_WALL if best_auc <= 0.60 OR best_auc <= null_p95 + 0.02  -> PIVOT the cell",
+    "2. M1_ALIVE_DECODER_WALL if best_auc >= 0.80 AND best_auc >= null_p95 + 0.10 AND query-conditioned (gap >= 0.15 AND wrongq_meanprob < 0.50)  -> FUND M1",
+    "2b. INDETERMINATE_HUMAN if best_auc clears the alive bar but is QUERY-INVARIANT (separates eventful-vs-not, not WHICH event -> M1 double-count risk)",
+    "3. INDETERMINATE_HUMAN otherwise (middle band 0.60<AUC<0.80 or margin fail)  -> human call"
+  ],
+  "cost": "<0.5 GPU-h (frozen forward only, ~900 windows, cache-warm sections). Does NOT consume the 505 peek budget (a representation diagnostic, not a decision on model outputs).",
+  "outputs": {
+    "features": "research/m1_alive_features.npz",
+    "result": "research/m1_alive_result.json"
+  },
+  "caveats": [
+    "A LINEAR probe is a LOWER BOUND on separability: HIGH linear AUC strongly licenses M1; CHANCE linear AUC means no LINEAR readout (a mild nonlinear readout could still exist) -> 'linearly not carried', not 'provably absent'. Report accordingly.",
+    "AUC on frozen features licenses the READOUT premise of M1; it does NOT prove M1 beats the panel end-to-end (separable per-segment features + additive aggregation still has to clear counting accuracy vs BM25+dense+reranker+IRCoT+full-context). ALIVE => fund the next cheap M1 gate (AQ-6 collision), not a full build."
+  ]
+}
