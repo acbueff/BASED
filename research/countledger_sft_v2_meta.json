@@ -14,10 +14,7 @@
     "temporal_hard_negatives": "build_unav_examples_v2 kind neg_temporal: a sub-window [a,b] of an on-topic video DISJOINT from all instances of a present visual event E (E absent in [a,b], _events_disjoint_from) -> NONE. The exact training analogue of the decoy the v1 LoRA over-emitted on.",
     "sub_window_positives": "positives are SUB-WINDOWS [a,b] counting E's in-window instances (match the eval's per-gold-span within-span protocol; v1 trained on whole videos = a granularity mismatch). realize_frames -> _decode_span_frames on [a,b] (pts, with a SAFE ordinal fallback that isolates [a,b]).",
     "negative_mix": {"neg_rate": 0.45, "temporal_neg_frac": 1.0, "window_dur_range_s": [6.0, 20.0],
-      "realized_train_mix": "pos 2472 / neg_temporal 595 / neg_absent 1410 (4477 ex). temporal_neg_frac=1.0
-      maximizes temporal negatives; the realized 595 is a DATA cap (~28% of videos have a visual event with
-      a >=3s E-absent gap; explicit-gap construction iterating over the video's visual events). Still a large
-      step up from v1 (ZERO temporal negatives) + 2472 sub-window positives that implicitly teach windowing."},
+      "realized_train_mix": "pos 2472 / neg_temporal 595 / neg_absent 1410 (4477 ex). temporal_neg_frac=1.0 maximizes temporal negatives; the realized 595 is a DATA cap (~28% of videos have a visual event with a >=3s E-absent gap; explicit-gap construction iterating over the video's visual events). Still a large step up from v1 (ZERO temporal negatives) + 2472 sub-window positives that implicitly teach windowing."},
     "beta_FIXED": 0.75,
     "beta_rationale": "FIXED at 0.75 (precision-protecting: between the honest anchor 0.5 and the v1 1.5 that INDUCED the over-emission), NOT swept. The frozen DEV within-span read is gold-ONLY so a DEV β sweep would select for recall/Q, NOT the decoy over-emission the β targets — so a sweep here would be miscalibrated. The temporal hard negatives are the PRIMARY (data-level) fix; β<1 is the secondary precision-protection. A DEV-negative-aware sweep is a further refinement if v2 is borderline.",
     "examples": "~2000 (steps 500 x accum 4) = ~2x v1's 960 (Fable: 2-4x). ~5.9 GPU-h at 10.6s/example + DEV evals.",
