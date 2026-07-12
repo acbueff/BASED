@@ -1,0 +1,48 @@
+{
+  "lane": "COUNTLEDGER (D1) — MM-D1-SFT-v2 hard-negative follow-up mini-config",
+  "status": "FROZEN_PRE_V2_LORA_2026_07_12",
+  "status_note": "Pre-registration for the hard-negative follow-up (human funded fork b after CP-A). Inherits the FROZEN v1 config (countledger_sft_meta.json, sha 8ea37d3d) except the deltas below. CP-A' predicate + thresholds are code-bound in countledger_sft_eval.py (CPA_PRIME_THRESHOLDS) + tested (e11). Results in separate files. Design note: research/design_notes/mm_d1_sft_v2_hard_negatives_2026-07-12.md.",
+  "authored_by": "MM-D1-SFT-v2 (Opus 4.8 orchestrator), 2026-07-12",
+  "frozen_v1_meta_untouched": true,
+
+  "diagnosis_targeted": {
+    "cp_a": "recall 0.582 / Q 0.444 PASSED (base 0.42/0.18) but decoy-incl precision 0.849<0.90 + decoy fe 0.669 -> KILL. Base decoy fe 0.231 -> the over-emission is SFT-INDUCED (tripled), FIXABLE. The wall moved from Q to precision-on-absent-windows; abstention is content-gated at the VIDEO level (null 0.052) not the EVENT level.",
+    "two_causes": "(a) β=1.5 recall tilt over-rewarded emission (vs the honest anchor ~0.5); (b) training negatives were the wrong SHAPE (absent-CLASS + whole-video, never same-video absent-event SUB-WINDOWS)."
+  },
+
+  "v2_recipe_DELTAS": {
+    "temporal_hard_negatives": "build_unav_examples_v2 kind neg_temporal: a sub-window [a,b] of an on-topic video DISJOINT from all instances of a present visual event E (E absent in [a,b], _events_disjoint_from) -> NONE. The exact training analogue of the decoy the v1 LoRA over-emitted on.",
+    "sub_window_positives": "positives are SUB-WINDOWS [a,b] counting E's in-window instances (match the eval's per-gold-span within-span protocol; v1 trained on whole videos = a granularity mismatch). realize_frames -> _decode_span_frames on [a,b] (pts, with a SAFE ordinal fallback that isolates [a,b]).",
+    "negative_mix": {"neg_rate": 0.45, "temporal_neg_frac": 1.0, "window_dur_range_s": [6.0, 20.0],
+      "realized_train_mix": "pos 2472 / neg_temporal 595 / neg_absent 1410 (4477 ex). temporal_neg_frac=1.0
+      maximizes temporal negatives; the realized 595 is a DATA cap (~28% of videos have a visual event with
+      a >=3s E-absent gap; explicit-gap construction iterating over the video's visual events). Still a large
+      step up from v1 (ZERO temporal negatives) + 2472 sub-window positives that implicitly teach windowing."},
+    "beta_FIXED": 0.75,
+    "beta_rationale": "FIXED at 0.75 (precision-protecting: between the honest anchor 0.5 and the v1 1.5 that INDUCED the over-emission), NOT swept. The frozen DEV within-span read is gold-ONLY so a DEV β sweep would select for recall/Q, NOT the decoy over-emission the β targets — so a sweep here would be miscalibrated. The temporal hard negatives are the PRIMARY (data-level) fix; β<1 is the secondary precision-protection. A DEV-negative-aware sweep is a further refinement if v2 is borderline.",
+    "examples": "~2000 (steps 500 x accum 4) = ~2x v1's 960 (Fable: 2-4x). ~5.9 GPU-h at 10.6s/example + DEV evals.",
+    "held_from_v1": "Qwen2.5-VL-7B, language-only LoRA r16/α32 (0 vision adapters), 12f no-audio, gc REQUIRED, PROMPT_STANDARD_COUNT greedy, SHOULD_10 fail-closed, MF-5 hygiene, masked_weighted_ce (denom=has_tok.sum), UnAV train split (disjoint from the 505; the 505 stays eval-only)."
+  },
+
+  "CP_A_PRIME_FROZEN": {
+    "impl": "countledger_sft_eval.py::CPA_PRIME_THRESHOLDS, applied via run_cpa(thresholds=...) / --cpa-prime; the frozen v1 T_CPA_* constants are NOT edited.",
+    "CONTINUE_iff_all": {
+      "recall_ge": "within-span recall >= 0.58 (HOLD v1's recall — the fix must not regress it)",
+      "precision_ge": "decoy-INCLUDED precision >= 0.90 (the leg v1 failed)",
+      "decoy_redflag": "decoy false-emission < 0.15 (the induced over-emission must be largely fixed)",
+      "q_ge": "count Q >= 0.40 (hold ~v1's Q)",
+      "lift_held": "paired wrong-input null recall < 0.15",
+      "coverage": "control decode >= 0.80 else INVALID (null re-download BEFORE CP-A')"
+    },
+    "thresholds": {"recall": 0.58, "precision": 0.90, "q": 0.40, "null_recall_max": 0.15, "decoy_redflag": 0.15},
+    "else": "KILL D1 = a MATCHED-hard-negative kill (decoy-precision certified as a genuine wall, not a data-mix artifact — a stronger negative than v1).",
+    "null_data_rot_fix": "ATTEMPTED (scripts/_prefetch_null.py) but the ~55 uncached wrong-input videos are DEAD (ok=0/fail on every new fetch — link-rot beyond the skiplist). So CP-A' null coverage will again be ~0.61 (< 0.80) -> the coverage gate will fire INVALID, as at v1 CP-A. HANDLING (Fable-established at v1 gate-#4, reused): undecoded null spans CANNOT raise null recall, so if the DECODED null recall is low the LIFT-held conclusion is robust despite coverage. The SUBSTANTIVE v2 verdict rides on the fully-decoded DECOY (fe/precision) + GOLD (recall/Q) legs — exactly the legs that test whether v2 FIXED the over-emission. The Fable gate-#4 leaf adjudicates the LIFT robustly (as at v1). Not a blocker on the v2 fix assessment."
+  },
+
+  "pre_gpu_review_fold": "v2-delta adversarial workflow (wf_aaed6618, 12 agents): BLOCKER (CP-A' thresholds unwired in run_cpa -> false-CONTINUE + false-KILL; fixed + e11-verified) + MINOR (pts-less decode fallback) folded. Temporal-negative correctness held up (7 refuted). sft 10/10, eval 11/11.",
+
+  "outcomes": {
+    "CP_A_PRIME_CONTINUE": "the mechanism is real -> CP-B (bar-i cert + the ratified rider re-freeze; pin the blind-floor ambiguity 0.503 vs 0.45). P(bar-i)~0.10, P(DEC1)~0.03-0.04.",
+    "CP_A_PRIME_KILL": "matched hard negatives + β<1 could NOT buy abstention without regressing recall -> decoy-precision is a genuine working-scale wall (a certified, citable negative)."
+  }
+}

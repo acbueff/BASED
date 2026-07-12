@@ -92,7 +92,9 @@ WRONG_LABEL_FRAC_OF_NEG = 0.5       # of the negatives, this fraction are wrong-
 # analogue of the decoy the v1 LoRA over-emitted on. v2 also trains on SUB-WINDOWS (match the eval's
 # per-gold-span within-span protocol) instead of whole videos.
 NEG_RATE_V2 = 0.45                  # v2 negative fraction (raised)
-TEMPORAL_NEG_FRAC_V2 = 0.6          # of v2 negatives, this fraction are TEMPORAL same-video hard negatives
+TEMPORAL_NEG_FRAC_V2 = 1.0          # ALL v2 neg-attempts try a TEMPORAL same-video hard negative first
+                                    # (fall back to absent-class only when no E-absent gap exists — ~28%
+                                    # of videos support a temporal neg, a DATA cap; 1.0 maximizes them)
 WINDOW_DUR_RANGE_V2 = (6.0, 20.0)   # v2 sub-window duration (s); resembles EC-Bench evidence spans
 RATIO_ANCHOR_MIN, RATIO_ANCHOR_MAX = 0.5, 4.0   # re-derived beta anchor clip band (replaces [10,30])
 
@@ -535,20 +537,37 @@ def build_unav_examples_v2(videos: Sequence[UnAVVideo], seed: int = 0,
         make_neg = rng.uniform() < neg_rate
         ex: Optional[SFTExample] = None
         if make_neg and rng.uniform() < temporal_neg_frac:
-            # TEMPORAL hard negative: pick a present visual E, find a sub-window disjoint from E's spans
-            for _ in range(6):
-                E = str(rng.choice(pos_labels)); Eid = lab_ids[E]
-                # anchor the window on a NON-E event so the window has on-topic content
-                non_e = [ev for ev in evs if ev.label != Eid]
-                anchor = (non_e or evs)[int(rng.integers(0, len(non_e or evs)))]
-                a, b = _window_around(anchor.mid, wdur, dur, rng)
-                if _events_disjoint_from(evs, a, b, Eid):       # E genuinely absent in [a,b]
+            # TEMPORAL hard negative: pick a present visual E, then EXPLICITLY find an E-ABSENT gap
+            # ([0,firstE] ∪ between-E gaps ∪ [lastE,dur]) and window within it — far higher hit-rate
+            # than anchor-and-hope. Prefer a gap that overlaps a NON-E event (more decoy-like), else any.
+            # try each visual event (shuffled) until one has an E-absent gap >= 3s
+            cand = list(pos_labels); rng.shuffle(cand)
+            E, Eid, gaps = None, None, []
+            for cE in cand:
+                cEid = lab_ids[cE]
+                e_spans = sorted((ev.t0, ev.t1) for ev in evs if ev.label == cEid)
+                g, prev = [], 0.0
+                for s0, s1 in e_spans:
+                    if s0 - prev >= 3.0:
+                        g.append((prev, s0))
+                    prev = max(prev, s1)
+                if dur - prev >= 3.0:
+                    g.append((prev, dur))
+                if g:
+                    E, Eid, gaps = cE, cEid, g
+                    break
+            if gaps:
+                with_content = [g for g in gaps if any(g[0] <= ev.mid < g[1] and ev.label != Eid for ev in evs)]
+                g0, g1 = (with_content or gaps)[int(rng.integers(0, len(with_content or gaps)))]
+                w = min(wdur, g1 - g0)
+                a = float(rng.uniform(g0, g1 - w)) if (g1 - w) > g0 else g0
+                b = a + w
+                if _events_disjoint_from(evs, a, b, Eid):       # holds by construction; assert-guard
                     q = paraphrase_query(E, rng); assert paraphrase_vocab_ok(q, E, denylist)
                     ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
                                     query_label=-1, query_text=q, kind="neg_temporal", window=(a, b),
                                     n_gold=0, is_positive=False,
                                     plan_ref={"video_id": v.video_id, "window": (a, b), "duration": dur})
-                    break
         if ex is None and make_neg:
             # absent-class negative (query a visual class not in the video)
             absent = [l for l in vis if l not in v.labels()]
