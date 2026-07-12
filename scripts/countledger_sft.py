@@ -547,7 +547,7 @@ def build_unav_examples_v2(videos: Sequence[UnAVVideo], seed: int = 0,
                     ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
                                     query_label=-1, query_text=q, kind="neg_temporal", window=(a, b),
                                     n_gold=0, is_positive=False,
-                                    plan_ref={"video_id": v.video_id, "window": (a, b)})
+                                    plan_ref={"video_id": v.video_id, "window": (a, b), "duration": dur})
                     break
         if ex is None and make_neg:
             # absent-class negative (query a visual class not in the video)
@@ -559,7 +559,7 @@ def build_unav_examples_v2(videos: Sequence[UnAVVideo], seed: int = 0,
                 ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
                                 query_label=-1, query_text=q, kind="neg_absent", window=(a, b),
                                 n_gold=0, is_positive=False,
-                                plan_ref={"video_id": v.video_id, "window": (a, b)})
+                                plan_ref={"video_id": v.video_id, "window": (a, b), "duration": dur})
         if ex is None:
             # POSITIVE: sub-window containing >=1 instance of a present visual E
             E = str(rng.choice(pos_labels)); Eid = lab_ids[E]
@@ -572,14 +572,14 @@ def build_unav_examples_v2(videos: Sequence[UnAVVideo], seed: int = 0,
                 ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target="NONE",
                                 query_label=-1, query_text=q, kind="neg_temporal", window=(a, b),
                                 n_gold=0, is_positive=False,
-                                plan_ref={"video_id": v.video_id, "window": (a, b)})
+                                plan_ref={"video_id": v.video_id, "window": (a, b), "duration": dur})
             else:
                 q = paraphrase_query(E, rng); assert paraphrase_vocab_ok(q, E, denylist)
                 target = build_count_target([(f"{E} occurrence", t0 - a) for t0 in inst])
                 ex = SFTExample(prompt=PROMPT_STANDARD_COUNT.format(a=a, b=b, q=q), target=target,
                                 query_label=0, query_text=q, kind="pos", window=(a, b),
                                 n_gold=len(inst), is_positive=True,
-                                plan_ref={"video_id": v.video_id, "window": (a, b)})
+                                plan_ref={"video_id": v.video_id, "window": (a, b), "duration": dur})
         out.append(ex)
     kinds = {k: sum(1 for e in out if e.kind == k) for k in ("pos", "neg_temporal", "neg_absent")}
     print(f"[countledger_sft] v2: {len(out)} examples ({n_skip} skipped), neg_frac={negative_fraction(out):.3f}, "
@@ -719,26 +719,35 @@ def _unav_video_path(video_dir: str, video_id: str) -> Optional[str]:
     return hits[0] if hits else None
 
 
-def _decode_span_frames(path: str, a: float, b: float, max_frames: int):
+def _decode_span_frames(path: str, a: float, b: float, max_frames: int, dur: float = 0.0):
     """Decode up to max_frames PIL frames within [a, b) of a video (v2 sub-window training; mirrors the
-    eval's [a,b] section-then-uniform-sample). Empty on error."""
+    eval's [a,b] section-then-uniform-sample). Uses per-frame pts when present; falls back to ORDINAL
+    proportion over `dur` when the stream reports no pts (still ISOLATES [a,b] — never decode-whole,
+    which could put an out-of-span event into a neg_temporal window and mislabel it). Empty on error."""
     try:
         import av
         from PIL import Image
         container = av.open(path)
         stream = container.streams.video[0]
         tb = stream.time_base
-        picked = []
+        allf, any_pts = [], False
         for fr in container.decode(stream):
             t = float(fr.pts * tb) if fr.pts is not None else None
-            if t is None:
-                continue
-            if t < a:
-                continue
-            if t >= b:
-                break
-            picked.append(fr)
+            if t is not None:
+                any_pts = True
+            allf.append((t, fr))
         container.close()
+        if not allf:
+            return []
+        if any_pts:
+            picked = [fr for (t, fr) in allf if t is not None and a <= t < b]
+        elif dur and dur > 0:
+            n = len(allf)                       # pts-less: map [a,b] by frame ordinal over the duration
+            lo = int(n * max(a, 0.0) / dur)
+            hi = int(math.ceil(n * min(b, dur) / dur))
+            picked = [fr for (_, fr) in allf[lo:max(hi, lo + 1)]]
+        else:
+            return []                            # cannot isolate [a,b] safely -> skip (no mislabel)
         if not picked:
             return []
         idxs = sorted(set(int(round(i * (len(picked) - 1) / max(1, max_frames - 1)))
@@ -761,7 +770,7 @@ def realize_frames(example: "SFTExample", video_dir: str, max_frames: int = 12):
     a, b = example.window
     dur = float(ref.get("duration", 0.0))
     is_subwindow = "window" in ref or (a > 0.0 or (dur and b < dur - 1e-6))
-    return _decode_span_frames(path, float(a), float(b), max_frames) if is_subwindow \
+    return _decode_span_frames(path, float(a), float(b), max_frames, dur) if is_subwindow \
         else LG.decode_frames(path, max_frames)
 
 

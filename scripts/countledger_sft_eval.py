@@ -61,6 +61,11 @@ T_CPA_NULL_RECALL_MAX = 0.15   # (c) LIFT held: null within-span recall must sta
 T_DECOY_REDFLAG = 0.10         # SFT-MF-1a: decoy false-emission at/above this -> ambiguous-kill
 COVERAGE_MIN = 0.80            # a control arm whose spans mostly failed to DECODE is not a valid control
 
+# CP-A' (v2 hard-negative follow-up) FROZEN thresholds — Fable-ratified (design note mm_d1_sft_v2 §3).
+# Passed to cpa_verdict via run_cpa's thresholds param; the frozen v1 T_CPA_* constants are NOT edited.
+CPA_PRIME_THRESHOLDS = {"recall": 0.58, "precision": 0.90, "q": 0.40,
+                        "null_recall_max": 0.15, "decoy_redflag": 0.15}
+
 CONTINUE = "CONTINUE_TO_CPB"
 KILL = "KILL_D1"
 INVALID = "INVALID_INSTRUMENT"
@@ -385,7 +390,7 @@ def _build_extractor(adapter_dir: Optional[str], max_frames: int, model_id="Qwen
 
 
 def run_cpa(adapter_dir: str, out_path: str, max_frames: int = 12, smoke_k: int = 0,
-            with_frozen_control: bool = False) -> Dict[str, object]:
+            with_frozen_control: bool = False, thresholds: Optional[Dict[str, float]] = None) -> Dict[str, object]:
     """Orchestrate the CP-A read on the pinned 505 (trained arm) at the MF-6 config: within-span +
     decoys + paired wrong-input null (all cache-warm from CP-0), then cpa_metrics + cpa_verdict. Writes
     the result JSON. Trained arm loaded once; frozen control optional (MF-D, reported for CP-B).
@@ -421,8 +426,10 @@ def run_cpa(adapter_dir: str, out_path: str, max_frames: int = 12, smoke_k: int 
     decoy_frac = len(decoy_log.get("download_ok", [])) / max(len(decoys), 1)
     m = cpa_metrics(gold_preds, gold_n, decoy_preds, null_preds, null_gold_n,
                     null_decode_frac=null_frac, decoy_decode_frac=decoy_frac)
-    v = cpa_verdict(m)
-    result = {"phase": "CP-A", "adapter_dir": adapter_dir, "smoke_k": smoke_k,
+    v = cpa_verdict(m, thresholds)          # thresholds=None -> frozen v1 CP-A; CPA_PRIME_THRESHOLDS -> CP-A'
+    result = {"phase": "CP-A'" if thresholds else "CP-A",
+              "applied_thresholds": thresholds or "v1-frozen-defaults (0.51/0.90/0.25/0.15/0.10)",
+              "adapter_dir": adapter_dir, "smoke_k": smoke_k,
               "trial_integrity": {"ok": trial_ok, "n": len(rows), "trial_id_hash": tid,
                                   "expected_trial_id_hash": pins.get("trial_id_hash"), "N_pin": pins.get("N")},
               "n_decoys": len(decoys), "n_null_spans_attempted": n_null_attempted,
@@ -607,10 +614,24 @@ def _e10_control_coverage_gate() -> None:
     assert cpb_bari_verdict(dict(m_cert, null_decode_frac=0.5))["verdict"] == INVALID
 
 
+def _e11_cpa_prime_thresholds() -> None:
+    # v2 pre-GPU BLOCKER regression: the CP-A' thresholds must be APPLIED (not the frozen v1 defaults).
+    T = CPA_PRIME_THRESHOLDS
+    # v2 SUCCESS case: fe 0.12 < 0.15 -> CP-A' CONTINUE; but v1 red-flag (0.12>=0.10) would KILL
+    A = _metrics(0.60, 0.92, 0.42, 0.05, 0.12, blind_recall=0.15, blind_q=0.09)
+    assert cpa_verdict(A, T)["verdict"] == CONTINUE and cpa_verdict(A)["verdict"] == KILL
+    # recall 0.54 < 0.58 -> CP-A' KILL; but v1 (0.54>=0.51, Q 0.30>=0.25) would spuriously CONTINUE
+    B = _metrics(0.54, 0.93, 0.30, 0.05, 0.05, blind_recall=0.15, blind_q=0.09)
+    assert cpa_verdict(B, T)["verdict"] == KILL and cpa_verdict(B, T)["reason"] == "recall_ge"
+    assert cpa_verdict(B)["verdict"] == CONTINUE
+    assert T["recall"] == 0.58 and T["q"] == 0.40 and T["decoy_redflag"] == 0.15
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--cpa", action="store_true", help="run the CP-A read on the pinned 505")
+    ap.add_argument("--cpa-prime", action="store_true", help="use the FROZEN CP-A' v2 thresholds")
     ap.add_argument("--adapter", help="LoRA adapter dir (the trained arm)")
     ap.add_argument("--out", default="research/countledger_cpa_result.json")
     ap.add_argument("--smoke", type=int, default=0, help="CP-A on the first K rows only (path check)")
@@ -629,13 +650,16 @@ def main() -> int:
                 ("e8_blind_policy_caught_by_decoys", _e8_blind_policy_caught_by_decoys),
                 ("e9_decoy_construction", _e9_decoy_construction),
                 ("e10_control_coverage_gate", _e10_control_coverage_gate),
+                ("e11_cpa_prime_thresholds", _e11_cpa_prime_thresholds),
             ],
             "countledger_sft_eval",
         )
     if args.cpa:
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
-        run_cpa(args.adapter, args.out, smoke_k=args.smoke, with_frozen_control=args.frozen_control)
+        thr = dict(CPA_PRIME_THRESHOLDS) if args.cpa_prime else None
+        run_cpa(args.adapter, args.out, smoke_k=args.smoke, with_frozen_control=args.frozen_control,
+                thresholds=thr)
         return 0
     ap.print_help()
     return 0
