@@ -42,8 +42,11 @@ import lvomni_ceiling as LV   # reuse: _load_omni,_frames_pil,_audio_wav,_score_
 T_COMPETENT = 0.55            # gold-oracle absolute floor to call the reader "competent given evidence"
 H_USES_EVIDENCE = 0.10        # gold_oracle - blind must clear this (point) + LB95>0 (reader uses the clue)
 LETTERS_MAX = "ABCDEFGH"      # CG-Bench choices are variable-length (up to ~7)
-MAX_SIDE = 420                # frame downscale cap: 64 native-720p frames = ~76.8K tokens >> Omni's 32K
-#                               (smoke-caught). At 420px, ~470 tok/frame -> uniform 32f ~15K, gold 16f ~7.5K.
+MAX_SIDE = 720                # faithful cap = CG-Bench's native 720p (no-op for 720p, downscales any higher).
+#   The overflow was ONLY the uniform arm (64 native frames = ~76.8K > 32K). The earlier 420px cap ALSO
+#   downscaled gold_oracle (16f, which fit natively) and DEGRADED it (0.683 native -> 0.466 @420p). So we
+#   keep 720p and instead cap the uniform FRAME COUNT: gold 16f + uniform 20f @720p (~1175 tok/f) each
+#   ~19-24K, both < 32K, SAME resolution -> a clean localization comparison (which frames, not how sharp).
 
 VIABLE = "READER_COMPETENT_CELL_VIABLE"
 WALL = "READER_WALL_CONFIRMED"
@@ -218,7 +221,7 @@ def gold_oracle_arm(model, proc, item: dict, max_frames: int = 16, log: Optional
         return None, float("nan")
 
 
-def uniform_arm(model, proc, item: dict, max_frames: int = 32, log: Optional[dict] = None
+def uniform_arm(model, proc, item: dict, max_frames: int = 20, log: Optional[dict] = None
                 ) -> Tuple[Optional[str], float]:
     """Whole video, visual frames subsampled across the whole thing (no audio; v1). max_frames capped +
     MAX_SIDE downscale so the long-video glance fits Omni's 32K context (smoke-caught overflow)."""
@@ -278,7 +281,7 @@ def select_subset(items: Sequence[dict], n: int, seed: int = 0) -> List[dict]:
 
 
 def run_screen(data_dir: str, out_json: str, n: int = 120, split: str = "mini", smoke: int = 0,
-               model_id: str = DEFAULT_MODEL, gold_frames: int = 16, uniform_frames: int = 32,
+               model_id: str = DEFAULT_MODEL, gold_frames: int = 16, uniform_frames: int = 20,
                seed: int = 0, phase: int = 1) -> Dict[str, object]:
     """phase=1 (cheap-kill): clue segments only -> gold_oracle vs blind (decisive reader-competence test).
     phase=2: + full videos + uniform arm (localization check) — only run if Phase-1 is not WALL."""
@@ -428,7 +431,7 @@ def main() -> int:
     ap.add_argument("--split", default="mini")
     ap.add_argument("--smoke", type=int, default=0)
     ap.add_argument("--gold-frames", type=int, default=16)
-    ap.add_argument("--uniform-frames", type=int, default=32)
+    ap.add_argument("--uniform-frames", type=int, default=20)
     ap.add_argument("--phase", type=int, default=1, help="1=clue-only gold-vs-blind; 2=+uniform full-video")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     args = ap.parse_args()
