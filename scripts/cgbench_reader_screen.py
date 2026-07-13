@@ -46,6 +46,7 @@ LETTERS_MAX = "ABCDEFGH"      # CG-Bench choices are variable-length (up to ~7)
 VIABLE = "READER_COMPETENT_CELL_VIABLE"
 WALL = "READER_WALL_CONFIRMED"
 LOC_IRREL = "LOCALIZATION_IRRELEVANT"
+NEEDS_P2 = "READER_COMPETENT_NEEDS_LOCALIZATION_CHECK"   # Phase-1 pass: gold>>blind; run Phase-2 uniform
 INDET = "INDETERMINATE_HUMAN"
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-Omni-7B"
@@ -68,10 +69,12 @@ def load_cgbench(data_dir: str = DEFAULT_DATA, split: str = "mini") -> List[dict
     for it in items_in:
         choices = list(it["choices"])
         vid = str(it["video_uid"])
+        qid = str(it.get("qid", ""))
         out.append({
-            "qid": str(it.get("qid", "")),
+            "qid": qid,
             "video_id": vid,
             "video_path": os.path.join(data_dir, "cg_videos_720p", f"{vid}.mp4"),
+            "clue_video_path": os.path.join(data_dir, "clue_videos", f"{qid}.mp4"),  # pre-cut gold segment
             "question": str(it["question"]),
             "choices": [str(c) for c in choices],
             "n_choices": len(choices),
@@ -118,20 +121,29 @@ def screen_verdict(arms_correct: Dict[str, Sequence[bool]], bars: Optional[Dict[
     H = float(b.get("H_uses_evidence", H_USES_EVIDENCE))
     Bb = int(b.get("bootstrap_B", 2000))
 
+    has_uniform = "uniform" in arms_correct
     def acc(k):
         return LV.arm_accuracy(arms_correct[k])
-    gold, uni, blind = acc("gold_oracle"), acc("uniform"), acc("blind")
+    gold, blind = acc("gold_oracle"), acc("blind")
     lb_gb = LV.paired_bootstrap_lb(arms_correct["gold_oracle"], arms_correct["blind"], B=Bb)
-    lb_gu = LV.paired_bootstrap_lb(arms_correct["gold_oracle"], arms_correct["uniform"], B=Bb)
-    legs = {"gold_oracle": round(gold, 4), "uniform": round(uni, 4), "blind": round(blind, 4),
+    legs = {"gold_oracle": round(gold, 4), "blind": round(blind, 4),
             "gold_minus_blind": round(gold - blind, 4), "lb95_gold_minus_blind": round(lb_gb["lb"], 4),
-            "gold_minus_uniform": round(gold - uni, 4), "lb95_gold_minus_uniform": round(lb_gu["lb"], 4),
             "T_competent": Tc, "H_uses_evidence": H, "n": lb_gb["n"]}
-    # 1. reader wall: even the GOLD oracle isn't competent, OR it doesn't beat the blind prior
+    # 1. reader wall (Phase-1 decisive): even the GOLD oracle isn't competent, OR it doesn't beat the prior
     if gold < Tc or lb_gb["lb"] <= 0.0 or (gold - blind) < H:
         return {"verdict": WALL, "reason": f"gold-oracle {gold:.3f} < T_competent {Tc}, OR LB95(gold-blind)="
                 f"{lb_gb['lb']:.3f}<=0 / gap {gold-blind:.3f}<H={H} — even PERFECT evidence doesn't lift the "
                 "≤9B reader (the reader wall, gold-oracle form)", "legs": legs}
+    # Phase-1 (no uniform arm): the reader IS competent + uses the clue -> proceed to Phase-2 for localization
+    if not has_uniform:
+        return {"verdict": NEEDS_P2, "reason": f"gold-oracle {gold:.3f}>=T_competent AND LB95(gold-blind)="
+                f"{lb_gb['lb']:.3f}>0 — the ≤9B reader IS competent given gold evidence; run Phase-2 (uniform "
+                "whole-video arm on full videos) to check whether localization/retrieval actually matters", "legs": legs}
+    uni = acc("uniform")
+    lb_gu = LV.paired_bootstrap_lb(arms_correct["gold_oracle"], arms_correct["uniform"], B=Bb)
+    legs["uniform"] = round(uni, 4)
+    legs["gold_minus_uniform"] = round(gold - uni, 4)
+    legs["lb95_gold_minus_uniform"] = round(lb_gu["lb"], 4)
     # 2. localization irrelevant: reader competent + uses evidence, but the whole-video glance already suffices
     if lb_gu["lb"] <= 0.0:
         return {"verdict": LOC_IRREL, "reason": f"gold-oracle competent ({gold:.3f}) + beats blind, but "
@@ -172,24 +184,32 @@ def _score_item(model, proc, item: dict, frames, wav: Optional[str]) -> Tuple[Op
 
 def gold_oracle_arm(model, proc, item: dict, max_frames: int = 16, log: Optional[dict] = None
                     ) -> Tuple[Optional[str], float]:
-    """Feed ONLY the gold clue-interval frames + audio (the true answer-bearing evidence)."""
-    vpath = item["video_path"]
-    if not os.path.exists(vpath) or not item["clue_intervals"]:
-        if log is not None:
-            log.setdefault("skipped_gold", []).append(item["qid"])
-        return None, float("nan")
-    frames, wavs = [], []
-    for a, b, nf in frames_for_intervals(item["clue_intervals"], max_frames):
-        frames.extend(LV._frames_pil(vpath, a, b, nf))
-        w = LV._audio_wav(vpath, a, b)
-        if w:
-            wavs.append(w)
+    """Feed ONLY the gold clue evidence (the true answer-bearing segment). PREFERS the pre-cut clue segment
+    `clue_videos/{qid}.mp4` (whole = the gold evidence CG-Bench ships); falls back to clipping the
+    clue_intervals from the full video if the segment is absent."""
+    clue = item.get("clue_video_path", "")
+    if os.path.exists(clue):
+        frames = LV._frames_pil(clue, 0.0, 0.0, max_frames)      # whole segment
+        wav = LV._audio_wav(clue, 0.0, 0.0)
+    else:
+        vpath = item["video_path"]
+        if not os.path.exists(vpath) or not item["clue_intervals"]:
+            if log is not None:
+                log.setdefault("skipped_gold", []).append(item["qid"])
+            return None, float("nan")
+        frames, wavs = [], []
+        for a, b, nf in frames_for_intervals(item["clue_intervals"], max_frames):
+            frames.extend(LV._frames_pil(vpath, a, b, nf))
+            w = LV._audio_wav(vpath, a, b)
+            if w:
+                wavs.append(w)
+        wav = wavs[0] if wavs else None
     if not frames:
         if log is not None:
             log.setdefault("errors", []).append(f"{item['qid']}:no_gold_frames")
         return None, float("nan")
     try:
-        return _score_item(model, proc, item, frames, wavs[0] if wavs else None)   # first clue's audio
+        return _score_item(model, proc, item, frames, wav)
     except Exception as e:  # noqa: BLE001
         if log is not None:
             log.setdefault("errors", []).append(f"{item['qid']}:{type(e).__name__}:{str(e)[:60]}")
@@ -256,37 +276,43 @@ def select_subset(items: Sequence[dict], n: int, seed: int = 0) -> List[dict]:
 
 def run_screen(data_dir: str, out_json: str, n: int = 120, split: str = "mini", smoke: int = 0,
                model_id: str = DEFAULT_MODEL, gold_frames: int = 16, uniform_frames: int = 64,
-               seed: int = 0) -> Dict[str, object]:
+               seed: int = 0, phase: int = 1) -> Dict[str, object]:
+    """phase=1 (cheap-kill): clue segments only -> gold_oracle vs blind (decisive reader-competence test).
+    phase=2: + full videos + uniform arm (localization check) — only run if Phase-1 is not WALL."""
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
     import torch
     items = load_cgbench(data_dir, split=split)
+    keyfile = "clue_video_path" if phase == 1 else "video_path"
+    items = [it for it in items if os.path.exists(it[keyfile])]          # only items whose media is present
     sub = select_subset(items, n=n, seed=seed)
-    sub = [it for it in sub if os.path.exists(it["video_path"])]         # only items whose video is present
     if smoke:
         sub = [sub[i] for i in range(0, len(sub), max(1, len(sub) // smoke))][:smoke]
-    print(f"[cgbench] screen: {len(sub)} items (gold_frames={gold_frames}, uniform_frames={uniform_frames})",
-          flush=True)
+    print(f"[cgbench] Phase-{phase} screen: {len(sub)} items (gold_frames={gold_frames}, "
+          f"uniform_frames={uniform_frames}); media-present pool={len(items)}", flush=True)
     model, proc = LV._load_omni(model_id)
     log: Dict[str, object] = {}
     rows = []
     for i, it in enumerate(sub):
         g, _ = gold_oracle_arm(model, proc, it, max_frames=gold_frames, log=log)
-        u, _ = uniform_arm(model, proc, it, max_frames=uniform_frames, log=log)
         bl, _ = blind_arm(model, proc, it, log=log)
-        rows.append({"qid": it["qid"], "sub": it["sub_category"], "gold_ans": it["answer"],
-                     "n_choices": it["n_choices"],
-                     "gold_oracle": LV.mc_correct(g, it["answer"]), "uniform": LV.mc_correct(u, it["answer"]),
-                     "blind": LV.mc_correct(bl, it["answer"])})
+        row = {"qid": it["qid"], "sub": it["sub_category"], "gold_ans": it["answer"],
+               "n_choices": it["n_choices"], "gold_oracle": LV.mc_correct(g, it["answer"]),
+               "blind": LV.mc_correct(bl, it["answer"])}
+        if phase >= 2:
+            u, _ = uniform_arm(model, proc, it, max_frames=uniform_frames, log=log)
+            row["uniform"] = LV.mc_correct(u, it["answer"])
+        rows.append(row)
         if (i + 1) % 10 == 0:
             torch.cuda.empty_cache()
             print(f"[cgbench] {i + 1}/{len(sub)} (errors={len(log.get('errors', []))})", flush=True)
-    arms = {"gold_oracle": [r["gold_oracle"] for r in rows], "uniform": [r["uniform"] for r in rows],
-            "blind": [r["blind"] for r in rows]}
+    arms = {"gold_oracle": [r["gold_oracle"] for r in rows], "blind": [r["blind"] for r in rows]}
+    if phase >= 2:
+        arms["uniform"] = [r["uniform"] for r in rows]
     verdict = screen_verdict(arms)
     subcats = sorted(set(r["sub"] for r in rows))
     strat = LV.stratified_report(arms, [r["sub"] for r in rows], weights={s: 1.0 for s in subcats} or None)
-    result = {"probe": "cgbench_reader_competence_screen", "n": len(rows), "smoke": smoke,
+    result = {"probe": "cgbench_reader_competence_screen", "phase": phase, "n": len(rows), "smoke": smoke,
               "accuracies": {k: round(LV.arm_accuracy(v), 4) for k, v in arms.items()},
               "mean_chance": round(mean_chance(sub), 4), "blind_majority_floor": round(blind_majority_floor(sub), 4),
               "config": {"n": n, "split": split, "gold_frames": gold_frames, "uniform_frames": uniform_frames,
@@ -294,9 +320,11 @@ def run_screen(data_dir: str, out_json: str, n: int = 120, split: str = "mini", 
               "stratified": strat, "verdict": verdict,
               "log": {k: (len(v) if isinstance(v, list) else v) for k, v in log.items()}, "rows": rows}
     print(f"[cgbench] VERDICT={verdict['verdict']} :: {verdict['reason']}", flush=True)
-    print(f"[cgbench] acc: gold_oracle={result['accuracies']['gold_oracle']} uniform="
-          f"{result['accuracies']['uniform']} blind={result['accuracies']['blind']} | chance="
-          f"{result['mean_chance']} floor={result['blind_majority_floor']}", flush=True)
+    acc = result["accuracies"]
+    print(f"[cgbench] acc: " + " ".join(f"{k}={v}" for k, v in acc.items())
+          + f" | chance={result['mean_chance']} floor={result['blind_majority_floor']} "
+          f"| errors={result['log'].get('errors', 0)} skipped_gold={result['log'].get('skipped_gold', 0)}",
+          flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(out_json)) or ".", exist_ok=True)
     with open(out_json, "w") as f:
         json.dump(result, f, indent=2, default=str)
@@ -350,6 +378,15 @@ def _e5_verdict_viable() -> None:
     assert v["verdict"] == VIABLE, v
 
 
+def _e8_verdict_phase1() -> None:
+    # Phase-1 (no uniform arm): gold competent (0.70) >> blind (0.30) -> NEEDS_PHASE2 (not WALL)
+    v = screen_verdict(_arms(gold_oracle=0.70, blind=0.30))
+    assert v["verdict"] == NEEDS_P2 and "uniform" not in v["legs"], v
+    # Phase-1 wall: gold not competent -> WALL even without a uniform arm
+    v2 = screen_verdict(_arms(gold_oracle=0.40, blind=0.33))
+    assert v2["verdict"] == WALL, v2
+
+
 def _e6_loader_gated_and_schema() -> None:
     import tempfile
     try:
@@ -389,6 +426,7 @@ def main() -> int:
     ap.add_argument("--smoke", type=int, default=0)
     ap.add_argument("--gold-frames", type=int, default=16)
     ap.add_argument("--uniform-frames", type=int, default=64)
+    ap.add_argument("--phase", type=int, default=1, help="1=clue-only gold-vs-blind; 2=+uniform full-video")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     args = ap.parse_args()
     if args.selftest:
@@ -396,11 +434,11 @@ def main() -> int:
             [("e1_prompt_var", _e1_prompt_var), ("e2_frames_for_intervals", _e2_frames_for_intervals),
              ("e3_verdict_wall", _e3_verdict_wall), ("e4_verdict_loc_irrelevant", _e4_verdict_loc_irrelevant),
              ("e5_verdict_viable", _e5_verdict_viable), ("e6_loader_gated_and_schema", _e6_loader_gated_and_schema),
-             ("e7_subset_and_floors", _e7_subset_and_floors)],
+             ("e7_subset_and_floors", _e7_subset_and_floors), ("e8_verdict_phase1", _e8_verdict_phase1)],
             "cgbench_reader_screen")
     if args.run:
         run_screen(args.data, args.out, n=args.n, split=args.split, smoke=args.smoke, model_id=args.model,
-                   gold_frames=args.gold_frames, uniform_frames=args.uniform_frames)
+                   gold_frames=args.gold_frames, uniform_frames=args.uniform_frames, phase=args.phase)
         return 0
     ap.print_help()
     return 0
