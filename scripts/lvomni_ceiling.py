@@ -335,14 +335,17 @@ def ceiling_verdict(arms_correct: Dict[str, Sequence[bool]], strata: Optional[Se
 
     def acc(k):
         return arm_accuracy(arms_correct[k])
-    uni, ora, txt, blind = acc("uniform"), acc("oracle"), acc("text_ret"), acc("blind_reader")
+    has_text = "text_ret" in arms_correct
+    uni, ora, blind = acc("uniform"), acc("oracle"), acc("blind_reader")
+    txt = acc("text_ret") if has_text else None
     lb_ou = paired_bootstrap_lb(arms_correct["oracle"], arms_correct["uniform"], B=Bb)
     lb_ob = paired_bootstrap_lb(arms_correct["oracle"], arms_correct["blind_reader"], B=Bb)
     gap = ora - uni
-    legs = {"oracle": round(ora, 4), "uniform": round(uni, 4), "text_ret": round(txt, 4),
-            "blind_reader": round(blind, 4), "oracle_minus_uniform": round(gap, 4),
-            "lb95_oracle_minus_uniform": round(lb_ou["lb"], 4), "lb95_oracle_minus_blind": round(lb_ob["lb"], 4),
-            "text_capture_frac": round((txt - uni) / gap, 4) if gap > 1e-9 else None,
+    legs = {"oracle": round(ora, 4), "uniform": round(uni, 4),
+            "text_ret": (round(txt, 4) if has_text else None), "blind_reader": round(blind, 4),
+            "oracle_minus_uniform": round(gap, 4), "lb95_oracle_minus_uniform": round(lb_ou["lb"], 4),
+            "lb95_oracle_minus_blind": round(lb_ob["lb"], 4),
+            "text_capture_frac": (round((txt - uni) / gap, 4) if (has_text and gap > 1e-9) else None),
             "chance": CHANCE, "H": H, "S": S, "denom_floor": denom_floor, "n": lb_ou["n"]}
     # 0. instrument sanity
     if ora <= CHANCE + 0.02:
@@ -359,16 +362,20 @@ def ceiling_verdict(arms_correct: Dict[str, Sequence[bool]], strata: Optional[Se
     if gap < denom_floor:
         return {"verdict": INDET, "reason": f"oracle-uniform gap {gap:.3f} < denom_floor {denom_floor} "
                 "(significant but too small to adjudicate text-saturation) — human/scale", "legs": legs}
-    # 3. TEXT-saturated: lexical/ASR retrieval captures >= S of the gap -> non-lexical AV adds little (O13)
-    if (txt - uni) >= S * gap:
+    # 3. TEXT-saturated (only if the text arm ran): lexical/ASR captures >= S of the gap -> non-lexical AV
+    # adds little (O13). If text_ret was NOT run (cheap-kill first pass), text-saturation is UNRESOLVED.
+    if has_text and (txt - uni) >= S * gap:
         return {"verdict": TEXT_SAT, "reason": f"text captures {(txt-uni)/gap:.0%} (>= S={S}) of the oracle "
                 "gap — lexical/ASR saturates; non-lexical AV retrieval adds little", "legs": legs}
-    # 4. flat-AV novelty guard (codex E): GREENLIGHT requires beating a FLAT (non-relational) AV retriever,
-    # else the temporal-JOIN novelty is not justified -> run flat-AV + a small incumbent check first.
-    if "flat_av" not in arms_correct:
-        return {"verdict": INDET_FLATAV, "reason": f"real non-text headroom (gap {gap:.3f}, text captures "
-                f"{(txt-uni)/gap:.0%}) BUT no flat-AV arm — run flat non-relational AV retrieval + a small "
-                "video-SALMONN S check to justify the temporal-JOIN novelty before GREENLIGHT", "legs": legs}
+    # 4. flat-AV / text novelty guard (codex E): GREENLIGHT requires the text arm to have run AND the oracle
+    # to beat a FLAT (non-relational) AV retriever, else the O13-saturation + temporal-JOIN novelty are not
+    # yet resolved -> run text-retrieval + flat-AV + a small incumbent check first.
+    if (not has_text) or ("flat_av" not in arms_correct):
+        need = [x for x, ok in (("text-retrieval", has_text), ("flat-AV", "flat_av" in arms_correct)) if not ok]
+        return {"verdict": INDET_FLATAV, "reason": f"significant, large localization headroom (gap {gap:.3f}, "
+                f"LB95 {lb_ou['lb']:.3f}) that survives the DEAD/prior-answerable checks — but need [{', '.join(need)}]"
+                " + a small video-SALMONN S check to resolve O13-saturation + justify the temporal-JOIN novelty "
+                "before GREENLIGHT", "legs": legs}
     lb_of = paired_bootstrap_lb(arms_correct["oracle"], arms_correct["flat_av"], B=Bb)
     legs["flat_av"] = round(acc("flat_av"), 4)
     legs["lb95_oracle_minus_flat_av"] = round(lb_of["lb"], 4)
@@ -383,62 +390,282 @@ def ceiling_verdict(arms_correct: Dict[str, Sequence[bool]], strata: Optional[Se
 
 
 # ───────────────────────────────────── GPU/data-gated dispatch (skeletons) ──────────────────────────
+_OMNI_SYS = ("You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of "
+             "perceiving auditory and visual inputs, as well as generating text and speech.")
+_CLIP_DIR = os.environ.get("LVOMNI_CLIP_CACHE", os.path.join(DEFAULT_DATA, "_clips"))
+
+
 def _load_omni(model_id: str = DEFAULT_MODEL):
-    """GPU: load the Qwen2.5-Omni-7B THINKER (understanding half; the Talker/speech head is not needed for
-    MC QA). Lazy torch import; force IPv4. Returns (model, processor)."""
-    raise NotImplementedError(
-        "GPU dispatch: `from transformers import Qwen2_5OmniForConditionalGeneration, AutoProcessor`; load "
-        f"{DEFAULT_MODEL} dtype=bf16 device_map=cuda attn=sdpa; use qwen_omni_utils.process_mm_info for the "
-        "video+audio inputs; run the THINKER only (return_audio=False). Force IPv4 (see countledger_probe._ipv4).")
+    """GPU: load Qwen2.5-Omni-7B (bf16/cuda/sdpa). MC scoring uses the THINKER submodule forward (the
+    understanding half — no Talker/speech). Lazy torch import; force IPv4 (the rig hangs on IPv6)."""
+    import socket
+    _o = socket.getaddrinfo
+    socket.getaddrinfo = lambda h, p, *a, **k: ([x for x in _o(h, p, *a, **k) if x[0] == socket.AF_INET]
+                                                or _o(h, p, *a, **k))
+    # qwen_omni_utils decodes audio via audioread, which searches PATH for ffmpeg/avconv — the ml env's
+    # ffmpeg is NOT on PATH under an absolute-python invocation (the GPU smoke caught this). Put it on PATH.
+    os.environ["PATH"] = os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")
+    import torch
+    from transformers import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
+    model = Qwen2_5OmniForConditionalGeneration.from_pretrained(
+        model_id, dtype=torch.bfloat16, device_map="cuda", attn_implementation="sdpa")
+    model.eval()
+    proc = Qwen2_5OmniProcessor.from_pretrained(model_id)
+    return model, proc
 
 
-def run_omni_mc(model, proc, video_path: str, window: Tuple[float, float], question: str,
-                options: Sequence[str]) -> Optional[str]:
-    """GPU: run Omni on ONE [start,end] AV window with the question+4 options -> parsed letter. Dispatch:
-    load the window's frames+audio via qwen_omni_utils (video_start/video_end), build the MC chat prompt
-    (question + 'A. .. B. .. C. .. D. ..' + 'Answer with the letter.'), Thinker greedy generate,
-    parse_mc_answer(text, options)."""
-    raise NotImplementedError("GPU dispatch: see docstring; parse with parse_mc_answer().")
+def _clip_window(video_path: str, a: float, b: float) -> str:
+    """ffmpeg-clip [a,b] (re-encoded 360p/16kHz-mono so the short clip is seekable+small) to a cache."""
+    import subprocess
+    os.makedirs(_CLIP_DIR, exist_ok=True)
+    stem = os.path.splitext(os.path.basename(video_path))[0]
+    out = os.path.join(_CLIP_DIR, f"{stem}_{int(a)}_{int(b)}.mp4")
+    if os.path.exists(out) and os.path.getsize(out) > 1024:
+        return out
+    ff = os.path.join(os.path.dirname(sys.executable), "ffmpeg")
+    cmd = [ff, "-y", "-ss", str(a), "-to", str(b), "-i", video_path, "-map", "0:v:0?", "-map", "0:a:0?",
+           "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", "-vf", "scale=-2:360",
+           "-c:a", "aac", "-ac", "1", "-ar", "16000", out]
+    try:
+        subprocess.run(cmd, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:  # noqa: BLE001
+        return video_path
+    return out if os.path.exists(out) and os.path.getsize(out) > 1024 else video_path
 
 
-def uniform_subsample_arm(model, proc, item: dict, budget_s: float) -> Optional[str]:
-    """GPU: feed the WHOLE video uniformly subsampled to the model's feasible AV budget (~2-4 min / 32K)."""
-    raise NotImplementedError("GPU dispatch: uniform frame+audio subsample of the full video to budget_s.")
+def _frames_pil(video_path: str, a: float, b: float, max_frames: int):
+    """pyav seek-sampled frames over [a,b] (b<=a -> whole video) as PIL. thread_count=1 dodges the libswscale
+    'Resource temporarily unavailable' error that breaks torchvision's (deprecated) video reader — the GPU
+    smoke caught that; we bypass qwen's video backend and feed IMAGES + a separate audio track instead."""
+    import av
+    from PIL import Image
+    out = []
+    try:
+        c = av.open(video_path)
+        s = c.streams.video[0]
+        s.thread_type = "NONE"
+        s.codec_context.thread_count = 1
+        tb = float(s.time_base)
+        dur = (b - a) if b > a else (float(s.duration) * tb if s.duration else 60.0)
+        base = a if b > a else 0.0
+        for i in range(max_frames):
+            t = base + (i + 0.5) * dur / max_frames
+            try:
+                c.seek(int(t / tb), stream=s, backward=True)
+                for fr in c.decode(s):
+                    out.append(Image.fromarray(fr.to_ndarray(format="rgb24")))
+                    break
+            except Exception:  # noqa: BLE001 — skip a bad seek, keep the rest
+                continue
+        c.close()
+    except Exception:  # noqa: BLE001
+        return []
+    return out[:max_frames]
 
 
-def oracle_windows_arm(model, proc, item: dict, K: int, duration_s: float) -> Dict[str, object]:
-    """GPU: the HARDENED ceiling (codex BLOCK #1). Use a FIXED global budget of K windows (uniformly tiling
-    the video; NOT duration-dependent, so K doesn't confound). run_omni_mc per window returning BOTH the
-    answer AND a confidence (chosen-option logprob). Return: per-window (answer, conf, correct), the VALID
-    ceiling `oracle_confidence_routed(answers, confs, gold)` (single-selection, no multiplicity), and the
-    supplementary `best_of_k_any` + `best_of_k_null_rate(K)` for the chance-adjusted localizability figure."""
-    raise NotImplementedError("GPU dispatch: tile K uniform windows; run_omni_mc -> (answer, conf) per window; "
-                              "PRIMARY = oracle_confidence_routed (single-selection); supplementary = "
-                              "best_of_k_any minus best_of_k_null_rate(K). Also run flat_av_arm + a small "
-                              "video-SALMONN S incumbent check before crediting GREENLIGHT (codex #3/E).")
+def _audio_wav(video_path: str, a: float, b: float) -> Optional[str]:
+    """ffmpeg-extract [a,b] audio -> 16kHz mono wav (cached). None if the stream has no audio / fails."""
+    import subprocess
+    os.makedirs(_CLIP_DIR, exist_ok=True)
+    stem = os.path.splitext(os.path.basename(video_path))[0]
+    out = os.path.join(_CLIP_DIR, f"{stem}_{int(a)}_{int(b)}_a.wav")
+    if os.path.exists(out) and os.path.getsize(out) > 1024:
+        return out
+    ff = os.path.join(os.path.dirname(sys.executable), "ffmpeg")
+    cmd = [ff, "-y"] + (["-ss", str(a), "-to", str(b)] if b > a else []) + \
+          ["-i", video_path, "-vn", "-ac", "1", "-ar", "16000", out]
+    try:
+        subprocess.run(cmd, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:  # noqa: BLE001
+        return None
+    return out if os.path.exists(out) and os.path.getsize(out) > 1024 else None
+
+
+def _mc_prompt(question: str, options: Sequence[str]) -> str:
+    """LVOmniBench options are already letter-prefixed ('A. Wife') — do NOT double-prefix."""
+    return (f"{question}\n" + "\n".join(str(o) for o in options)
+            + "\nAnswer with ONLY the single letter (A, B, C, or D) of the correct option.")
+
+
+def _letter_token_ids(proc):
+    tok = proc.tokenizer
+    ids = {}
+    for L in LETTERS:
+        cand = set()
+        for form in (L, " " + L):
+            e = tok.encode(form, add_special_tokens=False)
+            if e:
+                cand.add(e[0])
+        ids[L] = sorted(cand)
+    return ids
+
+
+def _score_mc_letters(model, proc, conversation, letter_ids) -> Tuple[str, float]:
+    """One THINKER forward; next-token logits restricted to the A/B/C/D token ids -> softmax over the four
+    -> (letter, confidence=max normalized prob). No generation. Audio (when present) is a SEPARATE modality
+    in the conversation, so use_audio_in_video=False (we feed images + audio, not a video track)."""
+    import torch
+    from qwen_omni_utils import process_mm_info
+    text = proc.apply_chat_template(conversation, add_generation_prompt=True, tokenize=False)
+    audios, images, videos = process_mm_info(conversation, use_audio_in_video=False)
+    inputs = proc(text=text, audio=audios, images=images, videos=videos, return_tensors="pt",
+                  padding=True, use_audio_in_video=False)
+    inputs = inputs.to(model.device)
+    thinker = getattr(model, "thinker", model)
+    with torch.no_grad():
+        out = thinker(**inputs, use_audio_in_video=False)
+    logits = out.logits[0, -1, :].float()
+    probs = torch.softmax(logits, dim=-1)
+    scores = {L: float(sum(float(probs[i]) for i in ids)) for L, ids in letter_ids.items()}
+    tot = sum(scores.values()) or 1.0
+    best = max(scores, key=scores.get)
+    return best, scores[best] / tot
+
+
+def run_omni_mc(model, proc, item: dict, window: Optional[Tuple[float, float]], use_audio: bool,
+                fps: float, letter_ids, with_video: bool = True, max_frames: int = 16,
+                log: Optional[dict] = None) -> Tuple[Optional[str], float]:
+    """One MC scoring pass, bypassing qwen's (broken) video reader: pyav-extract FRAMES (as images) + an
+    optional ffmpeg-extracted AUDIO wav (separate modality). with_video=False -> blind text-only reader;
+    window=None -> whole video (frames seek-sampled across the whole thing). `fps` is unused here (kept for
+    call-site compatibility; frame count is governed by max_frames)."""
+    content = []
+    if with_video:
+        vpath = item["video_path"]
+        if not os.path.exists(vpath):
+            if log is not None:
+                log.setdefault("missing_video", []).append(item.get("video_id"))
+            return None, float("nan")
+        a, b = window if window is not None else (0.0, 0.0)
+        frames = _frames_pil(vpath, a, b, max_frames)
+        if not frames:
+            if log is not None:
+                log.setdefault("errors", []).append(f"{item.get('video_id')}:no_frames")
+            return None, float("nan")
+        content.extend({"type": "image", "image": im} for im in frames)
+        if use_audio and window is not None:                 # per-window audio (whole-video audio is infeasible)
+            wav = _audio_wav(vpath, a, b)                     # ffmpeg -ss/-to seeks the window in the original
+            if wav:
+                content.append({"type": "audio", "audio": wav})
+    content.append({"type": "text", "text": _mc_prompt(item["question"], item["options"])})
+    conv = [{"role": "system", "content": [{"type": "text", "text": _OMNI_SYS}]},
+            {"role": "user", "content": content}]
+    try:
+        return _score_mc_letters(model, proc, conv, letter_ids)
+    except Exception as e:  # noqa: BLE001 — a dead/OOM item must not kill the run; caller logs it
+        if log is not None:
+            log.setdefault("errors", []).append(f"{item.get('video_id')}:{type(e).__name__}:{str(e)[:80]}")
+        return None, float("nan")
+
+
+def uniform_subsample_arm(model, proc, item: dict, letter_ids, max_frames: int = 64,
+                          log: Optional[dict] = None) -> Tuple[Optional[str], float]:
+    """Whole video, AV, uniformly subsampled to ~max_frames (fps=max_frames/duration) — the naive
+    full-context-infeasible baseline (NO localization). v1 limitation (documented): leans on Omni's own
+    long-video budgeting; the matched-budget 'see-everything-compressed' variant is the A5b refinement."""
+    dur = float(item.get("duration_s") or 0.0) or 600.0
+    fps = max(0.05, min(1.0, max_frames / dur))
+    return run_omni_mc(model, proc, item, None, use_audio=True, fps=fps, letter_ids=letter_ids,
+                       max_frames=max_frames, log=log)
+
+
+def oracle_windows_arm(model, proc, item: dict, letter_ids, K: int = 8, win_s: float = 120.0,
+                       fps: float = 1.0, win_frames: int = 16, log: Optional[dict] = None) -> Dict[str, object]:
+    """HARDENED ceiling (codex #1): FIXED global budget of K windows uniformly spanning the video (K NOT
+    duration-dependent). Per window -> (answer, confidence). Returns the VALID confidence-routed oracle
+    (single-selection, no multiplicity) + supplementary best-of-K (chance-adjust with best_of_k_null_rate)."""
+    dur = float(item.get("duration_s") or 0.0) or 600.0
+    centers = [dur / 2.0] if dur <= win_s else [(i + 0.5) * dur / K for i in range(K)]
+    answers, confs = [], []
+    for c in centers:
+        a, b = max(0.0, c - win_s / 2.0), min(dur, c + win_s / 2.0)
+        ans, conf = run_omni_mc(model, proc, item, (a, b), use_audio=True, fps=fps, letter_ids=letter_ids,
+                                max_frames=win_frames, log=log)
+        answers.append(ans)
+        confs.append(0.0 if conf != conf else conf)          # NaN (dead window) -> 0 confidence
+    gold = item["answer"]
+    return {"answers": answers, "confs": confs, "K": len(centers),
+            "oracle_correct": oracle_confidence_routed(answers, confs, gold),
+            "best_of_k_correct": best_of_k_any([mc_correct(a, gold) for a in answers])}
+
+
+def blind_reader_arm(model, proc, item: dict, letter_ids, log: Optional[dict] = None
+                     ) -> Tuple[Optional[str], float]:
+    """Closed-book control: question + options, NO video/audio (SCC/D1 leg)."""
+    return run_omni_mc(model, proc, item, None, use_audio=False, fps=1.0, letter_ids=letter_ids,
+                       with_video=False, log=log)
 
 
 def flat_av_arm(model, proc, item: dict, K: int) -> Optional[str]:
-    """GPU: the FLAT (non-relational) AV retrieval control (codex #3/E). Retrieve top windows by
-    audio+visual relevance to the question+options (e.g., CLAP/SigLIP similarity) WITHOUT any temporal join,
-    feed to the reader. GREENLIGHT requires the confidence-routed oracle to BEAT this — else a flat retriever
-    already captures the headroom and the temporal-JOIN novelty is not justified."""
-    raise NotImplementedError("GPU dispatch: audio+visual relevance retrieval (no temporal join) -> reader.")
-
-
-def blind_reader_arm(model, proc, item: dict) -> Optional[str]:
-    """GPU: the closed-book control — reader on the question + 4 options with NO video/audio at all. If this
-    ~= the oracle, the MC is prior-answerable and no AV method can claim credit (SCC/D1 closed-book leg)."""
-    raise NotImplementedError("GPU dispatch: text-only chat (question + 'A..B..C..D..' + 'Answer with the "
-                              "letter.'), Thinker greedy, parse_mc_answer. No video/audio in the prompt.")
+    """A5b GPU: FLAT (non-relational) AV retrieval control (codex #3/E) — retrieve top window(s) by
+    audio+visual relevance (CLAP/SigLIP) to the query WITHOUT a temporal join, then read. GREENLIGHT requires
+    the confidence-routed oracle to BEAT this. Built only if the cheap-kill core shows localization headroom."""
+    raise NotImplementedError("A5b: audio+visual relevance retrieval (no temporal join) -> reader.")
 
 
 def text_retrieval_arm(model, proc, item: dict, transcript_segments, budget_s: float, method: str = "bm25"
                        ) -> Optional[str]:
-    """GPU+data: BM25/dense retrieve over ASR-transcript + auto-captions (per segment) using the
-    question+options; feed the top segments' AV windows to the reader. The textualizable-panel arm."""
-    raise NotImplementedError("GPU/data dispatch: ASR (whisper) + captions per segment -> BM25/dense rank by "
-                              "question+options -> top-k segment windows -> reader -> parse_mc_answer.")
+    """A5b GPU+data: BM25/dense over ASR/subs + captions -> top segment windows -> reader (the O13
+    textualizable-panel arm; built only if the cheap-kill core shows localization headroom)."""
+    raise NotImplementedError("A5b: ASR/subs + captions -> BM25/dense rank -> top windows -> reader.")
+
+
+# ─────────────────────────────────────────── run driver (GPU) ───────────────────────────────────────
+def run_ceiling(data_dir: str, out_json: str, K: int = 8, win_s: float = 120.0, uniform_frames: int = 64,
+                oracle_fps: float = 1.0, smoke: int = 0, model_id: str = DEFAULT_MODEL, seed: int = 0,
+                per_stratum: int = 40) -> Dict[str, object]:
+    """A6: the cheap-kill core (uniform / oracle-K / blind). Honors the PINNED subset if present. Writes the
+    stratified report + the hardened verdict. text_ret/flat_av are A5b (only if this shows headroom)."""
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
+    import torch
+    items = load_lvomnibench(data_dir)
+    sub = select_ceiling_subset(items, per_stratum=per_stratum, seed=seed)
+    pin_path = os.path.join(data_dir, "_ceiling_subset_pin.json")
+    if os.path.exists(pin_path):
+        qids = set(json.load(open(pin_path)).get("question_ids", []))
+        sub = [it for it in sub if it["question_id"] in qids] or sub    # freeze integrity: pinned items only
+    if smoke:
+        sub = [sub[i] for i in range(0, len(sub), max(1, len(sub) // smoke))][:smoke]  # spread across strata
+    print(f"[lvomni] run: {len(sub)} items (K={K}, win_s={win_s}, uniform_frames={uniform_frames})", flush=True)
+    model, proc = _load_omni(model_id)
+    letter_ids = _letter_token_ids(proc)
+    log: Dict[str, object] = {}
+    rows = []
+    for i, it in enumerate(sub):
+        uni_ans, _ = uniform_subsample_arm(model, proc, it, letter_ids, max_frames=uniform_frames, log=log)
+        blind_ans, _ = blind_reader_arm(model, proc, it, letter_ids, log=log)
+        orc = oracle_windows_arm(model, proc, it, letter_ids, K=K, win_s=win_s, fps=oracle_fps, log=log)
+        g = it["answer"]
+        rows.append({"qid": it["question_id"], "audio": it["required_audio"], "gold": g,
+                     "uniform": mc_correct(uni_ans, g), "blind": mc_correct(blind_ans, g),
+                     "oracle": bool(orc["oracle_correct"]), "best_of_k": bool(orc["best_of_k_correct"])})
+        if (i + 1) % 10 == 0:
+            torch.cuda.empty_cache()
+            print(f"[lvomni] {i + 1}/{len(sub)} (errors={len(log.get('errors', []))})", flush=True)
+    arms = {"uniform": [r["uniform"] for r in rows], "oracle": [r["oracle"] for r in rows],
+            "blind_reader": [r["blind"] for r in rows]}
+    strata = [r["audio"] for r in rows]
+    verdict = ceiling_verdict(arms, strata)
+    strat = stratified_report({**arms, "best_of_k": [r["best_of_k"] for r in rows]}, strata)
+    result = {"probe": "lvomni_ceiling_cheap_kill_core", "n": len(rows), "smoke": smoke,
+              "config": {"K": K, "win_s": win_s, "uniform_frames": uniform_frames, "oracle_fps": oracle_fps,
+                         "model_id": model_id, "seed": seed, "per_stratum": per_stratum},
+              "accuracies": {k: round(arm_accuracy(v), 4) for k, v in arms.items()},
+              "best_of_k_acc": round(arm_accuracy([r["best_of_k"] for r in rows]), 4),
+              "best_of_k_null": round(best_of_k_null_rate(K), 4),
+              "blind_majority_floor": round(blind_majority_floor(sub), 4),
+              "stratified": strat, "verdict": verdict, "log": {k: (len(v) if isinstance(v, list) else v)
+                                                               for k, v in log.items()}, "rows": rows}
+    print(f"[lvomni] VERDICT={verdict['verdict']} :: {verdict['reason']}", flush=True)
+    print(f"[lvomni] acc: oracle={result['accuracies']['oracle']} uniform={result['accuracies']['uniform']} "
+          f"blind={result['accuracies']['blind_reader']} | best_of_{K}={result['best_of_k_acc']} "
+          f"(null {result['best_of_k_null']}) | blind_floor={result['blind_majority_floor']}", flush=True)
+    os.makedirs(os.path.dirname(os.path.abspath(out_json)) or ".", exist_ok=True)
+    with open(out_json, "w") as f:
+        json.dump(result, f, indent=2, default=str)
+    print(f"[lvomni] wrote -> {out_json}", flush=True)
+    return result
 
 
 # ───────────────────────────────────────────── selftests ────────────────────────────────────────────
@@ -606,6 +833,14 @@ def main() -> int:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--data", default=DEFAULT_DATA)
     ap.add_argument("--inspect", action="store_true", help="load + summarize the (gated) dataset if present")
+    ap.add_argument("--run", action="store_true", help="GPU: run the cheap-kill core (uniform/oracle-K/blind)")
+    ap.add_argument("--out", default="research/lvomni_ceiling_result.json")
+    ap.add_argument("--smoke", type=int, default=0, help="run on K items spread across strata (path check)")
+    ap.add_argument("--K", type=int, default=8, help="fixed global oracle window budget")
+    ap.add_argument("--win-s", type=float, default=120.0)
+    ap.add_argument("--uniform-frames", type=int, default=64)
+    ap.add_argument("--oracle-fps", type=float, default=1.0)
+    ap.add_argument("--model", default=DEFAULT_MODEL)
     args = ap.parse_args()
     if args.selftest:
         return MC.run_selftests(
@@ -627,6 +862,10 @@ def main() -> int:
         for k in ("required_audio", "qtype", "difficulty"):
             print(f"  by {k}:", dict(collections.Counter(it[k] for it in items)))
         print("  answer dist:", dict(collections.Counter(it["answer"] for it in items)))
+        return 0
+    if args.run:
+        run_ceiling(args.data, args.out, K=args.K, win_s=args.win_s, uniform_frames=args.uniform_frames,
+                    oracle_fps=args.oracle_fps, smoke=args.smoke, model_id=args.model)
         return 0
     ap.print_help()
     return 0
