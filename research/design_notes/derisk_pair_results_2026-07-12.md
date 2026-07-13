@@ -233,9 +233,12 @@ beat/no-beat before big spend. This is a DEC (new base + benchmark + lane) — a
   and the SVCBench/VidNum scale numbers Sol cited. If the temporal-join novelty is already published → the
   lane rescopes or dies HERE, cheaply. (Cross-family + web; the team's own cache doc + based-wiki are the
   starting digests.)
-- **A2. AQ-13(b) data/substrate prep (network/CPU, now unblocked by the DEC):** pull LVOmniBench (275 mp4,
-  ungated), AudioMarathon; fetch/verify Qwen2.5-Omni-7B in the `ml` env against the in-tree transformers
-  v5 Cache API (cache doc §8.4-5).
+- **A2. AQ-13(b) data/substrate prep (network/CPU, now unblocked by the DEC) — HF IDs VERIFIED (turnkey):**
+  dataset `KD-TAO/LVOmniBench` (275 mp4, 5 cats/21 subclasses, avg 34.5 min; note KD-TAO = the OmniZip
+  group, so LVOmniBench + OmniZip + OmniMem share authorship → a natural comparison cluster); model
+  `Qwen/Qwen2.5-Omni-7B` (in-tree `from transformers import Qwen2_5OmniForConditionalGeneration`; verify
+  the `ml` env's transformers exposes it + the v5 Cache API, cache doc §8.4-5); AudioMarathon (confirm the
+  exact HF id at fetch). Force IPv4, offline flags after cache-warm.
 - **A3. Build + CPU-test the oracle-join ceiling harness (AQ-8/AQ-9; the M8 GPU/data halves are currently
   gated skeletons in `scripts/iceberg_probes.py` + `scripts/mm_census.py` — wire them real, self-test on
   CPU).** The ceiling probe: on ~100 LVOmniBench items, does an ORACLE temporal-join (gold-time AV
