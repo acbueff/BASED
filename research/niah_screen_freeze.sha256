@@ -1,0 +1,2 @@
+049fcafc6aa149408e68a9105f8d84f2a18dd8d5d9435a7c156f417578d516a2  research/niah_pinned_subset.json (MM-NIAH count-text screen, seed 0, 152 items)
+e9a4aad55ac4ad5d08aa08d0c6dcbaf03cb4a0cdc97ac9c59f517ab0357ba1d3  scripts/niah_screen.py  (harness; gates G0 full8>=0.40 / G1 LB95(oracle-full)>=+8 / G2 LB95(oracle-max(retr,rnd))>=+5)

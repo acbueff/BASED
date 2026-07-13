@@ -193,6 +193,44 @@ def score_vrag(raw_output, answers, system_prefix="Answer:"):
     return float(base)
 
 
+# ── MM-NIAH counting (soft_acc): sum(extracted) == sum(answer) (upstream) ──
+def normalize_answer_with_punc(s):
+    return white_space_fix(remove_articles(lower(s)))
+
+
+def _turn_int_list(lst):
+    out = []
+    for it in lst:
+        try:
+            out.append(int(it))
+        except Exception:
+            pass
+    return out
+
+
+def extract_cnt_list(prediction):
+    prediction = normalize_answer_with_punc(prediction)
+    m = re.findall(r"\[[\d\s,]+\]", prediction, re.IGNORECASE | re.DOTALL)
+    if m:
+        try:
+            return json.loads(m[-1])
+        except json.JSONDecodeError:
+            pass
+    m = re.findall(r"\[.*?\]", prediction, re.IGNORECASE | re.DOTALL)
+    if m:
+        try:
+            return _turn_int_list(json.loads(m[-1]))
+        except json.JSONDecodeError:
+            pass
+    return [int(x) for x in re.findall(r"\d+", prediction)]
+
+
+def score_count(raw_output, answer, system_prefix="Answer:"):
+    parsed = parse_output(raw_output, prefix=system_prefix)
+    pred = parsed if parsed is not None else raw_output
+    return float(int(sum(extract_cnt_list(pred)) == sum(answer)))
+
+
 def score_item(task, raw_output, item):
     """Dispatch on the pinned item's task -> [0,1] score."""
     if task == "docqa":
@@ -201,6 +239,8 @@ def score_item(task, raw_output, item):
         return score_icl(raw_output, item["gold"]["answer_class"])
     if task == "vrag_control":
         return score_vrag(raw_output, item["answer"])
+    if task == "niah_count":
+        return score_count(raw_output, item["answer"])
     raise KeyError(f"unknown task {task}")
 
 
@@ -223,7 +263,12 @@ def selftest():
     # dispatch
     it = {"task": "icl", "gold": {"answer_class": 7}}
     assert score_item("icl", "label: 7", it) == 1.0
-    print("mmlb_scoring selftest: OK (docqa String/Integer/EM, icl cls_acc, vrag sub_em, dispatch)")
+    # niah counting (soft_acc = sum match)
+    assert score_count("Answer: [1, 1, 1]", [3]) == 1.0        # sum 3 == 3
+    assert score_count("Answer: [1, 1]", [3]) == 0.0           # sum 2 != 3
+    assert score_count("Answer: I found 2 keys", [2]) == 1.0   # digit fallback
+    assert score_item("niah_count", "Answer: [2]", {"answer": [2]}) == 1.0
+    print("mmlb_scoring selftest: OK (docqa, icl, vrag, niah_count, dispatch)")
 
 
 if __name__ == "__main__":
