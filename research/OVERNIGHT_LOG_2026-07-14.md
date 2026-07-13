@@ -47,3 +47,14 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   vs full. ColPali moot (c1<full already). Human caught a donor-question bug (diffq==real, vacuous) — moot for
   this negative (primary endpoint c1-vs-full doesn't use diffq). → DISPATCHING Fable deep-research on the core
   wall: where can a query-conditioned selector beat BOTH full-context AND strong retrieval on long MM QA @≤9B?
+
+- **[milestone 3] Fable deep-research on the wall → decisive PIVOT.** Intersection regime (full-context lossy
+  AND retrieval non-saturating) EXISTS and was deferred by KG1: **MM-NIAH text-needle COUNTING/REASONING**
+  (full-context 67.6→6.8 @1K→64K counting = hard-lossy; RAG only 45.9 because counting needs ALL needles →
+  fixed-k retrieval structurally omits evidence). Wall is NOT fundamental: qTTT (test-time training) is a
+  GENUINE +16.5pp@8B accuracy-over-full-context win (never faced retrieval); KV-eviction "exceed-full" proofs
+  all in-regime artifacts. RECOMMENDATION: KG1-style screen on MM-NIAH-Count text-needle @8K-128K on
+  Qwen3-VL-8B n~150, arms full/oracle/retrieval/random, ordered gates G0 (8K full>=0.40 reader-competent — the
+  real risk, counting is partly a reader wall at <=26B) / G1 (LB95(oracle-full@64-128K)>=+8 lossy) / G2
+  (LB95(oracle-max(retr,random))>=+5 not saturated). Pass all → qattn COVERAGE-mode selector + qTTT-port.
+  G0/G1 fail → boundary complete → verdict A. Full report: agent transcript; folding into a design note next.
