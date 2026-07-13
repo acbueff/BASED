@@ -265,7 +265,7 @@ def load_reader(max_visual_tokens_per_image: int = 512):
         per_img_px = per_img_tokens * 28 * 28
         content = split_interleave(context_text, image_paths, per_img_px)
         messages = [{"role": "user", "content": content},
-                    {"role": "assistant", "content": system_prefix}]
+                    {"role": "assistant", "content": [{"type": "text", "text": system_prefix}]}]
         inputs = proc.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=False, continue_final_message=True,
             return_dict=True, return_tensors="pt").to(model.device)
@@ -279,37 +279,30 @@ def load_reader(max_visual_tokens_per_image: int = 512):
 
 
 def load_retrievers():
-    """CLIP (image+text) for docqa/icl; BM25+BGE for vrag. Returns dict of scoring callables."""
+    """CLIP (image+text, cached sentence-transformers) for docqa/icl; BM25 for vrag. Dict of scoring callables."""
     _force_ipv4()
-    import torch
+    import numpy as np
     from PIL import Image
-    from transformers import CLIPModel, CLIPProcessor
-    clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").to("cuda").eval()
-    clip_proc = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+    from sentence_transformers import SentenceTransformer
+    clip = SentenceTransformer("sentence-transformers/clip-ViT-B-32", device="cuda")
 
-    @torch.no_grad()
-    def clip_img_embed(paths):
+    def img_embed(paths):
         imgs = [Image.open(p).convert("RGB") for p in paths]
-        px = clip_proc(images=imgs, return_tensors="pt").to("cuda")
-        e = clip.get_image_features(**px)
-        return (e / e.norm(dim=-1, keepdim=True)).float().cpu()
+        return clip.encode(imgs, normalize_embeddings=True, batch_size=64, show_progress_bar=False)
 
-    @torch.no_grad()
-    def clip_txt_embed(texts):
-        tk = clip_proc(text=texts, return_tensors="pt", padding=True, truncation=True).to("cuda")
-        e = clip.get_text_features(**tk)
-        return (e / e.norm(dim=-1, keepdim=True)).float().cpu()
+    def txt_embed(texts):
+        return clip.encode(texts, normalize_embeddings=True, show_progress_bar=False)
 
     def score_docqa(item):
         pages = [os.path.join(IMAGE_ROOT, p) for p in item["context_spec"]["page_images"]]
-        pe = clip_img_embed(pages)
-        qe = clip_txt_embed([item["question"][:300]])
+        pe = img_embed(pages)
+        qe = txt_embed([item["question"][:300]])
         return (pe @ qe.T).squeeze(-1).tolist()
 
     def score_icl(item):
         demos = [os.path.join(IMAGE_ROOT, d["image"]) for d in item["context_spec"]["demos"]]
-        de = clip_img_embed(demos)
-        te = clip_img_embed([os.path.join(IMAGE_ROOT, item["context_spec"]["test_image"])])
+        de = img_embed(demos)
+        te = img_embed([os.path.join(IMAGE_ROOT, item["context_spec"]["test_image"])])
         return (de @ te.T).squeeze(-1).tolist()
 
     def score_vrag(item):
