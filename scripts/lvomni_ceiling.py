@@ -433,10 +433,12 @@ def _clip_window(video_path: str, a: float, b: float) -> str:
     return out if os.path.exists(out) and os.path.getsize(out) > 1024 else video_path
 
 
-def _frames_pil(video_path: str, a: float, b: float, max_frames: int):
+def _frames_pil(video_path: str, a: float, b: float, max_frames: int, max_side: Optional[int] = None):
     """pyav seek-sampled frames over [a,b] (b<=a -> whole video) as PIL. thread_count=1 dodges the libswscale
     'Resource temporarily unavailable' error that breaks torchvision's (deprecated) video reader — the GPU
-    smoke caught that; we bypass qwen's video backend and feed IMAGES + a separate audio track instead."""
+    smoke caught that; we bypass qwen's video backend and feed IMAGES + a separate audio track instead.
+    max_side (if set) downscales each frame so max(H,W)<=max_side — REQUIRED for long-video arms: 64 native
+    720p frames = ~76.8K tokens >> Omni's 32K context (the CG-Bench Phase-2 smoke caught this)."""
     import av
     from PIL import Image
     out = []
@@ -453,7 +455,10 @@ def _frames_pil(video_path: str, a: float, b: float, max_frames: int):
             try:
                 c.seek(int(t / tb), stream=s, backward=True)
                 for fr in c.decode(s):
-                    out.append(Image.fromarray(fr.to_ndarray(format="rgb24")))
+                    im = Image.fromarray(fr.to_ndarray(format="rgb24"))
+                    if max_side and max(im.size) > max_side:
+                        im.thumbnail((max_side, max_side))
+                    out.append(im)
                     break
             except Exception:  # noqa: BLE001 — skip a bad seek, keep the rest
                 continue

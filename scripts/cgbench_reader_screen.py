@@ -42,6 +42,8 @@ import lvomni_ceiling as LV   # reuse: _load_omni,_frames_pil,_audio_wav,_score_
 T_COMPETENT = 0.55            # gold-oracle absolute floor to call the reader "competent given evidence"
 H_USES_EVIDENCE = 0.10        # gold_oracle - blind must clear this (point) + LB95>0 (reader uses the clue)
 LETTERS_MAX = "ABCDEFGH"      # CG-Bench choices are variable-length (up to ~7)
+MAX_SIDE = 420                # frame downscale cap: 64 native-720p frames = ~76.8K tokens >> Omni's 32K
+#                               (smoke-caught). At 420px, ~470 tok/frame -> uniform 32f ~15K, gold 16f ~7.5K.
 
 VIABLE = "READER_COMPETENT_CELL_VIABLE"
 WALL = "READER_WALL_CONFIRMED"
@@ -189,7 +191,7 @@ def gold_oracle_arm(model, proc, item: dict, max_frames: int = 16, log: Optional
     clue_intervals from the full video if the segment is absent."""
     clue = item.get("clue_video_path", "")
     if os.path.exists(clue):
-        frames = LV._frames_pil(clue, 0.0, 0.0, max_frames)      # whole segment
+        frames = LV._frames_pil(clue, 0.0, 0.0, max_frames, max_side=MAX_SIDE)   # whole segment
         wav = LV._audio_wav(clue, 0.0, 0.0)
     else:
         vpath = item["video_path"]
@@ -199,7 +201,7 @@ def gold_oracle_arm(model, proc, item: dict, max_frames: int = 16, log: Optional
             return None, float("nan")
         frames, wavs = [], []
         for a, b, nf in frames_for_intervals(item["clue_intervals"], max_frames):
-            frames.extend(LV._frames_pil(vpath, a, b, nf))
+            frames.extend(LV._frames_pil(vpath, a, b, nf, max_side=MAX_SIDE))
             w = LV._audio_wav(vpath, a, b)
             if w:
                 wavs.append(w)
@@ -216,15 +218,16 @@ def gold_oracle_arm(model, proc, item: dict, max_frames: int = 16, log: Optional
         return None, float("nan")
 
 
-def uniform_arm(model, proc, item: dict, max_frames: int = 64, log: Optional[dict] = None
+def uniform_arm(model, proc, item: dict, max_frames: int = 32, log: Optional[dict] = None
                 ) -> Tuple[Optional[str], float]:
-    """Whole video, visual frames subsampled across the whole thing (no audio; v1)."""
+    """Whole video, visual frames subsampled across the whole thing (no audio; v1). max_frames capped +
+    MAX_SIDE downscale so the long-video glance fits Omni's 32K context (smoke-caught overflow)."""
     vpath = item["video_path"]
     if not os.path.exists(vpath):
         if log is not None:
             log.setdefault("missing_video", []).append(item["video_id"])
         return None, float("nan")
-    frames = LV._frames_pil(vpath, 0.0, 0.0, max_frames)
+    frames = LV._frames_pil(vpath, 0.0, 0.0, max_frames, max_side=MAX_SIDE)
     if not frames:
         return None, float("nan")
     try:
@@ -275,7 +278,7 @@ def select_subset(items: Sequence[dict], n: int, seed: int = 0) -> List[dict]:
 
 
 def run_screen(data_dir: str, out_json: str, n: int = 120, split: str = "mini", smoke: int = 0,
-               model_id: str = DEFAULT_MODEL, gold_frames: int = 16, uniform_frames: int = 64,
+               model_id: str = DEFAULT_MODEL, gold_frames: int = 16, uniform_frames: int = 32,
                seed: int = 0, phase: int = 1) -> Dict[str, object]:
     """phase=1 (cheap-kill): clue segments only -> gold_oracle vs blind (decisive reader-competence test).
     phase=2: + full videos + uniform arm (localization check) — only run if Phase-1 is not WALL."""
@@ -425,7 +428,7 @@ def main() -> int:
     ap.add_argument("--split", default="mini")
     ap.add_argument("--smoke", type=int, default=0)
     ap.add_argument("--gold-frames", type=int, default=16)
-    ap.add_argument("--uniform-frames", type=int, default=64)
+    ap.add_argument("--uniform-frames", type=int, default=32)
     ap.add_argument("--phase", type=int, default=1, help="1=clue-only gold-vs-blind; 2=+uniform full-video")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     args = ap.parse_args()
