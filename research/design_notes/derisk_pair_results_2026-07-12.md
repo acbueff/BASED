@@ -255,6 +255,37 @@ beat/no-beat before big spend. This is a DEC (new base + benchmark + lane) — a
 **Immediate next action = A1 (prior-art verification), then A2 prep. No GPU until A3 is CPU-green + A4
 frozen.**
 
+### A2/A3/A4 EXECUTION LOG (2026-07-13, after the human DEC = A)
+- **A2 substrate:** Qwen2.5-Omni-7B downloaded + integrity-verified (21 GB, 5 shards, config loads,
+  transformers 5.5.4 exposes `Qwen2_5OmniForConditionalGeneration`+Thinker, `qwen_omni_utils` present).
+  LVOmniBench was **GATED** (403; human requested+granted access) → annotations pulled (1,014 items).
+- **Real schema (differs from the paper guess):** `correct_option`=LETTER (gold), `answer`=option TEXT,
+  options letter-prefixed, `duration` "MM:SS", file=`videos/<video_id>.mp4`, mapping={youtube_id:video_id};
+  audio 763/137/114 (speech/music/sound), 9 qtypes, B-enriched answers → blind-majority floor 0.308. The
+  loader is bound + locked by a real-schema self-test.
+- **A3 harness** `scripts/lvomni_ceiling.py` (12/12 CPU self-tests): tolerant loader; MC parse/score;
+  window tiling; **subset pin** (120 items, 40/40/40 by audio, seed 0, 86 videos) →
+  `data/lvomnibench/_ceiling_subset_pin.json`; blind-reader closed-book control; stratified report.
+- **A4 cross-family bar review (codex, `research/reviews/lvomni_ceiling_bar_review_2026-07-13__codex.md`)
+  = BLOCK — folded (this is why we review before freezing):**
+  1. *best-of-K oracle is multiplicity-inflated* (1−(1−¼)^K: K=10→0.94) → **REPLACED** with a
+     confidence-routed SINGLE-window oracle (`oracle_confidence_routed`, no multiplicity) + fixed global K
+     (no duration confound) + `best_of_k_null_rate` for a chance-adjusted supplementary figure.
+  2. *H/S bars are noise-scale at N=120/40* → verdict now gates on **paired-bootstrap one-sided lower
+     bounds** (`paired_bootstrap_lb`, LB95>0), not point deltas; S has a denominator floor (0.12).
+  3. *arms unfaithful / no incumbent* → added a **flat non-relational AV control** (`flat_av_arm`);
+     GREENLIGHT now REQUIRES the oracle to beat flat-AV (LB95>0) to justify the temporal-JOIN novelty;
+     a small video-SALMONN S incumbent check is required before the build.
+  4. *confounds* → **documented as required controls** (implemented at A5): option-order randomization
+     (the 0.308 floor is the position-bias tell), OCR/subtitle-mask ablation, strong-ASR + sensitivity,
+     win/stride robustness sweep, macro AND distribution-weighted reporting (`stratified_report`).
+  New verdict tree: DEAD (instrument / prior-answerable-vs-blind / reader-ceiling) → INDETERMINATE
+  (denom-floor) → TEXT_SATURATED → INDETERMINATE_NEEDS_FLAT_AV_AND_INCUMBENT → GREENLIGHT.
+- **STOP HERE:** subset videos (~29 GB) downloading; the harness is valid-by-design but the bar is NOT yet
+  frozen (freeze after the videos land + the GPU arms are implemented+smoked). **A5 next** = implement the
+  Omni Thinker arms (`run_omni_mc` with `use_audio_in_video=True`; uniform / oracle-K / flat-AV / text-ret
+  / blind) + the required controls, GPU-smoke, then freeze (A4) + run (A6). No GPU until CPU-green + frozen.
+
 ### A1 RESULT (2026-07-13, web + arXiv source-verified) — the lane SURVIVES with a SHARPENED novelty and a HIGHER baseline bar.
 - **LVOmniBench (arXiv 2603.19217) CONFIRMED:** "Pioneering Long Audio-Video Understanding Evaluation for
   Omnimodal LLMs" — 275 videos, 10–90 min, 1,014 QA, joint audio-visual required; open-source models

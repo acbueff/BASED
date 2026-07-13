@@ -222,20 +222,69 @@ def tile_windows(duration_s: float, win_s: float, stride_s: float) -> List[Tuple
     return wins
 
 
-def oracle_over_windows(per_window_correct: Sequence[bool]) -> bool:
-    """Single-window localizer CEILING: correct if ANY tiled window yields the correct option."""
+# ── oracle definition (HARDENED per the codex bar-review BLOCK #1: best-of-K is multiplicity-inflated) ──
+# P(any of K correct | guessing) = 1-(1-1/n_opt)^K -> K=10 gives 0.94 at 4-way. So "any window correct" is
+# NOT a valid ceiling. The valid, REALIZABLE ceiling is confidence-routed single-window selection (pick the
+# ONE window the reader is most confident on, score THAT answer) — one answer per item, no multiplicity. We
+# also report the chance-ADJUSTED best-of-K (raw minus the permutation-null best-of-K) as a supplementary
+# localizability measure, at a FIXED global window budget K (so video duration does not confound).
+def oracle_confidence_routed(window_answers: Sequence[Optional[str]], window_confs: Sequence[float],
+                             gold_letter: str) -> bool:
+    """Pick the window with max reader confidence; score its answer. Ground-truth-INDEPENDENT selection ->
+    no multiplicity inflation. Ties/empty -> first max. This is the primary, VALID localizer ceiling."""
+    if not window_answers:
+        return False
+    j = int(np.argmax(np.asarray(window_confs, dtype=float))) if len(window_confs) == len(window_answers) else 0
+    return mc_correct(window_answers[j], gold_letter)
+
+
+def best_of_k_any(per_window_correct: Sequence[bool]) -> bool:
+    """RAW best-of-K (any window correct). MULTIPLICITY-INFLATED — supplementary only, must be chance-adjusted
+    via best_of_k_null_rate before any interpretation (never a decision quantity on its own)."""
     return any(bool(x) for x in per_window_correct)
 
 
-def oracle_pair_over_windows(per_window_correct: Sequence[bool]) -> bool:
-    """Multi-time variant (evidence split across two windows). With per-window binary correctness this
-    coincides with the single-window oracle; kept as an explicit hook for the SET-reader dispatch where a
-    concatenated PAIR of windows can be correct although neither is alone."""
-    return oracle_over_windows(per_window_correct)
+def best_of_k_null_rate(K: int, n_options: int = 4) -> float:
+    """Analytic multiplicity floor for best-of-K under per-window random guessing: 1-(1-1/n_opt)^K."""
+    return 1.0 - (1.0 - 1.0 / n_options) ** max(1, int(K))
 
 
 def arm_accuracy(per_item_correct: Sequence[bool]) -> float:
     return float(np.mean([bool(x) for x in per_item_correct])) if len(per_item_correct) else float("nan")
+
+
+def paired_bootstrap_lb(a_correct: Sequence[bool], b_correct: Sequence[bool], alpha: float = 0.05,
+                        B: int = 2000, seed: int = 0) -> Dict[str, float]:
+    """One-sided lower bound of the PAIRED difference mean(a)-mean(b) (per-item, same items) by bootstrap
+    over items. Returns {delta, lb (alpha-quantile), n}. The verdict gates on lb>0 (codex BLOCK #2), not the
+    raw point delta which is noise-scale at N=120/40."""
+    a = np.asarray(a_correct, dtype=float)
+    b = np.asarray(b_correct, dtype=float)
+    n = len(a)
+    assert n == len(b) and n > 0, "paired arms must be aligned by item"
+    d = a - b
+    rng = MC.get_rng(seed)
+    boots = np.array([d[rng.integers(0, n, n)].mean() for _ in range(B)])
+    return {"delta": float(d.mean()), "lb": float(np.percentile(boots, 100 * alpha)), "n": n}
+
+
+def stratified_report(per_item_correct: Dict[str, Sequence[bool]], strata: Sequence[str],
+                      weights: Optional[Dict[str, float]] = None) -> Dict[str, object]:
+    """Per-arm accuracy BY stratum + a macro (unweighted stratum mean) AND a distribution-weighted pooled
+    (default LVOmniBench 763:137:114 speech:music:sound) — codex BLOCK #4 oversample-weighting fix."""
+    import collections
+    w = weights or {"speech": 763.0, "music": 137.0, "sound": 114.0}
+    tot = sum(w.values())
+    out = {}
+    for arm, corr in per_item_correct.items():
+        by = collections.defaultdict(list)
+        for c, s in zip(corr, strata):
+            by[s].append(bool(c))
+        per = {s: float(np.mean(v)) for s, v in by.items() if v}
+        macro = float(np.mean(list(per.values()))) if per else float("nan")
+        weighted = sum(w.get(s, 0.0) * a for s, a in per.items()) / tot if per else float("nan")
+        out[arm] = {"by_stratum": per, "macro": macro, "weighted": weighted}
+    return out
 
 
 def blind_majority_floor(items: Sequence[dict]) -> float:
@@ -267,42 +316,70 @@ def select_ceiling_subset(items: Sequence[dict], per_stratum: int = 40, seed: in
 
 
 # ─────────────────────────────────── the MECE ceiling verdict (CPU-real) ────────────────────────────
-def ceiling_verdict(m: Dict[str, float], bars: Optional[Dict[str, float]] = None) -> Dict[str, object]:
-    """m needs: uniform, oracle_win, text_ret, blind_reader (accuracies), n. Optional:
-    oracle_minus_text_nonspeech (music/sound-stratified oracle-minus-text gap — the audio-path signal).
-    Ordered, fail-closed. `blind_reader` (question+options, NO video) is the closed-book confound control
-    that bit SCC/D1: if the video adds < H over text priors, the 'headroom' is prior-answerable, not AV."""
+INDET_FLATAV = "INDETERMINATE_NEEDS_FLAT_AV_AND_INCUMBENT"
+
+
+def ceiling_verdict(arms_correct: Dict[str, Sequence[bool]], strata: Optional[Sequence[str]] = None,
+                    bars: Optional[Dict[str, float]] = None) -> Dict[str, object]:
+    """HARDENED verdict (codex bar-review BLOCK folded). `arms_correct` = per-item BOOL vectors, aligned by
+    item, for keys: uniform, oracle (confidence-routed single-window — the VALID ceiling), text_ret,
+    blind_reader, and (required for GREENLIGHT) flat_av (non-relational AV retrieval). Gates on
+    paired-bootstrap one-sided lower bounds (LB>0), NOT noise-scale point deltas; S has a denominator floor;
+    GREENLIGHT additionally requires the oracle to beat a FLAT AV retriever (to justify the temporal-JOIN
+    novelty). blind_reader is the SCC/D1 closed-book control. Ordered, fail-closed."""
     b = bars or {}
     H = float(b.get("H_headroom", H_HEADROOM))
     S = float(b.get("S_saturation", S_SATURATION))
-    uni, ora, txt = float(m["uniform"]), float(m["oracle_win"]), float(m["text_ret"])
-    blind = float(m.get("blind_reader", m.get("blind_majority", CHANCE)))
+    denom_floor = float(b.get("denom_floor", 0.12))
+    Bb = int(b.get("bootstrap_B", 2000))
+
+    def acc(k):
+        return arm_accuracy(arms_correct[k])
+    uni, ora, txt, blind = acc("uniform"), acc("oracle"), acc("text_ret"), acc("blind_reader")
+    lb_ou = paired_bootstrap_lb(arms_correct["oracle"], arms_correct["uniform"], B=Bb)
+    lb_ob = paired_bootstrap_lb(arms_correct["oracle"], arms_correct["blind_reader"], B=Bb)
     gap = ora - uni
-    legs = {"oracle_win": ora, "uniform": uni, "text_ret": txt, "blind_reader": blind,
-            "oracle_minus_uniform": round(gap, 4), "oracle_minus_blind": round(ora - blind, 4),
+    legs = {"oracle": round(ora, 4), "uniform": round(uni, 4), "text_ret": round(txt, 4),
+            "blind_reader": round(blind, 4), "oracle_minus_uniform": round(gap, 4),
+            "lb95_oracle_minus_uniform": round(lb_ou["lb"], 4), "lb95_oracle_minus_blind": round(lb_ob["lb"], 4),
             "text_capture_frac": round((txt - uni) / gap, 4) if gap > 1e-9 else None,
-            "chance": CHANCE, "H": H, "S": S}
-    # 0. instrument sanity: the oracle CEILING must clear chance (else the reader can't do the task / broken)
+            "chance": CHANCE, "H": H, "S": S, "denom_floor": denom_floor, "n": lb_ou["n"]}
+    # 0. instrument sanity
     if ora <= CHANCE + 0.02:
-        return {"verdict": DEAD, "reason": f"oracle ceiling {ora:.3f} ~= chance {CHANCE} (reader cannot "
-                "answer even with best-of-K windows)", "legs": legs}
-    # 0b. closed-book confound: if the oracle ceiling barely beats the NO-VIDEO blind reader, the questions
-    # are prior-answerable and no AV method can claim credit (the SCC/D1 closed-book discipline).
-    if ora - blind < H:
-        return {"verdict": DEAD, "reason": f"oracle {ora:.3f} - blind-reader(no-video) {blind:.3f} < H={H} "
-                "(prior-answerable; the video adds too little for an AV method to claim credit)", "legs": legs}
-    # 1. DEAD reader ceiling: localizing evidence into a short window does not help the reader
-    if gap < H:
-        return {"verdict": DEAD, "reason": f"oracle-uniform gap {gap:.3f} < H={H} (localization doesn't help "
-                "the reader — the AV production/reader wall)", "legs": legs}
-    # 2. TEXT-saturated: lexical/ASR retrieval already captures the gap -> non-lexical AV adds little (O13)
+        return {"verdict": DEAD, "reason": f"oracle ceiling {ora:.3f} ~= chance {CHANCE}", "legs": legs}
+    # 0b. closed-book confound: oracle NOT significantly above the no-video blind reader (LB<=0) -> prior-answerable
+    if lb_ob["lb"] <= 0.0:
+        return {"verdict": DEAD, "reason": f"LB95(oracle-blind_reader)={lb_ob['lb']:.3f}<=0 (prior-answerable; "
+                "the video does not significantly beat text priors)", "legs": legs}
+    # 1. reader ceiling: oracle NOT significantly above uniform (LB<=0) OR point gap below H -> localization useless
+    if lb_ou["lb"] <= 0.0 or gap < H:
+        return {"verdict": DEAD, "reason": f"LB95(oracle-uniform)={lb_ou['lb']:.3f} or gap {gap:.3f}<H={H} "
+                "(localizing evidence doesn't help the reader — the AV reader/production wall)", "legs": legs}
+    # 2. denominator floor: the gap is real but too small to divide by -> inconclusive
+    if gap < denom_floor:
+        return {"verdict": INDET, "reason": f"oracle-uniform gap {gap:.3f} < denom_floor {denom_floor} "
+                "(significant but too small to adjudicate text-saturation) — human/scale", "legs": legs}
+    # 3. TEXT-saturated: lexical/ASR retrieval captures >= S of the gap -> non-lexical AV adds little (O13)
     if (txt - uni) >= S * gap:
-        return {"verdict": TEXT_SAT, "reason": f"text retrieval captures {(txt-uni)/gap:.0%} of the "
-                f"oracle gap (>= S={S}) — lexical/ASR saturates; non-lexical AV retrieval adds little", "legs": legs}
-    # 3. GREENLIGHT: real headroom that text can't capture -> build the audio-first join retriever
-    return {"verdict": GREEN, "reason": f"oracle-uniform gap {gap:.3f} >= H and text captures only "
-            f"{(txt-uni)/gap:.0%} (< S) -> non-lexical AV (audio-first) retrieval headroom; BUILD the "
-            "join-retriever, eval vs video-SALMONN S + FLARE baselines", "legs": legs}
+        return {"verdict": TEXT_SAT, "reason": f"text captures {(txt-uni)/gap:.0%} (>= S={S}) of the oracle "
+                "gap — lexical/ASR saturates; non-lexical AV retrieval adds little", "legs": legs}
+    # 4. flat-AV novelty guard (codex E): GREENLIGHT requires beating a FLAT (non-relational) AV retriever,
+    # else the temporal-JOIN novelty is not justified -> run flat-AV + a small incumbent check first.
+    if "flat_av" not in arms_correct:
+        return {"verdict": INDET_FLATAV, "reason": f"real non-text headroom (gap {gap:.3f}, text captures "
+                f"{(txt-uni)/gap:.0%}) BUT no flat-AV arm — run flat non-relational AV retrieval + a small "
+                "video-SALMONN S check to justify the temporal-JOIN novelty before GREENLIGHT", "legs": legs}
+    lb_of = paired_bootstrap_lb(arms_correct["oracle"], arms_correct["flat_av"], B=Bb)
+    legs["flat_av"] = round(acc("flat_av"), 4)
+    legs["lb95_oracle_minus_flat_av"] = round(lb_of["lb"], 4)
+    if lb_of["lb"] <= 0.0:
+        return {"verdict": INDET_FLATAV, "reason": f"LB95(oracle-flat_av)={lb_of['lb']:.3f}<=0 — a flat "
+                "non-relational AV retriever captures the headroom; the temporal-JOIN novelty is NOT justified "
+                "(rescope/human)", "legs": legs}
+    # 5. GREENLIGHT: significant non-text, non-flat-AV headroom -> build the audio-first relational join retriever
+    return {"verdict": GREEN, "reason": f"LB95(oracle-uniform)={lb_ou['lb']:.3f}>0, gap {gap:.3f}>=H, text "
+            f"captures {(txt-uni)/gap:.0%}(<S), LB95(oracle-flat_av)={lb_of['lb']:.3f}>0 -> non-lexical "
+            "audio-first RELATIONAL-JOIN headroom; build + eval vs video-SALMONN S + FLARE baselines", "legs": legs}
 
 
 # ───────────────────────────────────── GPU/data-gated dispatch (skeletons) ──────────────────────────
@@ -329,11 +406,24 @@ def uniform_subsample_arm(model, proc, item: dict, budget_s: float) -> Optional[
     raise NotImplementedError("GPU dispatch: uniform frame+audio subsample of the full video to budget_s.")
 
 
-def oracle_windows_arm(model, proc, item: dict, win_s: float, stride_s: float,
-                       duration_s: float) -> Dict[str, object]:
-    """GPU: tile_windows -> run_omni_mc per window -> {per_window_correct, oracle_correct}. The CEILING."""
-    raise NotImplementedError("GPU dispatch: tile_windows(duration,win_s,stride_s); run_omni_mc per window; "
-                              "oracle_over_windows(per_window_correct).")
+def oracle_windows_arm(model, proc, item: dict, K: int, duration_s: float) -> Dict[str, object]:
+    """GPU: the HARDENED ceiling (codex BLOCK #1). Use a FIXED global budget of K windows (uniformly tiling
+    the video; NOT duration-dependent, so K doesn't confound). run_omni_mc per window returning BOTH the
+    answer AND a confidence (chosen-option logprob). Return: per-window (answer, conf, correct), the VALID
+    ceiling `oracle_confidence_routed(answers, confs, gold)` (single-selection, no multiplicity), and the
+    supplementary `best_of_k_any` + `best_of_k_null_rate(K)` for the chance-adjusted localizability figure."""
+    raise NotImplementedError("GPU dispatch: tile K uniform windows; run_omni_mc -> (answer, conf) per window; "
+                              "PRIMARY = oracle_confidence_routed (single-selection); supplementary = "
+                              "best_of_k_any minus best_of_k_null_rate(K). Also run flat_av_arm + a small "
+                              "video-SALMONN S incumbent check before crediting GREENLIGHT (codex #3/E).")
+
+
+def flat_av_arm(model, proc, item: dict, K: int) -> Optional[str]:
+    """GPU: the FLAT (non-relational) AV retrieval control (codex #3/E). Retrieve top windows by
+    audio+visual relevance to the question+options (e.g., CLAP/SigLIP similarity) WITHOUT any temporal join,
+    feed to the reader. GREENLIGHT requires the confidence-routed oracle to BEAT this — else a flat retriever
+    already captures the headroom and the temporal-JOIN novelty is not justified."""
+    raise NotImplementedError("GPU dispatch: audio+visual relevance retrieval (no temporal join) -> reader.")
 
 
 def blind_reader_arm(model, proc, item: dict) -> Optional[str]:
@@ -385,28 +475,41 @@ def _e4_tile_windows() -> None:
     assert w2[0] == (0.0, 120.0) and abs(w2[-1][1] - 300.0) < 1e-6 and all(b - a <= 120 + 1e-6 for a, b in w2)
 
 
-def _e5_oracle_over_windows() -> None:
-    assert oracle_over_windows([False, False, True, False]) is True
-    assert oracle_over_windows([False, False]) is False
+def _e5_best_of_k_and_accuracy() -> None:
+    assert best_of_k_any([False, False, True, False]) is True
+    assert best_of_k_any([False, False]) is False
     assert abs(arm_accuracy([True, False, True, True]) - 0.75) < 1e-9
 
 
+def _pref(n: int, acc: float) -> List[bool]:
+    """Nested prefix bool vector (first round(acc*n) True) — higher-acc arms DOMINATE lower ones item-wise,
+    so paired-bootstrap LBs are clean/positive when accuracies differ (and exactly 0 when identical)."""
+    k = round(acc * n)
+    return [i < k for i in range(n)]
+
+
+def _arms(n=120, **accs) -> Dict[str, List[bool]]:
+    return {k: _pref(n, a) for k, a in accs.items()}
+
+
 def _e6_verdict_dead_reader() -> None:
-    v = ceiling_verdict({"uniform": 0.30, "oracle_win": 0.34, "text_ret": 0.31, "n": 100})   # gap 0.04 < H
-    assert v["verdict"] == DEAD and "gap" in v["reason"], v
-    v0 = ceiling_verdict({"uniform": 0.24, "oracle_win": 0.26, "text_ret": 0.25, "n": 100})  # oracle ~ chance
+    # gap 0.05 < H (oracle clearly > blind so NOT prior-answerable) -> DEAD reader-ceiling
+    v = ceiling_verdict(_arms(uniform=0.33, oracle=0.38, text_ret=0.34, blind_reader=0.20))
+    assert v["verdict"] == DEAD and "reader" in v["reason"], v
+    # oracle ~ chance -> DEAD instrument
+    v0 = ceiling_verdict(_arms(uniform=0.24, oracle=0.26, text_ret=0.25, blind_reader=0.24))
     assert v0["verdict"] == DEAD and "chance" in v0["reason"], v0
 
 
 def _e7_verdict_text_saturated() -> None:
-    # oracle gap 0.30; text captures 0.24/0.30 = 80% >= S -> text-saturated
-    v = ceiling_verdict({"uniform": 0.30, "oracle_win": 0.60, "text_ret": 0.54, "n": 100})
+    # gap 0.30; text captures 0.24/0.30 = 80% >= S -> text-saturated
+    v = ceiling_verdict(_arms(uniform=0.30, oracle=0.60, text_ret=0.54, blind_reader=0.20))
     assert v["verdict"] == TEXT_SAT, v
 
 
 def _e8_verdict_greenlight() -> None:
-    # oracle gap 0.30; text captures only 0.06/0.30 = 20% < S -> non-lexical AV headroom
-    v = ceiling_verdict({"uniform": 0.30, "oracle_win": 0.60, "text_ret": 0.36, "n": 100})
+    # gap 0.30; text captures only 20% < S; flat_av 0.40 < oracle 0.60 -> GREENLIGHT (join headroom)
+    v = ceiling_verdict(_arms(uniform=0.30, oracle=0.60, text_ret=0.36, blind_reader=0.20, flat_av=0.40))
     assert v["verdict"] == GREEN, v
 
 
@@ -447,14 +550,40 @@ def _e9_loader_gated_and_schema() -> None:
         assert "question" in str(e)
 
 
-def _e11_verdict_prior_answerable() -> None:
-    # oracle high (0.62) AND text shows a big non-lexical gap, BUT the NO-VIDEO blind reader is nearly as
-    # high (0.58) -> prior-answerable closed-book confound -> DEAD, not GREENLIGHT.
-    v = ceiling_verdict({"uniform": 0.40, "oracle_win": 0.62, "text_ret": 0.45, "blind_reader": 0.58, "n": 120})
+def _e11_verdict_prior_answerable_and_flatav() -> None:
+    # (a) oracle NOT significantly above the no-video blind reader (identical vectors -> LB=0) -> DEAD prior
+    v = ceiling_verdict(_arms(uniform=0.40, oracle=0.58, text_ret=0.45, blind_reader=0.58))
     assert v["verdict"] == DEAD and "prior-answerable" in v["reason"], v
-    # same numbers but a LOW blind reader (0.30) -> the video genuinely adds -> GREENLIGHT survives
-    v2 = ceiling_verdict({"uniform": 0.40, "oracle_win": 0.62, "text_ret": 0.45, "blind_reader": 0.30, "n": 120})
-    assert v2["verdict"] == GREEN, v2
+    # (b) real non-text headroom but NO flat_av arm supplied -> cannot GREENLIGHT (join novelty unjustified)
+    v2 = ceiling_verdict(_arms(uniform=0.30, oracle=0.60, text_ret=0.36, blind_reader=0.20))
+    assert v2["verdict"] == INDET_FLATAV and "flat-AV" in v2["reason"], v2
+    # (c) a FLAT AV retriever (0.60) captures all the headroom -> oracle-flat_av LB<=0 -> not GREENLIGHT
+    v3 = ceiling_verdict(_arms(uniform=0.30, oracle=0.60, text_ret=0.36, blind_reader=0.20, flat_av=0.60))
+    assert v3["verdict"] == INDET_FLATAV and "flat" in v3["reason"], v3
+    # (d) gap significant but below the denominator floor (0.10 < 0.12) -> INDETERMINATE (inconclusive)
+    v4 = ceiling_verdict(_arms(uniform=0.30, oracle=0.40, text_ret=0.33, blind_reader=0.18))
+    assert v4["verdict"] == INDET and "denom_floor" in v4["reason"], v4
+
+
+def _e12_oracle_and_bootstrap() -> None:
+    # confidence-routed oracle: picks the max-confidence window's answer (NOT best-of-K)
+    assert oracle_confidence_routed(["A", "C", "B"], [0.1, 0.9, 0.3], "C") is True      # routes to window 1
+    assert oracle_confidence_routed(["A", "C", "B"], [0.9, 0.1, 0.3], "C") is False     # routes to wrong window
+    assert oracle_confidence_routed([], [], "A") is False
+    # best-of-K multiplicity floor (codex #1): 1-(0.75)^K
+    assert abs(best_of_k_null_rate(1) - 0.25) < 1e-9 and abs(best_of_k_null_rate(10) - (1 - 0.75 ** 10)) < 1e-9
+    assert best_of_k_any([False, True, False]) is True and best_of_k_any([False]) is False
+    # paired bootstrap LB: a strictly dominates b -> LB>0; identical -> LB==0
+    n = 100
+    lb_pos = paired_bootstrap_lb(_pref(n, 0.6), _pref(n, 0.3), B=500, seed=1)
+    assert lb_pos["lb"] > 0 and abs(lb_pos["delta"] - 0.30) < 1e-9, lb_pos
+    lb_zero = paired_bootstrap_lb(_pref(n, 0.5), _pref(n, 0.5), B=500, seed=1)
+    assert lb_zero["lb"] == 0.0 and lb_zero["delta"] == 0.0, lb_zero
+    # stratified report: macro vs distribution-weighted differ under oversampling
+    strata = ["speech"] * 2 + ["music"] * 2 + ["sound"] * 2         # speech[T,T]=1.0 music[F,F]=0.0 sound[T,F]=0.5
+    rep = stratified_report({"oracle": [True, True, False, False, True, False]}, strata)
+    assert abs(rep["oracle"]["macro"] - (1.0 + 0.0 + 0.5) / 3) < 1e-9, rep
+    assert rep["oracle"]["weighted"] != rep["oracle"]["macro"]      # weights speech more -> differs
 
 
 def _e10_subset_and_blind() -> None:
@@ -482,13 +611,14 @@ def main() -> int:
         return MC.run_selftests(
             [("e1_parse_mc", _e1_parse_mc), ("e2_mc_correct", _e2_mc_correct),
              ("e3_answer_to_letter", _e3_answer_to_letter), ("e4_tile_windows", _e4_tile_windows),
-             ("e5_oracle_over_windows", _e5_oracle_over_windows),
+             ("e5_best_of_k_and_accuracy", _e5_best_of_k_and_accuracy),
              ("e6_verdict_dead_reader", _e6_verdict_dead_reader),
              ("e7_verdict_text_saturated", _e7_verdict_text_saturated),
              ("e8_verdict_greenlight", _e8_verdict_greenlight),
              ("e9_loader_gated_and_schema", _e9_loader_gated_and_schema),
              ("e10_subset_and_blind", _e10_subset_and_blind),
-             ("e11_verdict_prior_answerable", _e11_verdict_prior_answerable)],
+             ("e11_verdict_prior_answerable_and_flatav", _e11_verdict_prior_answerable_and_flatav),
+             ("e12_oracle_and_bootstrap", _e12_oracle_and_bootstrap)],
             "lvomni_ceiling")
     if args.inspect:
         items = load_lvomnibench(args.data)
