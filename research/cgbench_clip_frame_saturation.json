@@ -1,0 +1,28 @@
+{
+  "probe": "cgbench_clip_frame_saturation",
+  "n_used": 88,
+  "clip_frame_recall_at_k": {
+    "1": 0.125,
+    "3": 0.2841,
+    "5": 0.375
+  },
+  "random_recall_at_k": {
+    "1": 0.0291,
+    "3": 0.0846,
+    "5": 0.1372
+  },
+  "verdict": {
+    "verdict": "INDETERMINATE_HUMAN",
+    "reason": "best recall@5=0.375 in the middle band (0.35, 0.6) vs random 0.137 \u2014 human",
+    "legs": {
+      "recall5_by_method": {
+        "clip_frame": 0.375
+      },
+      "best_recall5": 0.375,
+      "best_method": "clip_frame",
+      "random_recall5": 0.1372,
+      "T_sat": 0.6,
+      "T_room": 0.35
+    }
+  }
+}

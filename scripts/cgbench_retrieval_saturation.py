@@ -138,6 +138,74 @@ def rank_rerank(query: str, windows, reranker, prefilter: Sequence[int], top: in
     return [cand[i] for i in order] + [i for i in prefilter if i not in cand]
 
 
+# ───────────────────────────── CLIP-frame retrieval arm (visual baseline) ───────────────────────────
+def clip_windows_from_video(video_path: str, duration_s: float, win_s: float = WIN_S):
+    """1 representative frame per [k*win_s,(k+1)*win_s) window of the FULL video (pyav; downscaled).
+    Returns [(a, b, PIL_frame)]. The unit a VISUAL-frame retriever would rank."""
+    import lvomni_ceiling as LV
+    n = max(1, int(duration_s // win_s))
+    out = []
+    for k in range(n):
+        a, b = k * win_s, (k + 1) * win_s
+        fr = LV._frames_pil(video_path, a + win_s / 2, a + win_s / 2 + 0.05, 1, max_side=336)
+        if fr:
+            out.append((a, b, fr[0]))
+    return out
+
+
+def rank_clip_frame(query: str, fr_windows, clip_model) -> List[int]:
+    """Rank windows by CLIP image-text cosine (question vs each window's frame) — the visual-retrieval panel
+    baseline the AV method must ALSO beat (residual-risk #3)."""
+    import numpy as _np
+    qe = clip_model.encode([query], normalize_embeddings=True)
+    fe = clip_model.encode([w[2] for w in fr_windows], normalize_embeddings=True, batch_size=64)
+    return list(_np.argsort((fe @ qe[0]))[::-1])
+
+
+def run_clip_frame(data_dir: str = DATA, out_json: str = "research/cgbench_clip_frame_saturation.json",
+                   n: int = 120, seed: int = 0) -> Dict[str, object]:
+    """The CLIP-frame-retrieval saturation rider: does a VISUAL-frame retriever locate the gold clue? Runs
+    on items whose FULL video is present. LOW/~random recall -> visual retrieval ALSO misses -> the AV
+    novelty (audio + relational-join) is sharp. HIGH -> a plain frame retriever suffices -> novelty narrows."""
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    import cgbench_reader_screen as CG
+    from sentence_transformers import SentenceTransformer
+    items = CG.load_cgbench(data_dir)
+    pool = [it for it in items if os.path.exists(it["video_path"]) and it["clue_intervals"]
+            and it["duration_s"] >= 300.0]
+    sub = CG.select_subset(pool, n=n, seed=seed)
+    print(f"[clipf] pool={len(pool)} -> subset {len(sub)}", flush=True)
+    clip = SentenceTransformer("clip-ViT-B-32")
+    ks = [1, 3, 5]
+    agg = {k: [] for k in ks}
+    rnd = {k: [] for k in ks}
+    used = 0
+    for i, it in enumerate(sub):
+        fw = clip_windows_from_video(it["video_path"], it["duration_s"])
+        if len(fw) < 3 or not _any_clue_in_windows(fw, it["clue_intervals"]):
+            continue
+        used += 1
+        ranked = rank_clip_frame(it["question"], fw, clip)
+        for k, v in recall_at_k(ranked, fw, it["clue_intervals"], ks).items():
+            agg[k].append(v)
+        for k, v in random_recall_at_k(fw, it["clue_intervals"], ks).items():
+            rnd[k].append(v)
+        if (i + 1) % 20 == 0:
+            print(f"[clipf] {i + 1}/{len(sub)} (used {used})", flush=True)
+    mean = lambda x: float(np.mean(x)) if x else float("nan")
+    recall = {k: mean(agg[k]) for k in ks}
+    random5 = mean(rnd[5])
+    v = saturation_verdict({"clip_frame": recall[5]}, random5)
+    result = {"probe": "cgbench_clip_frame_saturation", "n_used": used,
+              "clip_frame_recall_at_k": {str(k): round(recall[k], 4) for k in ks},
+              "random_recall_at_k": {str(k): round(mean(rnd[k]), 4) for k in ks}, "verdict": v}
+    print(f"[clipf] clip_frame recall@5={recall[5]:.3f} vs random {random5:.3f} (used {used}) -> "
+          f"{v['verdict']}", flush=True)
+    json.dump(result, open(out_json, "w"), indent=2, default=str)
+    print(f"[clipf] wrote -> {out_json}", flush=True)
+    return result
+
+
 # ─────────────────────────────────────────── verdict (CPU) ──────────────────────────────────────────
 def saturation_verdict(recall5_by_method: Dict[str, float], random5: float,
                        bars: Optional[Dict[str, float]] = None) -> Dict[str, object]:
@@ -267,6 +335,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--clip-frame", action="store_true", help="the visual-frame-retrieval saturation rider")
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", default="research/cgbench_retrieval_saturation.json")
     ap.add_argument("--n", type=int, default=300)
@@ -277,6 +346,9 @@ def main() -> int:
         return MC.run_selftests([("e1_parse_srt", _e1_parse_srt), ("e2_window_and_overlap", _e2_window_and_overlap),
                                  ("e3_recall_and_random", _e3_recall_and_random), ("e4_verdict", _e4_verdict)],
                                 "cgbench_retrieval_saturation")
+    if args.clip_frame:
+        run_clip_frame(args.data, args.out, n=args.n)
+        return 0
     if args.run:
         run_saturation(args.data, args.out, n=args.n, use_dense=not args.no_dense, use_rerank=not args.no_rerank)
         return 0
