@@ -38,3 +38,12 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   #1 (23.82 vs 18.29, spread 7.56) despite a benign `custom_text_proj` LoRA key-map warning under tf-5.x →
   retriever is functional (slightly-degraded = a conservative strong baseline). Lesson: the vacuous control
   would have shipped a false "query-invariant" claim — always verify a control actually varies.
+
+- **[milestone 2] C1 read-eval n=29 (11 largest OOM-skipped in Phase A) — DECISIVE NEGATIVE.**
+  acc: oracle 0.72 | full 0.68 | **c1_qattn 0.42** | clip 0.12 | random 0.06 | trunc 0.06.
+  **c1_qattn − full = −0.26, LB95 −0.41 → C1 LOSES to full-context.** Beats clip/random/trunc (+0.30/+0.36/
+  +0.36). WALL: longdocurl full-context is COMPETENT & not diluted, so subset-selection loses to reading all;
+  c1 bottlenecked by 0.66 recall. oracle−full only +0.04 → the KG1 "clear" was oracle-vs-WEAK-retrieval, never
+  vs full. ColPali moot (c1<full already). Human caught a donor-question bug (diffq==real, vacuous) — moot for
+  this negative (primary endpoint c1-vs-full doesn't use diffq). → DISPATCHING Fable deep-research on the core
+  wall: where can a query-conditioned selector beat BOTH full-context AND strong retrieval on long MM QA @≤9B?
