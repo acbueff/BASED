@@ -67,3 +67,13 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   (not standalone) → fixed oracle detection to substring-match. Raw-output diagnostic (mm-niah-0, answer [1]):
   full=1.0 @8K(in_len 6463) and @64K(in_len 53098), oracle=1.0 — pipeline correct (RAW output '[1]'). Earlier
   all-0 smoke = needle bug + 2 unlucky hard items. Launching full 152-item screen.
+
+- **[milestone 5 — PIVOTAL POSITIVE] MM-NIAH counting screen (n=152): LICENSE_COVERAGE_SELECTOR — ALL 3 GATES PASS.**
+  per-cell acc (full/oracle/retrieval/random): 8K .58/.92/.63/0 · 32K .32/.92/.42/0 · 64K .18/.90/.21/0 ·
+  128K **.11/.87/.05**/0. G0 full@8K=.58>=.40 ✓ (reader competent short). G1 oracle-full@64-128K delta +.74
+  LB95 **+.63** ✓✓ (full COLLAPSES with length, oracle holds ~.90 = genuine dilution). G2 oracle-max(retr,rnd)
+  delta +.75 LB95 **+.64** ✓✓ (retrieval collapses .63->.05 = counting defeats fixed-budget retrieval).
+  **THE FIRST regime where full is lossy AND retrieval can't saturate — huge headroom (128K oracle .87 vs full
+  .11 vs retr .05).** Fable's prediction confirmed. LICENSES (not yet wins) the method → build the qattn
+  COVERAGE-mode selector (keep ALL needle-like chunks, not top-b; counting needs all needles) + qTTT-port.
+  Verdict `research/niah_screen_verdict.json`.

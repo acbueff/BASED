@@ -1,0 +1,152 @@
+{"uid": "nc_8K_mm-niah-454", "length_bucket": "8K", "answer": [2, 2, 2], "n_ctxs": 64, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-454", "length_bucket": "32K", "answer": [2, 2, 2], "n_ctxs": 300, "n_needles": 3, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-454", "length_bucket": "64K", "answer": [2, 2, 2], "n_ctxs": 585, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-454", "length_bucket": "128K", "answer": [2, 2, 2], "n_ctxs": 1235, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-487", "length_bucket": "8K", "answer": [2, 4, 2], "n_ctxs": 73, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-487", "length_bucket": "32K", "answer": [2, 4, 2], "n_ctxs": 260, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-487", "length_bucket": "64K", "answer": [2, 4, 2], "n_ctxs": 548, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-487", "length_bucket": "128K", "answer": [2, 4, 2], "n_ctxs": 1219, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-135", "length_bucket": "8K", "answer": [2, 1, 2], "n_ctxs": 81, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-135", "length_bucket": "32K", "answer": [2, 1, 2], "n_ctxs": 287, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-135", "length_bucket": "64K", "answer": [2, 1, 2], "n_ctxs": 581, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-135", "length_bucket": "128K", "answer": [2, 1, 2], "n_ctxs": 1120, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-338", "length_bucket": "8K", "answer": [2], "n_ctxs": 64, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-338", "length_bucket": "32K", "answer": [2], "n_ctxs": 301, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-338", "length_bucket": "64K", "answer": [2], "n_ctxs": 563, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-338", "length_bucket": "128K", "answer": [2], "n_ctxs": 1197, "n_needles": 1, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-571", "length_bucket": "8K", "answer": [3, 4, 2], "n_ctxs": 60, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-571", "length_bucket": "32K", "answer": [3, 4, 2], "n_ctxs": 274, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-571", "length_bucket": "64K", "answer": [3, 4, 2], "n_ctxs": 617, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-571", "length_bucket": "128K", "answer": [3, 4, 2], "n_ctxs": 1236, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-547", "length_bucket": "8K", "answer": [2, 4, 4], "n_ctxs": 67, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-547", "length_bucket": "32K", "answer": [2, 4, 4], "n_ctxs": 269, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-547", "length_bucket": "64K", "answer": [2, 4, 4], "n_ctxs": 607, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-547", "length_bucket": "128K", "answer": [2, 4, 4], "n_ctxs": 1198, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-472", "length_bucket": "8K", "answer": [4, 2], "n_ctxs": 78, "n_needles": 2, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-472", "length_bucket": "32K", "answer": [4, 2], "n_ctxs": 270, "n_needles": 2, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-472", "length_bucket": "64K", "answer": [4, 2], "n_ctxs": 544, "n_needles": 2, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-472", "length_bucket": "128K", "answer": [4, 2], "n_ctxs": 1207, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-379", "length_bucket": "8K", "answer": [2, 2], "n_ctxs": 74, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-379", "length_bucket": "32K", "answer": [2, 2], "n_ctxs": 301, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-379", "length_bucket": "64K", "answer": [2, 2], "n_ctxs": 586, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-379", "length_bucket": "128K", "answer": [2, 2], "n_ctxs": 1137, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-539", "length_bucket": "8K", "answer": [3, 3, 2], "n_ctxs": 69, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-539", "length_bucket": "32K", "answer": [3, 3, 2], "n_ctxs": 281, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-539", "length_bucket": "64K", "answer": [3, 3, 2], "n_ctxs": 610, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-539", "length_bucket": "128K", "answer": [3, 3, 2], "n_ctxs": 1159, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-429", "length_bucket": "8K", "answer": [2, 2, 2], "n_ctxs": 71, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-429", "length_bucket": "32K", "answer": [2, 2, 2], "n_ctxs": 282, "n_needles": 3, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-429", "length_bucket": "64K", "answer": [2, 2, 2], "n_ctxs": 587, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-429", "length_bucket": "128K", "answer": [2, 2, 2], "n_ctxs": 1254, "n_needles": 3, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-30", "length_bucket": "8K", "answer": [1, 1], "n_ctxs": 61, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-30", "length_bucket": "32K", "answer": [1, 1], "n_ctxs": 314, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-30", "length_bucket": "64K", "answer": [1, 1], "n_ctxs": 645, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-30", "length_bucket": "128K", "answer": [1, 1], "n_ctxs": 1239, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-565", "length_bucket": "8K", "answer": [4, 4, 2], "n_ctxs": 71, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-565", "length_bucket": "32K", "answer": [4, 4, 2], "n_ctxs": 271, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-565", "length_bucket": "64K", "answer": [4, 4, 2], "n_ctxs": 578, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-565", "length_bucket": "128K", "answer": [4, 4, 2], "n_ctxs": 1262, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-227", "length_bucket": "8K", "answer": [3, 2, 3], "n_ctxs": 64, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-227", "length_bucket": "32K", "answer": [3, 2, 3], "n_ctxs": 288, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-227", "length_bucket": "64K", "answer": [3, 2, 3], "n_ctxs": 548, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-227", "length_bucket": "128K", "answer": [3, 2, 3], "n_ctxs": 1166, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-359", "length_bucket": "8K", "answer": [1], "n_ctxs": 73, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-359", "length_bucket": "32K", "answer": [1], "n_ctxs": 273, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-359", "length_bucket": "64K", "answer": [1], "n_ctxs": 550, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-359", "length_bucket": "128K", "answer": [1], "n_ctxs": 1230, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-228", "length_bucket": "8K", "answer": [2, 2, 3], "n_ctxs": 77, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-228", "length_bucket": "32K", "answer": [2, 2, 3], "n_ctxs": 269, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-228", "length_bucket": "64K", "answer": [2, 2, 3], "n_ctxs": 560, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-228", "length_bucket": "128K", "answer": [2, 2, 3], "n_ctxs": 1118, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-187", "length_bucket": "8K", "answer": [1, 2, 4], "n_ctxs": 84, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-187", "length_bucket": "32K", "answer": [1, 2, 4], "n_ctxs": 267, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-187", "length_bucket": "64K", "answer": [1, 2, 4], "n_ctxs": 495, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-187", "length_bucket": "128K", "answer": [1, 2, 4], "n_ctxs": 1093, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-33", "length_bucket": "8K", "answer": [2], "n_ctxs": 71, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-33", "length_bucket": "32K", "answer": [2], "n_ctxs": 314, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-33", "length_bucket": "64K", "answer": [2], "n_ctxs": 596, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-33", "length_bucket": "128K", "answer": [2], "n_ctxs": 1213, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-61", "length_bucket": "8K", "answer": [1, 2, 1], "n_ctxs": 79, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-61", "length_bucket": "32K", "answer": [1, 2, 1], "n_ctxs": 328, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-61", "length_bucket": "64K", "answer": [1, 2, 1], "n_ctxs": 627, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-61", "length_bucket": "128K", "answer": [1, 2, 1], "n_ctxs": 1125, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-234", "length_bucket": "8K", "answer": [4, 1, 3], "n_ctxs": 67, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-234", "length_bucket": "32K", "answer": [4, 1, 3], "n_ctxs": 291, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-234", "length_bucket": "64K", "answer": [4, 1, 3], "n_ctxs": 531, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-234", "length_bucket": "128K", "answer": [4, 1, 3], "n_ctxs": 1243, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-385", "length_bucket": "8K", "answer": [2, 1], "n_ctxs": 66, "n_needles": 2, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-385", "length_bucket": "32K", "answer": [2, 1], "n_ctxs": 264, "n_needles": 2, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-385", "length_bucket": "64K", "answer": [2, 1], "n_ctxs": 571, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-385", "length_bucket": "128K", "answer": [2, 1], "n_ctxs": 1190, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-190", "length_bucket": "8K", "answer": [1, 4, 3], "n_ctxs": 68, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-190", "length_bucket": "32K", "answer": [1, 4, 3], "n_ctxs": 277, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-190", "length_bucket": "64K", "answer": [1, 4, 3], "n_ctxs": 549, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-190", "length_bucket": "128K", "answer": [1, 4, 3], "n_ctxs": 1128, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-166", "length_bucket": "8K", "answer": [1, 1, 4], "n_ctxs": 57, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-166", "length_bucket": "32K", "answer": [1, 1, 4], "n_ctxs": 294, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-166", "length_bucket": "64K", "answer": [1, 1, 4], "n_ctxs": 540, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-166", "length_bucket": "128K", "answer": [1, 1, 4], "n_ctxs": 1141, "n_needles": 3, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-403", "length_bucket": "8K", "answer": [1, 2, 1], "n_ctxs": 70, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-403", "length_bucket": "32K", "answer": [1, 2, 1], "n_ctxs": 292, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-403", "length_bucket": "64K", "answer": [1, 2, 1], "n_ctxs": 562, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-403", "length_bucket": "128K", "answer": [1, 2, 1], "n_ctxs": 1210, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-534", "length_bucket": "8K", "answer": [3, 3, 1], "n_ctxs": 60, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-534", "length_bucket": "32K", "answer": [3, 3, 1], "n_ctxs": 276, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-534", "length_bucket": "64K", "answer": [3, 3, 1], "n_ctxs": 581, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-534", "length_bucket": "128K", "answer": [3, 3, 1], "n_ctxs": 1230, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-88", "length_bucket": "8K", "answer": [3], "n_ctxs": 73, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-88", "length_bucket": "32K", "answer": [3], "n_ctxs": 296, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-88", "length_bucket": "64K", "answer": [3], "n_ctxs": 591, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-88", "length_bucket": "128K", "answer": [3], "n_ctxs": 1109, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-192", "length_bucket": "8K", "answer": [2, 3, 3], "n_ctxs": 74, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-192", "length_bucket": "32K", "answer": [2, 3, 3], "n_ctxs": 272, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-192", "length_bucket": "64K", "answer": [2, 3, 3], "n_ctxs": 555, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-192", "length_bucket": "128K", "answer": [2, 3, 3], "n_ctxs": 1168, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-425", "length_bucket": "8K", "answer": [2, 3, 1], "n_ctxs": 69, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-425", "length_bucket": "32K", "answer": [2, 3, 1], "n_ctxs": 286, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-425", "length_bucket": "64K", "answer": [2, 3, 1], "n_ctxs": 600, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-425", "length_bucket": "128K", "answer": [2, 3, 1], "n_ctxs": 1193, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-5", "length_bucket": "8K", "answer": [1], "n_ctxs": 56, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-5", "length_bucket": "32K", "answer": [1], "n_ctxs": 258, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-5", "length_bucket": "64K", "answer": [1], "n_ctxs": 638, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-5", "length_bucket": "128K", "answer": [1], "n_ctxs": 1248, "n_needles": 1, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-390", "length_bucket": "8K", "answer": [1, 3], "n_ctxs": 64, "n_needles": 2, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-390", "length_bucket": "32K", "answer": [1, 3], "n_ctxs": 277, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-390", "length_bucket": "64K", "answer": [1, 3], "n_ctxs": 572, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-390", "length_bucket": "128K", "answer": [1, 3], "n_ctxs": 1213, "n_needles": 2, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-288", "length_bucket": "8K", "answer": [2, 4, 4], "n_ctxs": 80, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-288", "length_bucket": "32K", "answer": [2, 4, 4], "n_ctxs": 273, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-288", "length_bucket": "64K", "answer": [2, 4, 4], "n_ctxs": 536, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-288", "length_bucket": "128K", "answer": [2, 4, 4], "n_ctxs": 1174, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-80", "length_bucket": "8K", "answer": [1, 1, 1], "n_ctxs": 66, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-80", "length_bucket": "32K", "answer": [1, 1, 1], "n_ctxs": 279, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-80", "length_bucket": "64K", "answer": [1, 1, 1], "n_ctxs": 582, "n_needles": 3, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-80", "length_bucket": "128K", "answer": [1, 1, 1], "n_ctxs": 1140, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-507", "length_bucket": "8K", "answer": [1, 3, 4], "n_ctxs": 67, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-507", "length_bucket": "32K", "answer": [1, 3, 4], "n_ctxs": 285, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-507", "length_bucket": "64K", "answer": [1, 3, 4], "n_ctxs": 550, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-507", "length_bucket": "128K", "answer": [1, 3, 4], "n_ctxs": 1217, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-580", "length_bucket": "8K", "answer": [4, 4, 2], "n_ctxs": 72, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-580", "length_bucket": "32K", "answer": [4, 4, 2], "n_ctxs": 253, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-580", "length_bucket": "64K", "answer": [4, 4, 2], "n_ctxs": 596, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-580", "length_bucket": "128K", "answer": [4, 4, 2], "n_ctxs": 1208, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-339", "length_bucket": "8K", "answer": [1, 1], "n_ctxs": 67, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-339", "length_bucket": "32K", "answer": [1, 1], "n_ctxs": 275, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-339", "length_bucket": "64K", "answer": [1, 1], "n_ctxs": 577, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-339", "length_bucket": "128K", "answer": [1, 1], "n_ctxs": 1204, "n_needles": 2, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-155", "length_bucket": "8K", "answer": [2, 1, 3], "n_ctxs": 79, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-155", "length_bucket": "32K", "answer": [2, 1, 3], "n_ctxs": 291, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-155", "length_bucket": "64K", "answer": [2, 1, 3], "n_ctxs": 570, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-155", "length_bucket": "128K", "answer": [2, 1, 3], "n_ctxs": 1099, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-77", "length_bucket": "8K", "answer": [1, 1, 1], "n_ctxs": 79, "n_needles": 3, "arms": {"full": 0.0, "oracle": 0.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-77", "length_bucket": "32K", "answer": [1, 1, 1], "n_ctxs": 301, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-77", "length_bucket": "64K", "answer": [1, 1, 1], "n_ctxs": 583, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-77", "length_bucket": "128K", "answer": [1, 1, 1], "n_ctxs": 1140, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-110", "length_bucket": "8K", "answer": [2, 1, 1], "n_ctxs": 80, "n_needles": 3, "arms": {"full": 1.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-110", "length_bucket": "32K", "answer": [2, 1, 1], "n_ctxs": 287, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-110", "length_bucket": "64K", "answer": [2, 1, 1], "n_ctxs": 581, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-110", "length_bucket": "128K", "answer": [2, 1, 1], "n_ctxs": 1149, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_8K_mm-niah-185", "length_bucket": "8K", "answer": [3, 2, 2], "n_ctxs": 71, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 1.0, "random": 0.0}}
+{"uid": "nc_32K_mm-niah-185", "length_bucket": "32K", "answer": [3, 2, 2], "n_ctxs": 294, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_64K_mm-niah-185", "length_bucket": "64K", "answer": [3, 2, 2], "n_ctxs": 563, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}
+{"uid": "nc_128K_mm-niah-185", "length_bucket": "128K", "answer": [3, 2, 2], "n_ctxs": 1207, "n_needles": 3, "arms": {"full": 0.0, "oracle": 1.0, "retrieval": 0.0, "random": 0.0}}

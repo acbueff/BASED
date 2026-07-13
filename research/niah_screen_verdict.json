@@ -1,0 +1,37 @@
+{
+  "n": 152,
+  "per_cell": {
+    "8K/full": 0.579,
+    "8K/oracle": 0.921,
+    "8K/retrieval": 0.632,
+    "8K/random": 0.0,
+    "32K/full": 0.316,
+    "32K/oracle": 0.921,
+    "32K/retrieval": 0.421,
+    "32K/random": 0.0,
+    "64K/full": 0.184,
+    "64K/oracle": 0.895,
+    "64K/retrieval": 0.211,
+    "64K/random": 0.0,
+    "128K/full": 0.105,
+    "128K/oracle": 0.868,
+    "128K/retrieval": 0.053,
+    "128K/random": 0.0
+  },
+  "verdict": "LICENSE_COVERAGE_SELECTOR",
+  "route": "build qattn coverage-mode selector (+ qTTT-port) here",
+  "full_8k": 0.5789473684210527,
+  "gate_G0_reader": true,
+  "oracle_minus_full_64_128": {
+    "delta": 0.7368421052631579,
+    "lb95": 0.631578947368421,
+    "ub95": 0.8289473684210527
+  },
+  "gate_G1_lossy": true,
+  "oracle_minus_bestpanel": {
+    "delta": 0.75,
+    "lb95": 0.6447368421052632,
+    "ub95": 0.8421052631578947
+  },
+  "gate_G2_nonsat": true
+}
