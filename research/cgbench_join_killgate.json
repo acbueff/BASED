@@ -1,0 +1,29 @@
+{
+  "probe": "cgbench_join_killgate",
+  "n_used": 88,
+  "recall5": {
+    "clip": 0.375,
+    "clap": 0.1932,
+    "join_product": 0.3636,
+    "join_sum": 0.3636,
+    "union": 0.4773
+  },
+  "random_recall5": 0.1372,
+  "verdict": {
+    "verdict": "JOIN_KILL",
+    "reason": "join recall@5 0.364 < best-single 0.375+0.05 \u2014 the relational join does NOT beat per-modality retrieval -> no method edge; KILL before the full build (consolidate the boundary)",
+    "legs": {
+      "clip": 0.375,
+      "clap": 0.1932,
+      "join_product": 0.3636,
+      "join_sum": 0.3636,
+      "union": 0.4773,
+      "best_single": 0.375,
+      "best_join": 0.3636,
+      "random": 0.1372,
+      "margin": 0.05,
+      "join_recovery_of_union_misses": 0.0652,
+      "union_misses": 46
+    }
+  }
+}
