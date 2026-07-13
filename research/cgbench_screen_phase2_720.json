@@ -1,0 +1,876 @@
+{
+  "probe": "cgbench_reader_competence_screen",
+  "phase": 2,
+  "n": 88,
+  "smoke": 0,
+  "accuracies": {
+    "gold_oracle": 0.5114,
+    "blind": 0.2841,
+    "uniform": 0.3864
+  },
+  "mean_chance": 0.1447,
+  "blind_majority_floor": 0.1705,
+  "config": {
+    "n": 120,
+    "split": "mini",
+    "gold_frames": 16,
+    "uniform_frames": 20,
+    "model_id": "Qwen/Qwen2.5-Omni-7B",
+    "seed": 0
+  },
+  "stratified": {
+    "gold_oracle": {
+      "by_stratum": {
+        "2D Spatial Perception": 0.6666666666666666,
+        "Entity Cognition": 0.46153846153846156,
+        "Entity Perception": 0.46153846153846156,
+        "Event Cognition": 0.5454545454545454,
+        "Event Perception": 0.23076923076923078,
+        "Hallucination": 0.45454545454545453,
+        "Scene Perception": 0.7,
+        "Text Perception": 0.6666666666666666,
+        "Time Perception": 0.8
+      },
+      "macro": 0.5541310541310541,
+      "weighted": 0.5541310541310541
+    },
+    "blind": {
+      "by_stratum": {
+        "2D Spatial Perception": 0.0,
+        "Entity Cognition": 0.23076923076923078,
+        "Entity Perception": 0.3076923076923077,
+        "Event Cognition": 0.45454545454545453,
+        "Event Perception": 0.23076923076923078,
+        "Hallucination": 0.36363636363636365,
+        "Scene Perception": 0.3,
+        "Text Perception": 0.1111111111111111,
+        "Time Perception": 0.4
+      },
+      "macro": 0.2665026331692999,
+      "weighted": 0.2665026331692999
+    },
+    "uniform": {
+      "by_stratum": {
+        "2D Spatial Perception": 0.3333333333333333,
+        "Entity Cognition": 0.23076923076923078,
+        "Entity Perception": 0.46153846153846156,
+        "Event Cognition": 0.45454545454545453,
+        "Event Perception": 0.15384615384615385,
+        "Hallucination": 0.36363636363636365,
+        "Scene Perception": 0.6,
+        "Text Perception": 0.4444444444444444,
+        "Time Perception": 0.6
+      },
+      "macro": 0.404679271345938,
+      "weighted": 0.40467927134593806
+    }
+  },
+  "verdict": {
+    "verdict": "READER_WALL_CONFIRMED",
+    "reason": "gold-oracle 0.511 < T_competent 0.55, OR LB95(gold-blind)=0.136<=0 / gap 0.227<H=0.1 \u2014 even PERFECT evidence doesn't lift the \u22649B reader (the reader wall, gold-oracle form)",
+    "legs": {
+      "gold_oracle": 0.5114,
+      "blind": 0.2841,
+      "gold_minus_blind": 0.2273,
+      "lb95_gold_minus_blind": 0.1364,
+      "T_competent": 0.55,
+      "H_uses_evidence": 0.1,
+      "n": 88
+    }
+  },
+  "log": {},
+  "rows": [
+    {
+      "qid": "1996",
+      "sub": "2D Spatial Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "3013",
+      "sub": "2D Spatial Perception",
+      "gold_ans": "E",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "843",
+      "sub": "2D Spatial Perception",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1704",
+      "sub": "Entity Cognition",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1916",
+      "sub": "Entity Cognition",
+      "gold_ans": "C",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2360",
+      "sub": "Entity Cognition",
+      "gold_ans": "C",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "320",
+      "sub": "Entity Cognition",
+      "gold_ans": "E",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "3372",
+      "sub": "Entity Cognition",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "3466",
+      "sub": "Entity Cognition",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "4177",
+      "sub": "Entity Cognition",
+      "gold_ans": "F",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "4457",
+      "sub": "Entity Cognition",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "5965",
+      "sub": "Entity Cognition",
+      "gold_ans": "D",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "6723",
+      "sub": "Entity Cognition",
+      "gold_ans": "C",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7859",
+      "sub": "Entity Cognition",
+      "gold_ans": "A",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "9067",
+      "sub": "Entity Cognition",
+      "gold_ans": "A",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "9183",
+      "sub": "Entity Cognition",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1207",
+      "sub": "Entity Perception",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1359",
+      "sub": "Entity Perception",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "1471",
+      "sub": "Entity Perception",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "1650",
+      "sub": "Entity Perception",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "1885",
+      "sub": "Entity Perception",
+      "gold_ans": "G",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "3025",
+      "sub": "Entity Perception",
+      "gold_ans": "D",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "3349",
+      "sub": "Entity Perception",
+      "gold_ans": "E",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "4322",
+      "sub": "Entity Perception",
+      "gold_ans": "H",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "4463",
+      "sub": "Entity Perception",
+      "gold_ans": "F",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "4855",
+      "sub": "Entity Perception",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "562",
+      "sub": "Entity Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "6304",
+      "sub": "Entity Perception",
+      "gold_ans": "B",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7617",
+      "sub": "Entity Perception",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "11258",
+      "sub": "Event Cognition",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "1402",
+      "sub": "Event Cognition",
+      "gold_ans": "A",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "3983",
+      "sub": "Event Cognition",
+      "gold_ans": "E",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "4262",
+      "sub": "Event Cognition",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "520",
+      "sub": "Event Cognition",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "5635",
+      "sub": "Event Cognition",
+      "gold_ans": "D",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7102",
+      "sub": "Event Cognition",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7116",
+      "sub": "Event Cognition",
+      "gold_ans": "A",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7847",
+      "sub": "Event Cognition",
+      "gold_ans": "C",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "8617",
+      "sub": "Event Cognition",
+      "gold_ans": "C",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "9972",
+      "sub": "Event Cognition",
+      "gold_ans": "C",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "1045",
+      "sub": "Event Perception",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1698",
+      "sub": "Event Perception",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "1761",
+      "sub": "Event Perception",
+      "gold_ans": "C",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2317",
+      "sub": "Event Perception",
+      "gold_ans": "G",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2413",
+      "sub": "Event Perception",
+      "gold_ans": "A",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2518",
+      "sub": "Event Perception",
+      "gold_ans": "F",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2794",
+      "sub": "Event Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "4592",
+      "sub": "Event Perception",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "4861",
+      "sub": "Event Perception",
+      "gold_ans": "C",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "5177",
+      "sub": "Event Perception",
+      "gold_ans": "A",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7786",
+      "sub": "Event Perception",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7984",
+      "sub": "Event Perception",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "8322",
+      "sub": "Event Perception",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1169",
+      "sub": "Hallucination",
+      "gold_ans": "E",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "1553",
+      "sub": "Hallucination",
+      "gold_ans": "F",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "1610",
+      "sub": "Hallucination",
+      "gold_ans": "D",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "222",
+      "sub": "Hallucination",
+      "gold_ans": "F",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "2366",
+      "sub": "Hallucination",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "3312",
+      "sub": "Hallucination",
+      "gold_ans": "A",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "4975",
+      "sub": "Hallucination",
+      "gold_ans": "C",
+      "n_choices": 5,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "5516",
+      "sub": "Hallucination",
+      "gold_ans": "C",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "6152",
+      "sub": "Hallucination",
+      "gold_ans": "A",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "6640",
+      "sub": "Hallucination",
+      "gold_ans": "F",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "7584",
+      "sub": "Hallucination",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "10030",
+      "sub": "Scene Perception",
+      "gold_ans": "C",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "1699",
+      "sub": "Scene Perception",
+      "gold_ans": "B",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "1777",
+      "sub": "Scene Perception",
+      "gold_ans": "H",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "3430",
+      "sub": "Scene Perception",
+      "gold_ans": "C",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "458",
+      "sub": "Scene Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "4898",
+      "sub": "Scene Perception",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "5833",
+      "sub": "Scene Perception",
+      "gold_ans": "A",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "6306",
+      "sub": "Scene Perception",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "6855",
+      "sub": "Scene Perception",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "9312",
+      "sub": "Scene Perception",
+      "gold_ans": "G",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "10446",
+      "sub": "Text Perception",
+      "gold_ans": "B",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1584",
+      "sub": "Text Perception",
+      "gold_ans": "D",
+      "n_choices": 8,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "1634",
+      "sub": "Text Perception",
+      "gold_ans": "C",
+      "n_choices": 6,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2212",
+      "sub": "Text Perception",
+      "gold_ans": "G",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "2225",
+      "sub": "Text Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "5384",
+      "sub": "Text Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "7715",
+      "sub": "Text Perception",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "8648",
+      "sub": "Text Perception",
+      "gold_ans": "D",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "9407",
+      "sub": "Text Perception",
+      "gold_ans": "A",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "10393",
+      "sub": "Time Perception",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "1707",
+      "sub": "Time Perception",
+      "gold_ans": "B",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "1994",
+      "sub": "Time Perception",
+      "gold_ans": "C",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": true
+    },
+    {
+      "qid": "287",
+      "sub": "Time Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": true
+    },
+    {
+      "qid": "6789",
+      "sub": "Time Perception",
+      "gold_ans": "C",
+      "n_choices": 8,
+      "gold_oracle": false,
+      "blind": false,
+      "uniform": true
+    }
+  ]
+}
