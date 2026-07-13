@@ -488,7 +488,10 @@ def execute(args):
         by_cell: Dict[str, List[Dict]] = {}
         for it in items:
             by_cell.setdefault(f"{it['dataset']}_{it['length_bucket']}", []).append(it)
-        cells = SMOKE_CELLS if args.smoke else sorted(by_cell)
+        if getattr(args, "cells", None):
+            cells = [c.strip() for c in args.cells.split(",")]
+        else:
+            cells = SMOKE_CELLS if args.smoke else sorted(by_cell)
         k = args.smoke if args.smoke else 10**9
         print(f"[kg1] loading reader + retrievers ... (cells={cells}, k={k if args.smoke else 'ALL'})", flush=True)
         reader, _ = load_reader()
@@ -553,6 +556,7 @@ def main():
     ap.add_argument("--smoke", type=int, default=0, help="GPU smoke: run this many items/cell across arms")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--score", default=None, help="re-score an existing results jsonl (skips 8K ref -> gate a None)")
+    ap.add_argument("--cells", default=None, help="comma-separated cells to run (e.g. slidevqa_64K,slidevqa_128K)")
     ap.add_argument("--out", default="research/kg1_screen_results.jsonl")
     args = ap.parse_args()
     if args.selftest:

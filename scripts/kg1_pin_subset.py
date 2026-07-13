@@ -78,11 +78,28 @@ def parse_pagenum(fn: str) -> Optional[int]:
     return None
 
 
-def resolve_docqa_gold(page_list: List[str], ans_page_list: List[int]) -> Optional[List[int]]:
-    """Return image INDICES (into page_list) for each gold page, or None if any gold page is unresolvable."""
-    num_by_idx = {i: parse_pagenum(fn) for i, fn in enumerate(page_list)}
+def _dir_of(fn: str) -> Optional[str]:
+    return fn.split("/")[-2] if "/" in fn else None
+
+
+def resolve_docqa_gold(page_list: List[str], ans_page_list: List[int],
+                       doc_name: Optional[str] = None) -> Optional[List[int]]:
+    """Return image INDICES (into page_list) for each gold page, or None if unresolvable.
+
+    CRITICAL: MMLongBench packs MULTIPLE documents/decks into one length-bucket context. Slide numbering
+    restarts per deck (slidevqa), so a page NUMBER is ambiguous across decks. Disambiguate by the TARGET
+    document = the page_list directory matching doc_name; resolve the page number WITHIN that target only.
+    (longdocurl page numbers happen to be unique in-context, so this is a no-op there -- verified 40/40.)
+    """
+    if doc_name is not None:
+        target = [i for i, p in enumerate(page_list) if _dir_of(p) == doc_name]
+    else:
+        target = list(range(len(page_list)))
+    if not target:
+        target = list(range(len(page_list)))  # fallback: doc_name not found in dirs
     idx_by_num: Dict[int, int] = {}
-    for i, n in num_by_idx.items():
+    for i in target:
+        n = parse_pagenum(page_list[i])
         if n is not None and n not in idx_by_num:
             idx_by_num[n] = i
     gold_idx = []
@@ -109,7 +126,7 @@ def pin_docqa(ds: str, files: Dict[str, str], data_root: str, n: int, rng: rando
     eligible = []
     for _id in sorted(set(recs64) & set(recs128)):
         r = recs128[_id]
-        gold_idx = resolve_docqa_gold(r["page_list"], r["ans_page_list"])
+        gold_idx = resolve_docqa_gold(r["page_list"], r["ans_page_list"], r.get("doc_name"))
         if gold_idx is not None:
             eligible.append(_id)
     chosen = rng.sample(eligible, min(n, len(eligible)))
@@ -117,10 +134,10 @@ def pin_docqa(ds: str, files: Dict[str, str], data_root: str, n: int, rng: rando
     for _id in chosen:
         for L in ("64K", "128K"):
             r = {"64K": recs64, "128K": recs128}[L][_id]
-            gold_idx = resolve_docqa_gold(r["page_list"], r["ans_page_list"])
+            gold_idx = resolve_docqa_gold(r["page_list"], r["ans_page_list"], r.get("doc_name"))
             out[L].append({
                 "uid": f"{ds}_{L}_{_id}", "dataset": ds, "task": "docqa", "length_bucket": L,
-                "target_tokens": LENGTHS[L], "orig_id": _id, "has_8k_ref": _id in ids8,
+                "target_tokens": LENGTHS[L], "orig_id": _id, "doc_name": r.get("doc_name"), "has_8k_ref": _id in ids8,
                 "question": r["question"], "answer": r["answer"],
                 "answer_format": r.get("answer_format"), "length_field": r.get("length"),
                 "gold": {"ans_page_list": r["ans_page_list"], "gold_page_indices": gold_idx,

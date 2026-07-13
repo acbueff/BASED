@@ -1,7 +1,14 @@
 {
   "screen": "KG1_MMLongBench_amended",
-  "status": "FROZEN",
+  "status": "FROZEN_v2_BUGFIX",
   "frozen_at": "2026-07-13 (human checkpoint = 'freeze as-is, proceed to GPU'; NO bar-tuning after this point)",
+  "post_run_correction": {
+    "what": "slidevqa oracle/gold-page mapping bug: MMLongBench packs ~7 decks into one length bucket and slide numbering restarts per deck, so a bare slide number is ambiguous. The v1 resolver's first-occurrence-wins mapped gold to the WRONG deck -> slidevqa oracle fed wrong pages (oracle 0.00 while full 0.68). Fixed: disambiguate by target document = page_list dir matching doc_name.",
+    "why_not_bar_tuning": "instrument bug fix, NOT outcome-motivated: slidevqa currently FAILS its gates; the fix can move it either way. longdocurl (the clearing cell) gold is PROVABLY UNCHANGED (40/40 identical); only slidevqa gold changed (29/40 items). ICL/VRAG untouched.",
+    "pin_sha_v1": "9ebbbf006d54b261d1c06033fca9221e27a1920e06e450d16009228f6f71e55d",
+    "pin_sha_v2": "25da72048c5a5313db92d35735037704e9a01788d661d9a79f8476071a3d7d0e",
+    "action": "re-run ONLY the 40 slidevqa items with corrected gold; longdocurl/ICL/VRAG results stand as-run."
+  },
   "authoritative_plan": "research/design_notes/mm_method_candidates_2026-07-13.md (§7/§8 govern)",
   "mandate": "submit a METHOD that beats the baseline panel at ~7-9B (genuine accuracy win); NO boundary paper as the goal",
   "one_line": "one pinned ~150-item MMLongBench screen on native-long Qwen3-VL-8B that KILLS or LICENSES C1 (flagship), C6 (reader-cal contingency), C3 (via KG3'), and C2 (as an ablation) in ONE inference-only run",
