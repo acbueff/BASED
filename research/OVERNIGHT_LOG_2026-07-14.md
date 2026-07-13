@@ -24,3 +24,17 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   answer-level query-driven control (c1_qattn vs c1_qattn_diffq). Prep: colpali-engine 0.3.17 installed
   (transformers 5.5.4 compatible, --no-deps, env intact) + ColQwen2-v1.0 adapter + colqwen2-base downloaded;
   `scripts/c1_colpali_arm.py` built + CPU-selftest green.
+
+- **[milestone 3] CRITICAL BUGFIX — the diffq control was VACUOUS (killed + fixed + re-running).** Before the
+  first run finished I verified the donor questions: the pin = 20 unique longdocurl docs × 2 length buckets
+  (items 0-19 = 64K, items 20-39 = the SAME 20 docs @128K). `donor_question` used offset `len//2 = 20`, which
+  mapped every item to its OWN 64K/128K twin → an IDENTICAL question → `c1_qattn_diffq` selected the same pages
+  as `c1_qattn` BY CONSTRUCTION. So the "c1==diffq / query-control-fails / F35-shape" signal from the killed
+  run + the smoke was a **harness artifact, NOT a finding.** Fixed `donor_question` to pick the first item with
+  a different `orig_id` (+ a runtime assert donor≠real). Verified: 0 vacuous donors; clean run's first item now
+  shows `qattn_rec=1 diffq_rec=0` (a different question no longer finds gold — a WORKING query-content control).
+  Killed PID 6016, re-froze the bar (v2), re-launched PID 12063. **Feasibility UNAFFECTED** (it used
+  token-shuffle, a separate valid control). ColQwen2 discrimination smoke (real longdocurl page): gold ranked
+  #1 (23.82 vs 18.29, spread 7.56) despite a benign `custom_text_proj` LoRA key-map warning under tf-5.x →
+  retriever is functional (slightly-degraded = a conservative strong baseline). Lesson: the vacuous control
+  would have shipped a false "query-invariant" claim — always verify a control actually varies.
