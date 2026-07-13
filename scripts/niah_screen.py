@@ -195,7 +195,9 @@ def execute(args):
                 if c.get("type") == "image":
                     c["image"] = imgs[ii] if ii < len(imgs) else None; ii += 1
             n = len(ctxs)
-            needle_idx = [i for i, c in enumerate(ctxs) if any(c["text"].strip() == p["text"].strip() for p in r["positive_ctxs"])]
+            # needles are inserted as SUBSTRINGS into haystack ctxs (not standalone) -> substring match
+            needle_idx = [i for i, c in enumerate(ctxs)
+                          if any(p["text"].strip() in c["text"] for p in r["positive_ctxs"])]
             b_tok = max(1, token_len(ctxs, needle_idx))
             bm = bm25_scores(ctxs, it["question"])
             order_bm = sorted(range(n), key=lambda i: (-bm[i], i))

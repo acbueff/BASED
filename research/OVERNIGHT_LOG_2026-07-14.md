@@ -62,3 +62,8 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
 - **[milestone 2b] dilution crux on the 14 LARGEST longdocurl items (mean 60 pages): full 0.60 / oracle 0.56,
   gap −0.04.** Even at max dilution, oracle does NOT beat full (slightly below) → longdocurl is definitively
   NOT a selection regime. C1-longdocurl negative is airtight; the KG1 "clear" was purely oracle-vs-weak-retrieval.
+
+- **[milestone 4] NIAH screen smoke + needle-bugfix.** Needles are SUBSTRINGS inserted into haystack ctxs
+  (not standalone) → fixed oracle detection to substring-match. Raw-output diagnostic (mm-niah-0, answer [1]):
+  full=1.0 @8K(in_len 6463) and @64K(in_len 53098), oracle=1.0 — pipeline correct (RAW output '[1]'). Earlier
+  all-0 smoke = needle bug + 2 unlucky hard items. Launching full 152-item screen.
