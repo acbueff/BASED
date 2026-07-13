@@ -1,33 +1,37 @@
-# RESUME — BASED-MM (2026-07-12)
+# RESUME — BASED-MM (2026-07-13)
 
-**MANDATE (human, NON-NEGOTIABLE):** submit a METHOD that BEATS the baseline panel. **NO boundary/negative
-paper.** Task/scope/modality/scale is negotiable; the win is not. Read
-`research/HANDOFF_PROMPT_2026-07-12_MM_METHOD_MANDATE.md` in full — it is the operative brief.
+**MANDATE (human, NON-NEGOTIABLE):** submit a METHOD that BEATS the baseline panel (BM25+dense+reranker+
+IRCoT+full-context) on a real public benchmark at ~7-9B. **NO boundary paper as the goal.** Task/scope/
+scale negotiable; the win is not. **Operative brief: `research/HANDOFF_PROMPT_2026-07-13_CGBENCH_BUILD.md`
+— read it in full.** Session retro: `retro/RETRO_2026-07-13.md`.
 
 ## State (one screen)
-- **D1 COUNTLEDGER = DONE at the gate (trained-negative), USE it as a constraint, do not re-litigate.** The
-  ≤9B oracle-vs-realized PRODUCTION wall: the model perceives (oracle passes) but can't PRODUCE; D1's sharpest
-  instance = recall↔false-emission are ONE coupled dial, no event-level emit/abstain discrimination. P(D1
-  DEC1)≈0.01. `research/countledger_cpa_prime_summary.md` + `agent_logs/MM-D1-SFT.md`.
-- **8-lens strategic assessment** (`tasks/whjcgo7s2.output`): under the constraints we HELD (≤9B, counting/QA),
-  every surveyed method is P≤0.03; the walls are largely ONE recurring ≤9B production wall + retrieval-
-  saturation (O13). **The mandate rejects the "boundary paper" modal — so the win must be in a cell we have NOT
-  run** (a different scale, or a task where the method beats RETRIEVAL not the reader, or the unclaimed AV-cache
-  slot). CAVEAT: the whole assessment is an all-Claude loop — the thesis needs a cross-family red-team.
+- **The hunt reached its first buildable cell = CG-Bench**, via: D1 dead → de-risk pair (M1-alive: the D1
+  wall is POST-representational; cross-family red-team broke the loop + re-derived the M8 lane) →
+  M8/LVOmniBench ceiling probe **DEAD** (7B reader near-floor even with the oracle) → **reader-competence
+  screen pivot** → CG-Bench Phase-1 **PASS** (7B reader competent given the gold clue, 0.683 vs 0.427).
+- **Saturation gauntlet narrowed the win 3×:** text panel misses 65% (non-lexical), CLIP-frame finds 37%,
+  CLAP-audio weak (0.17), AV-union 0.48 → the only remaining novelty = the **relational JOIN** on the ~52%
+  of co-occurrence clues per-modality retrieval misses. Win ceiling **thin** (+0.10-0.28).
+- **Human DEC = BUILD with a kill-gate.** The relational-join kill-gate is **IN-FLIGHT** (may still be
+  running; re-arm the watch): `research/cgbench_join_killgate.json`.
 
-## Immediate next actions (both ~free; the human approved them; they AIM the hunt)
-1. **M1-alive frozen-feature probe** (<0.5 GPU-h): frozen Qwen2.5-VL window features on 505 gold(present) vs
-   decoy(absent) → linear AUC. High → decoder wall → M1 is the live method shot; chance → representational →
-   pivot the cell. (Queued, UN-RUN.)
-2. **Cross-family THESIS red-team** (GPU-free, cursor-agent Sol+codex): attack "the ≤9B production wall + where
-   the headroom is" — break the all-Claude loop before spending GPU on a re-scoped hunt.
+## Immediate next action
+Read `research/cgbench_join_killgate.json` (re-run `scripts/cgbench_retrieval_saturation.py --join-killgate
+--n 120` if it died). Then:
+- **JOIN_GO** → cross-family-review the DRAFT CG-Bench bars → build the full AV relational-join retriever →
+  GPU eval on CG-Bench vs the FULL panel + CLIP-frame + CLAP-audio + **video-SALMONN S incumbent**. Surface
+  the beat before the big spend.
+- **JOIN_KILL** → STOP the build; put the mandate-vs-evidence fork to the human (boundary paper /
+  scale-reframe to Omni-30B / a structurally-different method class). Don't pick unilaterally.
 
-Then: fund M1 (if alive) OR pivot the cell (scale-unlock [needs a DEC1 amendment] / retrieval-can't-saturate /
-unclaimed-AV-cache) — cheap-kill-first, pre-register, cross-family the thesis, do NOT re-fight the production
-wall head-on. Surface a beat before any big GPU spend.
+## Honest flag (retro §4)
+The ≤9B reader/retrieval boundary has recurred across 4 cells; the CG-Bench win is thin+contingent. The
+build is the best shot, but the tension with "no boundary paper" is real — force the human choice, don't
+bury it. Watch for apparatus-becoming-the-work: after the kill-gate it's build-or-decide, not more probes.
 
 ## Guardrails
-`ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, detached+checkpointed, commit at every STOP,
-NEVER push, NEVER ingest the spine. Cross-family: `/home/andbu/.local/bin/cursor-agent`; Fable: `Agent(model:
-"fable")`. In-flight: a D1 step-500 in-domain-fe sweep may still be finishing (fold into the D1 figure; does
-not change the verdict or the mandate).
+`ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, GPU-smoke the full path, freeze bars
+(git+chmod444+sha256) before the runs that read them, cross-family the bars (they're DRAFT), commit at
+STOP, NEVER push, NEVER ingest the spine. Cross-family: cursor-agent (Sol+codex). Data: CG-Bench + LVOmni
+both gated (access granted). Models cached: Omni-7B, BGE(+reranker), clip-ViT-B-32, CLAP.
