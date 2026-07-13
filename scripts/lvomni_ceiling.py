@@ -75,13 +75,37 @@ DEFAULT_DATA = "data/lvomnibench"
 # ───────────────────────────────── LVOmniBench loader (CPU-real; data-gated) ────────────────────────
 # Assumed data.json item schema (paper-derived; tolerant key lookup + a loud assert). One of the *_KEYS
 # aliases must resolve for each required field, else SchemaError names exactly what to fix once access lands.
+# Real LVOmniBench data.json fields (verified 2026-07-13): video_id, video_link, video_category,
+# sub_category, duration ("MM:SS"), question, question_type, audio_type (Speech/Music/Sound), difficulty,
+# answer (option TEXT), options (letter-PREFIXED, e.g. "A. Wife"), correct_option (the LETTER), question_id.
+# correct_option (the letter) is preferred over answer (the text) as the gold; video file = videos/<video_id>.mp4.
 _Q_KEYS = ("question", "question_text", "query", "instruction")
 _OPT_KEYS = ("options", "candidates", "choices", "answer_options")
-_ANS_KEYS = ("answer", "correct_answer", "gt", "label", "answer_letter", "correct_option")
+_ANS_KEYS = ("correct_option", "answer_letter", "correct_answer", "gt", "label", "answer")  # letter first
 _VID_KEYS = ("video_id", "video", "vid", "video_name", "videoID")
-_AUDIO_KEYS = ("required_audio", "audio_type", "required_audio_type", "audio", "modality_audio")
+_AUDIO_KEYS = ("audio_type", "required_audio", "required_audio_type", "audio", "modality_audio")
 _TYPE_KEYS = ("question_type", "qtype", "type", "subclass", "sub_category")
 _DIFF_KEYS = ("difficulty", "level", "hardness")
+_DUR_KEYS = ("duration", "video_duration", "length")
+
+
+def _parse_duration_s(v) -> Optional[float]:
+    """'MM:SS' / 'HH:MM:SS' / seconds -> float seconds (None if unparseable)."""
+    if v is None:
+        return None
+    s = str(v).strip()
+    if re.fullmatch(r"[0-9.]+", s):
+        return float(s)
+    parts = s.split(":")
+    try:
+        nums = [float(x) for x in parts]
+    except ValueError:
+        return None
+    if len(nums) == 3:
+        return nums[0] * 3600 + nums[1] * 60 + nums[2]
+    if len(nums) == 2:
+        return nums[0] * 60 + nums[1]
+    return nums[0] if nums else None
 
 
 class SchemaError(RuntimeError):
@@ -136,19 +160,23 @@ def load_lvomnibench(data_dir: str = DEFAULT_DATA) -> List[dict]:
         opts = list(_first(it, _OPT_KEYS))
         if len(opts) < 2:
             raise SchemaError(f"expected >=2 MC options, got {opts}")
-        vid = str(_first(it, _VID_KEYS))
-        fname = mapping.get(vid, mapping.get(str(vid), f"{vid}.mp4")) if mapping else f"{vid}.mp4"
-        if not str(fname).endswith((".mp4", ".mkv", ".webm")):
-            fname = f"{fname}.mp4"
+        vid = str(_first(it, _VID_KEYS))                          # e.g. "video_222" == the file stem
+        # local file is videos/<video_id>.mp4; mapping is {youtube_id: video_id} (reverse) so we do NOT
+        # index it by video_id — keep it only as a defensive fallback if the direct file is absent.
+        fname = f"{vid}.mp4" if str(vid).startswith("video") else f"video_{vid}.mp4"
         out.append({
             "question": str(_first(it, _Q_KEYS)),
-            "options": [str(o) for o in opts[:4]],
-            "answer": _norm_answer_to_letter(_first(it, _ANS_KEYS), opts),
+            "options": [str(o) for o in opts[:4]],                 # letter-prefixed ("A. Wife") kept verbatim
+            "answer": _norm_answer_to_letter(_first(it, _ANS_KEYS), opts),   # from correct_option (letter)
             "video_id": vid,
-            "video_path": os.path.join(data_dir, "videos", os.path.basename(str(fname))),
+            "video_path": os.path.join(data_dir, "videos", fname),
+            "video_link": str(_first(it, ("video_link", "video_url", "url"), required=False, default="")),
+            "duration_s": _parse_duration_s(_first(it, _DUR_KEYS, required=False, default=None)),
             "required_audio": str(_first(it, _AUDIO_KEYS, required=False, default="unknown")).lower(),
+            "category": str(_first(it, ("video_category", "category"), required=False, default="unknown")),
             "qtype": str(_first(it, _TYPE_KEYS, required=False, default="unknown")),
             "difficulty": str(_first(it, _DIFF_KEYS, required=False, default="unknown")),
+            "question_id": str(_first(it, ("question_id", "qid", "id"), required=False, default="")),
         })
     return out
 
@@ -210,22 +238,59 @@ def arm_accuracy(per_item_correct: Sequence[bool]) -> float:
     return float(np.mean([bool(x) for x in per_item_correct])) if len(per_item_correct) else float("nan")
 
 
+def blind_majority_floor(items: Sequence[dict]) -> float:
+    """The 'always pick the most-frequent letter' blind baseline the reader must beat (LVOmniBench answer
+    dist is B-enriched -> ~0.283, above the 0.25 chance floor). Any arm at/below this is not reading."""
+    import collections
+    c = collections.Counter(it["answer"] for it in items)
+    return (c.most_common(1)[0][1] / len(items)) if items else CHANCE
+
+
+def select_ceiling_subset(items: Sequence[dict], per_stratum: int = 40, seed: int = 0,
+                          strata_key: str = "required_audio") -> List[dict]:
+    """DETERMINISTIC stratified subset for the cheap ceiling probe. Oversamples the rare non-speech strata
+    (music 137 / sound 114 vs speech 763) so the audio-DIFFERENTIATED oracle-minus-text gap — the signal
+    for the first-class query-conditioned AUDIO path (A1 novelty) — is estimable per stratum. Sorted by
+    question_id then a seeded permutation, so the pinned subset is reproducible + freezable."""
+    import collections
+    by = collections.defaultdict(list)
+    for it in items:
+        by[it.get(strata_key, "unknown")].append(it)
+    rng = MC.get_rng(seed)
+    out = []
+    for k in sorted(by):
+        pool = sorted(by[k], key=lambda x: str(x.get("question_id", "")))
+        take = min(per_stratum, len(pool))
+        idx = sorted(rng.permutation(len(pool))[:take].tolist())
+        out.extend(pool[i] for i in idx)
+    return out
+
+
 # ─────────────────────────────────── the MECE ceiling verdict (CPU-real) ────────────────────────────
 def ceiling_verdict(m: Dict[str, float], bars: Optional[Dict[str, float]] = None) -> Dict[str, object]:
-    """m needs: uniform, oracle_win, text_ret (accuracies), n. Optional: oracle_minus_text_nonspeech
-    (the music/sound-stratified oracle-minus-text gap — the audio-path signal). Ordered, fail-closed."""
+    """m needs: uniform, oracle_win, text_ret, blind_reader (accuracies), n. Optional:
+    oracle_minus_text_nonspeech (music/sound-stratified oracle-minus-text gap — the audio-path signal).
+    Ordered, fail-closed. `blind_reader` (question+options, NO video) is the closed-book confound control
+    that bit SCC/D1: if the video adds < H over text priors, the 'headroom' is prior-answerable, not AV."""
     b = bars or {}
     H = float(b.get("H_headroom", H_HEADROOM))
     S = float(b.get("S_saturation", S_SATURATION))
     uni, ora, txt = float(m["uniform"]), float(m["oracle_win"]), float(m["text_ret"])
+    blind = float(m.get("blind_reader", m.get("blind_majority", CHANCE)))
     gap = ora - uni
-    legs = {"oracle_win": ora, "uniform": uni, "text_ret": txt, "oracle_minus_uniform": round(gap, 4),
+    legs = {"oracle_win": ora, "uniform": uni, "text_ret": txt, "blind_reader": blind,
+            "oracle_minus_uniform": round(gap, 4), "oracle_minus_blind": round(ora - blind, 4),
             "text_capture_frac": round((txt - uni) / gap, 4) if gap > 1e-9 else None,
             "chance": CHANCE, "H": H, "S": S}
     # 0. instrument sanity: the oracle CEILING must clear chance (else the reader can't do the task / broken)
     if ora <= CHANCE + 0.02:
         return {"verdict": DEAD, "reason": f"oracle ceiling {ora:.3f} ~= chance {CHANCE} (reader cannot "
                 "answer even with best-of-K windows)", "legs": legs}
+    # 0b. closed-book confound: if the oracle ceiling barely beats the NO-VIDEO blind reader, the questions
+    # are prior-answerable and no AV method can claim credit (the SCC/D1 closed-book discipline).
+    if ora - blind < H:
+        return {"verdict": DEAD, "reason": f"oracle {ora:.3f} - blind-reader(no-video) {blind:.3f} < H={H} "
+                "(prior-answerable; the video adds too little for an AV method to claim credit)", "legs": legs}
     # 1. DEAD reader ceiling: localizing evidence into a short window does not help the reader
     if gap < H:
         return {"verdict": DEAD, "reason": f"oracle-uniform gap {gap:.3f} < H={H} (localization doesn't help "
@@ -269,6 +334,13 @@ def oracle_windows_arm(model, proc, item: dict, win_s: float, stride_s: float,
     """GPU: tile_windows -> run_omni_mc per window -> {per_window_correct, oracle_correct}. The CEILING."""
     raise NotImplementedError("GPU dispatch: tile_windows(duration,win_s,stride_s); run_omni_mc per window; "
                               "oracle_over_windows(per_window_correct).")
+
+
+def blind_reader_arm(model, proc, item: dict) -> Optional[str]:
+    """GPU: the closed-book control — reader on the question + 4 options with NO video/audio at all. If this
+    ~= the oracle, the MC is prior-answerable and no AV method can claim credit (SCC/D1 closed-book leg)."""
+    raise NotImplementedError("GPU dispatch: text-only chat (question + 'A..B..C..D..' + 'Answer with the "
+                              "letter.'), Thinker greedy, parse_mc_answer. No video/audio in the prompt.")
 
 
 def text_retrieval_arm(model, proc, item: dict, transcript_segments, budget_s: float, method: str = "bm25"
@@ -346,16 +418,25 @@ def _e9_loader_gated_and_schema() -> None:
         assert False, "expected FileNotFoundError for missing gated data.json"
     except FileNotFoundError as e:
         assert "GATED" in str(e)
-    # schema binding on a fixture data.json (paper-derived fields) + a video_id_mapping
+    # schema binding on a fixture matching the REAL LVOmniBench data.json (verified 2026-07-13):
+    # correct_option (letter) is gold, answer holds the option TEXT, options are letter-prefixed,
+    # duration is "MM:SS", video file = videos/<video_id>.mp4, mapping is {youtube_id: video_id}.
     d = tempfile.mkdtemp()
-    json.dump([{"question": "How many times does the crowd cheer?",
-                "options": ["1", "2", "3", "4"], "answer": "C", "video_id": "7",
-                "required_audio": "sound", "question_type": "counting", "difficulty": "High"}],
+    json.dump([{"video_id": "video_222", "video_link": "https://youtu.be/zcEPEQjHiI4",
+                "video_category": "Diy & Cooking", "sub_category": "Cooking", "duration": "26:22",
+                "question": "What is the relationship?", "question_type": "Human-Centric Understanding",
+                "audio_type": "Speech", "difficulty": "High", "answer": "Mother",
+                "options": ["A. Wife", "B. Friend", "C. Mother", "D. Colleague"],
+                "correct_option": "C", "question_id": "0000"}],
               open(os.path.join(d, "data.json"), "w"))
-    json.dump({"7": "video_7.mp4"}, open(os.path.join(d, "video_id_mapping.json"), "w"))
+    json.dump({"zcEPEQjHiI4": "video_222"}, open(os.path.join(d, "video_id_mapping.json"), "w"))
     items = load_lvomnibench(d)
-    assert len(items) == 1 and items[0]["answer"] == "C" and items[0]["required_audio"] == "sound"
-    assert items[0]["video_path"].endswith("videos/video_7.mp4"), items[0]["video_path"]
+    assert len(items) == 1, items
+    it0 = items[0]
+    assert it0["answer"] == "C", it0["answer"]                     # from correct_option, NOT the text "Mother"
+    assert it0["required_audio"] == "speech" and abs(it0["duration_s"] - 1582.0) < 1e-6, it0
+    assert it0["video_path"].endswith("videos/video_222.mp4"), it0["video_path"]
+    assert it0["category"] == "Diy & Cooking" and it0["options"][2] == "C. Mother"
     # a missing required field -> a LOUD SchemaError (names the aliases to fix once real access lands)
     json.dump([{"q": "x", "options": ["a", "b"], "answer": "A", "video_id": "1"}],
               open(os.path.join(d, "data.json"), "w"))
@@ -364,6 +445,31 @@ def _e9_loader_gated_and_schema() -> None:
         assert False, "expected SchemaError for a missing question field"
     except SchemaError as e:
         assert "question" in str(e)
+
+
+def _e11_verdict_prior_answerable() -> None:
+    # oracle high (0.62) AND text shows a big non-lexical gap, BUT the NO-VIDEO blind reader is nearly as
+    # high (0.58) -> prior-answerable closed-book confound -> DEAD, not GREENLIGHT.
+    v = ceiling_verdict({"uniform": 0.40, "oracle_win": 0.62, "text_ret": 0.45, "blind_reader": 0.58, "n": 120})
+    assert v["verdict"] == DEAD and "prior-answerable" in v["reason"], v
+    # same numbers but a LOW blind reader (0.30) -> the video genuinely adds -> GREENLIGHT survives
+    v2 = ceiling_verdict({"uniform": 0.40, "oracle_win": 0.62, "text_ret": 0.45, "blind_reader": 0.30, "n": 120})
+    assert v2["verdict"] == GREEN, v2
+
+
+def _e10_subset_and_blind() -> None:
+    items = [{"question_id": f"{i:04d}", "answer": ("B" if i % 3 else "A"),
+              "required_audio": ["speech", "music", "sound"][i % 3]} for i in range(90)]
+    sub = select_ceiling_subset(items, per_stratum=10, seed=0)
+    import collections
+    by = collections.Counter(it["required_audio"] for it in sub)
+    assert len(sub) == 30 and by == {"speech": 10, "music": 10, "sound": 10}, by
+    # deterministic
+    assert [it["question_id"] for it in sub] == [it["question_id"] for it in select_ceiling_subset(items, 10, 0)]
+    # per_stratum larger than a pool -> take the whole pool, no error
+    assert len(select_ceiling_subset(items, per_stratum=1000, seed=1)) == 90
+    # blind floor = most-frequent-letter rate (B here: 60/90)
+    assert abs(blind_majority_floor(items) - 60 / 90) < 1e-9
 
 
 def main() -> int:
@@ -380,7 +486,9 @@ def main() -> int:
              ("e6_verdict_dead_reader", _e6_verdict_dead_reader),
              ("e7_verdict_text_saturated", _e7_verdict_text_saturated),
              ("e8_verdict_greenlight", _e8_verdict_greenlight),
-             ("e9_loader_gated_and_schema", _e9_loader_gated_and_schema)],
+             ("e9_loader_gated_and_schema", _e9_loader_gated_and_schema),
+             ("e10_subset_and_blind", _e10_subset_and_blind),
+             ("e11_verdict_prior_answerable", _e11_verdict_prior_answerable)],
             "lvomni_ceiling")
     if args.inspect:
         items = load_lvomnibench(args.data)
