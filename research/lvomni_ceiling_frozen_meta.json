@@ -1,0 +1,50 @@
+{
+  "probe_id": "MM-M8-LVOMNI-CEILING",
+  "name": "LVOmniBench oracle-over-windows CEILING probe (M8 lane, A6 cheap-kill core)",
+  "lane": "M8 / LVOmniBench discrimination + AV relational-temporal-join retrieval (human DEC 2026-07-13 = option A)",
+  "frozen_utc": "2026-07-13 (pre-registered BEFORE the n=120 verdict; after the codex bar-review BLOCK was folded + the GPU smoke validated the path)",
+  "code": {
+    "script": "scripts/lvomni_ceiling.py",
+    "sha256_at_freeze": "91a6f9431f3e03149d4d99f1f2a9e60b277c1da223e5bfa3ed236cf9d9cb18bc",
+    "cpu_selftests": "12/12",
+    "note": "GPU smoke (--smoke 3) = 0 errors; two env bugs fixed pre-freeze (ffmpeg-PATH; torchvision-video-reader bypass via pyav-frames+ffmpeg-audio). Thresholds/design IMMUTABLE from this freeze."
+  },
+  "question": "On LVOmniBench (275 videos, 10-90 min, 1014 four-way MC, joint-AV; open <35% / Gemini3 ~65%), is there localization headroom a query-conditioned AV retrieval method could capture over the naive baselines? Cheap-kill BEFORE building the relational-join retriever.",
+  "substrate": {
+    "reader": "Qwen/Qwen2.5-Omni-7B (Thinker forward; constrained 4-letter scoring, no generation -> answer + confidence)",
+    "dataset": "KD-TAO/LVOmniBench (gated; access granted 2026-07-13)",
+    "subset_pin": "data/lvomnibench/_ceiling_subset_pin.json (120 items, stratified 40/40/40 speech/music/sound, seed 0, question-id-sorted; 86 videos; oversamples music/sound for the audio-path signal)"
+  },
+  "chance_and_floors": {"mc_chance": 0.25, "blind_majority_floor_subset": 0.308,
+    "note": "answers are B-enriched -> the reader must beat 0.308, not 0.25"},
+  "arms_A6_core": {
+    "uniform": "whole video, visual frames (uniform_frames=64) subsampled across the whole video, NO audio (v1 LIMITATION: audio infeasible for a whole 10-90min video -> the matched-budget audio variant is A5b). The naive full-context-infeasible baseline (no localization).",
+    "oracle": "confidence-routed SINGLE-window over a FIXED global budget K=8 windows (win_s=120s, win_frames=16 + per-window audio); ground-truth-independent selection -> the VALID ceiling (no multiplicity). Supplementary: best-of-K minus best_of_k_null_rate(8)=0.900.",
+    "blind_reader": "question + options, NO video/audio (SCC/D1 closed-book control)."
+  },
+  "config": {"K": 8, "win_s": 120.0, "uniform_frames": 64, "win_frames": 16, "bootstrap_B": 2000, "seed": 0},
+  "verdict_tree_ORDERED_IMMUTABLE": [
+    "0. DEAD if oracle <= chance+0.02 (reader can't do the task even with best-of-K windows)",
+    "0b. DEAD (prior-answerable) if LB95(oracle - blind_reader) <= 0 (video not significantly above text priors)",
+    "1. DEAD (reader-ceiling) if LB95(oracle - uniform) <= 0 OR point gap < H=0.07 (localizing evidence doesn't help the reader)",
+    "2. INDETERMINATE if 0.07 <= gap < denom_floor=0.12 (significant but too small to adjudicate saturation)",
+    "3. TEXT_SATURATED if the text arm ran AND (text - uniform) >= S=0.70 * (oracle - uniform) (lexical/ASR saturates; O13)",
+    "4. INDETERMINATE_NEEDS_FLAT_AV_AND_INCUMBENT if past 0-3 but text-retrieval and/or flat-AV arms are absent, OR LB95(oracle - flat_av) <= 0 (a flat non-relational AV retriever already captures the headroom -> the temporal-JOIN novelty is not justified)",
+    "5. GREENLIGHT_AV_RETRIEVAL otherwise (significant, large, non-text, non-flat-AV localization headroom -> build the audio-first relational-join retriever, eval vs video-SALMONN S + FLARE baselines)"
+  ],
+  "bars_IMMUTABLE": {"H_headroom": 0.07, "S_saturation": 0.70, "denom_floor": 0.12,
+    "gate_type": "paired-bootstrap one-sided LB95 > 0 (NOT point deltas) — codex bar-review BLOCK #2"},
+  "codex_bar_review": "research/reviews/lvomni_ceiling_bar_review_2026-07-13__codex.md (BLOCK; all 4 blockers folded: valid confidence-routed oracle, CI gates, flat-AV guard, documented confound controls)",
+  "A6_scope_and_A5b_deferred": {
+    "A6_this_run": "the DEAD-detecting core (uniform / oracle / blind) — the cheapest decisive kill (program history: readers wall). If DEAD -> the lane dies here cheaply.",
+    "A5b_required_before_GREENLIGHT": [
+      "text_retrieval arm (BM25/dense over ASR/subs + captions) -> resolves TEXT_SATURATED (O13)",
+      "flat_av arm (non-relational AV embedding retrieval) -> GREENLIGHT requires oracle to beat it (temporal-JOIN novelty)",
+      "small video-SALMONN S incumbent check (the mandatory 7-8B bar, A1)",
+      "confound controls: option-order randomization (0.308 floor = position-bias tell), OCR/subtitle-mask ablation, strong-ASR + sensitivity, win/stride robustness sweep, macro AND distribution-weighted reporting"
+    ],
+    "uniform_v1_caveat": "uniform is visual-only, so a large oracle-uniform gap conflates LOCALIZATION with AUDIO-ACCESS; a DEAD result (oracle w/ audio+localization still can't beat uniform) is a conservative strong kill, but a non-DEAD result requires the A5b matched-budget-audio uniform to disentangle before crediting localization."
+  },
+  "outputs": {"result": "research/lvomni_ceiling_result.json"},
+  "authority": "human DEC 2026-07-13 = option A (run the ~1 GPU-day AQ-8/AQ-9 ceiling probe); the A6 run is the cheap-kill ceiling, NOT the training spend — its verdict is surfaced before any training."
+}
