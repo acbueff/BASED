@@ -1,0 +1,54 @@
+[kg1] loading reader + retrievers ... (cells=['slidevqa_64K', 'slidevqa_128K'], k=1000000)
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:25,  8.77it/s]Loading weights:   0%|          | 2/750 [00:00<01:39,  7.55it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 95.27it/s]Loading weights:   6%|▌         | 46/750 [00:00<00:05, 131.61it/s]Loading weights:   9%|▊         | 65/750 [00:00<00:04, 148.85it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 154.18it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 168.81it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:03, 180.62it/s]Loading weights:  20%|█▉        | 148/750 [00:01<00:03, 185.98it/s]Loading weights:  23%|██▎       | 170/750 [00:01<00:03, 188.34it/s]Loading weights:  26%|██▌       | 192/750 [00:01<00:02, 191.52it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 196.07it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 193.08it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 200.46it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 203.48it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 205.44it/s]Loading weights:  43%|████▎     | 323/750 [00:01<00:02, 204.75it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 203.94it/s]Loading weights:  49%|████▉     | 366/750 [00:02<00:01, 197.56it/s]Loading weights:  52%|█████▏    | 389/750 [00:02<00:01, 201.59it/s]Loading weights:  71%|███████▏  | 535/750 [00:02<00:00, 556.16it/s]Loading weights:  97%|█████████▋| 731/750 [00:02<00:00, 937.42it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 308.39it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8152.31it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  slidevqa_64K_slideVQA_171                b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=48580,oracle=689) 11.3s
+  slidevqa_64K_slideVQA_91                 b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49929,oracle=899) 11.0s
+  slidevqa_64K_slideVQA_104                b=  2 full=0.57 oracle=0.00 retr=0.00 in_len(full=48934,oracle=1684) 11.6s
+  slidevqa_64K_slideVQA_572                b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=49887,oracle=1689) 11.8s
+  slidevqa_64K_slideVQA_204                b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=49232,oracle=891) 10.6s
+  slidevqa_64K_slideVQA_427                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49361,oracle=898) 10.8s
+  slidevqa_64K_slideVQA_773                b=  2 full=1.00 oracle=1.00 retr=0.00 in_len(full=49854,oracle=1676) 12.1s
+  slidevqa_64K_slideVQA_746                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49089,oracle=688) 10.6s
+  slidevqa_64K_slideVQA_621                b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=48584,oracle=1300) 11.3s
+  slidevqa_64K_slideVQA_538                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49933,oracle=896) 10.9s
+  slidevqa_64K_slideVQA_798                b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=49932,oracle=1674) 11.9s
+  slidevqa_64K_slideVQA_320                b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=49240,oracle=717) 10.8s
+  slidevqa_64K_slideVQA_984                b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=48765,oracle=1289) 11.5s
+  slidevqa_64K_slideVQA_931                b=  1 full=1.00 oracle=1.00 retr=1.00 in_len(full=49198,oracle=724) 11.5s
+  slidevqa_64K_slideVQA_106                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=50090,oracle=898) 11.2s
+  slidevqa_64K_slideVQA_1055               b=  1 full=0.00 oracle=0.00 retr=1.00 in_len(full=48582,oracle=693) 10.6s
+  slidevqa_64K_slideVQA_826                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=48686,oracle=710) 10.9s
+  slidevqa_64K_slideVQA_210                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49312,oracle=896) 10.8s
+  slidevqa_64K_slideVQA_726                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49955,oracle=890) 11.3s
+  slidevqa_64K_slideVQA_604                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=48999,oracle=923) 10.9s
+  slidevqa_128K_slideVQA_171               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=99150,oracle=689) 23.7s
+  slidevqa_128K_slideVQA_91                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99218,oracle=899) 24.0s
+  slidevqa_128K_slideVQA_104               b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=98562,oracle=1684) 24.6s
+  slidevqa_128K_slideVQA_572               b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=99881,oracle=1689) 25.3s
+  slidevqa_128K_slideVQA_204               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=98436,oracle=891) 23.6s
+  slidevqa_128K_slideVQA_427               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99918,oracle=898) 24.3s
+  slidevqa_128K_slideVQA_773               b=  2 full=1.00 oracle=1.00 retr=0.00 in_len(full=99288,oracle=1676) 25.4s
+  slidevqa_128K_slideVQA_746               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99009,oracle=688) 23.9s
+  slidevqa_128K_slideVQA_621               b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=98834,oracle=1300) 24.8s
+  slidevqa_128K_slideVQA_538               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99809,oracle=896) 24.3s
+  slidevqa_128K_slideVQA_798               b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=99132,oracle=1674) 25.0s
+  slidevqa_128K_slideVQA_320               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=98648,oracle=717) 23.7s
+  slidevqa_128K_slideVQA_984               b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=98677,oracle=1289) 24.9s
+  slidevqa_128K_slideVQA_931               b=  1 full=1.00 oracle=1.00 retr=1.00 in_len(full=99552,oracle=724) 25.1s
+  slidevqa_128K_slideVQA_106               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99946,oracle=898) 24.3s
+  slidevqa_128K_slideVQA_1055              b=  1 full=0.00 oracle=0.00 retr=1.00 in_len(full=99286,oracle=693) 23.8s
+  slidevqa_128K_slideVQA_826               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99498,oracle=710) 24.2s
+  slidevqa_128K_slideVQA_210               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99496,oracle=896) 23.7s
+  slidevqa_128K_slideVQA_726               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=98915,oracle=890) 23.8s
+  slidevqa_128K_slideVQA_604               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99008,oracle=923) 23.8s
+[kg1] DONE items -> research/kg1_slidevqa_fixed.jsonl in 710s

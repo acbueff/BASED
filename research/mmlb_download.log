@@ -1,0 +1,11 @@
+[dl] START 0_mmlb_data.tar.gz
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `hf_hub_download`. Downloads always resume whenever possible.
+  warnings.warn(
+[dl] DONE  0_mmlb_data.tar.gz  (273s) -> data/mmlongbench/0_mmlb_data.tar.gz
+[dl] START 1_vrag_image.tar.gz
+[dl] DONE  1_vrag_image.tar.gz  (20s) -> data/mmlongbench/1_vrag_image.tar.gz
+[dl] START 3_icl_image.tar.gz
+[dl] DONE  3_icl_image.tar.gz  (82s) -> data/mmlongbench/3_icl_image.tar.gz
+[dl] START 5_docqa_image.tar.gz
+[dl] DONE  5_docqa_image.tar.gz  (390s) -> data/mmlongbench/5_docqa_image.tar.gz
+[dl] ALL DONE

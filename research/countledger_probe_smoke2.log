@@ -1,0 +1,82 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 16435.36it/s]
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<01:13,  9.96it/s]Loading weights:   0%|          | 2/729 [00:00<01:26,  8.38it/s]Loading weights:   3%|▎         | 24/729 [00:00<00:07, 95.81it/s]Loading weights:   6%|▌         | 41/729 [00:00<00:05, 120.57it/s]Loading weights:   9%|▉         | 64/729 [00:00<00:04, 152.72it/s]Loading weights:  11%|█         | 80/729 [00:00<00:04, 152.14it/s]Loading weights:  14%|█▍        | 101/729 [00:00<00:03, 164.14it/s]Loading weights:  17%|█▋        | 123/729 [00:00<00:03, 173.07it/s]Loading weights:  19%|█▉        | 141/729 [00:00<00:03, 174.86it/s]Loading weights:  22%|██▏       | 159/729 [00:01<00:03, 172.04it/s]Loading weights:  25%|██▌       | 184/729 [00:01<00:02, 189.57it/s]Loading weights:  28%|██▊       | 203/729 [00:01<00:02, 182.48it/s]Loading weights:  30%|███       | 222/729 [00:01<00:02, 170.61it/s]Loading weights:  34%|███▎      | 245/729 [00:01<00:02, 181.30it/s]Loading weights:  37%|███▋      | 268/729 [00:01<00:02, 189.45it/s]Loading weights:  40%|███▉      | 288/729 [00:01<00:02, 185.03it/s]Loading weights:  42%|████▏     | 307/729 [00:01<00:02, 173.86it/s]Loading weights:  45%|████▍     | 328/729 [00:02<00:02, 173.55it/s]Loading weights:  68%|██████▊   | 493/729 [00:02<00:00, 565.85it/s]Loading weights:  95%|█████████▍| 690/729 [00:02<00:00, 950.57it/s]Loading weights: 100%|██████████| 729/729 [00:02<00:00, 323.07it/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/841 [00:00<?, ?it/s]Loading weights:   0%|          | 2/841 [00:00<01:31,  9.16it/s]Loading weights:   3%|▎         | 27/841 [00:00<00:08, 101.01it/s]Loading weights:   6%|▌         | 50/841 [00:00<00:05, 144.24it/s]Loading weights:   9%|▉         | 76/841 [00:00<00:04, 180.05it/s]Loading weights:  12%|█▏        | 103/841 [00:00<00:03, 202.84it/s]Loading weights:  15%|█▍        | 126/841 [00:00<00:03, 203.38it/s]Loading weights:  18%|█▊        | 149/841 [00:00<00:03, 203.28it/s]Loading weights:  20%|██        | 171/841 [00:00<00:03, 208.09it/s]Loading weights:  23%|██▎       | 196/841 [00:01<00:02, 220.19it/s]Loading weights:  26%|██▌       | 219/841 [00:01<00:02, 222.19it/s]Loading weights:  29%|██▉       | 243/841 [00:01<00:02, 225.37it/s]Loading weights:  32%|███▏      | 268/841 [00:01<00:02, 225.05it/s]Loading weights:  35%|███▍      | 291/841 [00:01<00:02, 225.55it/s]Loading weights:  37%|███▋      | 314/841 [00:01<00:02, 217.64it/s]Loading weights:  40%|████      | 340/841 [00:01<00:02, 226.89it/s]Loading weights:  44%|████▎     | 367/841 [00:01<00:02, 233.73it/s]Loading weights:  46%|████▋     | 391/841 [00:01<00:02, 213.66it/s]Loading weights:  77%|███████▋  | 647/841 [00:02<00:00, 848.32it/s]Loading weights: 100%|██████████| 841/841 [00:02<00:00, 398.01it/s]
+The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[probe] 12f_qwen: 1/4 questions
+[probe] 12f_qwen: 2/4 questions
+[probe] 12f_qwen: 3/4 questions
+[probe] 12f_qwen: 4/4 questions
+[probe] cell 12f_qwen DONE (recall=0.2549); checkpoint saved
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 12f_internvl: 1/4 questions
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 12f_internvl: 2/4 questions
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 12f_internvl: 3/4 questions
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 12f_internvl: 4/4 questions
+[probe] cell 12f_internvl DONE (recall=0.1961); checkpoint saved
+[probe] 48fa_qwen: 1/4 questions
+[probe] 48fa_qwen: 2/4 questions
+[probe] 48fa_qwen: 3/4 questions
+[probe] 48fa_qwen: 4/4 questions
+[probe] cell 48fa_qwen DONE (recall=0.1373); checkpoint saved
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 48fa_internvl: 1/4 questions
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 48fa_internvl: 2/4 questions
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 48fa_internvl: 3/4 questions
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[probe] 48fa_internvl: 4/4 questions
+[probe] cell 48fa_internvl DONE (recall=0.0588); checkpoint saved
+[probe] enum_first_12f_qwen: 1/4 questions
+[probe] enum_first_12f_qwen: 2/4 questions
+[probe] enum_first_12f_qwen: 3/4 questions
+[probe] enum_first_12f_qwen: 4/4 questions
+[probe] enum-first arm DONE (recall=0.7451); checkpoint saved
+[probe] wrote ../research/countledger_probe_results_smoke2.json

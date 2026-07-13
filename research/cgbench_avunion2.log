@@ -1,0 +1,17 @@
+[avu] pool=110 -> subset 88
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12897.08it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]Loading weights: 100%|██████████| 447/447 [00:00<00:00, 50777.40it/s]
+[avu] 20/88 (used 20)
+[avu] 40/88 (used 40)
+[avu] 60/88 (used 60)
+[avu] 80/88 (used 80)
+[avu] recall@5 clip=0.375 clap=0.170 UNION=0.477 vs random 0.137 (used 88) -> INDETERMINATE_HUMAN
+[avu] wrote -> research/cgbench_av_union_saturation.json

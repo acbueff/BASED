@@ -1,0 +1,20 @@
+[cgbench] Phase-1 screen: 82 items (gold_frames=16, uniform_frames=64); media-present pool=109
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   4%|▍         | 100/2447 [00:00<00:02, 988.76it/s]Loading weights:   8%|▊         | 199/2447 [00:00<00:02, 803.91it/s]Loading weights:  12%|█▏        | 282/2447 [00:00<00:02, 765.53it/s]Loading weights:  21%|██▏       | 525/2447 [00:00<00:01, 1350.79it/s]Loading weights:  31%|███       | 760/2447 [00:00<00:01, 1683.14it/s]Loading weights:  38%|███▊      | 936/2447 [00:01<00:03, 389.40it/s] Loading weights:  43%|████▎     | 1058/2447 [00:02<00:04, 302.25it/s]Loading weights:  47%|████▋     | 1146/2447 [00:02<00:04, 293.49it/s]Loading weights:  57%|█████▋    | 1405/2447 [00:02<00:02, 496.05it/s]Loading weights:  67%|██████▋   | 1647/2447 [00:02<00:01, 711.46it/s]Loading weights:  80%|███████▉  | 1951/2447 [00:03<00:00, 1032.57it/s]Loading weights:  91%|█████████ | 2228/2447 [00:03<00:00, 1316.90it/s]Loading weights: 100%|██████████| 2447/2447 [00:03<00:00, 752.73it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[cgbench] 10/82 (errors=0)
+[cgbench] 20/82 (errors=0)
+[cgbench] 30/82 (errors=0)
+[cgbench] 40/82 (errors=0)
+[cgbench] 50/82 (errors=0)
+[cgbench] 60/82 (errors=0)
+[cgbench] 70/82 (errors=0)
+[cgbench] 80/82 (errors=0)
+[cgbench] VERDICT=READER_COMPETENT_NEEDS_LOCALIZATION_CHECK :: gold-oracle 0.683>=T_competent AND LB95(gold-blind)=0.146>0 — the ≤9B reader IS competent given gold evidence; run Phase-2 (uniform whole-video arm on full videos) to check whether localization/retrieval actually matters
+[cgbench] acc: gold_oracle=0.6829 blind=0.4268 | chance=0.1459 floor=0.1829 | errors=0 skipped_gold=0
+[cgbench] wrote -> research/cgbench_screen_phase1.json

@@ -1,0 +1,41 @@
+item: video_83 Between 6:00 and 7:00 in the video, while the music is playi opts ['A. 6', 'B. 4', 'C. 5', 'D. 3']
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   6%|▌         | 152/2447 [00:00<00:02, 884.37it/s]Loading weights:  18%|█▊        | 429/2447 [00:00<00:01, 1696.36it/s]Loading weights:  26%|██▋       | 645/2447 [00:00<00:00, 1854.09it/s]Loading weights:  35%|███▍      | 845/2447 [00:01<00:02, 645.87it/s] Loading weights:  40%|███▉      | 978/2447 [00:01<00:03, 406.10it/s]Loading weights:  44%|████▎     | 1070/2447 [00:02<00:04, 337.69it/s]Loading weights:  47%|████▋     | 1138/2447 [00:02<00:04, 324.53it/s]Loading weights:  56%|█████▌    | 1370/2447 [00:02<00:01, 540.15it/s]Loading weights:  63%|██████▎   | 1544/2447 [00:02<00:01, 699.74it/s]Loading weights:  72%|███████▏  | 1763/2447 [00:02<00:00, 925.67it/s]Loading weights:  92%|█████████▏| 2241/2447 [00:02<00:00, 1631.60it/s]Loading weights: 100%|██████████| 2447/2447 [00:02<00:00, 826.15it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/audioread/ffdec.py", line 142, in __init__
+    self.proc = popen_multiple(
+                ^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/audioread/ffdec.py", line 92, in popen_multiple
+    return subprocess.Popen(cmd, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/subprocess.py", line 1950, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'avconv'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/lvomni_ceiling.py", line 458, in _score_mc_letters
+    audios, images, videos = process_mm_info(conversation, use_audio_in_video=use_audio)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/__init__.py", line 18, in process_mm_info
+    audios = process_audio_info(conversations, use_audio_in_video)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/audio_process.py", line 79, in process_audio_info
+    data = audioread.ffdec.FFmpegAudioFile(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/audioread/ffdec.py", line 152, in __init__
+    raise NotInstalledError()
+audioread.ffdec.NotInstalledError
+letter_ids: {'A': [32, 362], 'B': [33, 425], 'C': [34, 356], 'D': [35, 422]}
+clip: data/lvomnibench/_clips/video_83_0_120.mp4 16310779
+blind: D 0.3791466127338131

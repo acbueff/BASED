@@ -1,0 +1,96 @@
+{
+  "probe": "cgbench_reader_competence_screen",
+  "phase": 2,
+  "n": 3,
+  "smoke": 3,
+  "accuracies": {
+    "gold_oracle": 1.0,
+    "blind": 0.3333,
+    "uniform": 0.0
+  },
+  "mean_chance": 0.1508,
+  "blind_majority_floor": 0.3333,
+  "config": {
+    "n": 120,
+    "split": "mini",
+    "gold_frames": 16,
+    "uniform_frames": 32,
+    "model_id": "Qwen/Qwen2.5-Omni-7B",
+    "seed": 0
+  },
+  "stratified": {
+    "gold_oracle": {
+      "by_stratum": {
+        "2D Spatial Perception": 1.0,
+        "Event Cognition": 1.0,
+        "Hallucination": 1.0
+      },
+      "macro": 1.0,
+      "weighted": 1.0
+    },
+    "blind": {
+      "by_stratum": {
+        "2D Spatial Perception": 0.0,
+        "Event Cognition": 1.0,
+        "Hallucination": 0.0
+      },
+      "macro": 0.3333333333333333,
+      "weighted": 0.3333333333333333
+    },
+    "uniform": {
+      "by_stratum": {
+        "2D Spatial Perception": 0.0,
+        "Event Cognition": 0.0,
+        "Hallucination": 0.0
+      },
+      "macro": 0.0,
+      "weighted": 0.0
+    }
+  },
+  "verdict": {
+    "verdict": "READER_COMPETENT_CELL_VIABLE",
+    "reason": "gold-oracle 1.000>=T_competent, LB95(gold-blind)=0.333>0, LB95(gold-uniform)=1.000>0 \u2014 the \u22649B reader IS competent given the right evidence AND localization matters -> a cell where AV retrieval can win. Build.",
+    "legs": {
+      "gold_oracle": 1.0,
+      "blind": 0.3333,
+      "gold_minus_blind": 0.6667,
+      "lb95_gold_minus_blind": 0.3333,
+      "T_competent": 0.55,
+      "H_uses_evidence": 0.1,
+      "n": 3,
+      "uniform": 0.0,
+      "gold_minus_uniform": 1.0,
+      "lb95_gold_minus_uniform": 1.0
+    }
+  },
+  "log": {},
+  "rows": [
+    {
+      "qid": "1996",
+      "sub": "2D Spatial Perception",
+      "gold_ans": "E",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    },
+    {
+      "qid": "11258",
+      "sub": "Event Cognition",
+      "gold_ans": "F",
+      "n_choices": 7,
+      "gold_oracle": true,
+      "blind": true,
+      "uniform": false
+    },
+    {
+      "qid": "3312",
+      "sub": "Hallucination",
+      "gold_ans": "A",
+      "n_choices": 6,
+      "gold_oracle": true,
+      "blind": false,
+      "uniform": false
+    }
+  ]
+}

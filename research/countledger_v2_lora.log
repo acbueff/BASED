@@ -1,0 +1,25 @@
+[sft] SHOULD_10 disjointness: PASS (0 overlap vs 146 EC-505 ids)
+[countledger_sft] v2: 4477 examples (1039 skipped), neg_frac=0.456, kinds={'pos': 2437, 'neg_temporal': 581, 'neg_absent': 1459}
+[countledger_sft] v2: 806 examples (167 skipped), neg_frac=0.005, kinds={'pos': 802, 'neg_temporal': 4, 'neg_absent': 0}
+[sft] data(v2): 6489 videos -> train 5516v/4477ex (neg 0.46), DEV 973v/806ex
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 2/729 [00:00<01:13,  9.84it/s]Loading weights:   2%|▏         | 18/729 [00:00<00:10, 67.62it/s]Loading weights:   6%|▌         | 41/729 [00:00<00:05, 119.00it/s]Loading weights:   9%|▉         | 64/729 [00:00<00:04, 153.60it/s]Loading weights:  12%|█▏        | 84/729 [00:00<00:03, 166.77it/s]Loading weights:  14%|█▍        | 102/729 [00:00<00:03, 158.17it/s]Loading weights:  17%|█▋        | 125/729 [00:00<00:03, 174.07it/s]Loading weights:  20%|██        | 147/729 [00:00<00:03, 181.33it/s]Loading weights:  23%|██▎       | 166/729 [00:01<00:03, 178.44it/s]Loading weights:  25%|██▌       | 185/729 [00:01<00:03, 176.29it/s]Loading weights:  29%|██▊       | 208/729 [00:01<00:02, 185.01it/s]Loading weights:  31%|███       | 227/729 [00:01<00:02, 179.05it/s]Loading weights:  34%|███▎      | 246/729 [00:01<00:02, 168.27it/s]Loading weights:  37%|███▋      | 269/729 [00:01<00:02, 177.67it/s]Loading weights:  40%|████      | 292/729 [00:01<00:02, 184.05it/s]Loading weights:  43%|████▎     | 311/729 [00:01<00:02, 179.36it/s]Loading weights:  45%|████▌     | 329/729 [00:02<00:02, 165.12it/s]Loading weights:  70%|██████▉   | 510/729 [00:02<00:00, 595.06it/s]Loading weights:  97%|█████████▋| 706/729 [00:02<00:00, 966.30it/s]Loading weights: 100%|██████████| 729/729 [00:02<00:00, 322.03it/s]
+[sft] LoRA r=16 a=32: 40,370,176 trainable params, 392 LANGUAGE adapters, 0 vision adapters, 390 vision params frozen, gc=True
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[sft] step 50/500 loss 0.2754
+[sft] step 100/500 loss 0.1888
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[sft] DEV @ step 125: P=1.000 R=0.897 Q=0.906 ext/gold=0.897 (MF-C: >1.25 = red flag)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in Qwen/Qwen2.5-VL-7B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+[sft] new BEST @ step 125 score=(0.90625, 0.8970588235294118)
+[sft] step 150/500 loss 0.0508
+[sft] step 200/500 loss 0.0861
+[sft] step 250/500 loss 0.2828
+[sft] DEV @ step 250: P=1.000 R=0.603 Q=0.594 ext/gold=0.603 (MF-C: >1.25 = red flag)
+[sft] step 300/500 loss 0.2268
+[sft] step 350/500 loss 0.0547
+[sft] DEV @ step 375: P=1.000 R=0.279 Q=0.266 ext/gold=0.279 (MF-C: >1.25 = red flag)
+[sft] step 400/500 loss 0.1561
+[sft] step 450/500 loss 0.3198
+[sft] step 500/500 loss 0.1059
+[sft] DEV @ step 500: P=1.000 R=0.765 Q=0.766 ext/gold=0.765 (MF-C: >1.25 = red flag)

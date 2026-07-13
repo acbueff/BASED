@@ -1,0 +1,39 @@
+{
+  "n": 4,
+  "verdict": "SATURATED",
+  "primary_endpoint": {
+    "method": "c1_qattn",
+    "method_acc": 0.5833333333333333,
+    "panel_accs": {
+      "full": 0.6,
+      "trunc_det": 0.0,
+      "random": 0.10333333333333333,
+      "clip": 0.0
+    },
+    "best_panel": "full",
+    "vs_best_panel": {
+      "delta": -0.016666666666666677,
+      "lb95": -0.05000000000000003,
+      "ub95": 0.0
+    },
+    "min_lb95_over_panel": -0.05000000000000003,
+    "all_panel_lb95": {
+      "full": -0.05000000000000003,
+      "trunc_det": 0.16666666666666666,
+      "random": 0.05999999999999999,
+      "clip": 0.16666666666666666
+    },
+    "WIN": false
+  },
+  "query_driven_control": {
+    "c1_qattn_acc": 0.5833333333333333,
+    "c1_qattn_diffq_acc": 0.5833333333333333,
+    "qattn_minus_diffq": {
+      "delta": 0.0,
+      "lb95": 0.0,
+      "ub95": 0.0
+    },
+    "query_driven": false
+  },
+  "note": "n=40 longdocurl SCREEN-scale; ColPali arm + cross-family review + >=500 confirmatory still required"
+}

@@ -1,0 +1,77 @@
+{
+  "gate": "CP-0",
+  "version": "v2",
+  "status_note": "DIAGNOSTIC ONLY (SHOULD_11 quarantine): never best_zero_train_cell, never a bar.",
+  "design_status": "FROZEN v2 2026-07-11 (chmod-444; prose<->keys 19/19; companion cp0_null_assignment.json sha256 2d04e951… pinned + fail-closed verified; this file's own file-bytes sha256 recorded in the freeze commit). Pre-registered before the CP-0 run per MF-4. Unfreeze = deliberate chmod+w + a logged DEC.",
+  "trial_set": {
+    "pins": "research/countledger_probe_pins.json",
+    "N": 505,
+    "trial_id_hash": "c5a4587cab2e38db28e77316501926fe6c413b701e13d867914f6d72fe5689ec",
+    "manifest_hash": "e9faac932bef531e847dca0cf4a340caef7e114abaa309764a8675e0c3053feb"
+  },
+  "bootstrap_B": 2000,
+  "counts": {
+    "12f_qwen": {
+      "n": 2,
+      "n_lift": 2
+    },
+    "48fa_qwen": {
+      "n": 2,
+      "n_lift": 2
+    }
+  },
+  "verdict": {
+    "verdict": "HUMAN_FABLE_LEAF",
+    "reason_code": "insufficient-null",
+    "null_anomaly": false,
+    "detail": {
+      "12f_qwen": {
+        "n_lift": 2,
+        "min_required": 50
+      },
+      "48fa_qwen": {
+        "n_lift": 2,
+        "min_required": 50
+      }
+    },
+    "per_arm": {
+      "12f_qwen": {
+        "n_lift": 2,
+        "lift_available": false,
+        "bestfeas": 0.3870967741935484
+      },
+      "48fa_qwen": {
+        "n_lift": 2,
+        "lift_available": false,
+        "bestfeas": 0.41935483870967744
+      }
+    }
+  },
+  "spotcheck_contradicts": false,
+  "trial_pins": {
+    "trial_id_hash": "c5a4587cab2e38db28e77316501926fe6c413b701e13d867914f6d72fe5689ec",
+    "N": 505,
+    "smoke": true
+  },
+  "download_coverage": {
+    "source": "on-disk section cache",
+    "n_pinned": 2,
+    "n_download_complete": 2,
+    "n_download_partial": 0,
+    "n_download_none": 0,
+    "download_complete_ids": [
+      "1",
+      "1001"
+    ],
+    "download_partial_ids": [],
+    "sections_ok": 17,
+    "sections_total": 17,
+    "manifest_hash": "986977cf42be2d26e30a4dd9bff793fba164c28949e650ebde510973c2c54ef5"
+  },
+  "run_log": {
+    "sections_ok": 20,
+    "sections_fail": 1,
+    "dead_videos": 1,
+    "oom_fallback_segments": 0
+  }
+}

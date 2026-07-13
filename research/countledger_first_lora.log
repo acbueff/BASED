@@ -1,0 +1,20 @@
+[sft] SHOULD_10 disjointness: PASS (0 overlap vs 146 EC-505 ids)
+[countledger_sft] UnAV: 1039/5516 videos skipped (no visual label); 4477 examples, neg_frac=0.357
+[countledger_sft] UnAV: 167/973 videos skipped (no visual label); 806 examples, neg_frac=0.000
+[sft] data: 6489 videos -> train 5516v/4477ex (neg 0.36), DEV 973v/806ex
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 2/729 [00:00<00:42, 16.93it/s]Loading weights:   4%|▍         | 28/729 [00:00<00:04, 140.51it/s]Loading weights:   7%|▋         | 48/729 [00:00<00:04, 165.46it/s]Loading weights:   9%|▉         | 65/729 [00:00<00:04, 160.63it/s]Loading weights:  12%|█▏        | 89/729 [00:00<00:03, 179.68it/s]Loading weights:  15%|█▌        | 112/729 [00:00<00:03, 186.62it/s]Loading weights:  18%|█▊        | 132/729 [00:00<00:03, 189.66it/s]Loading weights:  21%|██        | 152/729 [00:00<00:03, 179.64it/s]Loading weights:  24%|██▎       | 173/729 [00:01<00:03, 180.19it/s]Loading weights:  27%|██▋       | 196/729 [00:01<00:02, 185.81it/s]Loading weights:  29%|██▉       | 215/729 [00:01<00:02, 183.08it/s]Loading weights:  32%|███▏      | 234/729 [00:01<00:02, 168.81it/s]Loading weights:  35%|███▌      | 257/729 [00:01<00:02, 178.93it/s]Loading weights:  38%|███▊      | 280/729 [00:01<00:02, 174.41it/s]Loading weights:  42%|████▏     | 304/729 [00:01<00:02, 190.05it/s]Loading weights:  44%|████▍     | 324/729 [00:01<00:02, 187.47it/s]Loading weights:  56%|█████▌    | 408/729 [00:01<00:00, 364.52it/s]Loading weights:  85%|████████▍ | 617/729 [00:02<00:00, 841.85it/s]Loading weights: 100%|██████████| 729/729 [00:02<00:00, 345.91it/s]
+[sft] LoRA r=16 a=32: 40,370,176 trainable params, 392 LANGUAGE adapters, 0 vision adapters, 390 vision params frozen, gc=True
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[sft] step 50/240 loss 0.2091
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[sft] DEV @ step 60: P=0.854 R=0.654 Q=0.531 ext/gold=0.766 (MF-C: >1.25 = red flag)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in Qwen/Qwen2.5-VL-7B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+[sft] new BEST @ step 60 score=(-0.14634146341463417, 0.6542056074766355)
+[sft] step 100/240 loss 0.3700
+[sft] DEV @ step 120: P=1.000 R=0.598 Q=0.641 ext/gold=0.598 (MF-C: >1.25 = red flag)
+[sft] new BEST @ step 120 score=(0.640625, 0.5981308411214953)
+[sft] step 150/240 loss 0.1209
+[sft] DEV @ step 180: P=1.000 R=0.570 Q=0.609 ext/gold=0.570 (MF-C: >1.25 = red flag)
+[sft] step 200/240 loss 0.0139
+[sft] DEV @ step 240: P=0.883 R=0.636 Q=0.609 ext/gold=0.720 (MF-C: >1.25 = red flag)

@@ -1,0 +1,174 @@
+[kg1] loading reader + retrievers ... (cells=['cars196_128K', 'cars196_64K', 'inat2021_128K', 'inat2021_64K', 'infoseek_128K', 'infoseek_64K', 'longdocurl_128K', 'longdocurl_64K', 'slidevqa_128K', 'slidevqa_64K'], k=ALL)
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:27,  3.61it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:08, 89.64it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 131.55it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 153.82it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 172.62it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 179.76it/s]Loading weights:  18%|█▊        | 137/750 [00:00<00:03, 189.94it/s]Loading weights:  21%|██        | 159/750 [00:01<00:03, 195.85it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:02, 194.31it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 194.91it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 194.75it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 194.53it/s]Loading weights:  36%|███▌      | 269/750 [00:01<00:02, 196.40it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 195.96it/s]Loading weights:  42%|████▏     | 312/750 [00:01<00:02, 197.00it/s]Loading weights:  45%|████▍     | 335/750 [00:01<00:02, 199.03it/s]Loading weights:  48%|████▊     | 357/750 [00:02<00:01, 196.58it/s]Loading weights:  51%|█████     | 379/750 [00:02<00:01, 195.25it/s]Loading weights:  57%|█████▋    | 431/750 [00:02<00:01, 284.49it/s]Loading weights:  86%|████████▌ | 646/750 [00:02<00:00, 810.85it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 309.23it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7623.85it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  cars196_128K_Cars-39-7                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103789,oracle=8769) 37.8s
+  cars196_128K_Cars-43-3                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103805,oracle=8785) 37.4s
+  cars196_128K_Cars-16-6                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103789,oracle=8769) 37.4s
+  cars196_128K_Cars-32-1                   b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=103773,oracle=8753) 37.7s
+  cars196_128K_Cars-19-6                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103667,oracle=8647) 37.2s
+  cars196_128K_Cars-12-3                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103667,oracle=8647) 37.5s
+  cars196_128K_Cars-41-8                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103741,oracle=8721) 37.6s
+  cars196_128K_Cars-38-2                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103757,oracle=8737) 37.6s
+  cars196_128K_Cars-36-5                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103789,oracle=8769) 37.5s
+  cars196_128K_Cars-43-6                   b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=103789,oracle=8769) 37.7s
+  cars196_128K_Cars-26-0                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103789,oracle=8769) 37.6s
+  cars196_128K_Cars-17-6                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103789,oracle=8769) 37.9s
+  cars196_128K_Cars-27-8                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103773,oracle=8753) 37.7s
+  cars196_128K_Cars-22-5                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103667,oracle=8647) 37.3s
+  cars196_128K_Cars-3-1                    b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=103762,oracle=8742) 37.4s
+  cars196_64K_Cars-38-3                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51911,oracle=6791) 20.4s
+  cars196_64K_Cars-1-5                     b= 40 full=1.00 oracle=0.00 retr=1.00 in_len(full=51911,oracle=6791) 20.1s
+  cars196_64K_Cars-39-3                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51823,oracle=6703) 20.0s
+  cars196_64K_Cars-25-0                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51828,oracle=6708) 20.2s
+  cars196_64K_Cars-7-1                     b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51943,oracle=6823) 20.1s
+  cars196_64K_Cars-7-2                     b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51943,oracle=6823) 20.1s
+  cars196_64K_Cars-36-2                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51894,oracle=6774) 20.2s
+  cars196_64K_Cars-18-1                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51821,oracle=6701) 20.0s
+  cars196_64K_Cars-26-6                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51821,oracle=6701) 20.1s
+  cars196_64K_Cars-9-2                     b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51877,oracle=6757) 19.9s
+  cars196_64K_Cars-22-6                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51911,oracle=6791) 20.2s
+  cars196_64K_Cars-36-5                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51943,oracle=6823) 20.4s
+  cars196_64K_Cars-39-6                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51828,oracle=6708) 20.3s
+  cars196_64K_Cars-37-6                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51943,oracle=6823) 20.5s
+  cars196_64K_Cars-19-2                    b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51943,oracle=6823) 20.5s
+  inat2021_128K_Birds-19-0                 b= 50 full=0.00 oracle=0.00 retr=0.00 in_len(full=102320,oracle=9699) 39.6s
+  inat2021_128K_Birds-41-0                 b= 50 full=1.00 oracle=1.00 retr=0.00 in_len(full=102368,oracle=9747) 39.6s
+  inat2021_128K_Birds-34-0                 b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=102288,oracle=9667) 39.5s
+  inat2021_128K_Birds-13-3                 b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=102320,oracle=9699) 39.5s
+  inat2021_128K_Birds-37-4                 b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=102320,oracle=9699) 39.5s
+  inat2021_128K_Birds-6-1                  b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=102368,oracle=9747) 39.4s
+  inat2021_128K_Birds-27-3                 b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=102304,oracle=9683) 39.5s
+  inat2021_128K_Birds-39-0                 b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=102320,oracle=9699) 39.5s
+  inat2021_128K_Birds-45-0                 b= 50 full=0.00 oracle=0.00 retr=0.00 in_len(full=102320,oracle=9699) 39.7s
+  inat2021_128K_Birds-19-1                 b= 50 full=0.00 oracle=0.00 retr=1.00 in_len(full=102320,oracle=9699) 39.6s
+  inat2021_128K_Birds-46-1                 b= 50 full=1.00 oracle=0.00 retr=0.00 in_len(full=102288,oracle=9667) 39.6s
+  inat2021_128K_Birds-42-1                 b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=102288,oracle=9667) 39.6s
+  inat2021_128K_Birds-34-2                 b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=102288,oracle=9667) 39.5s
+  inat2021_128K_Birds-41-2                 b= 50 full=1.00 oracle=0.00 retr=1.00 in_len(full=102320,oracle=9699) 39.7s
+  inat2021_128K_Birds-30-4                 b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=102288,oracle=9667) 39.8s
+  inat2021_64K_Birds-30-1                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51127,oracle=7753) 22.6s
+  inat2021_64K_Birds-15-2                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51095,oracle=7721) 22.4s
+  inat2021_64K_Birds-29-1                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51095,oracle=7721) 22.4s
+  inat2021_64K_Birds-1-4                   b= 40 full=1.00 oracle=1.00 retr=0.00 in_len(full=51191,oracle=7817) 22.3s
+  inat2021_64K_Birds-28-0                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51079,oracle=7705) 22.4s
+  inat2021_64K_Birds-24-4                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51127,oracle=7753) 22.4s
+  inat2021_64K_Birds-3-1                   b= 40 full=1.00 oracle=0.00 retr=1.00 in_len(full=51127,oracle=7753) 22.4s
+  inat2021_64K_Birds-17-1                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51175,oracle=7801) 22.6s
+  inat2021_64K_Birds-26-4                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51159,oracle=7785) 22.6s
+  inat2021_64K_Birds-7-3                   b= 40 full=0.00 oracle=0.00 retr=1.00 in_len(full=51095,oracle=7721) 22.1s
+  inat2021_64K_Birds-14-4                  b= 40 full=1.00 oracle=1.00 retr=0.00 in_len(full=51191,oracle=7817) 22.7s
+  inat2021_64K_Birds-27-4                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51095,oracle=7721) 22.6s
+  inat2021_64K_Birds-12-2                  b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51127,oracle=7753) 22.8s
+  inat2021_64K_Birds-34-1                  b= 40 full=0.00 oracle=0.00 retr=1.00 in_len(full=51079,oracle=7705) 22.7s
+  inat2021_64K_Birds-5-3                   b= 40 full=1.00 oracle=1.00 retr=1.00 in_len(full=51095,oracle=7721) 22.5s
+  infoseek_128K_infoseek_val_00027422      b=  4 full=0.00 oracle=0.00 retr=0.00 in_len(full=114210,oracle=948) 24.6s
+  infoseek_128K_infoseek_val_00025600      b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=119093,oracle=643) 30.2s
+  infoseek_128K_infoseek_val_00001251      b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=118133,oracle=727) 26.5s
+  infoseek_128K_infoseek_val_00020786      b=  2 full=1.00 oracle=1.00 retr=1.00 in_len(full=117491,oracle=708) 22.2s
+  infoseek_128K_infoseek_val_00019918      b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=114771,oracle=734) 22.9s
+  infoseek_64K_infoseek_val_00027422       b=  4 full=0.00 oracle=0.00 retr=0.00 in_len(full=56941,oracle=1008) 10.4s
+  infoseek_64K_infoseek_val_00025600       b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=59489,oracle=655) 15.8s
+  infoseek_64K_infoseek_val_00001251       b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=58874,oracle=796) 15.3s
+  infoseek_64K_infoseek_val_00020786       b=  2 full=1.00 oracle=1.00 retr=1.00 in_len(full=58504,oracle=680) 8.9s
+  infoseek_64K_infoseek_val_00019918       b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=57232,oracle=747) 9.9s
+  longdocurl_128K_longdocurl_494           b=  3 full=0.00 oracle=0.00 retr=0.00 in_len(full=99535,oracle=5735) 34.7s
+  longdocurl_128K_longdocurl_1126          b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=97728,oracle=2028) 26.8s
+  longdocurl_128K_longdocurl_1041          b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=98519,oracle=4055) 32.5s
+  longdocurl_128K_longdocurl_1118          b=  1 full=1.00 oracle=1.00 retr=1.00 in_len(full=98465,oracle=1481) 26.3s
+  longdocurl_128K_longdocurl_79            b=  1 full=0.67 oracle=0.67 retr=0.00 in_len(full=95605,oracle=1277) 24.4s
+  longdocurl_128K_longdocurl_545           b=  2 full=0.22 oracle=0.22 retr=0.08 in_len(full=98749,oracle=3963) 34.8s
+  longdocurl_128K_longdocurl_794           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=99105,oracle=2033) 27.1s
+  longdocurl_128K_longdocurl_827           b=  4 full=0.00 oracle=1.00 retr=0.00 in_len(full=99040,oracle=7685) 36.5s
+  longdocurl_128K_longdocurl_1072          b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=98533,oracle=2007) 27.0s
+  longdocurl_128K_longdocurl_1095          b=  1 full=1.00 oracle=1.00 retr=1.00 in_len(full=98520,oracle=4056) 32.6s
+  longdocurl_128K_longdocurl_722           b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=100832,oracle=2082) 27.8s
+  longdocurl_128K_longdocurl_1130          b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=100843,oracle=2093) 28.3s
+  longdocurl_128K_longdocurl_341           b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=100305,oracle=3445) 30.1s
+  longdocurl_128K_longdocurl_192           b=  4 full=0.14 oracle=0.00 retr=0.00 in_len(full=97725,oracle=7767) 39.5s
+  longdocurl_128K_longdocurl_629           b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=97745,oracle=2045) 27.6s
+  longdocurl_128K_longdocurl_694           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=97853,oracle=2092) 26.4s
+  longdocurl_128K_longdocurl_506           b=  2 full=1.00 oracle=1.00 retr=0.00 in_len(full=97781,oracle=3949) 31.4s
+  longdocurl_128K_longdocurl_145           b=  2 full=1.00 oracle=1.00 retr=0.00 in_len(full=98050,oracle=2057) 28.1s
+  longdocurl_128K_longdocurl_185           b=  2 full=0.67 oracle=0.40 retr=0.00 in_len(full=97854,oracle=2384) 27.5s
+  longdocurl_128K_longdocurl_974           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=97727,oracle=2027) 27.5s
+  longdocurl_64K_longdocurl_494            b=  3 full=0.00 oracle=0.00 retr=0.00 in_len(full=48883,oracle=5735) 20.4s
+  longdocurl_64K_longdocurl_1126           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=47964,oracle=2028) 13.5s
+  longdocurl_64K_longdocurl_1041           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=47351,oracle=4055) 17.9s
+  longdocurl_64K_longdocurl_1118           b=  1 full=1.00 oracle=1.00 retr=1.00 in_len(full=48626,oracle=1481) 12.7s
+  longdocurl_64K_longdocurl_79             b=  1 full=0.67 oracle=0.67 retr=0.00 in_len(full=47757,oracle=1277) 11.7s
+  longdocurl_64K_longdocurl_545            b=  2 full=0.22 oracle=0.22 retr=0.08 in_len(full=48985,oracle=3963) 21.0s
+  longdocurl_64K_longdocurl_794            b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=47941,oracle=2033) 13.7s
+  longdocurl_64K_longdocurl_827            b=  4 full=0.00 oracle=1.00 retr=0.00 in_len(full=48401,oracle=7685) 23.0s
+  longdocurl_64K_longdocurl_1072           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=48281,oracle=2007) 13.6s
+  longdocurl_64K_longdocurl_1095           b=  1 full=1.00 oracle=1.00 retr=1.00 in_len(full=47352,oracle=4056) 18.0s
+  longdocurl_64K_longdocurl_722            b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=49482,oracle=2082) 13.8s
+  longdocurl_64K_longdocurl_1130           b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=49493,oracle=2093) 14.0s
+  longdocurl_64K_longdocurl_341            b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=50205,oracle=3445) 15.9s
+  longdocurl_64K_longdocurl_192            b=  4 full=0.00 oracle=0.00 retr=0.00 in_len(full=47961,oracle=7767) 25.2s
+  longdocurl_64K_longdocurl_629            b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=47981,oracle=2045) 14.3s
+  longdocurl_64K_longdocurl_694            b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=48089,oracle=2092) 13.0s
+  longdocurl_64K_longdocurl_506            b=  2 full=1.00 oracle=1.00 retr=0.00 in_len(full=48251,oracle=3949) 18.1s
+  longdocurl_64K_longdocurl_145            b=  2 full=1.00 oracle=1.00 retr=0.00 in_len(full=47929,oracle=2057) 14.6s
+  longdocurl_64K_longdocurl_185            b=  2 full=0.40 oracle=0.40 retr=0.40 in_len(full=49083,oracle=2384) 14.5s
+  longdocurl_64K_longdocurl_974            b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=47963,oracle=2027) 13.8s
+  slidevqa_128K_slideVQA_171               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=99154,oracle=704) 23.6s
+  slidevqa_128K_slideVQA_91                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99213,oracle=889) 23.5s
+  slidevqa_128K_slideVQA_104               b=  2 full=0.57 oracle=0.00 retr=0.00 in_len(full=98563,oracle=1299) 24.6s
+  slidevqa_128K_slideVQA_572               b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=99884,oracle=1764) 24.8s
+  slidevqa_128K_slideVQA_204               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=98438,oracle=700) 23.1s
+  slidevqa_128K_slideVQA_427               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=99918,oracle=709) 24.0s
+  slidevqa_128K_slideVQA_773               b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=99288,oracle=1676) 24.8s
+  slidevqa_128K_slideVQA_746               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99011,oracle=690) 23.4s
+  slidevqa_128K_slideVQA_621               b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=98837,oracle=1683) 24.4s
+  slidevqa_128K_slideVQA_538               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99811,oracle=898) 24.1s
+  slidevqa_128K_slideVQA_798               b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=99134,oracle=1674) 24.5s
+  slidevqa_128K_slideVQA_320               b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=98648,oracle=906) 23.5s
+  slidevqa_128K_slideVQA_984               b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=98680,oracle=1688) 24.4s
+  slidevqa_128K_slideVQA_931               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99545,oracle=908) 24.9s
+  slidevqa_128K_slideVQA_106               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99943,oracle=895) 24.3s
+  slidevqa_128K_slideVQA_1055              b=  1 full=0.00 oracle=0.00 retr=1.00 in_len(full=99289,oracle=893) 23.7s
+  slidevqa_128K_slideVQA_826               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99495,oracle=891) 24.2s
+  slidevqa_128K_slideVQA_210               b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=99497,oracle=897) 23.7s
+  slidevqa_128K_slideVQA_726               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=98917,oracle=892) 23.7s
+  slidevqa_128K_slideVQA_604               b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=99011,oracle=701) 23.6s
+  slidevqa_64K_slideVQA_171                b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=48584,oracle=704) 10.6s
+  slidevqa_64K_slideVQA_91                 b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49924,oracle=889) 11.0s
+  slidevqa_64K_slideVQA_104                b=  2 full=0.57 oracle=0.67 retr=0.00 in_len(full=48935,oracle=1685) 12.0s
+  slidevqa_64K_slideVQA_572                b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=49890,oracle=1692) 12.0s
+  slidevqa_64K_slideVQA_204                b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=49234,oracle=700) 10.6s
+  slidevqa_64K_slideVQA_427                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49361,oracle=709) 10.7s
+  slidevqa_64K_slideVQA_773                b=  2 full=1.00 oracle=0.00 retr=0.00 in_len(full=49854,oracle=1676) 12.0s
+  slidevqa_64K_slideVQA_746                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49091,oracle=690) 10.6s
+  slidevqa_64K_slideVQA_621                b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=48587,oracle=1683) 11.4s
+  slidevqa_64K_slideVQA_538                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49935,oracle=898) 11.2s
+  slidevqa_64K_slideVQA_798                b=  2 full=1.00 oracle=0.00 retr=1.00 in_len(full=49934,oracle=1674) 11.9s
+  slidevqa_64K_slideVQA_320                b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=49240,oracle=906) 10.8s
+  slidevqa_64K_slideVQA_984                b=  2 full=0.00 oracle=0.00 retr=0.00 in_len(full=48768,oracle=1688) 11.6s
+  slidevqa_64K_slideVQA_931                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49191,oracle=908) 11.7s
+  slidevqa_64K_slideVQA_106                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=50087,oracle=895) 11.2s
+  slidevqa_64K_slideVQA_1055               b=  1 full=0.00 oracle=0.00 retr=1.00 in_len(full=48585,oracle=696) 10.6s
+  slidevqa_64K_slideVQA_826                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=48683,oracle=891) 10.9s
+  slidevqa_64K_slideVQA_210                b=  1 full=1.00 oracle=0.00 retr=1.00 in_len(full=49313,oracle=897) 10.8s
+  slidevqa_64K_slideVQA_726                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49957,oracle=892) 11.1s
+  slidevqa_64K_slideVQA_604                b=  1 full=1.00 oracle=0.00 retr=0.00 in_len(full=49002,oracle=701) 10.8s
+[kg1] DONE items -> research/kg1_screen_results.jsonl in 3608s
+[kg1] scoring gates + verdict ...
+{
+  "verdict": "ORACLE_CLEARS_WITH_HEADROOM",
+  "route": "C1 BUILD (training-free attention-head selector first) -> two-stage confirmatory (>=500)",
+  "clearing_primary_cells": [
+    "longdocurl_128K",
+    "longdocurl_64K"
+  ]
+}
+[kg1] verdict -> research/kg1_screen_verdict.json

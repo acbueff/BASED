@@ -1,0 +1,30 @@
+Using the latest cached version of the dataset since vai-org/EC-Bench couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/andbu/.cache/huggingface/datasets/vai-org___ec-bench/default/0.0.0/0091fb82034f9297fec49dbb97fa54b5cf891c7d (last modified on Tue Jul  7 14:36:21 2026).
+[m1-alive] 505 rows -> 480 triples -> 1246 unique windows
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<03:30,  3.46it/s]Loading weights:   4%|▍         | 29/729 [00:00<00:07, 92.12it/s]Loading weights:   7%|▋         | 52/729 [00:00<00:05, 129.06it/s]Loading weights:  10%|▉         | 70/729 [00:00<00:04, 138.37it/s]Loading weights:  12%|█▏        | 88/729 [00:00<00:04, 146.99it/s]Loading weights:  16%|█▌        | 113/729 [00:00<00:03, 167.82it/s]Loading weights:  19%|█▊        | 136/729 [00:00<00:03, 179.58it/s]Loading weights:  21%|██▏       | 155/729 [00:01<00:03, 180.06it/s]Loading weights:  24%|██▍       | 174/729 [00:01<00:03, 169.67it/s]Loading weights:  27%|██▋       | 197/729 [00:01<00:02, 179.11it/s]Loading weights:  30%|███       | 220/729 [00:01<00:02, 183.33it/s]Loading weights:  33%|███▎      | 239/729 [00:01<00:02, 180.26it/s]Loading weights:  35%|███▌      | 258/729 [00:01<00:02, 169.05it/s]Loading weights:  38%|███▊      | 280/729 [00:01<00:02, 180.54it/s]Loading weights:  41%|████      | 299/729 [00:01<00:02, 180.20it/s]Loading weights:  44%|████▎     | 318/729 [00:02<00:02, 165.45it/s]Loading weights:  52%|█████▏    | 381/729 [00:02<00:01, 287.19it/s]Loading weights:  79%|███████▊  | 574/729 [00:02<00:00, 733.40it/s]Loading weights: 100%|██████████| 729/729 [00:02<00:00, 315.47it/s]
+[m1-alive] extracted 50/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 100/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 150/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 200/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 250/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 300/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 350/1246 (dead 0, no-visual 0)
+[m1-alive] extracted 400/1246 (dead 3, no-visual 0)
+[m1-alive] extracted 450/1246 (dead 3, no-visual 0)
+[m1-alive] extracted 500/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 550/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 600/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 650/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 700/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 750/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 800/1246 (dead 5, no-visual 0)
+[m1-alive] extracted 850/1246 (dead 7, no-visual 0)
+[m1-alive] extracted 900/1246 (dead 7, no-visual 0)
+[m1-alive] extracted 950/1246 (dead 7, no-visual 0)
+[m1-alive] extracted 1000/1246 (dead 12, no-visual 0)
+[m1-alive] extracted 1050/1246 (dead 12, no-visual 0)
+[m1-alive] extracted 1100/1246 (dead 12, no-visual 0)
+[m1-alive] extracted 1150/1246 (dead 12, no-visual 0)
+mmco: unref short failure
+[m1-alive] extracted 1200/1246 (dead 12, no-visual 0)
+[m1-alive] wrote research/m1_alive_features.npz: kept 470/480 full triples (1230/1246 windows decoded, 16 dead, 0 no-visual)

@@ -1,0 +1,16 @@
+[clipf] pool=110 -> subset 88
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7839.38it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[clipf] 20/88 (used 20)
+[clipf] 40/88 (used 40)
+[clipf] 60/88 (used 60)
+[clipf] 80/88 (used 80)
+[clipf] clip_frame recall@5=0.375 vs random 0.137 (used 88) -> INDETERMINATE_HUMAN
+[clipf] wrote -> research/cgbench_clip_frame_saturation.json

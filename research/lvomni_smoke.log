@@ -1,0 +1,12 @@
+[lvomni] run: 2 items (K=4, win_s=120.0, uniform_frames=64)
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   6%|▌         | 137/2447 [00:00<00:01, 1313.24it/s]Loading weights:  11%|█         | 269/2447 [00:00<00:02, 885.15it/s] Loading weights:  18%|█▊        | 452/2447 [00:00<00:01, 1206.58it/s]Loading weights:  25%|██▍       | 600/2447 [00:00<00:01, 1297.28it/s]Loading weights:  32%|███▏      | 783/2447 [00:00<00:01, 1029.97it/s]Loading weights:  37%|███▋      | 901/2447 [00:01<00:03, 431.12it/s] Loading weights:  40%|████      | 985/2447 [00:01<00:04, 342.29it/s]Loading weights:  43%|████▎     | 1048/2447 [00:02<00:04, 296.37it/s]Loading weights:  45%|████▍     | 1097/2447 [00:02<00:04, 280.36it/s]Loading weights:  47%|████▋     | 1138/2447 [00:02<00:04, 285.85it/s]Loading weights:  56%|█████▌    | 1376/2447 [00:02<00:01, 588.74it/s]Loading weights:  66%|██████▌   | 1612/2447 [00:02<00:00, 880.34it/s]Loading weights:  73%|███████▎  | 1784/2447 [00:02<00:00, 1028.47it/s]Loading weights:  88%|████████▊ | 2148/2447 [00:02<00:00, 1563.29it/s]Loading weights:  96%|█████████▌| 2349/2447 [00:03<00:00, 1523.38it/s]Loading weights: 100%|██████████| 2447/2447 [00:03<00:00, 772.11it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[lvomni] VERDICT=DEAD_READER_CEILING :: oracle ceiling 0.000 ~= chance 0.25
+[lvomni] acc: oracle=0.0 uniform=0.0 blind=0.0 | best_of_4=0.0 (null 0.6836) | blind_floor=1.0
+[lvomni] wrote -> research/lvomni_ceiling_smoke.json

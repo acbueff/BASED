@@ -1,0 +1,20 @@
+[kg1] loading reader + retrievers ... (cells=['longdocurl_128K', 'cars196_128K', 'infoseek_128K'], k=2)
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:28,  3.60it/s]Loading weights:   4%|▍         | 32/750 [00:00<00:06, 106.09it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:05, 124.92it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 150.89it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 166.30it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 176.25it/s]Loading weights:  18%|█▊        | 136/750 [00:00<00:03, 185.59it/s]Loading weights:  21%|██        | 158/750 [00:01<00:03, 184.13it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:03, 189.38it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 194.99it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 195.50it/s]Loading weights:  33%|███▎      | 246/750 [00:01<00:02, 198.83it/s]Loading weights:  36%|███▌      | 268/750 [00:01<00:02, 200.96it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:02, 199.26it/s]Loading weights:  42%|████▏     | 312/750 [00:01<00:02, 197.49it/s]Loading weights:  45%|████▍     | 334/750 [00:01<00:02, 195.04it/s]Loading weights:  47%|████▋     | 356/750 [00:02<00:02, 194.35it/s]Loading weights:  50%|█████     | 378/750 [00:02<00:01, 197.19it/s]Loading weights:  55%|█████▍    | 409/750 [00:02<00:01, 228.42it/s]Loading weights:  87%|████████▋ | 653/750 [00:02<00:00, 855.71it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 308.50it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7226.80it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  longdocurl_128K_longdocurl_494           b=  3 full=0.00 oracle=0.00 retr=0.00 in_len(full=99535,oracle=5735) 35.1s
+  longdocurl_128K_longdocurl_1126          b=  1 full=1.00 oracle=1.00 retr=0.00 in_len(full=97728,oracle=2028) 26.6s
+  cars196_128K_Cars-39-7                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103789,oracle=8769) 37.3s
+  cars196_128K_Cars-43-3                   b= 50 full=1.00 oracle=1.00 retr=1.00 in_len(full=103805,oracle=8785) 37.3s
+  infoseek_128K_infoseek_val_00027422      b=  4 full=0.00 oracle=0.00 retr=0.00 in_len(full=114210,oracle=948) 24.5s
+  infoseek_128K_infoseek_val_00025600      b=  1 full=0.00 oracle=0.00 retr=0.00 in_len(full=119093,oracle=643) 30.1s
+[kg1] DONE items -> research/kg1_smoke_results.jsonl in 191s

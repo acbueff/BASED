@@ -1,0 +1,1371 @@
+{
+  "arms": {
+    "12f_qwen": {
+      "arm_id": "12f_qwen",
+      "k": 8,
+      "n_questions": 2,
+      "questions": [
+        {
+          "question_id": "1",
+          "youtube_id": "Cm73ma6Ibcs",
+          "gold_n": 2,
+          "duration_sec": 5.0,
+          "segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "t": 2695.0,
+                  "event": "__count_instance__",
+                  "span": "The woman is drinking from a cup."
+                }
+              ]
+            ]
+          ],
+          "null_segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        },
+        {
+          "question_id": "1001",
+          "youtube_id": "oZEVgDXJwCc",
+          "gold_n": 29,
+          "duration_sec": 47.0,
+          "segments": [
+            [
+              [
+                {
+                  "t": 398.8,
+                  "event": "__count_instance__",
+                  "span": "The ball goes out of play"
+                },
+                {
+                  "t": 398.8,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 405.378,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 412.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 405.97,
+                  "event": "__count_instance__",
+                  "span": "The ball player F (36) fouls the ball player C (12)"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 405.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul 1 times."
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": 563.9,
+                  "event": "__count_instance__",
+                  "span": "The player in blue kicks the ball back to his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball back to his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in red kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in red kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in red kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in red kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in red kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball towards his teammate."
+                },
+                {
+                  "t": 565.7,
+                  "event": "__count_instance__",
+                  "span": "The player in red kicks the ball towards his teammate."
+                },
+                {
+                  "t": 562.0,
+                  "event": "__count_instance__",
+                  "span": "The player in white kicks the ball"
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 562.0,
+                  "event": "__count_instance__",
+                  "span": "THE REFEREE BLOW THE WHISTLE TO STOP PLAY FOR A FOUL"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 562.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 562.348,
+                  "event": "__count_instance__",
+                  "span": "The player kicks the ball"
+                }
+              ]
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                {
+                  "t": 2410.57,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle."
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle"
+                }
+              ],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The ball went into the net"
+                }
+              ],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle to stop the play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ]
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [
+                {
+                  "t": 2835.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle to stop play for a foul."
+                }
+              ],
+              [
+                {
+                  "t": 2835.0,
+                  "event": "__count_instance__",
+                  "span": "The player in white 12 fouls the player in red 9"
+                }
+              ],
+              [
+                {
+                  "t": 2836.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle."
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 2836.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ],
+              [
+                {
+                  "t": 2835.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play"
+                }
+              ]
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                {
+                  "t": 3404.0,
+                  "event": "__count_instance__",
+                  "span": "The ball is out of bounds"
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 3404.4,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle to stop play for a foul."
+                }
+              ],
+              [
+                {
+                  "t": 3408.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul 1 times."
+                }
+              ],
+              [
+                {
+                  "t": 3404.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 3407.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle"
+                }
+              ],
+              [
+                {
+                  "t": 3404.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 3405.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ]
+            ],
+            [
+              [],
+              [],
+              [
+                {
+                  "t": 3469.54,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle"
+                }
+              ],
+              [
+                {
+                  "t": 3468.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle for a foul"
+                }
+              ],
+              [
+                {
+                  "t": 3468.0,
+                  "event": "__count_instance__",
+                  "span": "The defender falls down after touching the ball with his right leg."
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 3468.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ]
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                {
+                  "t": 5736.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 5734.0,
+                  "event": "__count_instance__",
+                  "span": "The assistant referee raises his flag"
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          "null_segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        }
+      ]
+    },
+    "48fa_qwen": {
+      "arm_id": "48fa_qwen",
+      "k": 8,
+      "n_questions": 2,
+      "questions": [
+        {
+          "question_id": "1",
+          "youtube_id": "Cm73ma6Ibcs",
+          "gold_n": 2,
+          "duration_sec": 5.0,
+          "segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          "null_segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        },
+        {
+          "question_id": "1001",
+          "youtube_id": "oZEVgDXJwCc",
+          "gold_n": 29,
+          "duration_sec": 47.0,
+          "segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                {
+                  "t": 562.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ],
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "t": 562.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle to stop the play"
+                }
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle"
+                }
+              ],
+              [
+                {
+                  "t": 2410.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "t": 2466.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 2466.0,
+                  "event": "__count_instance__",
+                  "span": "The question is unanswerable with the given information."
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 2471.0,
+                  "event": "__count_instance__",
+                  "span": "The ref blows his whistle"
+                }
+              ],
+              [
+                {
+                  "t": 2466.0,
+                  "event": "__count_instance__",
+                  "span": "None of the given frames show the referee blowing a whistle to stop play for a foul."
+                }
+              ],
+              [
+                {
+                  "t": 2466.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "t": 2612.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle once in the video"
+                }
+              ],
+              []
+            ],
+            [
+              [],
+              [],
+              [
+                {
+                  "t": 2721.0,
+                  "event": "__count_instance__",
+                  "span": "None found"
+                }
+              ],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                {
+                  "t": 3260.0,
+                  "event": "__count_instance__",
+                  "span": "None of these actions are explicitly mentioned in the provided transcript."
+                }
+              ],
+              [
+                {
+                  "t": 3260.0,
+                  "event": "__count_instance__",
+                  "span": "None of the provided frames show a referee blowing the whistle to stop play for a foul. However, if we assume that the d"
+                },
+                {
+                  "t": 3030.0,
+                  "event": "__count_instance__",
+                  "span": "REFEIROW STOPPED PLAY FOR A FOUL"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 3260.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul"
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "t": 3411.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle to stop play for a foul."
+                }
+              ],
+              [
+                {
+                  "t": 3404.0,
+                  "event": "__count_instance__",
+                  "span": "The information provided is not enough to determine if there was a foul or if the referee blew the whistle to stop play "
+                }
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [
+                {
+                  "t": 5208.0,
+                  "event": "__count_instance__",
+                  "span": "None of the given frames show a stoppage due to a foul by the referee. Therefore, we cannot provide the exact number of "
+                }
+              ],
+              [
+                {
+                  "t": 5209.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle once"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "t": 5211.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows his whistle to stop play for a foul."
+                }
+              ],
+              [
+                {
+                  "t": 5208.0,
+                  "event": "__count_instance__",
+                  "span": "N/A"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": 5735.0,
+                  "event": "__count_instance__",
+                  "span": "The answer is not determinable from the given segment."
+                }
+              ],
+              [],
+              [
+                {
+                  "t": 5735.0,
+                  "event": "__count_instance__",
+                  "span": "The referee blows the whistle to stop play for a foul."
+                }
+              ],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          "null_segments": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "spotcheck": {
+    "1": {
+      "swapped_query": "How many leaders were mentioned as part of the Axis Powers in this alternate history scenario?",
+      "gold_n": 2,
+      "segments": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ]
+    },
+    "1001": {
+      "swapped_query": "How many times does a completely black cat appear?",
+      "gold_n": 29,
+      "segments": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ]
+    }
+  },
+  "trial_pins": {
+    "trial_id_hash": "c5a4587cab2e38db28e77316501926fe6c413b701e13d867914f6d72fe5689ec",
+    "N": 505,
+    "smoke": true
+  },
+  "download_coverage": {
+    "source": "on-disk section cache",
+    "n_pinned": 2,
+    "n_download_complete": 2,
+    "n_download_partial": 0,
+    "n_download_none": 0,
+    "download_complete_ids": [
+      "1",
+      "1001"
+    ],
+    "download_partial_ids": [],
+    "sections_ok": 17,
+    "sections_total": 17,
+    "manifest_hash": "986977cf42be2d26e30a4dd9bff793fba164c28949e650ebde510973c2c54ef5"
+  },
+  "run_log": {
+    "sections_ok": 20,
+    "sections_fail": 1,
+    "dead_videos": 1,
+    "oom_fallback_segments": 0
+  }
+}

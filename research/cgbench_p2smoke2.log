@@ -1,0 +1,12 @@
+[cgbench] Phase-2 screen: 3 items (gold_frames=16, uniform_frames=32); media-present pool=110
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   4%|▍         | 101/2447 [00:00<00:02, 966.59it/s]Loading weights:   8%|▊         | 198/2447 [00:00<00:02, 777.94it/s]Loading weights:  11%|█▏        | 278/2447 [00:00<00:02, 782.70it/s]Loading weights:  19%|█▉        | 467/2447 [00:00<00:01, 1177.16it/s]Loading weights:  30%|██▉       | 725/2447 [00:00<00:01, 1651.00it/s]Loading weights:  37%|███▋      | 896/2447 [00:01<00:03, 440.51it/s] Loading weights:  41%|████▏     | 1015/2447 [00:02<00:04, 320.58it/s]Loading weights:  45%|████▍     | 1101/2447 [00:02<00:04, 269.59it/s]Loading weights:  48%|████▊     | 1165/2447 [00:02<00:04, 300.42it/s]Loading weights:  57%|█████▋    | 1401/2447 [00:02<00:02, 520.82it/s]Loading weights:  67%|██████▋   | 1631/2447 [00:02<00:01, 755.28it/s]Loading weights:  78%|███████▊  | 1906/2447 [00:03<00:00, 1072.40it/s]Loading weights:  91%|█████████ | 2221/2447 [00:03<00:00, 1454.17it/s]Loading weights: 100%|██████████| 2447/2447 [00:03<00:00, 1483.75it/s]Loading weights: 100%|██████████| 2447/2447 [00:03<00:00, 731.33it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[cgbench] VERDICT=READER_COMPETENT_CELL_VIABLE :: gold-oracle 1.000>=T_competent, LB95(gold-blind)=0.333>0, LB95(gold-uniform)=1.000>0 — the ≤9B reader IS competent given the right evidence AND localization matters -> a cell where AV retrieval can win. Build.
+[cgbench] acc: gold_oracle=1.0 blind=0.3333 uniform=0.0 | chance=0.1508 floor=0.3333 | errors=0 skipped_gold=0
+[cgbench] wrote -> research/cgbench_screen_p2smoke.json

@@ -1,0 +1,69 @@
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 289/2447 [00:00<00:00, 2682.12it/s]Loading weights:  25%|██▍       | 605/2447 [00:00<00:00, 2954.05it/s]Loading weights:  37%|███▋      | 902/2447 [00:01<00:02, 606.63it/s] Loading weights:  44%|████▍     | 1078/2447 [00:02<00:03, 383.14it/s]Loading weights:  49%|████▊     | 1192/2447 [00:02<00:03, 407.59it/s]Loading weights:  59%|█████▉    | 1449/2447 [00:02<00:01, 609.59it/s]Loading weights:  66%|██████▌   | 1606/2447 [00:02<00:01, 720.25it/s]Loading weights:  78%|███████▊  | 1900/2447 [00:02<00:00, 1039.92it/s]Loading weights:  89%|████████▉ | 2182/2447 [00:02<00:00, 1343.24it/s]Loading weights:  98%|█████████▊| 2404/2447 [00:02<00:00, 1355.55it/s]Loading weights: 100%|██████████| 2447/2447 [00:02<00:00, 847.03it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/librosa/core/audio.py:172: FutureWarning: librosa.core.audio.__audioread_load
+	Deprecated as of librosa version 0.10.0.
+	It will be removed in librosa version 1.0.
+  y, sr_native = __audioread_load(path, offset, duration, dtype)
+qwen-vl-utils using torchvision to read video.
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+Failed initializing scaling graph (Resource temporarily unavailable): fmt:yuv420p csp:bt709 prim:bt709 trc:bt709 -> fmt:rgb24 csp:gbr prim:bt709 trc:bt709
+video_reader_backend torchvision error, use torchvision as default, msg: [Errno 11] Resource temporarily unavailable; last error log: [swscaler] Failed initializing scaling graph (Resource temporarily unavailable): fmt:yuv420p csp:bt709 prim:bt709 trc:bt709 -> fmt:rgb24 csp:gbr prim:bt709 trc:bt709
+Traceback (most recent call last):
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/vision_process.py", line 411, in fetch_video
+    video, video_metadata, sample_fps = VIDEO_READER_BACKENDS[video_reader_backend](ele)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/vision_process.py", line 205, in _read_video_torchvision
+    video, audio, info = io.read_video(
+                         ^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torchvision/io/video.py", line 369, in read_video
+    vframes_list = [frame.to_rgb().to_ndarray() for frame in video_frames]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torchvision/io/video.py", line 369, in <listcomp>
+    vframes_list = [frame.to_rgb().to_ndarray() for frame in video_frames]
+                    ^^^^^^^^^^^^^^
+  File "av/video/frame.py", line 662, in av.video.frame.VideoFrame.to_rgb
+    return self.reformat(format="rgb24", **kwargs)
+    ^^^^^^^^^^^
+  File "av/video/frame.py", line 648, in av.video.frame.VideoFrame.reformat
+    return self.reformatter.reformat(self, *args, **kwargs)
+    ^^^^^^^^^^^
+  File "av/video/reformatter.py", line 225, in av.video.reformatter.VideoReformatter.reformat
+    return self._reformat(
+    ^^^^^^^^^^^
+  File "av/video/reformatter.py", line 309, in av.video.reformatter.VideoReformatter._reformat
+    err_check(ret)
+    ^^^^^^^^^^^
+  File "av/error.py", line 411, in av.error.err_check
+    raise cls(code, message, filename, log)
+    ^^^^^^^^^^^
+av.error.BlockingIOError: [Errno 11] Resource temporarily unavailable; last error log: [swscaler] Failed initializing scaling graph (Resource temporarily unavailable): fmt:yuv420p csp:bt709 prim:bt709 trc:bt709 -> fmt:rgb24 csp:gbr prim:bt709 trc:bt709
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/lvomni_ceiling.py", line 461, in _score_mc_letters
+    audios, images, videos = process_mm_info(conversation, use_audio_in_video=use_audio)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/__init__.py", line 19, in process_mm_info
+    vision = process_vision_info(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/vision_process.py", line 517, in process_vision_info
+    video_input, video_sample_fps = fetch_video(vision_info, return_video_sample_fps=True,
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/vision_process.py", line 414, in fetch_video
+    video, video_metadata, sample_fps = VIDEO_READER_BACKENDS["torchvision"](ele)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/vision_process.py", line 214, in _read_video_torchvision
+    nframes = smart_nframes(ele, total_frames=total_frames, video_fps=video_fps)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/qwen_omni_utils/v2_5/vision_process.py", line 180, in smart_nframes
+    raise ValueError(f"nframes should in interval [{FRAME_FACTOR}, {total_frames}], but got {nframes}.")
+ValueError: nframes should in interval [2, 0], but got 0.

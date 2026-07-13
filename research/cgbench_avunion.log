@@ -1,0 +1,24 @@
+[avu] pool=110 -> subset 88
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8002.75it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]Loading weights: 100%|██████████| 447/447 [00:00<00:00, 41767.37it/s]
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_retrieval_saturation.py", line 451, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_retrieval_saturation.py", line 441, in main
+    run_av_union(args.data, args.out, n=args.n)
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_retrieval_saturation.py", line 275, in run_av_union
+    clap_rank = rank_clap_audio(it["question"], aw, clap, clapp)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_retrieval_saturation.py", line 236, in rank_clap_audio
+    te = te / te.norm(dim=-1, keepdim=True)
+              ^^^^^^^
+AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'norm'

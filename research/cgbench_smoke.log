@@ -1,0 +1,20 @@
+[cgbench] Phase-1 screen: 3 items (gold_frames=16, uniform_frames=64); media-present pool=109
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   3%|▎         | 78/2447 [00:00<00:03, 763.50it/s]Loading weights:   6%|▋         | 158/2447 [00:00<00:03, 761.94it/s]Loading weights:  10%|▉         | 235/2447 [00:00<00:02, 739.24it/s]Loading weights:  16%|█▌        | 382/2447 [00:00<00:02, 1017.03it/s]Loading weights:  25%|██▌       | 617/2447 [00:00<00:01, 1480.62it/s]Loading weights:  32%|███▏      | 783/2447 [00:00<00:01, 879.01it/s] Loading weights:  37%|███▋      | 899/2447 [00:01<00:03, 428.01it/s]Loading weights:  40%|████      | 983/2447 [00:01<00:04, 335.48it/s]Loading weights:  43%|████▎     | 1047/2447 [00:02<00:04, 292.17it/s]Loading weights:  45%|████▍     | 1097/2447 [00:02<00:05, 264.29it/s]Loading weights:  46%|████▋     | 1137/2447 [00:02<00:04, 267.87it/s]Loading weights:  59%|█████▉    | 1445/2447 [00:02<00:01, 653.53it/s]Loading weights:  68%|██████▊   | 1675/2447 [00:02<00:00, 923.25it/s]Loading weights:  82%|████████▏ | 2008/2447 [00:03<00:00, 1378.77it/s]Loading weights:  91%|█████████▏| 2237/2447 [00:03<00:00, 1569.60it/s]Loading weights: 100%|██████████| 2447/2447 [00:03<00:00, 755.91it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[cgbench] VERDICT=READER_WALL_CONFIRMED :: gold-oracle 0.333 < T_competent 0.55, OR LB95(gold-blind)=0.000<=0 / gap 0.000<H=0.1 — even PERFECT evidence doesn't lift the ≤9B reader (the reader wall, gold-oracle form)
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_reader_screen.py", line 446, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_reader_screen.py", line 438, in main
+    run_screen(args.data, args.out, n=args.n, split=args.split, smoke=args.smoke, model_id=args.model,
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/cgbench_reader_screen.py", line 324, in run_screen
+    f"{result['accuracies']['uniform']} blind={result['accuracies']['blind']} | chance="
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'uniform'

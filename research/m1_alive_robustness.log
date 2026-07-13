@@ -1,0 +1,13 @@
+[visual_mean] PCA128 best-layer AUC=0.524 (L19); raw-dim(no PCA) AUC by layer: L0:0.491 L5:0.492 L10:0.517 L15:0.504 L20:0.517 L25:0.502 L28:0.503
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+[last] PCA128 best-layer AUC=0.878 (L18); raw-dim(no PCA) AUC by layer: L0:0.500 L5:0.603 L10:0.703 L15:0.829 L20:0.870 L25:0.858 L28:0.831
+[done] if all <= ~0.60 -> DEAD is robust to pooling AND to the PCA bottleneck

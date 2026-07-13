@@ -1,0 +1,7 @@
+[m1-alive] scoring visual_mean: n_triples=470, layers=29, d=3584, videos=92
+[m1-alive] per-layer AUC: best L19=0.524; computing perm-null (B=200)...
+[m1-alive] perm-null 20/200 (running p95=0.551)
+[m1-alive] perm-null 40/200 (running p95=0.562)
+[m1-alive] perm-null 60/200 (running p95=0.562)
+[m1-alive] perm-null 80/200 (running p95=0.562)
+[m1-alive] perm-null 100/200 (running p95=0.554)

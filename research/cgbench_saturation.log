@@ -1,0 +1,25 @@
+[sat] pool=1176 -> subset 281 items
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4380.28it/s]
+[1mBertModel LOAD REPORT[0m from: BAAI/bge-base-en-v1.5
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 4136.31it/s]
+[1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: BAAI/bge-reranker-base
+Key                             | Status     |  | 
+--------------------------------+------------+--+-
+roberta.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[sat] 50/281 (used 49)
+[sat] 100/281 (used 95)
+[sat] 150/281 (used 139)
+[sat] 200/281 (used 186)
+[sat] 250/281 (used 230)
+[sat] VERDICT=INDETERMINATE_HUMAN :: best recall@5=0.351 in the middle band (0.35, 0.6) vs random 0.218 — human
+[sat] recall@5: bm25=0.131 dense=0.351 rerank=0.239 | random=0.218 (used 259)
+[sat] wrote -> research/cgbench_retrieval_saturation.json

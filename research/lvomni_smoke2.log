@@ -1,0 +1,12 @@
+[lvomni] run: 3 items (K=4, win_s=120.0, uniform_frames=64)
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   5%|▌         | 123/2447 [00:00<00:01, 1188.79it/s]Loading weights:  10%|▉         | 242/2447 [00:00<00:02, 872.94it/s] Loading weights:  14%|█▎        | 335/2447 [00:00<00:02, 862.62it/s]Loading weights:  20%|██        | 498/2447 [00:00<00:01, 1115.77it/s]Loading weights:  28%|██▊       | 690/2447 [00:00<00:01, 1314.91it/s]Loading weights:  34%|███▎      | 825/2447 [00:01<00:02, 556.72it/s] Loading weights:  38%|███▊      | 923/2447 [00:01<00:03, 393.11it/s]Loading weights:  41%|████      | 996/2447 [00:01<00:04, 328.76it/s]Loading weights:  43%|████▎     | 1052/2447 [00:02<00:04, 289.75it/s]Loading weights:  45%|████▍     | 1097/2447 [00:02<00:04, 273.05it/s]Loading weights:  46%|████▋     | 1135/2447 [00:02<00:04, 273.36it/s]Loading weights:  56%|█████▌    | 1368/2447 [00:02<00:01, 584.54it/s]Loading weights:  66%|██████▌   | 1603/2447 [00:02<00:00, 898.76it/s]Loading weights:  74%|███████▎  | 1804/2447 [00:02<00:00, 1115.22it/s]Loading weights:  89%|████████▉ | 2181/2447 [00:03<00:00, 1705.32it/s]Loading weights:  98%|█████████▊| 2402/2447 [00:03<00:00, 1583.62it/s]Loading weights: 100%|██████████| 2447/2447 [00:03<00:00, 760.60it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[lvomni] VERDICT=DEAD_READER_CEILING :: LB95(oracle-uniform)=0.000 or gap 0.333<H=0.07 (localizing evidence doesn't help the reader — the AV reader/production wall)
+[lvomni] acc: oracle=0.6667 uniform=0.3333 blind=0.0 | best_of_4=0.6667 (null 0.6836) | blind_floor=0.3333
+[lvomni] wrote -> research/lvomni_ceiling_smoke.json

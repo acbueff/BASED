@@ -1,0 +1,26 @@
+[lvomni] run: 120 items (K=8, win_s=120.0, uniform_frames=64)
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:   6%|▌         | 135/2447 [00:00<00:01, 1169.57it/s]Loading weights:  10%|█         | 252/2447 [00:00<00:02, 972.77it/s] Loading weights:  17%|█▋        | 426/2447 [00:00<00:01, 1258.68it/s]Loading weights:  24%|██▍       | 598/2447 [00:00<00:01, 1420.53it/s]Loading weights:  31%|███▏      | 770/2447 [00:00<00:01, 1077.46it/s]Loading weights:  36%|███▋      | 892/2447 [00:01<00:03, 461.38it/s] Loading weights:  40%|████      | 979/2447 [00:01<00:04, 354.74it/s]Loading weights:  43%|████▎     | 1044/2447 [00:02<00:04, 310.54it/s]Loading weights:  45%|████▍     | 1095/2447 [00:02<00:04, 289.14it/s]Loading weights:  46%|████▋     | 1137/2447 [00:02<00:04, 294.49it/s]Loading weights:  56%|█████▋    | 1381/2447 [00:02<00:01, 592.81it/s]Loading weights:  69%|██████▉   | 1684/2447 [00:02<00:00, 1002.57it/s]Loading weights:  87%|████████▋ | 2141/2447 [00:02<00:00, 1651.47it/s]Loading weights:  97%|█████████▋| 2369/2447 [00:02<00:00, 1524.29it/s]Loading weights: 100%|██████████| 2447/2447 [00:02<00:00, 821.46it/s] 
+[1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-7B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+token2wav.code2wav_dit_model.rotary_embed.inv_freq | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Token indices sequence length is longer than the specified maximum sequence length for this model (76793 > 32768). Running this sequence through the model will result in indexing errors
+[lvomni] 10/120 (errors=0)
+[lvomni] 20/120 (errors=0)
+mmco: unref short failure
+[lvomni] 30/120 (errors=0)
+[lvomni] 40/120 (errors=0)
+[lvomni] 50/120 (errors=0)
+[lvomni] 60/120 (errors=0)
+[lvomni] 70/120 (errors=0)
+[lvomni] 80/120 (errors=0)
+[lvomni] 90/120 (errors=0)
+[lvomni] 100/120 (errors=0)
+[lvomni] 110/120 (errors=0)
+[lvomni] 120/120 (errors=0)
+[lvomni] VERDICT=DEAD_READER_CEILING :: LB95(oracle-blind_reader)=-0.067<=0 (prior-answerable; the video does not significantly beat text priors)
+[lvomni] acc: oracle=0.3167 uniform=0.3583 blind=0.3 | best_of_8=0.625 (null 0.8999) | blind_floor=0.3083
+[lvomni] wrote -> research/lvomni_ceiling_result.json

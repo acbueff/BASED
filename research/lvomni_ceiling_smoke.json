@@ -1,0 +1,109 @@
+{
+  "probe": "lvomni_ceiling_cheap_kill_core",
+  "n": 3,
+  "smoke": 3,
+  "config": {
+    "K": 4,
+    "win_s": 120.0,
+    "uniform_frames": 64,
+    "oracle_fps": 1.0,
+    "model_id": "Qwen/Qwen2.5-Omni-7B",
+    "seed": 0,
+    "per_stratum": 40
+  },
+  "accuracies": {
+    "uniform": 0.3333,
+    "oracle": 0.6667,
+    "blind_reader": 0.0
+  },
+  "best_of_k_acc": 0.6667,
+  "best_of_k_null": 0.6836,
+  "blind_majority_floor": 0.3333,
+  "stratified": {
+    "uniform": {
+      "by_stratum": {
+        "music": 0.0,
+        "sound": 0.0,
+        "speech": 1.0
+      },
+      "macro": 0.3333333333333333,
+      "weighted": 0.752465483234714
+    },
+    "oracle": {
+      "by_stratum": {
+        "music": 1.0,
+        "sound": 0.0,
+        "speech": 1.0
+      },
+      "macro": 0.6666666666666666,
+      "weighted": 0.8875739644970414
+    },
+    "blind_reader": {
+      "by_stratum": {
+        "music": 0.0,
+        "sound": 0.0,
+        "speech": 0.0
+      },
+      "macro": 0.0,
+      "weighted": 0.0
+    },
+    "best_of_k": {
+      "by_stratum": {
+        "music": 1.0,
+        "sound": 0.0,
+        "speech": 1.0
+      },
+      "macro": 0.6666666666666666,
+      "weighted": 0.8875739644970414
+    }
+  },
+  "verdict": {
+    "verdict": "DEAD_READER_CEILING",
+    "reason": "LB95(oracle-uniform)=0.000 or gap 0.333<H=0.07 (localizing evidence doesn't help the reader \u2014 the AV reader/production wall)",
+    "legs": {
+      "oracle": 0.6667,
+      "uniform": 0.3333,
+      "text_ret": null,
+      "blind_reader": 0.0,
+      "oracle_minus_uniform": 0.3333,
+      "lb95_oracle_minus_uniform": 0.0,
+      "lb95_oracle_minus_blind": 0.3333,
+      "text_capture_frac": null,
+      "chance": 0.25,
+      "H": 0.07,
+      "S": 0.7,
+      "denom_floor": 0.12,
+      "n": 3
+    }
+  },
+  "log": {},
+  "rows": [
+    {
+      "qid": "0013",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0012",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0001",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    }
+  ]
+}

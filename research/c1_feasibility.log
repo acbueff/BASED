@@ -1,0 +1,45 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:00,  4.14it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 92.18it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 130.85it/s]Loading weights:   9%|▉         | 66/750 [00:00<00:04, 145.82it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 151.35it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 168.48it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:03, 180.35it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:03, 186.70it/s]Loading weights:  22%|██▏       | 167/750 [00:01<00:03, 190.38it/s]Loading weights:  25%|██▍       | 187/750 [00:01<00:02, 188.96it/s]Loading weights:  28%|██▊       | 207/750 [00:01<00:02, 188.02it/s]Loading weights:  31%|███       | 231/750 [00:01<00:02, 201.59it/s]Loading weights:  34%|███▎      | 252/750 [00:01<00:02, 199.56it/s]Loading weights:  37%|███▋      | 274/750 [00:01<00:02, 203.75it/s]Loading weights:  39%|███▉      | 295/750 [00:01<00:02, 201.59it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:02, 202.44it/s]Loading weights:  45%|████▍     | 337/750 [00:01<00:02, 197.12it/s]Loading weights:  48%|████▊     | 358/750 [00:02<00:01, 197.04it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 200.60it/s]Loading weights:  63%|██████▎   | 475/750 [00:02<00:00, 414.48it/s]Loading weights:  94%|█████████▎| 703/750 [00:02<00:00, 955.81it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 313.09it/s]
+  longdocurl_64K_longdocurl_494      pages= 26 b=3 gold_rank=  1 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_1126     pages= 25 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_1041     pages= 12 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_64K_longdocurl_1118     pages= 36 b=1 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_64K_longdocurl_79       pages= 41 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_64K_longdocurl_545      pages= 25 b=2 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_794      pages= 23 b=1 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_64K_longdocurl_827      pages= 26 b=4 gold_rank=  4 recall=0 wrongq=0
+  longdocurl_64K_longdocurl_1072     pages= 25 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_1095     pages= 12 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_64K_longdocurl_722      pages= 25 b=1 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_64K_longdocurl_1130     pages= 25 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_341      pages= 30 b=2 gold_rank= 12 recall=0 wrongq=0
+  longdocurl_64K_longdocurl_192      pages= 25 b=4 gold_rank=  2 recall=1 wrongq=0
+  longdocurl_64K_longdocurl_629      pages= 25 b=1 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_64K_longdocurl_694      pages= 25 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_506      pages= 25 b=2 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_145      pages= 49 b=2 gold_rank=  4 recall=0 wrongq=0
+  longdocurl_64K_longdocurl_185      pages= 43 b=2 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_64K_longdocurl_974      pages= 25 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_494     pages= 53 b=3 gold_rank=  3 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_1126    pages= 51 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_1041    pages= 25 b=1 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_128K_longdocurl_1118    pages= 73 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_79      pages= 77 b=1 gold_rank=  2 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_545     pages= 51 b=2 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_794     pages= 49 b=1 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_128K_longdocurl_827     pages= 53 b=4 gold_rank=  0 recall=1 wrongq=0
+  longdocurl_128K_longdocurl_1072    pages= 51 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_1095    pages= 25 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_722     pages= 51 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_1130    pages= 51 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_341     pages= 60 b=2 gold_rank= 17 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_192     pages= 51 b=4 gold_rank= 14 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_629     pages= 51 b=1 gold_rank=  1 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_694     pages= 51 b=1 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_506     pages= 50 b=2 gold_rank=  2 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_145     pages= 85 b=2 gold_rank=  7 recall=0 wrongq=0
+  longdocurl_128K_longdocurl_185     pages= 82 b=2 gold_rank=  0 recall=1 wrongq=1
+  longdocurl_128K_longdocurl_974     pages= 51 b=1 gold_rank=  8 recall=0 wrongq=0
+
+=== C1 FEASIBILITY: qattn gold-recall@b = 0.57 | wrong-q = 0.38 | CLIP(KG1) = 0.10-0.20
+[written] research/c1_feasibility.json
