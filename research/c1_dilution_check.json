@@ -1,0 +1,121 @@
+[
+ {
+  "uid": "longdocurl_128K_longdocurl_1095",
+  "n": 25,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_722",
+  "n": 51,
+  "full": 0.0,
+  "oracle": 0.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_1130",
+  "n": 51,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_341",
+  "n": 60,
+  "full": 0.0,
+  "oracle": 0.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_192",
+  "n": 51,
+  "full": 0.0,
+  "oracle": 0.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_629",
+  "n": 51,
+  "full": 0.0,
+  "oracle": 0.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_694",
+  "n": 51,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_506",
+  "n": 50,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_145",
+  "n": 85,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_185",
+  "n": 82,
+  "full": 0.6666666666666666,
+  "oracle": 0.4,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_974",
+  "n": 51,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_145",
+  "n": 85,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_185",
+  "n": 82,
+  "full": 0.6666666666666666,
+  "oracle": 0.4,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_79",
+  "n": 77,
+  "full": 0.6666666666666666,
+  "oracle": 0.6666666666666666,
+  "skipped": false
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_1118",
+  "n": 73,
+  "full": 1.0,
+  "oracle": 1.0,
+  "skipped": false
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_341",
+  "n": 60,
+  "full": 0.0,
+  "oracle": 0.0,
+  "skipped": true
+ },
+ {
+  "uid": "longdocurl_128K_longdocurl_494",
+  "n": 53,
+  "full": 0.0,
+  "oracle": 0.4,
+  "skipped": false
+ }
+]

@@ -58,3 +58,7 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   real risk, counting is partly a reader wall at <=26B) / G1 (LB95(oracle-full@64-128K)>=+8 lossy) / G2
   (LB95(oracle-max(retr,random))>=+5 not saturated). Pass all → qattn COVERAGE-mode selector + qTTT-port.
   G0/G1 fail → boundary complete → verdict A. Full report: agent transcript; folding into a design note next.
+
+- **[milestone 2b] dilution crux on the 14 LARGEST longdocurl items (mean 60 pages): full 0.60 / oracle 0.56,
+  gap −0.04.** Even at max dilution, oracle does NOT beat full (slightly below) → longdocurl is definitively
+  NOT a selection regime. C1-longdocurl negative is airtight; the KG1 "clear" was purely oracle-vs-weak-retrieval.
