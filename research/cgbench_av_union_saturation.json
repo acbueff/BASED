@@ -1,0 +1,24 @@
+{
+  "probe": "cgbench_av_union_saturation",
+  "n_used": 88,
+  "recall5": {
+    "clip": 0.375,
+    "clap": 0.1705,
+    "union": 0.4773
+  },
+  "random_recall5": 0.1372,
+  "verdict": {
+    "verdict": "INDETERMINATE_HUMAN",
+    "reason": "best recall@5=0.477 in the middle band (0.35, 0.6) vs random 0.137 \u2014 human",
+    "legs": {
+      "recall5_by_method": {
+        "av_union": 0.4773
+      },
+      "best_recall5": 0.4773,
+      "best_method": "av_union",
+      "random_recall5": 0.1372,
+      "T_sat": 0.6,
+      "T_room": 0.35
+    }
+  }
+}
