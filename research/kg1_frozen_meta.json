@@ -1,6 +1,7 @@
 {
   "screen": "KG1_MMLongBench_amended",
-  "status": "DRAFT_PENDING_HUMAN_CHECKPOINT_THEN_FREEZE",
+  "status": "FROZEN",
+  "frozen_at": "2026-07-13 (human checkpoint = 'freeze as-is, proceed to GPU'; NO bar-tuning after this point)",
   "authoritative_plan": "research/design_notes/mm_method_candidates_2026-07-13.md (§7/§8 govern)",
   "mandate": "submit a METHOD that beats the baseline panel at ~7-9B (genuine accuracy win); NO boundary paper as the goal",
   "one_line": "one pinned ~150-item MMLongBench screen on native-long Qwen3-VL-8B that KILLS or LICENSES C1 (flagship), C6 (reader-cal contingency), C3 (via KG3'), and C2 (as an ablation) in ONE inference-only run",
