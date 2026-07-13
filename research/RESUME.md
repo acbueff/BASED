@@ -18,14 +18,21 @@ goal.** Task/modality/scale negotiable; the win is not. **Operative brief:
   fails) > **C3** per-instance TTT (oracle-LoRA gate) > **C2** M-RoPE remap (C1 ablation) > C4 audio (KILLED,
   HeadRouter already ~103%) > C5 write-policy (parked). All hang off ONE pinned MMLongBench screen.
 
-## Immediate next action = human GO on the amended KG1 screen (NOT a probe)
-The plan is designed + red-teamed; nothing to decide unilaterally. On the human GO, run KG1 (§2 of the
-KG1_SCREEN handoff / §7-§8 of the design note): CPU first (download MMLongBench, pin the ~150-item subset,
-KG2 census) → freeze the bar → GPU-smoke → the ~1-1.5 inference-only GPU-day run on Qwen3-VL-8B (full /
-oracle-evidence / executed-retrieval / random+truncation). Route by the outcome: **saturated** → boundary
-evidence; **reader-fails** → C6 leads; **oracle-clears-with-headroom** → C1 build + the two-stage
-confirmatory (≥500 examples). Primaries = LongDocURL/SlideVQA/Cars+iNat-ICL; **VRAG = saturation control
-only**; the panel is EXECUTED not cited; n=150 is a SCREEN.
+## KG1 screen RAN (2026-07-13). Verdict = ORACLE_CLEARS on longdocurl — PROVISIONAL. ONE decision pending.
+Full KG1 executed (150 items, Qwen3-VL-8B, ~60min; C2 killed for free by the KG2 census). Result note:
+`research/design_notes/kg1_result_2026-07-13.md`; verdict `research/kg1_screen_verdict_v2.json`; harness
+`scripts/kg1_screen.py` (+ `mmlb_scoring.py`, `kg1_pin_subset.py`, `kg1_rescore_v2.py`); frozen bar v2
+`kg1_frozen_meta.json` (slidevqa gold-bug fixed post-run). Cells: **longdocurl CLEARS** (reader competent
+oracle 0.66≈8K 0.69; CLIP retrieval fails recall 0.10-0.20; LB95 +0.32/+0.35) — the one cell licensing a C1
+build. ICL cars196/inat2021 → SATURATED (CLIP image-image recall ~1.0 = O13). VRAG infoseek control →
+entity-linking wall. slidevqa EXCLUDED (oracle 0.10<<full 0.70; instrument-unreliable, doesn't affect verdict).
+
+**DECISIVE CAVEAT / the pending human decision:** longdocurl's clear used CLIP (weak doc-page retriever); the
+frozen bar specified a **ColPali-class** retriever. The ICL cells PROVE CLIP saturates when it's the right
+modality → the docQA retrieval-failure is likely a CLIP-modality artifact (the O13 trap), and ColPali may
+SATURATE longdocurl and evaporate the clear. **NEXT = human GPU/download gate: run the ColPali gate-(b)
+re-check on longdocurl BEFORE any C1 build.** If ColPali stays low → real headroom → C1 build + ≥500
+confirmatory. If ColPali saturates → SATURATED → boundary evidence strengthens (5th cell on the boundary).
 
 ## Guardrails
 `ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, GPU + dataset download = human gate,
