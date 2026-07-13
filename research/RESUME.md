@@ -31,7 +31,20 @@ entity-linking wall. slidevqa EXCLUDED (oracle 0.10<<full 0.70; instrument-unrel
 fold-in: **ColPali is now a member of C1's EVALUATION panel** (not a pre-gate) — a doc-QA method must beat a
 strong page retriever for the mandate, so the O13 trap is retired INSIDE the C1 comparison.
 
-## IMMEDIATE NEXT ACTION = build C1 (QSELECT). Plan: `research/design_notes/c1_build_plan_2026-07-13.md`.
+## C1 FEASIBILITY RAN (2026-07-14) → SURVIVES. NEXT = the READ-eval (+ ColPali + cross-family).
+`scripts/c1_selector.py` = qattn page selector ported to Qwen3-VL (eager two-pass, coarse adaptive-res
+scoring, per-page attention aggregation). Feasibility (40 frozen longdocurl items, scorer-only, gold-recall):
+**qattn gold-recall 0.57 (cap 3500) / 0.72 (cap 6000) vs CLIP's KG1 0.10-0.20** → the KG1 retrieval-failure
+was a CLIP weak-retriever artifact. **Genuinely QUERY-driven** (unlike F35): wrong-q removes gold in 8-11
+cases, 0 reverse, McNemar p≤0.008; gap +0.20/+0.34; gold ranked #1 when found. Resolution is a lever
+(0.72→0.57 on halving the scoring budget). Result: `research/design_notes/c1_feasibility_result_2026-07-14.md`,
+`research/c1_feasibility.json`. **NOT YET: answer accuracy (only recall), vs ColPali, stronger diff-q control.**
+NEXT = the READ-eval: add a `c1_qattn` READ arm (select top-b → read full-res → answer), panel at matched
+budget = full/oracle/CLIP/**ColPali**/random+trunc + a DIFFERENT-question control; primary endpoint
+`c1_qattn − max(full,best-trunc,random,best-retrieve incl. ColPali)` paired-bootstrap LB95>0 on longdocurl
+64K+128K; then **cross-family review the positive** (Sol+codex) BEFORE believing it → ≥500 confirmatory.
+
+## (SUPERSEDED by the feasibility run) build C1 — plan: `research/design_notes/c1_build_plan_2026-07-13.md`.
 C1 core = PORT the O13 training-free query-conditioned selector `score_context_qattn()` (in
 `scripts/eval_o13_arms.py`; the program's one live positive) text→vision + Qwen2.5→Qwen3-VL: score page
 visual tokens by question→context attention at Qwen3-VL retrieval heads (EAGER two-pass), aggregate per page,
