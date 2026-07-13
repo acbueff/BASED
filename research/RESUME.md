@@ -11,24 +11,26 @@ scale negotiable; the win is not. **Operative brief: `research/HANDOFF_PROMPT_20
   M8/LVOmniBench ceiling probe **DEAD** (7B reader near-floor even with the oracle) → **reader-competence
   screen pivot** → CG-Bench Phase-1 **PASS** (7B reader competent given the gold clue, 0.683 vs 0.427).
 - **Saturation gauntlet narrowed the win 3×:** text panel misses 65% (non-lexical), CLIP-frame finds 37%,
-  CLAP-audio weak (0.17), AV-union 0.48 → the only remaining novelty = the **relational JOIN** on the ~52%
-  of co-occurrence clues per-modality retrieval misses. Win ceiling **thin** (+0.10-0.28).
-- **Human DEC = BUILD with a kill-gate.** The relational-join kill-gate is **IN-FLIGHT** (may still be
-  running; re-arm the watch): `research/cgbench_join_killgate.json`.
+  CLAP-audio weak (0.17), AV-union 0.48 → the only remaining novelty = the **relational JOIN**.
+- **Human DEC = BUILD with a kill-gate → the kill-gate RESOLVED = `JOIN_KILL`.** Join recall@5 **0.364 <
+  CLIP-alone 0.375**, recovers only **6.5%** of the 46 per-modality-union misses → the co-occurrence
+  hypothesis is refuted, the join has NO edge → **the CG-Bench method-shot is dead; the build is KILLED**
+  (cheaply, pre-full-build). `research/cgbench_join_killgate.json`.
 
-## Immediate next action
-Read `research/cgbench_join_killgate.json` (re-run `scripts/cgbench_retrieval_saturation.py --join-killgate
---n 120` if it died). Then:
-- **JOIN_GO** → cross-family-review the DRAFT CG-Bench bars → build the full AV relational-join retriever →
-  GPU eval on CG-Bench vs the FULL panel + CLIP-frame + CLAP-audio + **video-SALMONN S incumbent**. Surface
-  the beat before the big spend.
-- **JOIN_KILL** → STOP the build; put the mandate-vs-evidence fork to the human (boundary paper /
-  scale-reframe to Omni-30B / a structurally-different method class). Don't pick unilaterally.
+## Immediate next action = put the mandate-vs-evidence FORK to the human (NOT another probe)
+Every cell now converges on the ≤9B boundary (reader-wall SCC/D1/LVOmniBench; retrieval-can't-beat-panel
+O13 + CG-Bench). Do NOT build the CG-Bench retriever. Get a human DEC among:
+- **(a) ship the boundary paper** (rigorous, demonstrated — but the boundary the mandate refused → the
+  mandate is on the table);
+- **(b) scale-reframe** to Qwen3-Omni-30B (wider margin; DEC1 amendment; red-team called scale weak);
+- **(c) breadth-search a structurally-different method class** OUTSIDE retrieval-over-long-video (the last
+  honest method-shot; breadth-first with a cheap ceiling gate each — NOT a deep single-cell dive);
+- **(d) step back + re-weigh** the whole picture.
 
 ## Honest flag (retro §4)
-The ≤9B reader/retrieval boundary has recurred across 4 cells; the CG-Bench win is thin+contingent. The
-build is the best shot, but the tension with "no boundary paper" is real — force the human choice, don't
-bury it. Watch for apparatus-becoming-the-work: after the kill-gate it's build-or-decide, not more probes.
+The last method-shot FAILED outright (not just thin — no edge). The boundary is now the *demonstrated*
+output across every cell. This is the decision, not a probe. Watch for apparatus-becoming-the-work: the
+next move is a human DEC on the fork, not a 6th probe.
 
 ## Guardrails
 `ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, GPU-smoke the full path, freeze bars
