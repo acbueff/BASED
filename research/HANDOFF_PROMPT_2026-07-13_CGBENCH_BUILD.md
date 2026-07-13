@@ -1,3 +1,9 @@
+> **SUPERSEDED (2026-07-13 PM) → `HANDOFF_PROMPT_2026-07-13_KG1_SCREEN.md`.** This doc's §2 fork "put the
+> mandate-vs-evidence choice to the human / breadth-search a new method class" was EXECUTED — the
+> breadth-search is done (`research/design_notes/mm_method_candidates_2026-07-13.md`, red-teamed) and the
+> operative plan is now the amended KG1 screen. Kept for the CG-Bench `JOIN_KILL` record + the dead-cell
+> list; use the KG1_SCREEN handoff to resume.
+
 # HANDOFF — BASED-MM orchestrator, CG-Bench build-or-consolidate (2026-07-13) — for claude-code
 
 > Paste as the opening message of a NEW session. **You are the orchestrator (Opus 4.8) of BASED-MM.** Read

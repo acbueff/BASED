@@ -1,39 +1,34 @@
-# RESUME — BASED-MM (2026-07-13)
+# RESUME — BASED-MM (2026-07-13 PM)
 
-**MANDATE (human, NON-NEGOTIABLE):** submit a METHOD that BEATS the baseline panel (BM25+dense+reranker+
-IRCoT+full-context) on a real public benchmark at ~7-9B. **NO boundary paper as the goal.** Task/scope/
-scale negotiable; the win is not. **Operative brief: `research/HANDOFF_PROMPT_2026-07-13_CGBENCH_BUILD.md`
-— read it in full.** Session retro: `retro/RETRO_2026-07-13.md`.
+**MANDATE (human, NON-NEGOTIABLE):** submit a METHOD that BEATS the baseline panel on a real public
+benchmark at ~7-9B (genuine accuracy win, not efficiency/match/collapsed-base). **NO boundary paper as the
+goal.** Task/modality/scale negotiable; the win is not. **Operative brief:
+`research/HANDOFF_PROMPT_2026-07-13_KG1_SCREEN.md`; authoritative plan:
+`research/design_notes/mm_method_candidates_2026-07-13.md` (§7/§8 GOVERN).** Retro: `retro/RETRO_2026-07-13.md`.
 
 ## State (one screen)
-- **The hunt reached its first buildable cell = CG-Bench**, via: D1 dead → de-risk pair (M1-alive: the D1
-  wall is POST-representational; cross-family red-team broke the loop + re-derived the M8 lane) →
-  M8/LVOmniBench ceiling probe **DEAD** (7B reader near-floor even with the oracle) → **reader-competence
-  screen pivot** → CG-Bench Phase-1 **PASS** (7B reader competent given the gold clue, 0.683 vs 0.427).
-- **Saturation gauntlet narrowed the win 3×:** text panel misses 65% (non-lexical), CLIP-frame finds 37%,
-  CLAP-audio weak (0.17), AV-union 0.48 → the only remaining novelty = the **relational JOIN**.
-- **Human DEC = BUILD with a kill-gate → the kill-gate RESOLVED = `JOIN_KILL`.** Join recall@5 **0.364 <
-  CLIP-alone 0.375**, recovers only **6.5%** of the 46 per-modality-union misses → the co-occurrence
-  hypothesis is refuted, the join has NO edge → **the CG-Bench method-shot is dead; the build is KILLED**
-  (cheaply, pre-full-build). `research/cgbench_join_killgate.json`.
+- Every prior cell died on the ≤9B reader/retrieval boundary (SCC/D1/LVOmniBench reader-wall; O13 + CG-Bench
+  `JOIN_KILL` retrieval-can't-beat-panel). **The breadth-search (research prompt) is DONE + red-teamed.**
+- **Reframe (survived):** beat a frozen ≤9B VLM's OWN 64K-128K full-context inference via a query-conditioned
+  selection/adaptation, in the position-dilution regime. **Verified-open slot:** no selection/compression/
+  recalibration/TTT method has ever been evaluated on **MMLongBench** (2505.10610; Qwen VLM ICL 95.6→46.2
+  at 8K→128K).
+- **Ranked shortlist (§7 governs):** **C1** query-conditioned threshold-free KV/token selection (flagship,
+  on native-long **Qwen3-VL-8B**, cached 17G) > **C6** reader-calibration adapter (lead if the reader gate
+  fails) > **C3** per-instance TTT (oracle-LoRA gate) > **C2** M-RoPE remap (C1 ablation) > C4 audio (KILLED,
+  HeadRouter already ~103%) > C5 write-policy (parked). All hang off ONE pinned MMLongBench screen.
 
-## Immediate next action = put the mandate-vs-evidence FORK to the human (NOT another probe)
-Every cell now converges on the ≤9B boundary (reader-wall SCC/D1/LVOmniBench; retrieval-can't-beat-panel
-O13 + CG-Bench). Do NOT build the CG-Bench retriever. Get a human DEC among:
-- **(a) ship the boundary paper** (rigorous, demonstrated — but the boundary the mandate refused → the
-  mandate is on the table);
-- **(b) scale-reframe** to Qwen3-Omni-30B (wider margin; DEC1 amendment; red-team called scale weak);
-- **(c) breadth-search a structurally-different method class** OUTSIDE retrieval-over-long-video (the last
-  honest method-shot; breadth-first with a cheap ceiling gate each — NOT a deep single-cell dive);
-- **(d) step back + re-weigh** the whole picture.
-
-## Honest flag (retro §4)
-The last method-shot FAILED outright (not just thin — no edge). The boundary is now the *demonstrated*
-output across every cell. This is the decision, not a probe. Watch for apparatus-becoming-the-work: the
-next move is a human DEC on the fork, not a 6th probe.
+## Immediate next action = human GO on the amended KG1 screen (NOT a probe)
+The plan is designed + red-teamed; nothing to decide unilaterally. On the human GO, run KG1 (§2 of the
+KG1_SCREEN handoff / §7-§8 of the design note): CPU first (download MMLongBench, pin the ~150-item subset,
+KG2 census) → freeze the bar → GPU-smoke → the ~1-1.5 inference-only GPU-day run on Qwen3-VL-8B (full /
+oracle-evidence / executed-retrieval / random+truncation). Route by the outcome: **saturated** → boundary
+evidence; **reader-fails** → C6 leads; **oracle-clears-with-headroom** → C1 build + the two-stage
+confirmatory (≥500 examples). Primaries = LongDocURL/SlideVQA/Cars+iNat-ICL; **VRAG = saturation control
+only**; the panel is EXECUTED not cited; n=150 is a SCREEN.
 
 ## Guardrails
-`ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, GPU-smoke the full path, freeze bars
-(git+chmod444+sha256) before the runs that read them, cross-family the bars (they're DRAFT), commit at
-STOP, NEVER push, NEVER ingest the spine. Cross-family: cursor-agent (Sol+codex). Data: CG-Bench + LVOmni
-both gated (access granted). Models cached: Omni-7B, BGE(+reranker), clip-ViT-B-32, CLAP.
+`ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, GPU + dataset download = human gate,
+freeze bars (git+chmod444+sha256) before the run, GPU-smoke the full path, cheap-kill-first, cross-family
+the bars, commit at STOP, NEVER push, NEVER ingest the spine. **Org Claude spend limit was HIT — economize
+subagents.** Do NOT re-run the dead cells (SCC/D1/LVOmniBench/O13/CG-Bench-join).
