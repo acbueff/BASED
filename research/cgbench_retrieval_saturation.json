@@ -1,0 +1,48 @@
+{
+  "probe": "cgbench_retrieval_saturation",
+  "n_used": 259,
+  "n_subset": 281,
+  "recall_at_k": {
+    "bm25": {
+      "1": 0.0502,
+      "3": 0.0888,
+      "5": 0.1313
+    },
+    "dense": {
+      "1": 0.1429,
+      "3": 0.2625,
+      "5": 0.3514
+    },
+    "rerank": {
+      "1": 0.1158,
+      "3": 0.2124,
+      "5": 0.2394
+    }
+  },
+  "random_recall_at_k": {
+    "1": 0.0519,
+    "3": 0.14,
+    "5": 0.2179
+  },
+  "verdict": {
+    "verdict": "INDETERMINATE_HUMAN",
+    "reason": "best recall@5=0.351 in the middle band (0.35, 0.6) vs random 0.218 \u2014 human",
+    "legs": {
+      "recall5_by_method": {
+        "bm25": 0.1313,
+        "dense": 0.3514,
+        "rerank": 0.2394
+      },
+      "best_recall5": 0.3514,
+      "best_method": "dense",
+      "random_recall5": 0.2179,
+      "T_sat": 0.6,
+      "T_room": 0.35
+    }
+  },
+  "config": {
+    "win_s": 30.0,
+    "n": 300,
+    "seed": 0
+  }
+}
