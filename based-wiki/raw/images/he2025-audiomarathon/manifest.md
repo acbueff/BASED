@@ -1,0 +1,5 @@
+- fig-1.png — Overview of AudioMarathon's 10 sub-tasks (ASR, SCR, SER, ASC, MC, SED, ER, SD, SAR, SGR) with example QA cards.
+- fig-2.png — The six-stage data-construction pipeline (source selection → merge → tool → processing → manual verify → finalize).
+- fig-3.png — Per-dataset duration and average length in AudioMarathon.
+- fig-4.png — Task composition of AudioMarathon by category (Speech Content Extraction / Audio Classification / Speaker Information Modeling).
+- fig-5.png — Latency vs. performance trade-off for Qwen2.5-Omni-3B under token-pruning strategies (Frame vs FastV/DART/Random).

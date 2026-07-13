@@ -1,0 +1,3 @@
+- fig-1.png — VoiceGiraffe example QA across the six task categories: Tier-1 single-hop (Temporal Localization, Semantic Content, Audio Event, Paralinguistic) and Tier-2 multi-hop (Causal Alignment, Event Tracking).
+- fig-2.png — VoiceGiraffe composition: (a) data distribution across five domains, (b) two-tier task taxonomy, (c) hour-scale duration statistics across tasks.
+- fig-3.png — Four-stage data-construction pipeline: VAD segmentation → hierarchical captioning (Qwen3-Omni) → two-tier QA construction (Gemini) → collaborative model-to-human verification.

@@ -1,0 +1,1 @@
+- fig-1.png — CALM model overview: VAE encoder/decoder, causal backbone transformer over noise-mixed latents producing z_long, a short-context transformer producing z_short, and a per-timestep consistency-model head that samples the next continuous latent in one step.
