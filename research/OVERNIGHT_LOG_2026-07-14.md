@@ -12,3 +12,15 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   full 0.63 (the "clear" was oracle-vs-weak-retrieval, not oracle-vs-full). Truncation-defense endpoint needs
   beating max(full,...). n=4 too small (all 4 in the query-invariant subset). RUNNING full n=40 to decide;
   if SATURATED holds, ColPali can't rescue (only strengthens panel) → dispatch Fable on the core wall.
+
+- **[milestone 2] Phase A (qattn scoring) — the DIFFQ CONTROL LOOKS BROKEN FOR C1.** On 34/34 items
+  `qattn_rec == diffq_rec` EXACTLY (21 both-hit, 13 both-miss; qattn recall 0.62). A *coherent different-item*
+  question reproduces qattn's page selection perfectly. Yet feasibility's token-SHUFFLE changed recall on 8/40.
+  Reconciliation (NOT a bug): the selector responds to query COHERENCE / page-saliency, NOT query CONTENT — a
+  shuffled word-salad attends diffusely (drops gold on 8), but ANY coherent question lands on the same salient
+  page. The feasibility "query-driven p<=0.008" was coherent-vs-word-salad, not content-conditioning. **This is
+  the F35 shape recurring** (HASTE: trained query-aware head added no needle-independent selection). The
+  stronger diffq control (handoff-mandated) exposes it. Decisive test = Phase B answer accuracy + the
+  answer-level query-driven control (c1_qattn vs c1_qattn_diffq). Prep: colpali-engine 0.3.17 installed
+  (transformers 5.5.4 compatible, --no-deps, env intact) + ColQwen2-v1.0 adapter + colqwen2-base downloaded;
+  `scripts/c1_colpali_arm.py` built + CPU-selftest green.
