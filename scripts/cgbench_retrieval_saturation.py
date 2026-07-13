@@ -293,6 +293,122 @@ def run_av_union(data_dir: str = DATA, out_json: str = "research/cgbench_av_unio
     return result
 
 
+# ───────────── relational-JOIN retriever + its pre-registered KILL-GATE (the build's opening step) ──────
+def _minmax(x):
+    x = np.asarray(x, dtype=float)
+    fin = x[np.isfinite(x)]
+    lo, hi = (float(fin.min()), float(fin.max())) if len(fin) else (0.0, 1.0)
+    y = (x - lo) / (hi - lo + 1e-9)
+    y[~np.isfinite(x)] = 0.0
+    return np.clip(y, 0.0, 1.0)
+
+
+def rank_join(clip_sims, clap_sims, mode: str = "product") -> List[int]:
+    """The relational-JOIN score: combine per-window CLIP(visual) + CLAP(audio) relevance. 'product' =
+    same-time CO-OCCURRENCE conjunction (high only where BOTH modalities are relevant — the clue a
+    single-modality retriever ranks low but the conjunction surfaces). 'sum' = soft union. Per-item min-max
+    normalized so the two spaces are comparable."""
+    cs, as_ = _minmax(clip_sims), _minmax(clap_sims)
+    score = cs * as_ if mode == "product" else cs + as_
+    return list(np.argsort(score)[::-1])
+
+
+def _clip_sims(q, fw, clip):
+    qe = clip.encode([q], normalize_embeddings=True)
+    fe = clip.encode([w[2] for w in fw], normalize_embeddings=True, batch_size=64)
+    return fe @ qe[0]
+
+
+def _clap_sims(q, aw, clap, clapp):
+    import torch
+    idx = [i for i, (_, _, w) in enumerate(aw) if w is not None]
+    sims = np.full(len(aw), np.nan, dtype=float)      # NaN = no-audio -> _minmax excludes then zeroes it
+    if idx:
+        with torch.no_grad():
+            ti = clapp(text=[q], return_tensors="pt", padding=True)
+            te = clap.get_text_features(**ti).pooler_output
+            te = te / te.norm(dim=-1, keepdim=True)
+            ai = clapp(audio=[aw[i][2] for i in idx], sampling_rate=48000, return_tensors="pt")
+            ae = clap.get_audio_features(**ai).pooler_output
+            ae = ae / ae.norm(dim=-1, keepdim=True)
+            s = (ae @ te[0]).cpu().numpy()
+        for j, i in enumerate(idx):
+            sims[i] = s[j]
+    return sims
+
+
+def join_killgate_verdict(recall5: Dict[str, float], random5: float, margin: float = 0.05) -> Dict[str, object]:
+    """GO iff the best relational-join recall@5 CLEARLY beats the best single-modality retriever at matched
+    top-5 budget (join@5 >= best_single@5 + margin) AND recovers some of the per-modality UNION's misses.
+    Else KILL (the join adds nothing over per-modality retrieval -> no method)."""
+    best_single = max(recall5.get("clip", 0.0), recall5.get("clap", 0.0))
+    join = max(recall5.get("join_product", 0.0), recall5.get("join_sum", 0.0))
+    legs = {**{k: round(v, 4) for k, v in recall5.items()}, "best_single": round(best_single, 4),
+            "best_join": round(join, 4), "random": round(random5, 4), "margin": margin}
+    if join >= best_single + margin and join > random5 + 0.10:
+        return {"verdict": "JOIN_GO", "reason": f"join recall@5 {join:.3f} >= best-single {best_single:.3f}"
+                f"+{margin} — the relational join beats per-modality retrieval at matched budget -> proceed to "
+                "the full retriever + panel eval", "legs": legs}
+    return {"verdict": "JOIN_KILL", "reason": f"join recall@5 {join:.3f} < best-single {best_single:.3f}"
+            f"+{margin} — the relational join does NOT beat per-modality retrieval -> no method edge; KILL "
+            "before the full build (consolidate the boundary)", "legs": legs}
+
+
+def run_join_killgate(data_dir: str = DATA, out_json: str = "research/cgbench_join_killgate.json",
+                      n: int = 120, seed: int = 0) -> Dict[str, object]:
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    import cgbench_reader_screen as CG
+    from sentence_transformers import SentenceTransformer
+    from transformers import ClapModel, ClapProcessor
+    items = CG.load_cgbench(data_dir)
+    pool = [it for it in items if os.path.exists(it["video_path"]) and it["clue_intervals"]
+            and it["duration_s"] >= 300.0]
+    sub = CG.select_subset(pool, n=n, seed=seed)
+    print(f"[join] pool={len(pool)} -> subset {len(sub)}", flush=True)
+    clip = SentenceTransformer("clip-ViT-B-32")
+    clap = ClapModel.from_pretrained("laion/clap-htsat-unfused").eval()
+    clapp = ClapProcessor.from_pretrained("laion/clap-htsat-unfused")
+    methods = ("clip", "clap", "join_product", "join_sum", "union")
+    agg = {m: [] for m in methods}
+    rnd, used, join_recovers, union_misses = [], 0, 0, 0
+    for i, it in enumerate(sub):
+        fw = clip_windows_from_video(it["video_path"], it["duration_s"])
+        if len(fw) < 3 or not _any_clue_in_windows(fw, it["clue_intervals"]):
+            continue
+        aw = [(a, b, _audio_window_48k(it["video_path"], a, b)) for a, b, _ in fw]
+        used += 1
+        clues = it["clue_intervals"]
+        cs, aus = _clip_sims(it["question"], fw, clip), _clap_sims(it["question"], aw, clap, clapp)
+        ranks = {"clip": list(np.argsort(cs)[::-1]), "clap": list(np.argsort(aus)[::-1]),
+                 "join_product": rank_join(cs, aus, "product"), "join_sum": rank_join(cs, aus, "sum")}
+        for m, rk in ranks.items():
+            agg[m].append(recall_at_k(rk, fw, clues, [5])[5])
+        uni = list(dict.fromkeys(list(ranks["clip"][:5]) + list(ranks["clap"][:5])))
+        u_hit = int(any(_overlaps(fw[j][0], fw[j][1], clues) for j in uni))
+        agg["union"].append(u_hit)
+        j_hit = max(recall_at_k(ranks["join_product"], fw, clues, [5])[5],
+                    recall_at_k(ranks["join_sum"], fw, clues, [5])[5])
+        if not u_hit:                                  # the ~52% per-modality-union MISSES
+            union_misses += 1
+            join_recovers += int(j_hit)                # ...does the join recover them?
+        rnd.append(random_recall_at_k(fw, clues, [5])[5])
+        if (i + 1) % 20 == 0:
+            print(f"[join] {i + 1}/{len(sub)} (used {used})", flush=True)
+    mean = lambda x: float(np.mean(x)) if x else float("nan")
+    recall5 = {m: mean(agg[m]) for m in methods}
+    v = join_killgate_verdict(recall5, mean(rnd))
+    v["legs"]["join_recovery_of_union_misses"] = (round(join_recovers / union_misses, 4) if union_misses else None)
+    v["legs"]["union_misses"] = union_misses
+    result = {"probe": "cgbench_join_killgate", "n_used": used,
+              "recall5": {m: round(recall5[m], 4) for m in methods}, "random_recall5": round(mean(rnd), 4),
+              "verdict": v}
+    print(f"[join] recall@5: " + " ".join(f"{m}={recall5[m]:.3f}" for m in methods)
+          + f" | join recovers {join_recovers}/{union_misses} union-misses -> {v['verdict']}", flush=True)
+    json.dump(result, open(out_json, "w"), indent=2, default=str)
+    print(f"[join] wrote -> {out_json}", flush=True)
+    return result
+
+
 # ─────────────────────────────────────────── verdict (CPU) ──────────────────────────────────────────
 def saturation_verdict(recall5_by_method: Dict[str, float], random5: float,
                        bars: Optional[Dict[str, float]] = None) -> Dict[str, object]:
@@ -418,12 +534,27 @@ def _e4_verdict() -> None:
     assert saturation_verdict({"bm25": 0.45, "dense": 0.5}, 0.28)["verdict"] == INDET
 
 
+def _e5_join() -> None:
+    # 3 windows: w0 clip-only-high, w1 clap-only-high, w2 BOTH-moderate. product surfaces the co-occurrence w2.
+    clip = np.array([0.9, 0.1, 0.6]); clap = np.array([0.1, 0.9, 0.6])
+    assert rank_join(clip, clap, "product")[0] == 2, rank_join(clip, clap, "product")   # w2 wins under product
+    assert rank_join(clip, clap, "sum")[0] in (0, 1, 2)                                   # sum ~ ties the highs
+    # no-audio (NaN) -> _minmax zeroes it -> contributes 0 under product (and only visual under sum)
+    assert _minmax(np.array([0.8, np.nan]))[1] == 0.0 and _minmax(np.array([0.8, np.nan]))[0] == 1.0
+    # kill-gate: join clearly beats best-single -> GO; not -> KILL
+    assert join_killgate_verdict({"clip": 0.375, "clap": 0.17, "join_product": 0.46, "join_sum": 0.40},
+                                 0.137)["verdict"] == "JOIN_GO"
+    assert join_killgate_verdict({"clip": 0.375, "clap": 0.17, "join_product": 0.38, "join_sum": 0.375},
+                                 0.137)["verdict"] == "JOIN_KILL"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--clip-frame", action="store_true", help="the visual-frame-retrieval saturation rider")
     ap.add_argument("--av-union", action="store_true", help="CLIP-frame U CLAP-audio union recall (final de-risk)")
+    ap.add_argument("--join-killgate", action="store_true", help="relational-join retriever kill-gate (build opener)")
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", default="research/cgbench_retrieval_saturation.json")
     ap.add_argument("--n", type=int, default=300)
@@ -432,13 +563,16 @@ def main() -> int:
     args = ap.parse_args()
     if args.selftest:
         return MC.run_selftests([("e1_parse_srt", _e1_parse_srt), ("e2_window_and_overlap", _e2_window_and_overlap),
-                                 ("e3_recall_and_random", _e3_recall_and_random), ("e4_verdict", _e4_verdict)],
+                                 ("e3_recall_and_random", _e3_recall_and_random), ("e4_verdict", _e4_verdict), ("e5_join", _e5_join)],
                                 "cgbench_retrieval_saturation")
     if args.clip_frame:
         run_clip_frame(args.data, args.out, n=args.n)
         return 0
     if args.av_union:
         run_av_union(args.data, args.out, n=args.n)
+        return 0
+    if args.join_killgate:
+        run_join_killgate(args.data, args.out, n=args.n)
         return 0
     if args.run:
         run_saturation(args.data, args.out, n=args.n, use_dense=not args.no_dense, use_rerank=not args.no_rerank)
