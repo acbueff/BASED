@@ -35,7 +35,8 @@ from typing import Dict, List, Optional, Tuple
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kg1_screen as K
 
-PAGE_TOKENS_COARSE = 128          # target visual tokens/page for SCORING (not reading)
+PAGE_TOKENS_COARSE = 128          # max visual tokens/page for SCORING (not reading)
+TARGET_TOTAL_TOKENS = 3500        # cap total scoring context so single-forward EAGER prefill fits (~2GB)
 PIN = "research/kg1_pinned_subset.json"
 
 
@@ -114,10 +115,9 @@ def load_scorer(heads_path: Optional[str] = None, page_tokens: int = PAGE_TOKENS
         for h in d["retrieval_heads"]:
             heads_by_layer.setdefault(int(h["layer"]), []).append(int(h["head"]))
 
-    # coarse resize: longest side so that grid ~ sqrt(page_tokens*4)*28 px
-    side = int((page_tokens * 4) ** 0.5) * 28  # merge=2 => tokens = (h/28*w/28)/4
-
-    def coarse_image(path):
+    def coarse_image(path, page_tokens_i):
+        # longest side so grid ~ sqrt(page_tokens*4)*28 px (merge=2 => tokens = (h/28*w/28)/4)
+        side = int((page_tokens_i * 4) ** 0.5) * 28
         im = Image.open(path).convert("RGB")
         w, h = im.size
         scale = side / max(w, h)
@@ -126,10 +126,12 @@ def load_scorer(heads_path: Optional[str] = None, page_tokens: int = PAGE_TOKENS
         return im
 
     @torch.no_grad()
-    def score_pages(page_paths: List[str], question: str, chunk_pages: int = 24):
-        """Return per-page qattn scores (coarse). Chunked-by-pages prefill if many pages (keeps eager bounded)."""
-        # build content: interleave "Document: <image>" per page with coarse PIL images
-        imgs = [coarse_image(os.path.join(K.IMAGE_ROOT, p)) for p in page_paths]
+    def score_pages(page_paths: List[str], question: str):
+        """Return per-page qattn scores. ADAPTIVE coarse res: cap total context ~TARGET_TOTAL so the single
+        eager prefill fits (fewer tokens/page for many-page items)."""
+        n = len(page_paths)
+        page_tokens_i = max(32, min(page_tokens, TARGET_TOTAL_TOKENS // max(1, n)))
+        imgs = [coarse_image(os.path.join(K.IMAGE_ROOT, p), page_tokens_i) for p in page_paths]
         content, texts = [], []
         for i, im in enumerate(imgs):
             content.append({"type": "text", "text": f"Document page {i}: "})
@@ -170,13 +172,19 @@ def feasibility(n: int, heads_path: Optional[str]):
     items = [it for it in pin["items"] if it["dataset"] == "longdocurl"]
     if n:
         items = items[:n]
+    import torch
     score_pages = load_scorer(heads_path)
     rows = []
     for it in items:
         pages = it["context_spec"]["page_images"]
         gold = it["gold"]["gold_page_indices"]
         b = max(1, len(gold))
-        ps = score_pages(pages, it["question"])
+        try:
+            ps = score_pages(pages, it["question"])
+        except torch.cuda.OutOfMemoryError:
+            torch.cuda.empty_cache()
+            print(f"  {it['uid'][:34]:34s} pages={len(pages):3d} SKIPPED (OOM)", flush=True)
+            continue
         sel = topb_pages(ps, b)
         rec = gold_recall_at_b(sel, gold)
         # wrong-q control: shuffled question tokens
