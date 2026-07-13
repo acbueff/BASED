@@ -281,10 +281,45 @@ frozen.**
      win/stride robustness sweep, macro AND distribution-weighted reporting (`stratified_report`).
   New verdict tree: DEAD (instrument / prior-answerable-vs-blind / reader-ceiling) → INDETERMINATE
   (denom-floor) → TEXT_SATURATED → INDETERMINATE_NEEDS_FLAT_AV_AND_INCUMBENT → GREENLIGHT.
-- **STOP HERE:** subset videos (~29 GB) downloading; the harness is valid-by-design but the bar is NOT yet
-  frozen (freeze after the videos land + the GPU arms are implemented+smoked). **A5 next** = implement the
-  Omni Thinker arms (`run_omni_mc` with `use_audio_in_video=True`; uniform / oracle-K / flat-AV / text-ret
-  / blind) + the required controls, GPU-smoke, then freeze (A4) + run (A6). No GPU until CPU-green + frozen.
+- **A5 (implement+smoke) DONE:** Omni-Thinker arms (constrained 4-letter scoring → answer+confidence). GPU
+  smoke caught 2 env bugs (ffmpeg-PATH; torchvision video-reader broken) → fixed via pyav-frames +
+  ffmpeg-audio bypass → 0 errors. Commit `91a6f94`. **A4-freeze DONE:** `research/lvomni_ceiling_frozen_meta.json`
+  (sha-pinned, chmod 444).
+
+### A6 RESULT (2026-07-13) — `DEAD_READER_CEILING` (n=120, 0 errors). The M8/LVOmniBench-on-Omni-7B cell is DEAD.
+| arm | acc | note |
+|---|---|---|
+| uniform (whole video, visual) | **0.358** | naive, no localization |
+| oracle (confidence-routed single-window, +audio) | **0.317** | the localizer CEILING — LOWER than uniform |
+| blind_reader (text-only, no A/V) | **0.300** | closed-book prior |
+| best-of-8 (multiplicity-inflated) | 0.625 | BELOW its null 0.900 → per-window worse-than-random-with-8-tries |
+| blind-majority floor | 0.308 | the bar to beat |
+
+- **Verdict fires at the closed-book gate:** LB95(oracle − blind) = **−0.067 ≤ 0** → PRIOR-ANSWERABLE (the
+  video does not significantly beat text priors). Also LB95(oracle − uniform) = **−0.108** → localization
+  doesn't help (oracle < uniform). Everything sits at the blind-majority floor (~0.30–0.36).
+- **INSTRUMENT VALIDITY (the key sanity check — passes):** our uniform 0.358 / oracle 0.317 **reproduce the
+  published open-model band on LVOmniBench (~32%, ≤35%)** → the harness is faithful and the model is
+  genuinely at its ceiling, NOT a broken instrument. best-of-8 (0.625) >> oracle (0.317) shows outputs vary
+  by input (not a collapsed-letter artifact); best-of-8 < its 0.900 null shows the windows give CORRELATED
+  (prior-driven) answers — coherent with prior-answerable. No stratum shows AV benefit (music/sound oracle
+  ≤ blind; sound WORSE with the window).
+- **READ:** at 7B, Omni answers LVOmniBench largely from text priors (near floor); localizing AV evidence —
+  even the confidence-routed oracle WITH audio — does not beat a naive glance or the blind prior. **The
+  READER is the wall, not localization/retrieval → no query-conditioned AV retrieval method can win on this
+  cell.** A5b (text_ret / flat_av / incumbent) is MOOT: the DEAD is upstream (oracle beats neither uniform
+  nor blind → there is no localization headroom to attribute). The v1-uniform visual-only caveat does NOT
+  rescue it — oracle had the audio+localization advantage and still lost.
+- **STRATEGIC:** this is the **THIRD cell** to die on the **≤9B reader/PRODUCTION wall** (text: SCC/D1;
+  video-counting: D1; now audio-visual: LVOmniBench) — confirming the cross-family red-team's thesis that
+  the ≤9B reader is the recurring bottleneck, across modalities. The cheap-kill saved the training spend
+  (~1.6 GPU-h to kill vs building+training a retriever). Result: `research/lvomni_ceiling_result.json`.
+  **FORK → human** (mandate = pivot, don't accept the negative): (a) amend the charter to a STRONGER reader
+  (Qwen3-Omni-30B — but it gets only 35.8% on LVOmniBench, barely above 7B's 32%, so the reader wall likely
+  persists — the red-team's "scale is weak" call); (b) find a cell where the ≤9B reader is COMPETENT-given-
+  evidence yet retrieval is the bottleneck (but O13 closed entity-QA to retrieval-saturation, and this
+  closes AV-MC to the reader wall — the space is narrow); (c) the honest tension: the accumulating evidence
+  (SCC, D1, O13, LVOmniBench) keeps pointing at the boundary conclusion the mandate refuses.
 
 ### A1 RESULT (2026-07-13, web + arXiv source-verified) — the lane SURVIVES with a SHARPENED novelty and a HIGHER baseline bar.
 - **LVOmniBench (arXiv 2603.19217) CONFIRMED:** "Pioneering Long Audio-Video Understanding Evaluation for

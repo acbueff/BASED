@@ -1,0 +1,1162 @@
+{
+  "probe": "lvomni_ceiling_cheap_kill_core",
+  "n": 120,
+  "smoke": 0,
+  "config": {
+    "K": 8,
+    "win_s": 120.0,
+    "uniform_frames": 64,
+    "oracle_fps": 1.0,
+    "model_id": "Qwen/Qwen2.5-Omni-7B",
+    "seed": 0,
+    "per_stratum": 40
+  },
+  "accuracies": {
+    "uniform": 0.3583,
+    "oracle": 0.3167,
+    "blind_reader": 0.3
+  },
+  "best_of_k_acc": 0.625,
+  "best_of_k_null": 0.8999,
+  "blind_majority_floor": 0.3083,
+  "stratified": {
+    "uniform": {
+      "by_stratum": {
+        "music": 0.2,
+        "sound": 0.5,
+        "speech": 0.375
+      },
+      "macro": 0.35833333333333334,
+      "weighted": 0.3654092702169625
+    },
+    "oracle": {
+      "by_stratum": {
+        "music": 0.275,
+        "sound": 0.3,
+        "speech": 0.375
+      },
+      "macro": 0.31666666666666665,
+      "weighted": 0.3530571992110454
+    },
+    "blind_reader": {
+      "by_stratum": {
+        "music": 0.3,
+        "sound": 0.375,
+        "speech": 0.225
+      },
+      "macro": 0.3,
+      "weighted": 0.25199704142011836
+    },
+    "best_of_k": {
+      "by_stratum": {
+        "music": 0.55,
+        "sound": 0.7,
+        "speech": 0.625
+      },
+      "macro": 0.625,
+      "weighted": 0.6232988165680473
+    }
+  },
+  "verdict": {
+    "verdict": "DEAD_READER_CEILING",
+    "reason": "LB95(oracle-blind_reader)=-0.067<=0 (prior-answerable; the video does not significantly beat text priors)",
+    "legs": {
+      "oracle": 0.3167,
+      "uniform": 0.3583,
+      "text_ret": null,
+      "blind_reader": 0.3,
+      "oracle_minus_uniform": -0.0417,
+      "lb95_oracle_minus_uniform": -0.1083,
+      "lb95_oracle_minus_blind": -0.0667,
+      "text_capture_frac": null,
+      "chance": 0.25,
+      "H": 0.07,
+      "S": 0.7,
+      "denom_floor": 0.12,
+      "n": 120
+    }
+  },
+  "log": {},
+  "rows": [
+    {
+      "qid": "0013",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0055",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0094",
+      "audio": "music",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0129",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0155",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0174",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0197",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0213",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0264",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0276",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0283",
+      "audio": "music",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0326",
+      "audio": "music",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0330",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0337",
+      "audio": "music",
+      "gold": "A",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0411",
+      "audio": "music",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0416",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0419",
+      "audio": "music",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0438",
+      "audio": "music",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0541",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0546",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0551",
+      "audio": "music",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0625",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0631",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0686",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0706",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0726",
+      "audio": "music",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0742",
+      "audio": "music",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0745",
+      "audio": "music",
+      "gold": "B",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0761",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0800",
+      "audio": "music",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0813",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0840",
+      "audio": "music",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0851",
+      "audio": "music",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0885",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0890",
+      "audio": "music",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0919",
+      "audio": "music",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0960",
+      "audio": "music",
+      "gold": "C",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0979",
+      "audio": "music",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0987",
+      "audio": "music",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "1006",
+      "audio": "music",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0012",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0017",
+      "audio": "sound",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0078",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0086",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0096",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0152",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0158",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0196",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0216",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0219",
+      "audio": "sound",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0246",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0253",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0281",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0319",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0349",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0360",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0431",
+      "audio": "sound",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0520",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0534",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0566",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0589",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0590",
+      "audio": "sound",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0615",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0628",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0645",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0657",
+      "audio": "sound",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0665",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0679",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0707",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0788",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0790",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0793",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0818",
+      "audio": "sound",
+      "gold": "C",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0829",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0844",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0951",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0961",
+      "audio": "sound",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0967",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0991",
+      "audio": "sound",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "1012",
+      "audio": "sound",
+      "gold": "A",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0001",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0002",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0006",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0009",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0016",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0045",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0063",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0105",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0122",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0144",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0154",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0183",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0266",
+      "audio": "speech",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0279",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0307",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0318",
+      "audio": "speech",
+      "gold": "A",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0341",
+      "audio": "speech",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0347",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0425",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0461",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0570",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0599",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": true,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0660",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0700",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0701",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0735",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0758",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0783",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": true,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0789",
+      "audio": "speech",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0795",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0804",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0807",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0815",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": true
+    },
+    {
+      "qid": "0824",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0896",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0950",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0963",
+      "audio": "speech",
+      "gold": "B",
+      "uniform": false,
+      "blind": true,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "0973",
+      "audio": "speech",
+      "gold": "D",
+      "uniform": true,
+      "blind": true,
+      "oracle": true,
+      "best_of_k": true
+    },
+    {
+      "qid": "0999",
+      "audio": "speech",
+      "gold": "C",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    },
+    {
+      "qid": "1005",
+      "audio": "speech",
+      "gold": "A",
+      "uniform": false,
+      "blind": false,
+      "oracle": false,
+      "best_of_k": false
+    }
+  ]
+}
