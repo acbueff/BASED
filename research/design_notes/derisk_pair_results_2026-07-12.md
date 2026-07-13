@@ -216,3 +216,66 @@ window limit, all at once). Recommend: (1) human DEC to commit the M8/LVOmniBenc
 the relational-join framing; (2) run the already-built AQ-8/AQ-9 oracle-join ceiling probe FIRST
 (cheap-kill-first); (3) a prior-art verification pass on the flagged preprints. Use the M1-alive result
 below only as the tie-breaker for whether visual-counting M1 survives even as a component.
+
+---
+## 5. HUMAN DECISION (2026-07-13) → (A) ACTIVATE the M8 / LVOmniBench lane. Ordered cheap-kill-first plan.
+The human chose (A): commit the discrimination + AV-temporal-join lane on Qwen2.5-Omni-7B; run the
+AQ-8/AQ-9 oracle-join ceiling probe + a prior-art verification pass BEFORE any training; report a
+beat/no-beat before big spend. This is a DEC (new base + benchmark + lane) — assign a spine id at ingest.
+
+**The ordered plan (each step is a cheap kill; do NOT skip to training):**
+- **A1. Prior-art verification pass (GPU-free, FIRST — it can kill the novelty before any download/build).**
+  Verify from source: (i) LVOmniBench specs + the reported open-model scores (Omni-7B ~32%, Qwen3-Omni-30B
+  ~35.8%) and that it is MC + joint-AV-required; (ii) exactly what video-SALMONN S / OmniZip / StreamKV /
+  ReKV / LiveVLM / MuKV DO (confirm they are forward-only eviction / retention, NO query-time RELATIONAL
+  temporal join) — the defensible novelty is "hard-bimodal, hypothesis-conditioned relational retrieval
+  with explicit temporal joins, vs modality-complete baselines"; (iii) FLARE (cross-modal training data)
+  and the SVCBench/VidNum scale numbers Sol cited. If the temporal-join novelty is already published → the
+  lane rescopes or dies HERE, cheaply. (Cross-family + web; the team's own cache doc + based-wiki are the
+  starting digests.)
+- **A2. AQ-13(b) data/substrate prep (network/CPU, now unblocked by the DEC):** pull LVOmniBench (275 mp4,
+  ungated), AudioMarathon; fetch/verify Qwen2.5-Omni-7B in the `ml` env against the in-tree transformers
+  v5 Cache API (cache doc §8.4-5).
+- **A3. Build + CPU-test the oracle-join ceiling harness (AQ-8/AQ-9; the M8 GPU/data halves are currently
+  gated skeletons in `scripts/iceberg_probes.py` + `scripts/mm_census.py` — wire them real, self-test on
+  CPU).** The ceiling probe: on ~100 LVOmniBench items, does an ORACLE temporal-join (gold-time AV
+  evidence, relationally joined) beat the modality-complete panel (BM25 + dense + reranker + IRCoT +
+  full-context)? oracle ≤ panel + margin → the lane dies before training (the cheap kill).
+- **A4. Pre-register + freeze the AQ-8/AQ-9 mini-bar** (git + chmod 444 + sha256; MECE verdict tree;
+  wrong-query + modality-complete-baseline controls — the F36/O13 discipline).
+- **A5. GPU-SMOKE the full path, then run the ceiling probe** (hold `.haste_gpu.lock`, IPv4, offline,
+  detached). NOTE: this is a NEW-direction GPU run beyond the D1-ladder autonomy — it rides on THIS DEC's
+  approval of the "~1 GPU-day AQ-8/AQ-9" step; surface the beat/no-beat before any training/panel spend.
+- **A6. Report → gate:** oracle-join beats the panel → build the trainable join retriever (FLARE) → the
+  real eval. Oracle-join does NOT beat the panel → the lane is a boundary result → back to the human.
+
+**Immediate next action = A1 (prior-art verification), then A2 prep. No GPU until A3 is CPU-green + A4
+frozen.**
+
+### A1 RESULT (2026-07-13, web + arXiv source-verified) — the lane SURVIVES with a SHARPENED novelty and a HIGHER baseline bar.
+- **LVOmniBench (arXiv 2603.19217) CONFIRMED:** "Pioneering Long Audio-Video Understanding Evaluation for
+  Omnimodal LLMs" — 275 videos, 10–90 min, 1,014 QA, joint audio-visual required; open-source models
+  <35%, Gemini 3 Pro ~65%. Real benchmark, large headroom, joint-AV. ✓
+- **FLARE (arXiv 2605.10228) CONFIRMED:** "Full-Modality Long-Video Audiovisual Retrieval Benchmark with
+  User-Simulated Queries" — 86,350 vision-only + 135,003 audio-only + 53,580 cross-modal queries → both a
+  training source and a modality-complete retrieval eval (cross-modal queries fail under one modality). ✓
+- **video-SALMONN S (arXiv 2510.11129) = the load-bearing prior-art correction + a MANDATORY BASELINE.**
+  Its "Prompt-Dependent Memory Reader" is a **FLAT, single-stage** prompt-conditioned attention selection
+  over the LLM KV-cache (avg prompt→position attention); **audio tokens BYPASS the memory entirely** (~1/75
+  of visual tokens → fed direct, no query-conditioned audio retrieval); **NO relational/temporal join**
+  between modalities; it does **NOT** evaluate on LVOmniBench (uses Video-MME/LVBench/VideoEvalPro/ELViM/
+  StreamingBench); SOTA among 7-8B, +3-7% on long-video. → **The broad "query-conditioned AV KV retrieval"
+  slot is CLAIMED (handoff §2-iii "unclaimed" DEFINITIVELY REFUTED); video-SALMONN S must be a baseline (a
+  stronger, same-scale bar than the BM25/dense/reranker/IRCoT/full panel).**
+- **Closest temporal-retrieval competitor (arXiv 2512.06334) = flat cross-modal + segmentation (KDE-GMM
+  keyframes + LLM query expansion, a challenge-entry), NO relational join.** Neighborhood otherwise crowded
+  by StreamMem (query-AGNOSTIC), AccKV / OmniMem / CodecSight (efficiency/compression), all non-relational.
+- **A1 VERDICT — SURVIVES; the DEFENSIBLE NOVELTY is now sharply located:** hard-bimodal,
+  hypothesis-conditioned retrieval with (a) a FIRST-CLASS query-conditioned **AUDIO** retrieval path (the
+  thing video-SALMONN S bypasses — and where Sol's "off-screen non-speech audio is under-indexed" bites)
+  and (b) an EXPLICIT RELATIONAL TEMPORAL JOIN to the visual path (same-time co-occurrence / before-after /
+  overlap / repeated co-occurrence), evaluated on LVOmniBench. **Two consequences for A3:** the oracle-join
+  ceiling probe MUST include video-SALMONN S (the real 7-8B incumbent) alongside the panel + FLARE
+  modality-complete retrieval baselines; and the AUDIO retrieval path must be first-class (the
+  differentiator), not bypassed. (SVCBench/VidNum scale numbers left un-reverified — scale is not the
+  chosen path.) A1 did its job: no download/build spent on a dead-on-arrival novelty; the bar is now honest.
