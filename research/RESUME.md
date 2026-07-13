@@ -27,12 +27,20 @@ oracle 0.66≈8K 0.69; CLIP retrieval fails recall 0.10-0.20; LB95 +0.32/+0.35) 
 build. ICL cars196/inat2021 → SATURATED (CLIP image-image recall ~1.0 = O13). VRAG infoseek control →
 entity-linking wall. slidevqa EXCLUDED (oracle 0.10<<full 0.70; instrument-unreliable, doesn't affect verdict).
 
-**DECISIVE CAVEAT / the pending human decision:** longdocurl's clear used CLIP (weak doc-page retriever); the
-frozen bar specified a **ColPali-class** retriever. The ICL cells PROVE CLIP saturates when it's the right
-modality → the docQA retrieval-failure is likely a CLIP-modality artifact (the O13 trap), and ColPali may
-SATURATE longdocurl and evaporate the clear. **NEXT = human GPU/download gate: run the ColPali gate-(b)
-re-check on longdocurl BEFORE any C1 build.** If ColPali stays low → real headroom → C1 build + ≥500
-confirmatory. If ColPali saturates → SATURATED → boundary evidence strengthens (5th cell on the boundary).
+**Human DEC (post-KG1) = "Build C1 now on longdocurl"** (chose build over the ColPali pre-gate). Orchestrator
+fold-in: **ColPali is now a member of C1's EVALUATION panel** (not a pre-gate) — a doc-QA method must beat a
+strong page retriever for the mandate, so the O13 trap is retired INSIDE the C1 comparison.
+
+## IMMEDIATE NEXT ACTION = build C1 (QSELECT). Plan: `research/design_notes/c1_build_plan_2026-07-13.md`.
+C1 core = PORT the O13 training-free query-conditioned selector `score_context_qattn()` (in
+`scripts/eval_o13_arms.py`; the program's one live positive) text→vision + Qwen2.5→Qwen3-VL: score page
+visual tokens by question→context attention at Qwen3-VL retrieval heads (EAGER two-pass), aggregate per page,
+select top-b, read. Build order: (1) port `scripts/identify_retrieval_heads.py` → mine Qwen3-VL-8B heads;
+(2) add `c1_qattn` arm to `kg1_screen.py` (CPU-selftest page-agg+budget); (3) integrate ColPali retriever;
+(4) GPU-smoke; (5) freeze → run longdocurl (40 frozen items × arms) → truncation-defense endpoint + MANDATORY
+qattn_wrongq control; (6) cross-family review the positive (Sol+codex) BEFORE believing it → confirmatory ≥500.
+The win = c1_qattn beats the FULL panel (incl. ColPali) at matched budget, LB95>0. Risk: ColPali may saturate
+longdocurl → SATURATED (the O13 trap, now inside C1's panel).
 
 ## Guardrails
 `ml` env, IPv4, offline flags, one GPU job on `.haste_gpu.lock`, GPU + dataset download = human gate,
