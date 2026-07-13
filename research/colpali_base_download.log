@@ -1,0 +1,4 @@
+=== downloading vidore/colqwen2-base ===
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:   6%|▋         | 1/16 [00:00<00:06,  2.29it/s]Fetching 16 files:  50%|█████     | 8/16 [01:54<01:59, 14.91s/it]Fetching 16 files: 100%|██████████| 16/16 [01:54<00:00,  7.18s/it]
+colqwen2-base at /home/andbu/.cache/huggingface/hub/models--vidore--colqwen2-base/snapshots/9fe8a713422a7cb4ef79ca77a09b381ee2243101
+files: ['.gitattributes', 'README.md', 'added_tokens.json', 'chat_template.json', 'config.json', 'generation_config.json', 'merges.txt', 'model-00001-of-00002.safetensors', 'model-00002-of-00002.safetensors', 'model.safetensors.index.json', 'preprocessor_config.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json', 'video_preprocessor_config.json', 'vocab.json']

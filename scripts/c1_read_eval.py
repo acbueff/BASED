@@ -50,8 +50,19 @@ def longdocurl_items(smoke=0):
 
 
 def donor_question(items, i):
-    """A DIFFERENT item's question (deterministic) — the strong query-driven control."""
-    return items[(i + len(items) // 2) % len(items)]["question"]
+    """A genuinely DIFFERENT DOCUMENT's question (deterministic) — the strong query-driven control.
+
+    BUGFIX 2026-07-14: the pin holds 20 unique docs x 2 length buckets (items 0-19 = 64K, 20-39 = the SAME
+    20 docs @128K). The old offset `len//2 = 20` mapped every item to its OWN 128K/64K twin -> an IDENTICAL
+    question -> the diffq control was vacuous (c1_qattn == c1_qattn_diffq by construction). Pick the first
+    item whose orig_id differs from item i's, so the donor is a different document/question.
+    """
+    n = len(items)
+    orig = items[i]["orig_id"]
+    j = (i + 7) % n
+    while items[j]["orig_id"] == orig:
+        j = (j + 1) % n
+    return items[j]["question"]
 
 
 # ── PURE: endpoint + controls (CPU-selftestable) ──
@@ -109,6 +120,7 @@ def phase_a_score(items, smoke=0):
             ps = scorer(pages, it["question"])
             topb = C.topb_pages(ps, b)
             dq = donor_question(items, i)
+            assert dq.strip() != it["question"].strip(), f"donor==real for {it['uid']} (control would be vacuous)"
             ps_d = scorer(pages, dq)
             topb_d = C.topb_pages(ps_d, b)
         except torch.cuda.OutOfMemoryError:

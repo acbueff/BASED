@@ -1,0 +1,8 @@
+=== pip install colpali-engine --no-deps ===
+Collecting colpali-engine==0.3.17
+  Downloading colpali_engine-0.3.17-py3-none-any.whl.metadata (35 kB)
+Downloading colpali_engine-0.3.17-py3-none-any.whl (112 kB)
+Installing collected packages: colpali-engine
+Successfully installed colpali-engine-0.3.17
+=== import check ===
+colpali_engine import OK

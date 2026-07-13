@@ -8,3 +8,77 @@ The `use_fast` parameter is deprecated and will be removed in a future version. 
   [A] longdocurl_64K_longdocurl_79       b=1 qattn_rec=0 diffq_rec=0
   [A] longdocurl_64K_longdocurl_545      b=2 qattn_rec=1 diffq_rec=1
   [A] longdocurl_64K_longdocurl_794      b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_827      b=4 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_64K_longdocurl_1072     b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_1095     b=1 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_64K_longdocurl_722      b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_1130     b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_341      b=2 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_64K_longdocurl_192      b=4 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_629      b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_694      b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_506      b=2 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_145      b=2 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_64K_longdocurl_185      b=2 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_64K_longdocurl_974      b=1 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_494     b=3 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_1126    b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_1041    b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_1118    b=1 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_79      b=1 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_545     b=2 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_794     b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_827     b=4 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_1072    b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_1095    b=1 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_722     b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_1130    b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_341     b=2 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_192     b=4 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_629     b=1 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_694     b=1 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_506     b=2 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_145     b=2 qattn_rec=0 diffq_rec=0
+  [A] longdocurl_128K_longdocurl_185     b=2 qattn_rec=1 diffq_rec=1
+  [A] longdocurl_128K_longdocurl_974     b=1 qattn_rec=0 diffq_rec=0
+[c1-read] PHASE B (read 40 scored items) ...
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:26,  8.65it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 92.97it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 136.47it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 161.08it/s]Loading weights:  13%|█▎        | 98/750 [00:00<00:03, 191.36it/s]Loading weights:  16%|█▋        | 123/750 [00:00<00:02, 209.17it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:02, 213.50it/s]Loading weights:  23%|██▎       | 170/750 [00:00<00:02, 211.68it/s]Loading weights:  26%|██▌       | 193/750 [00:01<00:02, 211.69it/s]Loading weights:  29%|██▉       | 219/750 [00:01<00:02, 224.18it/s]Loading weights:  33%|███▎      | 244/750 [00:01<00:02, 231.49it/s]Loading weights:  36%|███▌      | 268/750 [00:01<00:02, 226.60it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 224.73it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:01, 222.79it/s]Loading weights:  45%|████▌     | 339/750 [00:01<00:01, 230.32it/s]Loading weights:  49%|████▊     | 365/750 [00:01<00:01, 238.47it/s]Loading weights:  52%|█████▏    | 389/750 [00:01<00:01, 237.47it/s]Loading weights:  77%|███████▋  | 578/750 [00:02<00:00, 723.98it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 355.32it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10183.08it/s]
+[1mCLIPModel LOAD REPORT[0m from: sentence-transformers/clip-ViT-B-32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [B] longdocurl_64K_longdocurl_494  c1=0.33 diffq=0.33 full=0.40 clip=0.00 oracle=0.40 rand=0.15
+  [B] longdocurl_64K_longdocurl_1126 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.20
+  [B] longdocurl_64K_longdocurl_1041 c1=0.00 diffq=0.00 full=1.00 clip=0.00 oracle=1.00 rand=0.20
+  [B] longdocurl_64K_longdocurl_1118 c1=1.00 diffq=1.00 full=1.00 clip=1.00 oracle=1.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_79   c1=0.00 diffq=0.00 full=0.67 clip=0.00 oracle=0.67 rand=0.00
+  [B] longdocurl_64K_longdocurl_545  c1=0.22 diffq=0.22 full=0.22 clip=0.08 oracle=0.22 rand=0.04
+  [B] longdocurl_64K_longdocurl_794  c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_827  c1=0.00 diffq=0.00 full=0.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_1072 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.20
+  [B] longdocurl_64K_longdocurl_1095 c1=0.00 diffq=0.00 full=1.00 clip=1.00 oracle=1.00 rand=0.20
+  [B] longdocurl_64K_longdocurl_722  c1=0.00 diffq=0.00 full=0.00 clip=0.00 oracle=0.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_1130 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.20
+  [B] longdocurl_64K_longdocurl_341  c1=0.00 diffq=0.00 full=0.05 clip=0.00 oracle=0.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_192  c1=0.00 diffq=0.00 full=0.00 clip=0.00 oracle=0.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_629  c1=0.00 diffq=0.00 full=1.00 clip=0.00 oracle=0.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_694  c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_506  c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.20
+  [B] longdocurl_64K_longdocurl_145  c1=0.00 diffq=0.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_64K_longdocurl_185  c1=0.40 diffq=0.40 full=0.40 clip=0.40 oracle=0.40 rand=0.00
+  [B] longdocurl_64K_longdocurl_974  c1=0.00 diffq=0.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_128K_longdocurl_494 c1=0.00 diffq=0.00 full=0.00 clip=0.00 oracle=0.40 rand=0.07
+  [B] longdocurl_128K_longdocurl_112 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_128K_longdocurl_104 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_128K_longdocurl_111 c1=0.00 diffq=0.00 full=1.00 clip=1.00 oracle=1.00 rand=0.00
+  [B] longdocurl_128K_longdocurl_79  c1=0.00 diffq=0.00 full=0.67 clip=0.00 oracle=0.67 rand=0.00
+  [B] longdocurl_128K_longdocurl_545 c1=0.22 diffq=0.22 full=0.22 clip=0.08 oracle=0.22 rand=0.07
+  [B] longdocurl_128K_longdocurl_794 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.20
+  [B] longdocurl_128K_longdocurl_827 c1=0.00 diffq=0.00 full=0.00 clip=0.00 oracle=1.00 rand=0.00
+  [B] longdocurl_128K_longdocurl_107 c1=1.00 diffq=1.00 full=1.00 clip=0.00 oracle=1.00 rand=0.00

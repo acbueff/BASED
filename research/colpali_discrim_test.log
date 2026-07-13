@@ -1,0 +1,30 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 12595.51it/s]
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 11248.95it/s]
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 7375.96it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+item longdocurl_64K_longdocurl_1041 n_pages 12 gold [6]
+q: What percentage of writers at The Vineyard Theatre were BIPOC in 2018-19?
+embedded page 0
+embedded page 1
+embedded page 2
+embedded page 3
+embedded page 6
+RANKED (page:score):
+  page 6  <-- GOLD: 23.8183
+  page 2: 18.2908
+  page 1: 17.7253
+  page 3: 17.0625
+  page 0: 16.2578
+GOLD_RANK: [0] (0=top of 5 pages)
+SCORE_SPREAD: 7.5604
+DISCRIM_TEST_DONE

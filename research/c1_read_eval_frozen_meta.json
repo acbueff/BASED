@@ -1,5 +1,5 @@
 {
-  "frozen": "2026-07-14",
+  "frozen": "2026-07-14 (v2: donor_question BUGFIX \u2014 pin has 20 docs x 2 buckets; old offset-20 mapped each item to its identical-question twin -> vacuous diffq control; now pick a different orig_id)",
   "purpose": "C1 read-eval bar \u2014 Phase-1 (no ColPali) then ColPali arm merge",
   "primary_endpoint": "acc(c1_qattn) - max(full,trunc_det,random,clip[,colpali]); paired-bootstrap LB95>0 vs best AND min over panel",
   "query_driven_control": "acc(c1_qattn)-acc(c1_qattn_diffq) LB95>0 (diffq=donor question from a different item)",
@@ -8,7 +8,7 @@
   "buckets": "64K x20 + 128K x20",
   "dataset": "longdocurl",
   "sha256": {
-    "scripts/c1_read_eval.py": "7687c29ff7f706225128ae178a5c9a5b545c4105ac7f5d41cb3a589c9d0e94a9",
+    "scripts/c1_read_eval.py": "488e4a07edfcdf5344f7cbe445f863c234e375e5cfb87fdf35880ae20478dcd3",
     "scripts/c1_selector.py": "02d4900566974b838c2eded123e814a523646a5050331522c0d5a45ebfdadf88",
     "scripts/kg1_screen.py": "35a9a6a792d42016ea48fc743d67d5f035f6793611d59dfd2f6dc569284e64eb",
     "scripts/mmlb_scoring.py": "ca51420b355c0363b604c768980f2bde0cde05677ada3ad4084d71c182755d23",
