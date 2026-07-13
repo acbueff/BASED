@@ -206,6 +206,93 @@ def run_clip_frame(data_dir: str = DATA, out_json: str = "research/cgbench_clip_
     return result
 
 
+# ───────────────────── CLAP-audio arm + AV-union recall (the final audio de-risk) ───────────────────
+def _audio_window_48k(video_path: str, a: float, b: float):
+    """Extract [a,b] audio -> 48kHz mono float array (CLAP's rate). None if no audio/short."""
+    import subprocess, tempfile
+    import soundfile as sf
+    ff = os.path.join(os.path.dirname(sys.executable), "ffmpeg")
+    out = tempfile.mktemp(suffix=".wav")
+    try:
+        subprocess.run([ff, "-y", "-ss", str(a), "-to", str(b), "-i", video_path, "-vn", "-ac", "1",
+                        "-ar", "48000", out], timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        w, sr = sf.read(out)
+        os.remove(out)
+        return w if len(w) > 4800 else None      # >=0.1s
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def rank_clap_audio(query: str, aud_windows, clap_model, clap_proc) -> List[int]:
+    """Rank windows by CLAP audio-text cosine (question vs each window's audio). Windows with no audio sink.
+    NB: this transformers version's get_*_features returns an output object -> the shared-space 512-d embed
+    is `.pooler_output`; the processor wants `audio=` (not `audios=`)."""
+    import torch
+    import numpy as _np
+    idx = [i for i, (_, _, w) in enumerate(aud_windows) if w is not None]
+    if not idx:
+        return list(range(len(aud_windows)))
+    with torch.no_grad():
+        ti = clap_proc(text=[query], return_tensors="pt", padding=True)
+        te = clap_model.get_text_features(**ti).pooler_output
+        te = te / te.norm(dim=-1, keepdim=True)
+        ai = clap_proc(audio=[aud_windows[i][2] for i in idx], sampling_rate=48000, return_tensors="pt")
+        ae = clap_model.get_audio_features(**ai).pooler_output
+        ae = ae / ae.norm(dim=-1, keepdim=True)
+        sims = (ae @ te[0]).cpu().numpy()
+    order = [idx[j] for j in _np.argsort(sims)[::-1]]
+    return order + [i for i in range(len(aud_windows)) if i not in idx]
+
+
+def run_av_union(data_dir: str = DATA, out_json: str = "research/cgbench_av_union_saturation.json",
+                 n: int = 120, seed: int = 0) -> Dict[str, object]:
+    """THE FINAL DE-RISK: does per-modality AV retrieval (CLIP-frame OR CLAP-audio) already locate the gold
+    clue? union recall@5 = {CLIP top-5} U {CLAP top-5} overlaps a clue. HIGH -> per-modality retrieval
+    saturates -> the AV method's ONLY edge is the relational-join (weak) -> STOP. LOW -> even AV retrieval
+    misses -> the clue needs the RELATIONAL join (co-occurrence) -> genuine room -> BUILD."""
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    import cgbench_reader_screen as CG
+    from sentence_transformers import SentenceTransformer
+    from transformers import ClapModel, ClapProcessor
+    items = CG.load_cgbench(data_dir)
+    pool = [it for it in items if os.path.exists(it["video_path"]) and it["clue_intervals"]
+            and it["duration_s"] >= 300.0]
+    sub = CG.select_subset(pool, n=n, seed=seed)
+    print(f"[avu] pool={len(pool)} -> subset {len(sub)}", flush=True)
+    clip = SentenceTransformer("clip-ViT-B-32")
+    clap = ClapModel.from_pretrained("laion/clap-htsat-unfused").eval()
+    clapp = ClapProcessor.from_pretrained("laion/clap-htsat-unfused")
+    r = {m: [] for m in ("clip", "clap", "union")}
+    rnd, used = [], 0
+    for i, it in enumerate(sub):
+        fw = clip_windows_from_video(it["video_path"], it["duration_s"])
+        if len(fw) < 3 or not _any_clue_in_windows(fw, it["clue_intervals"]):
+            continue
+        aw = [(a, b, _audio_window_48k(it["video_path"], a, b)) for a, b, _ in fw]
+        used += 1
+        clues = it["clue_intervals"]
+        clip_rank = rank_clip_frame(it["question"], fw, clip)
+        clap_rank = rank_clap_audio(it["question"], aw, clap, clapp)
+        r["clip"].append(recall_at_k(clip_rank, fw, clues, [5])[5])
+        r["clap"].append(recall_at_k(clap_rank, fw, clues, [5])[5])
+        uni = list(dict.fromkeys(list(clip_rank[:5]) + list(clap_rank[:5])))    # union of the two top-5s
+        r["union"].append(int(any(_overlaps(fw[j][0], fw[j][1], clues) for j in uni)))
+        rnd.append(random_recall_at_k(fw, clues, [5])[5])
+        if (i + 1) % 20 == 0:
+            print(f"[avu] {i + 1}/{len(sub)} (used {used})", flush=True)
+    mean = lambda x: float(np.mean(x)) if x else float("nan")
+    rec = {m: mean(r[m]) for m in r}
+    random5 = mean(rnd)
+    v = saturation_verdict({"av_union": rec["union"]}, random5)             # union is the panel's AV recall
+    result = {"probe": "cgbench_av_union_saturation", "n_used": used,
+              "recall5": {m: round(rec[m], 4) for m in rec}, "random_recall5": round(random5, 4), "verdict": v}
+    print(f"[avu] recall@5 clip={rec['clip']:.3f} clap={rec['clap']:.3f} UNION={rec['union']:.3f} vs random "
+          f"{random5:.3f} (used {used}) -> {v['verdict']}", flush=True)
+    json.dump(result, open(out_json, "w"), indent=2, default=str)
+    print(f"[avu] wrote -> {out_json}", flush=True)
+    return result
+
+
 # ─────────────────────────────────────────── verdict (CPU) ──────────────────────────────────────────
 def saturation_verdict(recall5_by_method: Dict[str, float], random5: float,
                        bars: Optional[Dict[str, float]] = None) -> Dict[str, object]:
@@ -336,6 +423,7 @@ def main() -> int:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--clip-frame", action="store_true", help="the visual-frame-retrieval saturation rider")
+    ap.add_argument("--av-union", action="store_true", help="CLIP-frame U CLAP-audio union recall (final de-risk)")
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", default="research/cgbench_retrieval_saturation.json")
     ap.add_argument("--n", type=int, default=300)
@@ -348,6 +436,9 @@ def main() -> int:
                                 "cgbench_retrieval_saturation")
     if args.clip_frame:
         run_clip_frame(args.data, args.out, n=args.n)
+        return 0
+    if args.av_union:
+        run_av_union(args.data, args.out, n=args.n)
         return 0
     if args.run:
         run_saturation(args.data, args.out, n=args.n, use_dense=not args.no_dense, use_rerank=not args.no_rerank)
