@@ -14,3 +14,4 @@ __pycache__/
 .haste_gpu.lock
 # paper (nested repo / gitignored like HASTE)
 paper/
+data/

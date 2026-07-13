@@ -1,0 +1,54 @@
+{
+  "census": "KG2_mrope_undertraining",
+  "model": "Qwen3VLForConditionalGeneration",
+  "config_path": "/home/andbu/.cache/huggingface/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/config.json",
+  "facts": {
+    "native_window": 262144,
+    "rope_theta": 5000000.0,
+    "head_dim": 128,
+    "rope_type": "default",
+    "mrope_section": [
+      24,
+      20,
+      20
+    ],
+    "mrope_interleaved": true,
+    "rope_scaling_raw": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_type": "default"
+    }
+  },
+  "lengths": {
+    "64K": 65536,
+    "128K": 131072
+  },
+  "verdict": "C2_PREMISE_UNDERMINED",
+  "inference_max": 131072,
+  "native_window": 262144,
+  "inference_as_frac_of_native": 0.5,
+  "rope_type": "default",
+  "is_extrapolation_type": false,
+  "within_native_window": true,
+  "longest_wavelength_tokens": 24687576.93456935,
+  "representable_no_aliasing": true,
+  "wavelength_bands": [
+    {
+      "dim_pair": 0,
+      "wavelength_tokens": 6.283185307179586
+    },
+    {
+      "dim_pair": 32,
+      "wavelength_tokens": 14049.629462081453
+    },
+    {
+      "dim_pair": 63,
+      "wavelength_tokens": 24687576.93456935
+    }
+  ],
+  "routing": "keep C2 as a ride-along C1 ablation only; NO standalone GPU arm (base is native long-context, 64K/128K sit mid-window with no extrapolation tail; within-window rare-long-doc under-training is unobservable on CPU and not worth a GPU probe for a demoted candidate)"
+}

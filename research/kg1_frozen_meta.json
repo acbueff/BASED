@@ -1,0 +1,97 @@
+{
+  "screen": "KG1_MMLongBench_amended",
+  "status": "DRAFT_PENDING_HUMAN_CHECKPOINT_THEN_FREEZE",
+  "authoritative_plan": "research/design_notes/mm_method_candidates_2026-07-13.md (§7/§8 govern)",
+  "mandate": "submit a METHOD that beats the baseline panel at ~7-9B (genuine accuracy win); NO boundary paper as the goal",
+  "one_line": "one pinned ~150-item MMLongBench screen on native-long Qwen3-VL-8B that KILLS or LICENSES C1 (flagship), C6 (reader-cal contingency), C3 (via KG3'), and C2 (as an ablation) in ONE inference-only run",
+
+  "base_model": {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "why": "§7 correction 1 (Sol): Qwen2.5-VL-7B is native-32K, so 64K/128K via YaRN would make any fix a BOUNDARY fix the mandate excludes. Qwen3-VL-8B is native long-context.",
+    "native_max_position_embeddings": 262144,
+    "rope_theta": 5000000,
+    "rope_type": "default",
+    "replication_arm_only": "Qwen2.5-VL-7B (NOT primary)"
+  },
+
+  "subset": {
+    "file": "research/kg1_pinned_subset.json",
+    "sha256": "9ebbbf006d54b261d1c06033fca9221e27a1920e06e450d16009228f6f71e55d",
+    "n_items": 150,
+    "seed": 0,
+    "primaries": ["longdocurl", "slidevqa", "cars196", "inat2021"],
+    "control_saturation": ["infoseek"],
+    "lengths": {"64K": 65536, "128K": 131072},
+    "per_length_counts": {"longdocurl": 20, "slidevqa": 20, "cars196": 15, "inat2021": 15, "infoseek": 5},
+    "note": "n=150 is a SCREEN only (MDE ~9pt pooled, §7 correction 4). Confirmatory run (>=500 for +5pt / >=1400 for +3pt, ONE locked endpoint) is a SEPARATE post-screen, human-gated spend."
+  },
+
+  "scoring": {
+    "source": "MMLongBench upstream utils.py (github.com/EdinburghNLP/MMLongBench)",
+    "pinned_commit": "2ca7f3d2fd1bbf338bb2ab50d742f86e2e7a60f9",
+    "per_task_metric": {
+      "docqa": "doc_qa (eval_docqa_score keyed on answer_format: String=F1/EM, Integer/Float=numeric-set, List=greedy)",
+      "icl": "cls_acc (extract_class_num == answer)",
+      "vrag_control": "sub_em (substring exact-match, max over gold answer aliases)"
+    },
+    "rule": "REUSE upstream scoring verbatim (vendored pure path); NO reimplementation."
+  },
+
+  "arms": {
+    "full_context": "all pages/demos/passages at the target length -> read.",
+    "oracle_evidence": {
+      "docqa": "keep ONLY the gold pages (gold_page_indices) + 0 padding -> read.",
+      "icl": "CLASS-BALANCED minimal support: >=1 demo per distinct class present, true class guaranteed (NOT same-class-only, which collapses the label space and is trivially correct). See design note §ICL-ORACLE.",
+      "vrag_control": "keep ONLY positive_ctxs -> read."
+    },
+    "retrieve_then_read_executed": {
+      "docqa": "ColPali-class page embedder + BGE-text-over-OCR + BM25; rank pages, keep top-b at C1's realized budget; gold-recall = top-b contains a gold page.",
+      "icl": "kNN shot selection: CLIP image-embed rank demos vs test image, keep top-b (+ class-prototype variant); gold-recall = top-b contains an answer-class demo.",
+      "vrag_control": "BM25 + BGE-dense + bge-reranker over ctxs; gold-recall = top-b contains a positive_ctx.",
+      "note": "EXECUTED, not cited (§7, both reviewers)."
+    },
+    "random_truncation": "keep a random contiguous / random-subset of pages/demos/passages at C1's realized budget; >=10 seeds; also a DETERMINISTIC head/tail truncation.",
+    "compression_matched_budget": ["SnapKV", "LOOK-M", "MEDA", "FastV"],
+    "extras": ["wrong-query control (F35/O13 standard)", "position: question-first/question-last", "STRING-remap ABLATION rides here (C2, per KG2 census: standalone C2 is dead)"]
+  },
+
+  "eligibility_gates_per_cell": {
+    "note": "a cell is a valid PRIMARY only if ALL of (a),(b),(c) hold. Gates with tight CIs are formally CONFIRMATORY-grade; on the n=150 SCREEN they are reported with point estimate + wide CI and treated as PROVISIONAL.",
+    "a_reader_gate": "oracle_evidence score >= 0.60 AND within 5pts of that cell's 8K full-context score (kills the LVOmniBench reader-wall shape).",
+    "b_retrieval_headroom_gate": "panel gold-recall at the method's realized budget <= 0.85 with 95%-CI upper bound < 0.90 (kills the O13 saturation shape; needs n~84+/cell for the CI bound -> PROVISIONAL on the screen).",
+    "c_oracle_beats_panel": "LB95(oracle_evidence - best_panel_arm) >= +5 (paired bootstrap)."
+  },
+
+  "primary_endpoint_truncation_defense": {
+    "estimand_at_128K": "C1 - max(full_context, best deterministic truncation, random selection over >=10 seeds, strongest retrieve-then-read)",
+    "budget_rule": "every compressed baseline gets the instance's EXACT realized C1 budget.",
+    "significance": "simultaneous LB95>0 (maxT) against ALL comparators; paired bootstrap.",
+    "screen_pass_bars": "observed aggregate gap >= +8 (oracle-full) AND >= +5 (oracle - max(panel,random)) -- large screen effects only, since only they justify the confirmatory spend.",
+    "guards": ["no >1pt degradation at 64K", "effect present across evidence-position terciles", "HEADLINE stratum = late-evidence split (gold forced into the 96K-128K third)"],
+    "diagnostic_variants": ["packed-token vs original-position-ID (separates deletion-gain from position-rescue)"]
+  },
+
+  "controls": ["wrong/shuffled-query (must KILL the effect)", "random-at-budget (>=10 seeds)", "blind/closed-book prior"],
+
+  "verdict_tree": {
+    "SATURATED": "panel gold-recall high (gate b fails) OR oracle does NOT beat panel (gate c fails) -> C1/C3 dead here -> the honest BOUNDARY evidence strengthens -> back to human.",
+    "READER_FAILS": "oracle_evidence < 0.60 OR not within 5pts of the 8K score (gate a fails) -> input-selection cannot help -> C6 (reader-calibration adapter) becomes the LEAD.",
+    "ORACLE_CLEARS_WITH_HEADROOM": "gates a,b,c all hold on >=1 primary cell -> C1 BUILD (training-free attention-head selector first), then the two-stage confirmatory (>=500).",
+    "INDETERMINATE": "middle -> human."
+  },
+
+  "kg2_census_result": {
+    "verdict": "C2_PREMISE_UNDERMINED",
+    "why": "Qwen3-VL-8B is native-256K; 64K/128K sit at <=50% of the native window with rope_type=default (no extrapolation); longest RoPE wavelength ~24.7M tokens >> 128K (representable, no aliasing). STRING's under-trained-tail mechanism is not motivated at these lengths on this base.",
+    "routing": "C2 stays a ride-along C1 ablation only; NO standalone GPU arm.",
+    "artifact": "research/kg2_mrope_census_result.json"
+  },
+
+  "discipline": ["freeze bar (git + chmod 444 + sha256) BEFORE any GPU run", "GPU-smoke the full path first (M5 lesson)", "cheap-kill-first", "paired-bootstrap/McNemar not point deltas", "one GPU job on the machine-global .haste_gpu.lock", "commit at STOP", "NEVER push", "NEVER ingest the spine"],
+
+  "open_instantiation_choices_for_human_review": [
+    "ICL oracle = class-balanced minimal support (design note §ICL-ORACLE) -- the one genuine methodological fork.",
+    "per-cell n (screen): 20/20/15/15/5 per length -> ~15-20/cell (screen-grade, NOT the 84/cell the recall-CI gate wants; that is the confirmatory run).",
+    "retriever specifics (ColPali-class page embedder id; CLIP variant for ICL kNN)."
+  ]
+}
