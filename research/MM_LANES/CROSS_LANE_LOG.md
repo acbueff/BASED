@@ -211,3 +211,20 @@ arms, just more data. (3) Re-freeze v3 (paq.py + confirm pin) → GPU-smoke → 
 2.5/5/10% + full-context reference + counting). (4) Paper (Lane A, honest scope: reversibility deployable both
 cells; oracle-static ceiling longdocurl-only; page-routing; mechanism = commitment-pressure gradient; per-cell,
 no over-claim) drafts in PARALLEL during the GPU run. Lane D (PAQ-v2 learned head) stays unlocked/human-gated.
+
+### 2026-07-14 · LANE-A/ORCHESTRATOR · PAQ paper DRAFT + figure infra done (provisional) — honest-claims check PASSED
+`paper/main.md` (full draft) + `scripts/paq_figs.py` (reads verdict JSON, light+dark, dataviz-validated,
+self-stamped provisional/final) + `paper/figs/` (8 PNGs, currently from partial n=17 → provisional). Ran NO GPU
+(confirmatory holds the lock; only read its partial output — no interference).
+- **Orchestrator honest-claims check = PASS:** genuine methods paper, not a boundary paper. §1 "What we do not
+  claim" (no full-context win, no universal oracle-ceiling win, no token-KV savings, doesn't headline beats-family);
+  per-cell everywhere; family demoted to controls + proxies disclosed; reading-quality mechanism sound; cross-family
+  review cited as anti-strawman appendix. Framing defensible.
+- **FINALIZATION CHECKLIST (post-confirmatory, one coherent pass):** (1) re-run `paq_figs.py` on the FINAL 907-q
+  verdict (figures currently provisional n=17); (2) [SCREEN]→confirmatory numbers throughout; (3) **soften
+  best_static "best possible single commitment" → "a strong GOLD-INFORMED static ceiling (top pages by gold
+  frequency); not provably accuracy-optimal"** (over-claim, orchestrator + Lane A flagged); (4) confirm the
+  pressure-gradient mechanism (Fig C) REPLICATES at 80 docs/cell before headlining §5 Mechanism — else soften to
+  "consistent with, pending"; (5) refresh 37%-oracle-unanswerable + n_paq_beats_oracle from the confirmatory;
+  (6) verify citation keys vs based-wiki bib; (7) version paper/ via nested-repo / git add -f (gitignored);
+  (8) cross-family review the FINAL paper's claims before any submission. Then Artifact visual-story (optional).
