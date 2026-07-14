@@ -15,3 +15,28 @@ __pycache__/
 # paper (nested repo / gitignored like HASTE)
 paper/
 data/
+
+# Environment
+.env
+*.env
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Caches / experiment trackers
+.cache/
+wandb/
+*.ipynb_checkpoints/
+.pytest_cache/
+
+# Python packaging
+*.egg-info/
+dist/
+build/
