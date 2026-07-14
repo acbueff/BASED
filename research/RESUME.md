@@ -1,3 +1,10 @@
+# ⛔ DOCTRINE (human, 2026-07-14, NON-NEGOTIABLE): NO BOUNDARY PAPER. We ship a METHODS paper.
+# On any panel-fail / baseline-loss: DO NOT settle. Either (1) Fable-research a NEW idea, OR (2) RESCOPE the
+# claim to a DEFINED baseline family/set we DO beat (e.g. "best matched-budget selector, dominating the
+# SnapKV/LOOK-M/CLIP/BM25 compression-retrieval family"). Ideas are a PIPELINE, not one-shot. Live inventory:
+# qTTT(C3, funding now) -> C6 reader-cal adapter (never built) -> C4 audio re-exam -> C1 rescope (matched-budget
+# family win) -> Fable new ideas. Only C1-"beats-full-context" was empirically killed; the rest are LIVE.
+
 # RESUME — BASED-MM (2026-07-13 PM)
 
 **MANDATE (human, NON-NEGOTIABLE):** submit a METHOD that BEATS the baseline panel on a real public
