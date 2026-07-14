@@ -1,27 +1,27 @@
 {
   "n": 80,
-  "method": "c6_distill",
+  "method": "c6_supervised",
   "verdict": "NO_WIN",
   "endpoint": {
-    "method_acc": 0.225,
+    "method_acc": 0.325,
     "family_accs": {
       "vanilla_full": 0.4
     },
     "best_family": "vanilla_full",
     "vs_best": {
-      "delta": -0.175,
-      "lb95": -0.275,
-      "ub95": -0.075
+      "delta": -0.075,
+      "lb95": -0.15,
+      "ub95": 0.0
     },
-    "min_lb95": -0.275,
+    "min_lb95": -0.15,
     "beat_family": false
   },
   "per_cell": {
     "64K/vanilla_full": 0.525,
-    "64K/c6_distill": 0.275,
+    "64K/c6_supervised": 0.45,
     "64K/oracle": 0.825,
     "128K/vanilla_full": 0.275,
-    "128K/c6_distill": 0.175,
+    "128K/c6_supervised": 0.2,
     "128K/oracle": 0.775
   },
   "note": "text-only reasoning-text cheap-kill; WIN -> add c6_supervised ablation + multimodal + cross-family + n>=500; else rescope/next per doctrine (NO boundary)"

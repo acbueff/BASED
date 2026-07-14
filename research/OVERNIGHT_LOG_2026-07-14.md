@@ -154,3 +154,13 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   anyway; (b) 250-step/1e-4 may overfit + KL may hurt → running LIGHTER supervised-only (steps 80, lr 5e-5,
   lam 0), the MMProLong-style gentle long-ctx FT. If that ALSO hurts → reader-side adaptation dead on this
   cell → next idea (C4 audio / Fable#4). `research/c6_distill_results.jsonl`.
+
+- **[milestone 14] C6-supervised (lighter, 80 steps, lr 5e-5, lam 0) → NO_WIN, also HURTS.** 64K vanilla .525/
+  c6 .45/oracle .825; 128K vanilla .275/c6 .20/oracle .775. c6_supervised .325 < vanilla .40 (LB95 −0.15).
+  BOTH C6 variants (+qTTT-LM) HURT held-out → narrow LoRA adaptation degrades the competent base at this scale
+  (MMProLong's +11.7 needs a large diverse recipe, not a cheap adapter; reproducing it ≠ novel method). C6 DEAD.
+  **SIX method variants now killed** (C1-selection, coverage, qTTT-LM, QSELECT-isolated, C6-distill, C6-supervised).
+  Pattern: selection loses to full(not-lossy)/retrieval(lexical); reader-side LoRA adaptation HURTS held-out.
+  Cheap-kills exhausted → STRATEGIC FORK to human (remaining = substantial builds): (i) compression-family
+  rescope (query-aware qattn > query-agnostic H2O/FastV/random, ties SnapKV — data-ready, modest, shippable);
+  (ii) C4 audio (never run, new modality); (iii) Fable#4 new class; (iv) big MMProLong-style training recipe.
