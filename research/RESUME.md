@@ -31,7 +31,17 @@ entity-linking wall. slidevqa EXCLUDED (oracle 0.10<<full 0.70; instrument-unrel
 fold-in: **ColPali is now a member of C1's EVALUATION panel** (not a pre-gate) — a doc-QA method must beat a
 strong page retriever for the mandate, so the O13 trap is retired INSIDE the C1 comparison.
 
-## C1 FEASIBILITY RAN (2026-07-14) → SURVIVES. NEXT = the READ-eval (+ ColPali + cross-family).
+## 2026-07-14 OVERNIGHT DONE → READ `research/MORNING_BRIEFING_2026-07-14.md` FIRST. Mandate at a fork.
+Selection method DEAD @≤9B (C1 loses to full-context; counting coverage ties BM25 — lexical needles; Fable#2
+structural theorem = closed set). Reader-side qTTT pivot's cell (mmlongdoc) FAILS the lossy precondition
+(+0.06 headroom). **YOUR DECISION (briefing §DECISION):** (A) fund the last cheap-kill = qTTT KG3' oracle-LoRA
+on the LOSSY counting cell (per-instance LoRA-TTT, PEFT verified, recipe in selection_boundary_complete §NEXT;
+~1-1.5 GPU-day; my read ~30-40% it clears — NOT rushed unattended, deserves validated build + cross-family);
+(B) accept the (now rigorous, publishable) boundary result; (C) relax to text-aggregation (HoloBench/OOLONG).
+Recommendation: run (A) then (B) if it kills. Overnight log: `research/OVERNIGHT_LOG_2026-07-14.md`. Commits
+→`5796dca`, master unpushed, spine not ingested, GPU idle.
+
+## (SUPERSEDED — C1 feasibility survived but the read-eval killed it; see above) C1 read-eval plan.
 `scripts/c1_selector.py` = qattn page selector ported to Qwen3-VL (eager two-pass, coarse adaptive-res
 scoring, per-page attention aggregation). Feasibility (40 frozen longdocurl items, scorer-only, gold-recall):
 **qattn gold-recall 0.57 (cap 3500) / 0.72 (cap 6000) vs CLIP's KG1 0.10-0.20** → the KG1 retrieval-failure
