@@ -1,0 +1,43 @@
+=== PAQ FULL-PATH smoke (paq.py --smoke 1 --cell all) start 2026-07-14T10:25:59Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[warn] .haste_gpu.lock present — another GPU job? proceeding (single-owner assumed).
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:28,  3.59it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:08, 84.72it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 122.63it/s]Loading weights:   9%|▉         | 66/750 [00:00<00:04, 140.06it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 146.36it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 163.09it/s]Loading weights:  17%|█▋        | 127/750 [00:00<00:03, 175.11it/s]Loading weights:  20%|█▉        | 149/750 [00:01<00:03, 180.40it/s]Loading weights:  23%|██▎       | 171/750 [00:01<00:03, 185.55it/s]Loading weights:  26%|██▌       | 193/750 [00:01<00:02, 188.81it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 194.47it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 194.02it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 194.82it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 200.19it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 198.65it/s]Loading weights:  43%|████▎     | 324/750 [00:01<00:02, 198.38it/s]Loading weights:  46%|████▌     | 345/750 [00:02<00:02, 195.51it/s]Loading weights:  49%|████▉     | 368/750 [00:02<00:01, 198.45it/s]Loading weights:  52%|█████▏    | 390/750 [00:02<00:01, 200.16it/s]Loading weights:  73%|███████▎  | 551/750 [00:02<00:00, 595.64it/s]Loading weights:  98%|█████████▊| 736/750 [00:02<00:00, 948.04it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 303.83it/s]
+  [A] longdocurl/4055352                pages=62 q=9 scored
+  [A] mmlongdoc/measuringsuccessonface pages=25 q=8 scored
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:36,  7.77it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 90.40it/s]Loading weights:   6%|▋         | 47/750 [00:00<00:05, 124.71it/s]Loading weights:   9%|▉         | 66/750 [00:00<00:04, 144.45it/s]Loading weights:  11%|█         | 84/750 [00:00<00:04, 154.11it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 167.82it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:03, 179.99it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:03, 184.78it/s]Loading weights:  22%|██▏       | 167/750 [00:01<00:03, 188.51it/s]Loading weights:  25%|██▍       | 187/750 [00:01<00:03, 187.27it/s]Loading weights:  28%|██▊       | 207/750 [00:01<00:02, 184.97it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 181.76it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 189.27it/s]Loading weights:  36%|███▌      | 268/750 [00:01<00:02, 193.64it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 200.31it/s]Loading weights:  42%|████▏     | 313/750 [00:01<00:02, 201.81it/s]Loading weights:  45%|████▍     | 335/750 [00:01<00:02, 199.18it/s]Loading weights:  48%|████▊     | 357/750 [00:02<00:01, 199.55it/s]Loading weights:  50%|█████     | 378/750 [00:02<00:01, 202.05it/s]Loading weights:  53%|█████▎    | 399/750 [00:02<00:01, 203.60it/s]Loading weights:  83%|████████▎ | 619/750 [00:02<00:00, 780.79it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 304.81it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [B] long/4055352          q0 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=1.0 ora=1.0
+  [B] long/4055352          q1 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [B] long/4055352          q2 b=0.05 exact=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] long/4055352          q3 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [B] long/4055352          q4 b=0.05 exact=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] long/4055352          q5 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.22222222222222224 full=0.2 ora=0.4444444444444445
+  [B] long/4055352          q6 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [B] long/4055352          q7 b=0.05 exact=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=1.0 ora=1.0
+  [B] long/4055352          q8 b=0.05 exact=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q0 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [B] mmlo/measuringsuccess q1 b=0.05 exact=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q2 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q3 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q4 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [B] mmlo/measuringsuccess q5 b=0.05 exact=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [B] mmlo/measuringsuccess q6 b=0.05 exact=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q7 b=0.05 exact=0.0 paq=0.5 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.3333333333333333 ora=0.25
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:29,  8.35it/s]Loading weights:   3%|▎         | 23/750 [00:00<00:08, 83.38it/s]Loading weights:   5%|▌         | 38/750 [00:00<00:06, 105.37it/s]Loading weights:   9%|▊         | 64/750 [00:00<00:04, 156.11it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 158.25it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 170.27it/s]Loading weights:  17%|█▋        | 127/750 [00:00<00:03, 178.43it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:03, 186.23it/s]Loading weights:  23%|██▎       | 171/750 [00:01<00:03, 189.26it/s]Loading weights:  26%|██▌       | 193/750 [00:01<00:02, 190.33it/s]Loading weights:  29%|██▊       | 215/750 [00:01<00:02, 191.91it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 196.22it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 195.03it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 195.52it/s]Loading weights:  40%|████      | 301/750 [00:01<00:02, 199.18it/s]Loading weights:  43%|████▎     | 322/750 [00:01<00:02, 201.99it/s]Loading weights:  46%|████▌     | 343/750 [00:01<00:02, 201.60it/s]Loading weights:  49%|████▊     | 364/750 [00:02<00:01, 200.44it/s]Loading weights:  51%|█████▏    | 385/750 [00:02<00:01, 196.42it/s]Loading weights:  65%|██████▌   | 489/750 [00:02<00:00, 435.64it/s]Loading weights:  96%|█████████▋| 723/750 [00:02<00:00, 975.83it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 308.39it/s]
+  [ct] nc_8K_mm-niah-454        b=0.05 exact=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [ct] nc_32K_mm-niah-454       b=0.05 exact=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [ct] nc_64K_mm-niah-454       b=0.05 exact=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [ct] nc_128K_mm-niah-454      b=0.05 exact=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+{
+  "metric": "pooled LB95(exact - snapkv_stale) @ b=5% over vision cells",
+  "result": {
+    "delta": 0.23529411764705882,
+    "lb95": 0.058823529411764705,
+    "ub95": 0.47058823529411764
+  },
+  "PASS": true,
+  "route": "class ALIVE -> eval practical PAQ vs full family @ all budgets -> headline + >=500 confirmatory",
+  "note": "PROPOSED bar (not frozen). snapkv_fresh/full/oracle are reference rows. Pre-registered: PAQ edge must be LARGEST in high_diversity stratum."
+}
+[written] research/paq_verdict.json
+=== EXIT 0 (2026-07-14T10:42:27Z) ===

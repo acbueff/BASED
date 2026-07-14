@@ -115,3 +115,20 @@ Smoked a snapshot of the pre-PAQ family scorers (M5 lesson: GPU-smoke the full p
   two-pass for the vision path. Never call output_attentions=True on the full context. Re-smoke the ACTUAL PAQ
   harness (both cells, all buckets incl 128K) before freeze+gate.
 - **Lesson (shared):** the family-scorer path is the one place the program's OOM/env bugs live; smoke it every time.
+
+### 2026-07-14 · ORCHESTRATOR · PAQ smoke GREEN + cross-family review = REVISE-before-freeze (fixes routed to A)
+- **Smoke (paq.py --smoke 1 --cell all):** FULLY GREEN — capture-guard cleared (Qwen3-VL returns 4D attn to the
+  hooks), vision cuDNN fixed, counting 128K clean. n=17 hint: attn(exact/paq) ~0.29-0.44 vs snapkv_stale/h2o 0.0,
+  full ~0.58, oracle ~0.7 — directionally pro-PAQ, NOT believed (n=17; snapkv_stale=0.0 everywhere flagged).
+- **Cross-family review (codex code + Sol methodology; note `paq_xfam_review_2026-07-14.md`) → REVISE.** Both:
+  the gate can BOTH false-kill AND false-pass. MUST-fixes routed to Lane A: (1) primary gate = min over the WHOLE
+  faithful stale family incl kvzip, not snapkv_stale alone (Sol counterexample 60/48/64; the smoke's kvzip>exact
+  hint is the warning); (2) rename exact→attn_max, failure=NO-GO not class-death, add oracle futility test;
+  (3) ESTIMAND — v1 is PAGE-ROUTING (coarse-score→pick pages→full-res reread), frame it as such; token-matched
+  masked-KV-decode = v2 [orchestrator scope call; page-routing-first is also correct sequencing]; (4) bootstrap by
+  DOCUMENT not query + expand pin to ≥30 docs/cell (from 21/22); (5) strongest stale-SnapKV = aggregate first M
+  queries; (6) hygiene (complete-cases by row, freeze q-order, one-sided LB95, SnapKV-fresh safeguard, strata
+  doc-level+exploratory). Faithful KVzip-reconstruction deferred (kept in the gate family as recv_max proxy).
+- **This is the anti-strawman gate WORKING** — the "cheap 0.5-1 GPU-day kill-gate" becomes a properly-powered
+  faithful-family doc-clustered page-routing contest before it means anything. Lane A revising (CPU) → re-smoke →
+  freeze → real gate. Next fork for human = the REAL gate result (or a scope override on page-routing-vs-KV-decode).
