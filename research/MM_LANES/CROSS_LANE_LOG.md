@@ -148,3 +148,18 @@ Lane A landed all 7 fixes; orchestrator spot-checked the load-bearing logic (cor
 - Disclosed proxies (in-code): FastV context-only, LOOK-M→H2O on image pages, KVzip=recv_max (IN the gate family).
 - **Status:** re-smoking the revised path (--smoke 2 --cell all). Clean → FREEZE (chmod444+sha256 paq.py+pin+meta)
   → run the decisive gate (--run --cell vision --gate-only). pin_sha256 6232012e4a2c05a8… (pre-freeze).
+
+### 2026-07-14 · LANE-A/ORCHESTRATOR · PAQ v1 GATE = **PAQ_V1_GO** (first non-receding positive of the program)
+Frozen run (paq.py 735eecaa…, pin b194ed84…, commit ca66292). Result note `paq_gate_result_2026-07-14.md`.
+- **GO, decisively:** pooled doc-cluster best-of-family, both cells (30 docs/164+157 q). paq(OURS) acc **0.302**
+  vs strongest stale arm snapkv_stale **0.060** (+0.24); `min_lb95_over_family = +0.207`; also beats snapkv_fresh
+  +0.11 (LB95 +0.084). oracle ceiling 0.488.
+- **Reversibility isolated (NOT a strawman):** SAME SnapKV scorer drops fresh 0.244 → stale 0.086 gold-recall
+  (2.8×) from committing once — the win is the commit-once constraint, not a crippled baseline. Robust claim
+  rests on this contrast, not the weak query-agnostic arms (h2o/fastv ≤ random — expected query-blindness; disclose).
+- **Caveats (honest):** cheap gate (b=5% only, no full-context row, attn_best gate-stat 0.321 mildly optimistic →
+  report paq 0.302); 37% queries oracle-unanswerable (base-model ceiling); estimand = PAGE-ROUTING v1.
+- **Next (surfaced to human as the win-to-confirm fork):** (a) result cross-family review (Sol+codex) of THIS
+  positive [LAUNCHED]; (b) full contest `--run --cell all` (all budgets + full + counting); (c) ≥500 confirmatory;
+  (d) Lane A writes the paper + dataviz. **Lane D UNLOCKED:** oracle 0.488 − paq 0.302 = +0.19 headroom for a
+  learned per-query head (PAQ-v2).
