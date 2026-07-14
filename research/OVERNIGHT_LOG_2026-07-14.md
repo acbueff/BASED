@@ -77,3 +77,13 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   .11 vs retr .05).** Fable's prediction confirmed. LICENSES (not yet wins) the method → build the qattn
   COVERAGE-mode selector (keep ALL needle-like chunks, not top-b; counting needs all needles) + qTTT-port.
   Verdict `research/niah_screen_verdict.json`.
+
+- **[milestone 6] Coverage selector on MM-NIAH counting → NO_WIN + a refined wall.** qattn text-chunk needle
+  coverage ≈ 0.03 (mean-agg washed the needle out → fixed to max-agg → needle now ranks top-4/top-7 but NOT #1;
+  non-needle distractors outscore it). Decisive: **BM25 retrieval scores 1.0 on most items at the method's
+  fair budget** (needles are LEXICAL: "key"/"penguin" ∈ question) → the screen's G2 "retrieval can't saturate"
+  was largely a TIGHT (oracle-token) budget artifact; at fair budget BM25 saturates lexical-text counting.
+  qattn beat CLIP on longdocurl only because CLIP was weak on doc IMAGES; here the strong LEXICAL baseline ties
+  it → no query-conditioned advantage. WALL: the mandate's intersection needs lossy AND NON-LEXICAL AND
+  reader-competent; text-counting = lexical (retrieval-solvable), image-counting = reader wall (Fable: dead
+  ≤26B). → DISPATCHING Fable #2 on the refined wall. `research/niah_coverage_verdict.json`.

@@ -1,0 +1,53 @@
+{
+  "n": 12,
+  "verdict": "NO_WIN",
+  "mean_needle_coverage": 0.027777777777777776,
+  "endpoint": {
+    "method_acc": 0.0,
+    "panel_accs": {
+      "full": 0.08333333333333333,
+      "retrieval": 0.75,
+      "random": 0.0
+    },
+    "best_panel": "retrieval",
+    "vs_best": {
+      "delta": -0.75,
+      "lb95": -1.0,
+      "ub95": -0.5
+    },
+    "min_lb95": -1.0,
+    "WIN": false
+  },
+  "coverage_minus_wrongq": {
+    "delta": 0.0,
+    "lb95": 0.0,
+    "ub95": 0.0
+  },
+  "per_cell": {
+    "8K/coverage": 0.0,
+    "8K/coverage_wq": 0.0,
+    "8K/full": 0.333,
+    "8K/oracle": 1.0,
+    "8K/retrieval": 1.0,
+    "8K/random": 0.0,
+    "32K/coverage": 0.0,
+    "32K/coverage_wq": 0.0,
+    "32K/full": 0.0,
+    "32K/oracle": 0.667,
+    "32K/retrieval": 0.667,
+    "32K/random": 0.0,
+    "64K/coverage": 0.0,
+    "64K/coverage_wq": 0.0,
+    "64K/full": 0.0,
+    "64K/oracle": 1.0,
+    "64K/retrieval": 0.667,
+    "64K/random": 0.0,
+    "128K/coverage": 0.0,
+    "128K/coverage_wq": 0.0,
+    "128K/full": 0.0,
+    "128K/oracle": 1.0,
+    "128K/retrieval": 0.667,
+    "128K/random": 0.0
+  },
+  "note": "n<=152 SCREEN-scale; if WINS -> cross-family review + >=500 confirmatory"
+}
