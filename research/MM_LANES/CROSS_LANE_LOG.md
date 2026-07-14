@@ -163,3 +163,20 @@ Frozen run (paq.py 735eecaa…, pin b194ed84…, commit ca66292). Result note `p
   positive [LAUNCHED]; (b) full contest `--run --cell all` (all budgets + full + counting); (c) ≥500 confirmatory;
   (d) Lane A writes the paper + dataviz. **Lane D UNLOCKED:** oracle 0.488 − paq 0.302 = +0.19 headroom for a
   learned per-query head (PAQ-v2).
+
+### 2026-07-14 · ORCHESTRATOR · RESULT cross-family review = **GO NOT BELIEVED — reversibility NOT isolated**
+Both reviewers (codex NEEDS-Y, Sol NEEDS-ISOLATION) + my own offline reproduction converge: the PAQ_V1_GO is a
+**weak-baseline artifact**, NOT proof of reversibility.
+- **Countercheck (reproduced offline from the frozen results+pin):** PAQ gold-recall 0.438 vs BEST-STATIC single
+  commitment (top-k pages by gold-frequency) 0.392 → doc-cluster **LB95(paq − best_static) = −0.037 (includes 0)**.
+  A GOOD single fixed commitment nearly matches per-query re-selection → snapkv_stale's 0.086 is a poor-static-
+  selector artifact, NOT the structural cost of committing once. Reversibility (the novelty) is unproven.
+- **Other review findings folded:** `attn_best` is UNDEPLOYABLE (peeks at gold task score; Sol) → report PAQ only
+  (LB95 vs stale +0.186, vs fresh +0.065). DROP the "beats the eviction family" claim (h2o/fastv/lookm/kvzip
+  ≤ random = strawman-attackable) → honest comparators = paq_stale, best_static, snapkv_stale/fresh. Beating fresh
+  not required (weak port). 37% oracle-unanswerable; oracle NOT a ceiling (PAQ>oracle on 13 q). Framing = page-routing.
+- **DECISIVE next test (both reviewers; Sol: "if isolation weak, do NOT fund the confirmatory"):** ACCURACY
+  isolation — add `paq_stale` (PAQ's OWN scorer committed once, predeclared normalized first-M aggregate) +
+  `best_static` (oracle-fixed subset). Reversibility ISOLATED iff BOTH LB95(paq − paq_stale) > 0 AND
+  LB95(paq − best_static) > 0 in accuracy, doc-clustered. Routed to Lane A (paq.py un-frozen for v2; v1 frozen in git).
+  gold-recall countercheck PREDICTS weak isolation → likely NO_GO-as-reversibility. Confirmatory HELD (not funded).
