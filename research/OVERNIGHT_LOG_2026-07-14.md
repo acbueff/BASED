@@ -116,3 +116,11 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   to count needles; Fable's qTTT "least-motivated on aggregation" flag confirmed). qTTT-LM on counting DEAD.
   → Per DOCTRINE (no boundary): 2 methods now failed (C1-selection, qTTT-LM) → Fable #3 for a fresh method
   with a DEFINED-baseline-family win framing, armed with 3 empirical kills. `research/niah_qttt_verdict.json`.
+
+- **[milestone 10 — STRONG LEAD] MM-NIAH reasoning-text satisfies ALL 3 mandate conditions (n=15, reader-only).**
+  full@8K 0.73 / full@128K **0.20** (LOSSY +0.53) / oracle@128K **0.60** (reader-competent, headroom +0.40) /
+  BM25@fair-budget **0.33** (RETRIEVAL-RESISTANT: oracle-bm25 gap +0.27 — non-lexical, unlike counting's
+  BM25=1.0). CONTRADICTS Fable#2's "reasoning retrieval-solvable" (that was generous-budget RAG; at matched
+  budget BM25 leaves +0.27). → the FIRST cell where a query-conditioned SELECTOR (qattn, reads internal
+  relevance > lexical) can plausibly beat full (0.20) AND BM25 (0.33) toward oracle (0.60). Building the
+  reasoning-text qattn-selection eval now (parallel to Fable#3). Gate: qattn > max(full,bm25) LB95>0.
