@@ -1,0 +1,450 @@
+=== PAQ v2 ISOLATION gate (--run --cell vision --gate-only) start 2026-07-14T13:11:33Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[warn] .haste_gpu.lock present — another GPU job? proceeding (single-owner assumed).
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:34,  7.92it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 91.42it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 129.92it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 153.27it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 167.50it/s]Loading weights:  15%|█▌        | 114/750 [00:00<00:03, 179.89it/s]Loading weights:  18%|█▊        | 136/750 [00:00<00:03, 186.74it/s]Loading weights:  21%|██        | 158/750 [00:01<00:03, 186.05it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 194.66it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 198.47it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 197.02it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 195.70it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 198.09it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 196.54it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 194.77it/s]Loading weights:  45%|████▍     | 335/750 [00:01<00:02, 197.71it/s]Loading weights:  48%|████▊     | 357/750 [00:02<00:01, 200.32it/s]Loading weights:  51%|█████     | 379/750 [00:02<00:01, 201.38it/s]Loading weights:  58%|█████▊    | 432/750 [00:02<00:01, 294.47it/s]Loading weights:  87%|████████▋ | 653/750 [00:02<00:00, 846.16it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 313.67it/s]
+  [A] longdocurl/4055352                pages=62 q=9 scored
+  [A] longdocurl/4081036                pages=40 q=20 scored
+  [A] longdocurl/4097933                pages=41 q=4 scored
+  [A] longdocurl/4160263                pages=58 q=3 scored
+  [A] longdocurl/4186893                pages=47 q=7 scored
+  [A] longdocurl/4192639                pages=56 q=7 scored
+  [A] longdocurl/4036827                pages=29 q=3 scored
+  [A] longdocurl/4139004                pages=44 q=7 scored
+  [A] longdocurl/4114758                pages=51 q=10 scored
+  [A] longdocurl/4145761                pages=36 q=3 scored
+  [A] longdocurl/4057714                pages=54 q=6 scored
+  [A] longdocurl/4056678                pages=70 q=4 scored
+  [A] longdocurl/4028159                pages=44 q=10 scored
+  [A] longdocurl/4159151                pages=28 q=3 scored
+  [A] longdocurl/4080557                pages=30 q=3 scored
+  [A] longdocurl/4179257                pages=29 q=3 scored
+  [A] longdocurl/4090028                pages=53 q=6 scored
+  [A] longdocurl/4096779                pages=44 q=4 scored
+  [A] longdocurl/4137832                pages=44 q=4 scored
+  [A] longdocurl/4143372                pages=32 q=3 scored
+  [A] longdocurl/4174181                pages=58 q=5 scored
+  [A] longdocurl/4098000                pages=48 q=5 scored
+  [A] longdocurl/4177235                pages=44 q=3 scored
+  [A] longdocurl/4031704                pages=25 q=3 scored
+  [A] longdocurl/4033497                pages=30 q=4 scored
+  [A] longdocurl/4151215                pages=25 q=9 scored
+  [A] longdocurl/4056089                pages=33 q=3 scored
+  [A] longdocurl/4064501                pages=49 q=4 scored
+  [A] longdocurl/4111897                pages=76 q=4 scored
+  [A] longdocurl/4146508                pages=71 q=5 scored
+  [A] mmlongdoc/measuringsuccessonface pages=25 q=8 scored
+  [A] mmlongdoc/05-03-18-political-rel pages=17 q=5 scored
+  [A] mmlongdoc/AMAZON_2017_10K        pages=47 q=10 scored
+  [A] mmlongdoc/PI_2017.10.04_Automati pages=48 q=4 scored
+  [A] mmlongdoc/q1-2023-bilibili-inc-i pages=27 q=6 scored
+  [A] mmlongdoc/Bergen-Brochure-en-202 pages=46 q=4 scored
+  [A] mmlongdoc/12-15-15-ISIS-and-terr pages=27 q=3 scored
+  [A] mmlongdoc/2310.07609v1           pages=10 q=6 scored
+  [A] mmlongdoc/2303.05039v2           pages=9 q=6 scored
+  [A] mmlongdoc/SAO-StudentSupport_Gui pages=44 q=5 scored
+  [A] mmlongdoc/honor_watch_gs_pro     pages=42 q=4 scored
+  [A] mmlongdoc/bdf54dxa               pages=43 q=6 scored
+  [A] mmlongdoc/fdac8d1e9ef56519371df7 pages=20 q=3 scored
+  [A] mmlongdoc/efd88e41c5f2606c57929c pages=20 q=5 scored
+  [A] mmlongdoc/Macbook_air            pages=76 q=6 scored
+  [A] mmlongdoc/PP_2021.04.22_voting-a pages=24 q=3 scored
+  [A] mmlongdoc/NETFLIX_2015_10K       pages=61 q=12 scored
+  [A] mmlongdoc/698bba535087fa9a7f9009 pages=20 q=8 scored
+  [A] mmlongdoc/dr-vorapptchapter1emis pages=70 q=6 scored
+  [A] mmlongdoc/Pew-Research-Center_Hi pages=32 q=6 scored
+  [A] mmlongdoc/52b3137455e7ca4df65021 pages=94 q=3 scored
+  [A] mmlongdoc/guojixueshengshenghuoz pages=38 q=3 scored
+  [A] mmlongdoc/0e94b4197b10096b1f4c69 pages=15 q=5 scored
+  [A] mmlongdoc/transform-software-del pages=20 q=5 scored
+  [A] mmlongdoc/ACTIVISIONBLIZZARD_201 pages=63 q=4 scored
+  [A] mmlongdoc/PRE_2022.09.29_NSL-pol pages=60 q=4 scored
+  [A] mmlongdoc/StudentSupport_Guidebo pages=44 q=5 scored
+  [A] mmlongdoc/2405.09818v1           pages=25 q=5 scored
+  [A] mmlongdoc/competitiveoutcomes-09 pages=48 q=3 scored
+  [A] mmlongdoc/2312.09390v1           pages=29 q=4 scored
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:29,  8.33it/s]Loading weights:   3%|▎         | 23/750 [00:00<00:08, 83.26it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 121.74it/s]Loading weights:   8%|▊         | 61/750 [00:00<00:04, 138.37it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 158.24it/s]Loading weights:  15%|█▍        | 109/750 [00:00<00:03, 186.33it/s]Loading weights:  17%|█▋        | 129/750 [00:00<00:03, 185.06it/s]Loading weights:  20%|██        | 153/750 [00:00<00:02, 199.06it/s]Loading weights:  23%|██▎       | 175/750 [00:01<00:02, 203.01it/s]Loading weights:  26%|██▋       | 197/750 [00:01<00:02, 206.06it/s]Loading weights:  29%|██▉       | 218/750 [00:01<00:02, 199.47it/s]Loading weights:  32%|███▏      | 239/750 [00:01<00:02, 198.70it/s]Loading weights:  35%|███▍      | 260/750 [00:01<00:02, 198.48it/s]Loading weights:  37%|███▋      | 281/750 [00:01<00:02, 198.11it/s]Loading weights:  40%|████      | 303/750 [00:01<00:02, 201.94it/s]Loading weights:  43%|████▎     | 324/750 [00:01<00:02, 203.75it/s]Loading weights:  46%|████▌     | 346/750 [00:01<00:02, 200.60it/s]Loading weights:  49%|████▉     | 368/750 [00:02<00:01, 201.70it/s]Loading weights:  52%|█████▏    | 391/750 [00:02<00:01, 202.05it/s]Loading weights:  85%|████████▌ | 641/750 [00:02<00:00, 849.89it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 320.26it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [B] long/4055352          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4055352          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4055352          q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4055352          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4055352          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4055352          q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.22222222222222224 full=None ora=0.4444444444444445
+  [B] long/4055352          q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4055352          q7 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4055352          q8 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q0 b=0.05 attn_max=0.0 paq=0.6666666666666666 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.6666666666666666
+  [B] long/4081036          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.375
+  [B] long/4081036          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.33333333333333326 full=None ora=0.42857142857142855
+  [B] long/4081036          q3 b=0.05 attn_max=0.05555555555555555 paq=0.05555555555555555 snap_stale=0.05555555555555555 h2o=0.05555555555555555 kvzip=0.0 full=None ora=0.2727272727272727
+  [B] long/4081036          q4 b=0.05 attn_max=0.05882352941176471 paq=0.05882352941176471 snap_stale=0.05882352941176471 h2o=0.05882352941176471 kvzip=0.0 full=None ora=0.3
+  [B] long/4081036          q5 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4081036          q7 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q8 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4081036          q9 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4081036          q10 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4081036          q11 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q12 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4081036          q13 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q14 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q15 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q16 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q17 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q18 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4081036          q19 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4097933          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4097933          q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4097933          q2 b=0.05 attn_max=1.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4097933          q3 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4160263          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4160263          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4160263          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4186893          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4186893          q1 b=0.05 attn_max=0.125 paq=0.125 snap_stale=0.125 h2o=0.0 kvzip=0.0 full=None ora=0.125
+  [B] long/4186893          q2 b=0.05 attn_max=0.3333333333333333 paq=0.3333333333333333 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] long/4186893          q3 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4186893          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4186893          q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4186893          q6 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4192639          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.15625
+  [B] long/4192639          q1 b=0.05 attn_max=0.29629629629629634 paq=0.29629629629629634 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.29629629629629634
+  [B] long/4192639          q2 b=0.05 attn_max=0.24999999999999997 paq=0.24999999999999997 snap_stale=0.24999999999999997 h2o=0.24999999999999997 kvzip=0.0 full=None ora=0.24999999999999997
+  [B] long/4192639          q3 b=0.05 attn_max=0.14285714285714288 paq=0.14285714285714288 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.20588235294117646
+  [B] long/4192639          q4 b=0.05 attn_max=0.16666666666666666 paq=0.16666666666666666 snap_stale=0.0 h2o=0.16666666666666666 kvzip=0.19565217391304346 full=None ora=0.19565217391304346
+  [B] long/4192639          q5 b=0.05 attn_max=0.047619047619047616 paq=0.2916666666666667 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4192639          q6 b=0.05 attn_max=0.09999999999999999 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.1527777777777778
+  [B] long/4036827          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4036827          q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4036827          q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4139004          q0 b=0.05 attn_max=0.28571428571428575 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.28571428571428575
+  [B] long/4139004          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4139004          q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.5
+  [B] long/4139004          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4139004          q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4139004          q5 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4139004          q6 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4114758          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4114758          q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4114758          q2 b=0.05 attn_max=0.33333333333333337 paq=0.33333333333333337 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.5
+  [B] long/4114758          q3 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4114758          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4114758          q5 b=0.05 attn_max=0.16 paq=0.16 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.16
+  [B] long/4114758          q6 b=0.05 attn_max=0.4444444444444445 paq=0.4444444444444445 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.4444444444444445
+  [B] long/4114758          q7 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4114758          q8 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4114758          q9 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4145761          q0 b=0.05 attn_max=0.0 paq=0.6666666666666666 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.1
+  [B] long/4145761          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4145761          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4057714          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.08888888888888888 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4057714          q1 b=0.05 attn_max=0.0 paq=0.13333333333333333 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.13333333333333333
+  [B] long/4057714          q2 b=0.05 attn_max=0.16091954022988506 paq=0.16091954022988506 snap_stale=0.16091954022988506 h2o=0.0 kvzip=0.0 full=None ora=0.16091954022988506
+  [B] long/4057714          q3 b=0.05 attn_max=0.18181818181818182 paq=0.18181818181818182 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.18181818181818182
+  [B] long/4057714          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4057714          q5 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=1.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4056678          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4056678          q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4056678          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4056678          q3 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4028159          q0 b=0.05 attn_max=0.0 paq=0.37499999999999994 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4028159          q1 b=0.05 attn_max=0.45454545454545453 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.45454545454545453
+  [B] long/4028159          q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4028159          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.1
+  [B] long/4028159          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4028159          q5 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=1.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4028159          q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4028159          q7 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=1.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4028159          q8 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4028159          q9 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4159151          q0 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4159151          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.22222222222222224
+  [B] long/4159151          q2 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4080557          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4080557          q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4080557          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4179257          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4179257          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4179257          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4090028          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.6666666666666666
+  [B] long/4090028          q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=1.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4090028          q2 b=0.05 attn_max=0.5 paq=0.5 snap_stale=0.5 h2o=0.5 kvzip=0.4444444444444445 full=None ora=0.5
+  [B] long/4090028          q3 b=0.05 attn_max=0.09195402298850575 paq=0.09195402298850575 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4090028          q4 b=0.05 attn_max=0.4444444444444445 paq=0.4444444444444445 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.4444444444444445
+  [B] long/4090028          q5 b=0.05 attn_max=0.3111111111111111 paq=0.3111111111111111 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] long/4096779          q0 b=0.05 attn_max=0.5 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4096779          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4096779          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.6666666666666666
+  [B] long/4096779          q3 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4137832          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4137832          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4137832          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4137832          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4143372          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.4666666666666667
+  [B] long/4143372          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4143372          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4174181          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4174181          q1 b=0.05 attn_max=0.5 paq=0.5 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.5
+  [B] long/4174181          q2 b=0.05 attn_max=0.33333333333333326 paq=0.33333333333333326 snap_stale=0.0 h2o=0.0 kvzip=0.5 full=None ora=0.33333333333333326
+  [B] long/4174181          q3 b=0.05 attn_max=0.21875 paq=0.21875 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.25
+  [B] long/4174181          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=1.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4098000          q0 b=0.05 attn_max=0.3333333333333333 paq=0.3333333333333333 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] long/4098000          q1 b=0.05 attn_max=0.20833333333333331 paq=0.20833333333333331 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.25
+  [B] long/4098000          q2 b=0.05 attn_max=0.11111111111111112 paq=0.11111111111111112 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.11111111111111112
+  [B] long/4098000          q3 b=0.05 attn_max=0.0 paq=0.11111111111111112 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.11111111111111112
+  [B] long/4098000          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4177235          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4177235          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.5
+  [B] long/4177235          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4031704          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] long/4031704          q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4031704          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4033497          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4033497          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.07142857142857142
+  [B] long/4033497          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4033497          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] long/4151215          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q7 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4151215          q8 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4056089          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4056089          q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4056089          q2 b=0.05 attn_max=0.0 paq=0.6 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.6
+  [B] long/4064501          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.75
+  [B] long/4064501          q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=1.0 kvzip=1.0 full=None ora=1.0
+  [B] long/4064501          q2 b=0.05 attn_max=1.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4064501          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4111897          q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4111897          q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] long/4111897          q2 b=0.05 attn_max=1.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] long/4111897          q3 b=0.05 attn_max=0.30303030303030304 paq=0.30303030303030304 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.30303030303030304
+  [B] long/4146508          q0 b=0.05 attn_max=0.6666666666666666 paq=0.6666666666666666 snap_stale=0.6666666666666666 h2o=0.0 kvzip=0.0 full=None ora=0.6666666666666666
+  [B] long/4146508          q1 b=0.05 attn_max=0.05000000000000001 paq=0.05000000000000001 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.12631578947368421
+  [B] long/4146508          q2 b=0.05 attn_max=0.058823529411764705 paq=0.058823529411764705 snap_stale=0.058823529411764705 h2o=0.03409090909090909 kvzip=0.03409090909090909 full=None ora=0.058823529411764705
+  [B] long/4146508          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.45454545454545453
+  [B] long/4146508          q4 b=0.05 attn_max=1.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/measuringsuccess q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q6 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/measuringsuccess q7 b=0.05 attn_max=0.0 paq=0.5 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.25
+  [B] mmlo/05-03-18-politic q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/05-03-18-politic q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/05-03-18-politic q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/05-03-18-politic q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/05-03-18-politic q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/AMAZON_2017_10K  q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/AMAZON_2017_10K  q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/AMAZON_2017_10K  q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q4 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q7 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q8 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/AMAZON_2017_10K  q9 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/PI_2017.10.04_Au q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/PI_2017.10.04_Au q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/PI_2017.10.04_Au q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=1.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/PI_2017.10.04_Au q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/q1-2023-bilibili q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/q1-2023-bilibili q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/q1-2023-bilibili q2 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/q1-2023-bilibili q3 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/q1-2023-bilibili q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/q1-2023-bilibili q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Bergen-Brochure- q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Bergen-Brochure- q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Bergen-Brochure- q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Bergen-Brochure- q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/12-15-15-ISIS-an q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/12-15-15-ISIS-an q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/12-15-15-ISIS-an q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/2310.07609v1     q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2310.07609v1     q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2310.07609v1     q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2310.07609v1     q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2310.07609v1     q4 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2310.07609v1     q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2303.05039v2     q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2303.05039v2     q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2303.05039v2     q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2303.05039v2     q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2303.05039v2     q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2303.05039v2     q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/SAO-StudentSuppo q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/SAO-StudentSuppo q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/SAO-StudentSuppo q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/SAO-StudentSuppo q3 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/SAO-StudentSuppo q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/honor_watch_gs_p q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/honor_watch_gs_p q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/honor_watch_gs_p q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/honor_watch_gs_p q3 b=0.05 attn_max=0.4 paq=0.4 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.125
+  [B] mmlo/bdf54dxa         q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/bdf54dxa         q1 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/bdf54dxa         q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/bdf54dxa         q3 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/bdf54dxa         q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/bdf54dxa         q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/fdac8d1e9ef56519 q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] mmlo/fdac8d1e9ef56519 q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/fdac8d1e9ef56519 q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/efd88e41c5f2606c q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/efd88e41c5f2606c q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/efd88e41c5f2606c q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/efd88e41c5f2606c q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/efd88e41c5f2606c q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.1875 full=None ora=0.25
+  [B] mmlo/Macbook_air      q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Macbook_air      q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/Macbook_air      q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Macbook_air      q3 b=0.05 attn_max=0.16666666666666666 paq=0.26666666666666666 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] mmlo/Macbook_air      q4 b=0.05 attn_max=0.3333333333333333 paq=0.3333333333333333 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] mmlo/Macbook_air      q5 b=0.05 attn_max=0.015625 paq=0.04166666666666666 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.08928571428571429
+  [B] mmlo/PP_2021.04.22_vo q0 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/PP_2021.04.22_vo q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/PP_2021.04.22_vo q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/NETFLIX_2015_10K q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.8
+  [B] mmlo/NETFLIX_2015_10K q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/NETFLIX_2015_10K q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/NETFLIX_2015_10K q3 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/NETFLIX_2015_10K q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/NETFLIX_2015_10K q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/NETFLIX_2015_10K q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/NETFLIX_2015_10K q7 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/NETFLIX_2015_10K q8 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/NETFLIX_2015_10K q9 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/NETFLIX_2015_10K q10 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/NETFLIX_2015_10K q11 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/698bba535087fa9a q0 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/698bba535087fa9a q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/698bba535087fa9a q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/698bba535087fa9a q3 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/698bba535087fa9a q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/698bba535087fa9a q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/698bba535087fa9a q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/698bba535087fa9a q7 b=0.05 attn_max=0.05714285714285715 paq=0.05714285714285715 snap_stale=0.05714285714285715 h2o=0.05714285714285715 kvzip=0.05714285714285715 full=None ora=0.08888888888888889
+  [B] mmlo/dr-vorapptchapte q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/dr-vorapptchapte q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/dr-vorapptchapte q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/dr-vorapptchapte q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/dr-vorapptchapte q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/dr-vorapptchapte q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Pew-Research-Cen q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.5
+  [B] mmlo/Pew-Research-Cen q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/Pew-Research-Cen q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] mmlo/Pew-Research-Cen q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/Pew-Research-Cen q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/Pew-Research-Cen q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/52b3137455e7ca4d q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=1.0 kvzip=1.0 full=None ora=1.0
+  [B] mmlo/52b3137455e7ca4d q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/52b3137455e7ca4d q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=0.0
+  [B] mmlo/guojixueshengshe q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/guojixueshengshe q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/guojixueshengshe q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/0e94b4197b10096b q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/0e94b4197b10096b q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/0e94b4197b10096b q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/0e94b4197b10096b q3 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/0e94b4197b10096b q4 b=0.05 attn_max=0.0 paq=0.125 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.125
+  [B] mmlo/transform-softwa q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/transform-softwa q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/transform-softwa q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/transform-softwa q3 b=0.05 attn_max=0.0 paq=0.2 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.2
+  [B] mmlo/transform-softwa q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.2
+  [B] mmlo/ACTIVISIONBLIZZA q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/ACTIVISIONBLIZZA q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/ACTIVISIONBLIZZA q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/ACTIVISIONBLIZZA q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/PRE_2022.09.29_N q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/PRE_2022.09.29_N q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/PRE_2022.09.29_N q2 b=0.05 attn_max=1.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/PRE_2022.09.29_N q3 b=0.05 attn_max=0.1111111111111111 paq=0.1111111111111111 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.1111111111111111
+  [B] mmlo/StudentSupport_G q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=1.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/StudentSupport_G q1 b=0.05 attn_max=0.6666666666666666 paq=0.6666666666666666 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.6666666666666666
+  [B] mmlo/StudentSupport_G q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/StudentSupport_G q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/StudentSupport_G q4 b=0.05 attn_max=0.07407407407407407 paq=0.07407407407407407 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.1904761904761905
+  [B] mmlo/2405.09818v1     q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/2405.09818v1     q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2405.09818v1     q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2405.09818v1     q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2405.09818v1     q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.25
+  [B] mmlo/competitiveoutco q0 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=None ora=1.0
+  [B] mmlo/competitiveoutco q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/competitiveoutco q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/2312.09390v1     q0 b=0.05 attn_max=0.0 paq=0.3333333333333333 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.3333333333333333
+  [B] mmlo/2312.09390v1     q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0
+  [B] mmlo/2312.09390v1     q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=1.0
+  [B] mmlo/2312.09390v1     q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=None ora=0.0625
+{
+  "verdict": "REVERSIBILITY_ISOLATED",
+  "route": "PAQ (per-query re-selection) beats BOTH its OWN commit-once scorer (paq_stale) AND the oracle-static best single commitment (best_static), LB95>0 doc-clustered -> reversibility IS the mechanism -> fund the >=500 confirmatory (headline: per-query re-selection > commit-once at matched page budget).",
+  "belief_gate": {
+    "metric": "ISOLATION: reversibility real iff LB95(paq - paq_stale) > 0 AND LB95(paq - best_static) > 0, ACCURACY, doc-cluster bootstrap (equal cell weighting), pooled over vision cells @ b=5%; LB95 := one-sided 2.5th pct",
+    "isolation_all_queries": {
+      "paq_acc": 0.30153700425591806,
+      "paq_stale_acc": 0.1001891260317641,
+      "best_static_acc": 0.19871497458510023,
+      "LB95_paq_minus_paq_stale": {
+        "delta": 0.20032025753118002,
+        "lb95": 0.1452104912418884,
+        "ub95": 0.25182269357332215,
+        "n_docs": 60,
+        "n_q": 321
+      },
+      "LB95_paq_minus_best_static": {
+        "delta": 0.10196911330879736,
+        "lb95": 0.03707167934603258,
+        "ub95": 0.16038565928257725,
+        "n_docs": 60,
+        "n_q": 321
+      },
+      "ISOLATED": true,
+      "verdict": "REVERSIBILITY_ISOLATED"
+    },
+    "isolation_answerable_subset": {
+      "paq_acc": 0.5703703703703704,
+      "paq_stale_acc": 0.18888888888888888,
+      "best_static_acc": 0.37037037037037035,
+      "LB95_paq_minus_paq_stale": {
+        "delta": 0.37533905967450276,
+        "lb95": 0.2688311688311688,
+        "ub95": 0.47879159847244956,
+        "n_docs": 51,
+        "n_q": 135
+      },
+      "LB95_paq_minus_best_static": {
+        "delta": 0.19168173598553345,
+        "lb95": 0.05050329746615759,
+        "ub95": 0.31822369633314906,
+        "n_docs": 51,
+        "n_q": 135
+      },
+      "ISOLATED": true,
+      "verdict": "REVERSIBILITY_ISOLATED"
+    },
+    "n_answerable": 135,
+    "n_paq_beats_oracle": 13,
+    "n_complete_by_cell": {
+      "longdocurl": 164,
+      "mmlongdoc": 157
+    },
+    "n_docs_by_cell": {
+      "longdocurl": 30,
+      "mmlongdoc": 30
+    },
+    "floors_ok": true,
+    "note": "BELIEF GATE (v2). paq is THE method. best_static uses gold -> an ORACLE-STATIC upper bound (ceiling, not a deployable baseline). oracle is NOT a strict ceiling (n_paq_beats_oracle). answerable subset = queries where oracle==1 (reported for robustness)."
+  }
+}
+[written] research/paq_verdict.json
+=== EXIT 0 (2026-07-14T13:52:40Z) ===

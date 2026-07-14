@@ -180,3 +180,24 @@ Both reviewers (codex NEEDS-Y, Sol NEEDS-ISOLATION) + my own offline reproductio
   `best_static` (oracle-fixed subset). Reversibility ISOLATED iff BOTH LB95(paq − paq_stale) > 0 AND
   LB95(paq − best_static) > 0 in accuracy, doc-clustered. Routed to Lane A (paq.py un-frozen for v2; v1 frozen in git).
   gold-recall countercheck PREDICTS weak isolation → likely NO_GO-as-reversibility. Confirmatory HELD (not funded).
+
+### 2026-07-14 · LANE-A/ORCHESTRATOR · v2 ISOLATION gate = **REVERSIBILITY_ISOLATED (pooled) — but nuanced/heterogeneous**
+Frozen v2 (paq.py e9e06aad, commit f7e7a53). Verdict `paq_verdict.json`. The gold-recall countercheck was
+MISLEADING — in ACCURACY paq DOES beat the static commitments (the benefit is READING QUALITY: per-query targeting
+cuts distractor pages, so paq answers better even when gold-coverage is similar; paq>oracle on 13 q confirms
+oracle isn't a strict ceiling). Honest per-cell:
+- **paq vs paq_stale (SAME scorer, commit-once) — ROBUST, BOTH cells:** longdocurl +0.247 (LB95 **+0.154**),
+  mmlongdoc +0.153 (LB95 **+0.093**). The clean, DEPLOYABLE reversibility claim.
+- **paq vs best_static (gold-oracle static CEILING) — longdocurl ONLY:** longdocurl +0.141 (LB95 **+0.037**),
+  mmlongdoc +0.063 (LB95 **−0.017**, NOT isolated). Pooled +0.102 (LB95 +0.037) carried by longdocurl.
+- **Mechanism CONFIRMED (longdocurl, pre-registered):** edge is in HIGH-commitment-pressure docs (paq−best_static
+  LB95 +0.045, ISOLATED) and REVERSES in low-pressure (−0.292 — static wins when one subset serves all queries).
+  Exactly the reversibility prediction. (mmlongdoc strata murkier — both fail best_static.)
+- **Answerable subset (oracle==1, n=135):** effect LARGER — paq 0.570 vs paq_stale 0.189 (LB95 +0.269) /
+  best_static 0.370 (LB95 +0.051). Both isolated.
+- Secondary: paq beats the whole eviction family (min_lb95 +0.21) + snapkv_fresh (+0.069) — but family DEMOTED
+  (≤random, strawman-attackable); the honest headline rests on paq-vs-paq_stale (+both cells) + paq-vs-best_static
+  (longdocurl) + the pressure-gradient mechanism.
+- **VERDICT: the program's FIRST scrutiny-surviving positive — real but MODEST + HETEROGENEOUS.** Not a slam-dunk
+  (beats the oracle-static ceiling on 1/2 cells; margin marginal). SURFACED to human as the win-to-confirm +
+  resource fork (fund the ≥500 confirmatory + full-context reference + honest per-cell reporting, OR more scrutiny).
