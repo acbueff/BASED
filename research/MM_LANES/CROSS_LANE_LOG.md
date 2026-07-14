@@ -132,3 +132,19 @@ Smoked a snapshot of the pre-PAQ family scorers (M5 lesson: GPU-smoke the full p
 - **This is the anti-strawman gate WORKING** — the "cheap 0.5-1 GPU-day kill-gate" becomes a properly-powered
   faithful-family doc-clustered page-routing contest before it means anything. Lane A revising (CPU) → re-smoke →
   freeze → real gate. Next fork for human = the REAL gate result (or a scope override on page-routing-vs-KV-decode).
+
+### 2026-07-14 · LANE-A/ORCHESTRATOR · PAQ v1 REVISED (all 7 review fixes) → re-smoking → freeze → gate
+Lane A landed all 7 fixes; orchestrator spot-checked the load-bearing logic (correct). Revised harness (`paq.py`):
+- **Best-of-family gate:** `beat_ALL_family_lb95 = all_f LB95(attn_best − f) > 0` over EVERY stale arm INCL kvzip
+  (GATE_ARMS=ALL_ARMS). Selftest encodes Sol's kvzip counterexample → gate correctly FAILS.
+- **attn_best = per-query max(attn_max, paq)** is the gate method (paq beat attn_max on mmlongdoc → neither
+  dominates). `exact`→`attn_max` (not a ceiling). Verdict tree: PAQ_V1_GO / NO_GO_INCONCLUSIVE / CLASS_DEAD_NO_HEADROOM
+  (only if futility UB95(oracle−best_stale) ≤ +2pp) / INSUFFICIENT_POWER. All 4 branches synthetic-validated.
+- **Doc-CLUSTER paired bootstrap** (resample docs, equal cell weighting, one-sided 2.5th pct) — fixes
+  pseudoreplication. **Complete-cases by row** (OOM can't misalign). **Fresh safeguard** LB95(attn_best−fresh)>−2pp.
+- **Estimand = PAGE-ROUTING** (v1); token-matched masked-KV decode = v2. **Strongest stale-SnapKV** = mean over
+  first M=min(3,k) queries (frozen arrival order). **Pin expanded: longdocurl 30 docs/164 q, mmlongdoc 30 docs/157 q**
+  (floors ≥30 docs & ≥100 q/cell met). commitment_pressure strata metric added (EXPLORATORY, doc-level).
+- Disclosed proxies (in-code): FastV context-only, LOOK-M→H2O on image pages, KVzip=recv_max (IN the gate family).
+- **Status:** re-smoking the revised path (--smoke 2 --cell all). Clean → FREEZE (chmod444+sha256 paq.py+pin+meta)
+  → run the decisive gate (--run --cell vision --gate-only). pin_sha256 6232012e4a2c05a8… (pre-freeze).

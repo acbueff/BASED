@@ -1,0 +1,18 @@
+{
+  "frozen_utc": "2026-07-14T11:53:20Z",
+  "by": "orchestrator (opus-4.8), BASED-MM PAQ lane",
+  "estimand": "query-conditioned PAGE selection @ matched PAGE budget (page-routing v1; token-matched masked-KV decode = v2)",
+  "frozen_files": {
+    "scripts/paq.py": "735eecaa15f599e4dc1852e147402b365db265cdcfed94fa88eb6b35c85d8122",
+    "research/paq_pinned_subset.json": "b194ed84d7d5cfcd0c3b8c69b969187191a6de1d30cd2ba116fcc4be5433a0e1"
+  },
+  "pin": {"longdocurl": "30 docs / 164 q", "mmlongdoc": "30 docs / 157 q", "floors": ">=30 docs & >=100 q per cell"},
+  "kill_gate": "pooled over BOTH vision cells @ b=5%, complete-cases, doc-CLUSTER paired bootstrap (equal cell weighting, LB95 := one-sided 2.5th pct). PAQ_V1_GO iff min_f LB95(attn_best - f) > 0 over EVERY stale family arm {snapkv_stale(M=3 mean), h2o, fastv, lookm, kvzip, random, trunc} AND LB95(attn_best - snapkv_fresh) > -0.02",
+  "attn_best": "per-query max(attn_max, paq); attn_max = max-agg qattn (NOT a ceiling); paq = mean-agg qattn (practical arm)",
+  "futility": "CLASS_DEAD_NO_HEADROOM only if UB95(oracle - best_stale) <= +0.02; else NO_GO_INCONCLUSIVE (-> v2 learned head / rescope)",
+  "floors": "INSUFFICIENT_POWER unless both cells present AND >=50 complete queries AND >=15 docs per cell at the gate budget",
+  "strata_exploratory": ["commitment_pressure (primary hypothesis: distinct_gold/(0.05*n_pages))", "gold_dispersion", "gold_jaccard_dist"],
+  "reviewed": "cross-family codex(gpt-5.3-codex-high, code) + Sol(gpt-5.6-sol-xhigh, methodology) 2026-07-14; 7 fixes folded; see research/design_notes/paq_xfam_review_2026-07-14.md",
+  "disclosed_proxies": "FastV context-only (canonical is prompt-conditioned); LOOK-M -> H2O on image-only pages; KVzip = recv_max proxy (IN the gate family, faithful-reconstruction upgrade deferred to rebuttal); attn_max/paq differ by page-agg only (true per-step envelope deferred to v2)",
+  "gate_cmd": "python scripts/paq.py --run --cell vision --gate-only"
+}
