@@ -94,3 +94,17 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   "What occurs at 1 PM?" → temporal reasoning, no keyword match → BM25 weak. This is the mandate profile
   (lossy + NON-LEXICAL), pending reader-competence @≤9B. Data + screen infra ready (metric = sub_em). Awaiting
   Fable#2's decisive rec (reasoning-text screen vs qTTT reader-pivot vs boundary-complete).
+
+- **[milestone 8] mmlongdoc lossy precondition (reader-only, n=17): NOT LOSSY.** full@8K .57 / full@128K .51 /
+  oracle@128K .57 → lossy +.06, oracle-headroom +.06. Same non-lossy profile as longdocurl → Fable#2's
+  recommended qTTT cell (MMLongBench-Doc) fails the lossy precondition on native-long Qwen3-VL-8B (its
+  published degradation doesn't replicate). ~+.06 total headroom → no room for any method there.
+- **[STRATEGIC FORK reached]** The docQA cells (longdocurl, mmlongdoc) are NOT lossy at ≤9B; the lossy cells
+  (NIAH counting/reasoning) are retrieval-solvable (lexical) or reader-walled (images). This is the SAME
+  trilemma closing on reader-side qTTT: lossy cells are retrieval-inclusive-panel-saturated; non-lossy cells
+  have ~0 headroom. qTTT's published wins beat FULL-CONTEXT but (Fable#2 flag) NEVER a STRONG RETRIEVER
+  head-to-head. → Escalating to the human: the method mandate (beat full AND strong retrieval @≤9B) is at a
+  complete-boundary decision point. The ONE remaining cheap-kill = KG3' oracle-LoRA on the LOSSY counting cell
+  (not mmlongdoc); it needs a correctness-critical per-instance LoRA-TTT build best executed with the human
+  awake + cross-family-reviewed (not rushed unattended). Staged: PEFT 0.19.1 verified, recipe+gate in
+  selection_boundary_complete_2026-07-14.md §NEXT.
