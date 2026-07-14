@@ -87,7 +87,9 @@ import mmlb_scoring
 DOCQA_DIR = "data/mmlongbench/mmlb_data/documentQA"
 CELL_FILES = {"longdocurl": "longdocurl_K64.jsonl", "mmlongdoc": "mmlongdoc_K64.jsonl"}
 CELL_IMG_PREFIX = {"longdocurl": "longdocurl", "mmlongdoc": "mmlongbench-doc"}
-PIN = "research/paq_pinned_subset.json"
+PIN = "research/paq_pinned_subset.json"            # FROZEN v2 SCREEN pin (chmod 444, committed ca66292) — default
+CONFIRM_PIN = "research/paq_confirm_pin.json"      # the >=500-query CONFIRMATORY pin (separate; screen stays frozen)
+SCREEN_PIN_SHA256 = "b194ed84d7d5cfcd0c3b8c69b969187191a6de1d30cd2ba116fcc4be5433a0e1"   # immutability check
 OUT = "research/paq_results.jsonl"
 VERDICT = "research/paq_verdict.json"
 
@@ -246,13 +248,17 @@ def _docof(fn: str) -> Optional[str]:
     return fn.split("/")[1] if "/" in fn else None
 
 
-def build_pin(min_docs: int = MIN_DOCS, min_q: int = MIN_Q, max_pages: int = MAX_UNION_PAGES, seed: int = 0):
-    """Build+write research/paq_pinned_subset.json. Group each cell's raw K64 records BY doc_name; the doc
-    context = the UNION of that doc's own-doc page images across all its queries (guarantees every query's gold
-    is present; drops cross-doc 64K padding). Keep docs with >=3 gold-bearing queries and union <= max_pages
-    (~64K). Random-sample docs (seed-frozen ARRIVAL ORDER) until BOTH floors are met: >= min_docs docs (the
-    doc-cluster bootstrap needs docs, not just queries) AND >= min_q query-instances per cell. The chosen order
-    is the frozen query-arrival order (SnapKV-stale commits from the first M of it)."""
+def build_pin(min_docs: int = MIN_DOCS, min_q: int = MIN_Q, max_pages: int = MAX_UNION_PAGES, seed: int = 0,
+              out_path: str = PIN):
+    """Build+write a pin at out_path. Group each cell's raw K64 records BY doc_name; the doc context = the UNION
+    of that doc's own-doc page images across all its queries (guarantees every query's gold is present; drops
+    cross-doc 64K padding). Keep docs with >=3 gold-bearing queries and union <= max_pages (~64K). Sample docs
+    (seed-frozen ARRIVAL ORDER) until BOTH floors are met: >= min_docs docs (the doc-cluster bootstrap needs
+    docs, not just queries) AND >= min_q query-instances per cell; if a cell has fewer eligible docs, take ALL.
+    SAME seed + eligibility as the screen pin -> the confirmatory (larger floors) is a SUPERSET (same prefix)."""
+    if os.path.exists(out_path) and not os.access(out_path, os.W_OK):
+        raise PermissionError(f"{out_path} is read-only (frozen) — refusing to clobber. Build to a new path "
+                              f"(e.g. --pin {CONFIRM_PIN}) or chmod +w first.")
     manifest = {"screen": "PAQ-multiquery-docqa", "seed": seed, "regime": "prefill-once-ask-many-PAGE-ROUTING",
                 "estimand": "query-conditioned PAGE selection @ matched PAGE budget (NOT token-level KV decode)",
                 "doc_context": "union of own-doc page images across the doc's K64 queries",
@@ -309,12 +315,13 @@ def build_pin(min_docs: int = MIN_DOCS, min_q: int = MIN_Q, max_pages: int = MAX
                                    "mean_pages": round(sum(d["n_pages"] for d in chosen) / max(1, len(chosen)), 1),
                                    "eligible_docs": len(eligible),
                                    "floors_met": len(chosen) >= min_docs and nqs >= min_q}
+    manifest["pin_name"] = os.path.basename(out_path)
     obj = {"manifest": manifest, "docs": docs_out}
-    json.dump(obj, open(PIN, "w"), indent=1)
-    manifest["pin_sha256"] = hashlib.sha256(open(PIN, "rb").read()).hexdigest()
-    json.dump(obj, open(PIN, "w"), indent=1)            # rewrite with self-hash for the orchestrator to freeze
+    json.dump(obj, open(out_path, "w"), indent=1)
+    manifest["pin_sha256"] = hashlib.sha256(open(out_path, "rb").read()).hexdigest()
+    json.dump(obj, open(out_path, "w"), indent=1)       # rewrite with self-hash for the orchestrator to freeze
     print(json.dumps(manifest, indent=2))
-    print(f"[written] {PIN}  (NOT frozen — orchestrator chmod-444 + records sha256)")
+    print(f"[written] {out_path}  (NOT frozen — orchestrator chmod-444 + records sha256)")
     return obj
 
 
@@ -381,8 +388,20 @@ def selftest():
         return [{"cell": "c1", "doc_name": f"d{d}", **accs} for d in range(4) for _ in range(3)]
     ce = mkrows({"paq": 1, "snapkv_stale": 0, "h2o": 0, "fastv": 0, "lookm": 0, "kvzip": 1, "random": 0, "trunc": 0})
     assert not endpoint_cluster(ce, "paq")["beat_ALL_family_lb95"] and endpoint_cluster(ce, "paq")["best_family"] == "kvzip"
+
+    # ── PIN IMMUTABILITY: the frozen SCREEN pin must be byte-identical (the isolation result stays reproducible);
+    #    the CONFIRM pin (if built) must meet its floors (>=80 docs & >=250 q / cell). Both guarded by existence. ──
+    if os.path.exists(PIN):
+        assert hashlib.sha256(open(PIN, "rb").read()).hexdigest() == SCREEN_PIN_SHA256, \
+            "FROZEN SCREEN PIN CHANGED — the isolation result is no longer reproducible; restore it from git"
+        sm = json.load(open(PIN))["manifest"]["cells"]
+        assert all(v["n_docs"] == 30 for v in sm.values()), sm
+    if os.path.exists(CONFIRM_PIN):
+        cm = json.load(open(CONFIRM_PIN))["manifest"]["cells"]
+        for c, v in cm.items():
+            assert v["n_docs"] >= 80 and v["n_queries"] >= 250, (c, v)   # confirmatory floors
     print("paq selftest: OK (minmax/stale_paq/gold_freq, REVERSIBILITY, doc-cluster bootstrap, ISOLATION belief "
-          "gate incl paq_stale-ties-paq -> NOT_ISOLATED, secondary best-of-family)")
+          "gate incl paq_stale-ties-paq -> NOT_ISOLATED, secondary best-of-family, pin immutability + floors)")
     hook_faithfulness_check()
 
 
@@ -700,7 +719,7 @@ def _score_docs_vision(cell, docs, be, model, proc, budgets=BUDGETS, arms=ALL_AR
             pq = {"paq": perq[qi]["paq"], "attn_max": perq[qi]["attn_max"], "snapkv_fresh": perq[qi]["snapkv"]}
             keeps = {b: {a: select_arm(a, b, ptoks, stale, pq) for a in arms} for b in budgets}
             sel.append({"cell": cell, "doc_name": d["doc_name"], "n_pages": n, "vision": True,
-                        "target_tokens": d["target_tokens"], "diversity": d["diversity"],
+                        "target_tokens": d["target_tokens"], "diversity": d["diversity"], "page_images": pages,
                         "qi": qi, "query": qq, "keeps": keeps, "ptoks": ptoks})
         print(f"  [A] {cell}/{d['doc_name'][:22]:22s} pages={n} q={len(d['queries'])} scored", flush=True)
     return sel
@@ -716,7 +735,7 @@ def _read_and_score_vision(sel, reader, read_full=True):
         item = {"task": "docqa", "orig_id": s["doc_name"], "doc_name": s["doc_name"],
                 "question": qq["question"], "answer": qq["answer"], "answer_format": qq["answer_format"],
                 "gold": {"gold_page_indices": qq["gold_page_indices"]},
-                "context_spec": {"page_images": _doc_pages_lookup(s), "n_pages": s["n_pages"]}}
+                "context_spec": {"page_images": s["page_images"], "n_pages": s["n_pages"]}}
 
         def read(keep):
             txt, im, q, sysp = K.render_context(item, keep or [0])
@@ -749,15 +768,6 @@ def _read_and_score_vision(sel, reader, read_full=True):
     out_f.close()
 
 
-_DOC_PAGES_CACHE = {}
-def _doc_pages_lookup(s):
-    """page_images for the doc (cached from the pin)."""
-    key = (s["cell"], s["doc_name"])
-    if key not in _DOC_PAGES_CACHE:
-        pin = json.load(open(PIN))
-        for d in pin["docs"]:
-            _DOC_PAGES_CACHE[(d["cell"], d["doc_name"])] = d["page_images"]
-    return _DOC_PAGES_CACHE[key]
 
 
 def contest_counting(be, reader, smoke=0, budgets=BUDGETS, arms=ALL_ARMS, read_full=True):
@@ -839,19 +849,21 @@ def run(args):
         open(OUT, "w").close()
         import torch
         cell = args.cell
+        pin_path = getattr(args, "pin", PIN)               # --pin PATH (default = frozen SCREEN pin)
         vision_cells = [c for c in ("longdocurl", "mmlongdoc") if cell in (c, "vision", "all")]
         do_counting = cell in ("counting", "all")
         # --gate-only: cheapest decisive kill (method arms + FULL stale family @ b=5%; skip the full-context read)
         budgets = [GATE_R] if args.gate_only else BUDGETS
         arms = GATE_ARMS if args.gate_only else ALL_ARMS
         read_full = not args.gate_only
+        print(f"[paq] pin = {pin_path}", flush=True)
         # PHASE A — vision scoring/selection (eager scorer + hooks). Loaded only if a vision cell is requested.
         sel = []
         if vision_cells:
             model, proc = _load_model_eager()
             be = HookedBackend(model, lambda s: proc.tokenizer.encode(s, add_special_tokens=False),
                                device=model.device)
-            pin = json.load(open(PIN))
+            pin = json.load(open(pin_path))
             for vc in vision_cells:
                 docs = [d for d in pin["docs"] if d["cell"] == vc]
                 if args.smoke:
@@ -869,7 +881,7 @@ def run(args):
             # counting needs BOTH scorer(eager) and reader(sdpa) — reader already loaded; run inline
             contest_counting(be2, reader, smoke=args.smoke, budgets=budgets, arms=arms, read_full=read_full)
             be2.close(); del model2; torch.cuda.empty_cache()
-        score_and_route()
+        score_and_route(pin_path=pin_path)
     finally:
         if made and os.path.exists(".haste_gpu.lock"):
             os.remove(".haste_gpu.lock")
@@ -902,15 +914,15 @@ def _complete_rows(rows, b, need):
     return out
 
 
-def score_and_route(path: str = OUT) -> Dict:
+def score_and_route(path: str = OUT, pin_path: str = PIN) -> Dict:
     import statistics as st
     rows = [json.loads(l) for l in open(path)]
     cells = sorted(set(r["cell"] for r in rows))
     vision_cells = [c for c in cells if c != "counting"]
     GATE_CMP = list(ALL_ARMS)                               # every arm must be complete for the paired comparison
-    summary = {"n_rows": len(rows), "budgets": BUDGETS, "gate_b": GATE_R,
+    summary = {"n_rows": len(rows), "pin": pin_path, "budgets": BUDGETS, "gate_b": GATE_R,
                "method": "paq (per-query re-selection); attn_best DROPPED (peeked at gold task score)",
-               "estimand": "query-conditioned PAGE selection @ matched PAGE budget (page-routing; v1)", "cells": {}}
+               "estimand": "query-conditioned PAGE selection @ matched PAGE budget (page-routing)", "cells": {}}
 
     def per_b_report(crows):
         rep = {}
@@ -1016,7 +1028,9 @@ def score_and_route(path: str = OUT) -> Dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--pin", action="store_true")
+    ap.add_argument("--build-pin", action="store_true", dest="build_pin",
+                    help="build a pin at --pin PATH (writes; refuses to clobber a read-only frozen pin)")
+    ap.add_argument("--pin", default=PIN, help="pin PATH to build/run against (default = the frozen SCREEN pin)")
     ap.add_argument("--min-docs", type=int, default=MIN_DOCS, dest="min_docs")
     ap.add_argument("--min-q", type=int, default=MIN_Q, dest="min_q")
     ap.add_argument("--smoke", type=int, default=0, help="GPU smoke: this many docs/items per cell")
@@ -1028,13 +1042,13 @@ def main():
     args = ap.parse_args()
     if args.selftest:
         selftest(); return
-    if args.pin:
-        build_pin(args.min_docs, args.min_q); return
+    if args.build_pin:
+        build_pin(args.min_docs, args.min_q, out_path=args.pin); return
     if args.score:
-        score_and_route(args.score); return
+        score_and_route(args.score, pin_path=args.pin); return
     if args.smoke or args.run:
         run(args); return
-    ap.error("pass --selftest | --pin | --smoke K | --run | --score FILE")
+    ap.error("pass --selftest | --build-pin --pin PATH | --smoke K | --run | --score FILE")
 
 
 if __name__ == "__main__":

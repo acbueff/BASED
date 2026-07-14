@@ -1,13 +1,12 @@
 {
-  "frozen_utc": "2026-07-14T13:11:18Z",
-  "version": "v2 — ISOLATION belief gate (supersedes v1 best-of-family; v1 frozen at git ca66292, sha 735eecaa)",
+  "frozen_utc": "2026-07-14T14:23:51Z",
+  "version": "v3 — CONFIRMATORY (--pin plumbing; belief gate byte-identical to v2 isolation). v1 best-of-family (ca66292) + v2 isolation (f7e7a53) superseded/preserved in git.",
   "by": "orchestrator (opus-4.8), BASED-MM PAQ lane",
-  "estimand": "query-conditioned coarse-to-fine PAGE routing @ matched PAGE budget (v1; token-KV decode = v2-future)",
-  "frozen_files": {"scripts/paq.py": "e9e06aadd9f272d87b2ca308823a75d16e38e2f7558d23d08cf7b656eeaca716", "research/paq_pinned_subset.json": "b194ed84d7d5cfcd0c3b8c69b969187191a6de1d30cd2ba116fcc4be5433a0e1"},
-  "pin": {"longdocurl": "30 docs / 164 q", "mmlongdoc": "30 docs / 157 q"},
-  "BELIEF_GATE": "REVERSIBILITY isolation (accuracy, doc-cluster bootstrap, one-sided LB95, pooled both vision cells): REVERSIBILITY_ISOLATED iff LB95(paq - paq_stale) > 0 AND LB95(paq - best_static) > 0. Else REVERSIBILITY_NOT_ISOLATED (surviving claim = thin qattn>SnapKV; do NOT fund confirmatory). INSUFFICIENT_POWER unless both cells + >=50 complete q + >=15 docs/cell.",
-  "arms": "paq = THE method (mean-agg qattn, re-select per query). paq_stale = SAME scorer committed once (minmax-normalized mean of first M=3 queries). best_static = oracle-static ceiling (top-k pages by gold-frequency, uses gold). snapkv_stale/fresh = context refs. h2o/fastv/lookm/kvzip = DEMOTED (<=random, strawman-attackable, secondary only). attn_best DROPPED (peeked gold, undeployable).",
-  "reporting": "both all-query AND pre-declared answerable (oracle==1) subset; n_paq_beats_oracle (oracle not a strict ceiling)",
-  "reviewed": "pre-gate codex+Sol (7 fixes) + RESULT-review codex+Sol (isolation demanded) + orchestrator offline reproduction (best_static gold-recall 0.392 ~ paq 0.438, LB95 -0.037) — see paq_result_review_2026-07-14.md",
-  "prior": "v1 gate PAQ_V1_GO was a WEAK-BASELINE artifact (snapkv_stale 0.086 = poor static selector); v2 isolates reversibility itself"
+  "estimand": "query-conditioned coarse-to-fine PAGE routing @ matched PAGE budget (v1; token-KV decode = future)",
+  "frozen_files": {"scripts/paq.py": "a32291ff28858a74510378b5d5338915cb87b58e6545f8f02a8ff54084447b35", "research/paq_confirm_pin.json": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66", "research/paq_pinned_subset.json (SCREEN, immutable anchor)": "b194ed84d7d5cfcd0c3b8c69b969187191a6de1d30cd2ba116fcc4be5433a0e1"},
+  "confirmatory_pin": {"longdocurl": "80 docs / 463 q", "mmlongdoc": "80 docs / 444 q", "total": "907 queries", "superset_of_screen": "screen 30 docs/cell = prefix (screen subset of confirm, verified)"},
+  "BELIEF_GATE": "REVERSIBILITY isolation (accuracy, doc-cluster bootstrap, one-sided LB95, pooled both vision cells): REVERSIBILITY_ISOLATED iff LB95(paq - paq_stale) > 0 AND LB95(paq - best_static) > 0. Reported per-cell + answerable subset + commitment-pressure strata (EXPLORATORY). Secondary: best-of-family + snapkv_fresh (family DEMOTED, <=random).",
+  "confirmatory_run": "python scripts/paq.py --run --cell all --pin research/paq_confirm_pin.json  (budgets 2.5/5/10% + full-context reference + counting)",
+  "prior_screen_result": "v2 isolation (30 docs/cell): REVERSIBILITY_ISOLATED pooled; paq>paq_stale BOTH cells (LB95 +0.154/+0.093); paq>best_static longdocurl-only (+0.037; mmlongdoc -0.017); mechanism confirmed (high-pressure). Modest+heterogeneous. Confirmatory tests whether it firms up at 80 docs/cell.",
+  "reviewed": "pre-gate + result cross-family (codex+Sol) + orchestrator reproduction; see paq_result_review_2026-07-14.md + paq_xfam_review_2026-07-14.md"
 }

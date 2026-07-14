@@ -1,0 +1,89 @@
+=== PAQ confirm-path smoke (--smoke 1 --cell vision --pin confirm) start 2026-07-14T14:10:10Z ===
+[warn] .haste_gpu.lock present — another GPU job? proceeding (single-owner assumed).
+[paq] pin = research/paq_confirm_pin.json
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:43,  3.35it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:08, 86.06it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 123.06it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 148.00it/s]Loading weights:  12%|█▏        | 91/750 [00:00<00:04, 162.74it/s]Loading weights:  15%|█▍        | 112/750 [00:00<00:03, 176.38it/s]Loading weights:  18%|█▊        | 132/750 [00:00<00:03, 178.95it/s]Loading weights:  20%|██        | 152/750 [00:01<00:03, 179.44it/s]Loading weights:  23%|██▎       | 171/750 [00:01<00:03, 176.42it/s]Loading weights:  26%|██▌       | 193/750 [00:01<00:03, 181.46it/s]Loading weights:  29%|██▊       | 215/750 [00:01<00:02, 192.08it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 196.77it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 196.67it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 194.96it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 196.50it/s]Loading weights:  43%|████▎     | 323/750 [00:01<00:02, 199.73it/s]Loading weights:  46%|████▌     | 344/750 [00:02<00:02, 194.94it/s]Loading weights:  49%|████▉     | 367/750 [00:02<00:01, 200.53it/s]Loading weights:  52%|█████▏    | 389/750 [00:02<00:01, 201.31it/s]Loading weights:  72%|███████▏  | 538/750 [00:02<00:00, 565.58it/s]Loading weights:  97%|█████████▋| 731/750 [00:02<00:00, 952.93it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 303.74it/s]
+  [A] longdocurl/4055352                pages=62 q=9 scored
+  [A] mmlongdoc/measuringsuccessonface pages=25 q=8 scored
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:31,  8.22it/s]Loading weights:   0%|          | 2/750 [00:00<01:47,  6.93it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 91.61it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:06, 117.83it/s]Loading weights:   8%|▊         | 61/750 [00:00<00:05, 134.94it/s]Loading weights:  11%|█         | 82/750 [00:00<00:04, 158.16it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 171.53it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:03, 181.87it/s]Loading weights:  19%|█▉        | 145/750 [00:01<00:03, 187.19it/s]Loading weights:  22%|██▏       | 165/750 [00:01<00:03, 185.98it/s]Loading weights:  25%|██▍       | 184/750 [00:01<00:03, 183.28it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 184.44it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 186.81it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 188.87it/s]Loading weights:  36%|███▌      | 269/750 [00:01<00:02, 190.57it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 187.35it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 191.10it/s]Loading weights:  45%|████▍     | 335/750 [00:02<00:02, 193.60it/s]Loading weights:  47%|████▋     | 356/750 [00:02<00:01, 197.17it/s]Loading weights:  50%|█████     | 378/750 [00:02<00:01, 197.69it/s]Loading weights:  55%|█████▌    | 414/750 [00:02<00:01, 243.43it/s]Loading weights:  83%|████████▎ | 623/750 [00:02<00:00, 771.30it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 297.74it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [B] long/4055352          q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=1.0 ora=1.0
+  [B] long/4055352          q1 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [B] long/4055352          q2 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] long/4055352          q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [B] long/4055352          q4 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] long/4055352          q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.22222222222222224 full=0.2 ora=0.4444444444444445
+  [B] long/4055352          q6 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [B] long/4055352          q7 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=1.0 full=1.0 ora=1.0
+  [B] long/4055352          q8 b=0.05 attn_max=1.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q0 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [B] mmlo/measuringsuccess q1 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q2 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q3 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q4 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=0.0
+  [B] mmlo/measuringsuccess q5 b=0.05 attn_max=0.0 paq=0.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.0 ora=1.0
+  [B] mmlo/measuringsuccess q6 b=0.05 attn_max=0.0 paq=1.0 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=1.0 ora=1.0
+  [B] mmlo/measuringsuccess q7 b=0.05 attn_max=0.0 paq=0.5 snap_stale=0.0 h2o=0.0 kvzip=0.0 full=0.3333333333333333 ora=0.25
+{
+  "verdict": "INSUFFICIENT_POWER",
+  "route": "both vision cells + >=50 complete queries & >=15 docs/cell required; expand the pin / investigate OOM skips before gating",
+  "belief_gate": {
+    "metric": "ISOLATION: reversibility real iff LB95(paq - paq_stale) > 0 AND LB95(paq - best_static) > 0, ACCURACY, doc-cluster bootstrap (equal cell weighting), pooled over vision cells @ b=5%; LB95 := one-sided 2.5th pct",
+    "isolation_all_queries": {
+      "paq_acc": 0.38235294117647056,
+      "paq_stale_acc": 0.058823529411764705,
+      "best_static_acc": 0.11764705882352941,
+      "LB95_paq_minus_paq_stale": {
+        "delta": 0.32291666666666663,
+        "lb95": 0.32291666666666663,
+        "ub95": 0.32291666666666663,
+        "n_docs": 2,
+        "n_q": 17
+      },
+      "LB95_paq_minus_best_static": {
+        "delta": 0.2673611111111111,
+        "lb95": 0.2673611111111111,
+        "ub95": 0.2673611111111111,
+        "n_docs": 2,
+        "n_q": 17
+      },
+      "ISOLATED": true,
+      "verdict": "REVERSIBILITY_ISOLATED"
+    },
+    "isolation_answerable_subset": {
+      "paq_acc": 0.5,
+      "paq_stale_acc": 0.08333333333333333,
+      "best_static_acc": 0.16666666666666666,
+      "LB95_paq_minus_paq_stale": {
+        "delta": 0.41666666666666663,
+        "lb95": 0.41666666666666663,
+        "ub95": 0.41666666666666663,
+        "n_docs": 2,
+        "n_q": 12
+      },
+      "LB95_paq_minus_best_static": {
+        "delta": 0.3333333333333333,
+        "lb95": 0.3333333333333333,
+        "ub95": 0.3333333333333333,
+        "n_docs": 2,
+        "n_q": 12
+      },
+      "ISOLATED": true,
+      "verdict": "REVERSIBILITY_ISOLATED"
+    },
+    "n_answerable": 12,
+    "n_paq_beats_oracle": 1,
+    "n_complete_by_cell": {
+      "longdocurl": 9,
+      "mmlongdoc": 8
+    },
+    "n_docs_by_cell": {
+      "longdocurl": 1,
+      "mmlongdoc": 1
+    },
+    "floors_ok": false,
+    "note": "BELIEF GATE (v2). paq is THE method. best_static uses gold -> an ORACLE-STATIC upper bound (ceiling, not a deployable baseline). oracle is NOT a strict ceiling (n_paq_beats_oracle). answerable subset = queries where oracle==1 (reported for robustness)."
+  }
+}
+[written] research/paq_verdict.json
+=== EXIT 0 (2026-07-14T14:23:14Z) ===

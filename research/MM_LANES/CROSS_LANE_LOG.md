@@ -201,3 +201,13 @@ oracle isn't a strict ceiling). Honest per-cell:
 - **VERDICT: the program's FIRST scrutiny-surviving positive — real but MODEST + HETEROGENEOUS.** Not a slam-dunk
   (beats the oracle-static ceiling on 1/2 cells; margin marginal). SURFACED to human as the win-to-confirm +
   resource fork (fund the ≥500 confirmatory + full-context reference + honest per-cell reporting, OR more scrutiny).
+
+### 2026-07-14 · HUMAN DECISION + ORCHESTRATOR · FULL PUSH — build ≥500 confirmatory → paper
+Human chose "Commit to the full push" (straight to the ≥500-query confirmatory + Lane A paper, accepting the spend).
+Executing with discipline preserved: (1) Lane A builds a SEPARATE larger pin `research/paq_confirm_pin.json`
+(≥80 docs/cell target, ≥250 q/cell; Sol: more independent DOCS) + a `--pin` arg — the frozen v2 screen pin + its
+isolation result stay untouched/reproducible (committed 845195e). (2) Pre-registered = SAME frozen belief gate +
+arms, just more data. (3) Re-freeze v3 (paq.py + confirm pin) → GPU-smoke → run `--run --cell all` (all budgets
+2.5/5/10% + full-context reference + counting). (4) Paper (Lane A, honest scope: reversibility deployable both
+cells; oracle-static ceiling longdocurl-only; page-routing; mechanism = commitment-pressure gradient; per-cell,
+no over-claim) drafts in PARALLEL during the GPU run. Lane D (PAQ-v2 learned head) stays unlocked/human-gated.
