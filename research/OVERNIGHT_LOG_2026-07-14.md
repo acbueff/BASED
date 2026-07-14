@@ -137,3 +137,12 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   best-of-family @10%, LB95>0 per cell, ≥+4pp on ≥1 cell, no cell <family-best−2pp; cells longdocurl(retain)+
   counting(lossy stress); reuses pinned data+scorer. Rescope ladder: lose-only-to-SnapKV→position-invariant
   stratum claim/hybrid; win-only-lossy→scope to lossy; lose-broadly→C6 reader-cal. Building the contest harness.
+
+- **[milestone 12] QSELECT-KV smoke → the "isolated position-invariant" edge FAILS.** cov(ours-isolated /
+  snapkv-inplace) = 0.0 / 1.0 on all 8 items: in-place (SnapKV-style, = our prior working qattn) FINDS the
+  needle; isolated-per-chunk scoring does NOT (and is slow: a two-pass per chunk × ~500-1200 chunks → 2min+).
+  So Fable#3's proposed novelty (isolated beats in-place) is dead; our real scorer ≈ SnapKV (both in-place,
+  query-aware, question-last). No CLEAN edge over the strongest baseline on this cell. Rescope ladder → either
+  the MODEST "query-aware qattn > query-agnostic H2O/FastV/random/trunc, ties SnapKV" (a defined-family win but
+  weak novelty over SnapKV) OR pivot to C6 reader-calibration adapter (never built, higher ceiling, big train
+  build). STRATEGIC FORK → human steer. `research/qselect_kv_verdict.json` (NO_WIN on the isolated edge).

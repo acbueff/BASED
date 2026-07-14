@@ -1,0 +1,934 @@
+{
+ "manifest": {
+  "screen": "MM-NIAH-reason-text",
+  "seed": 0,
+  "n_items": 152,
+  "n_per_cell": 38,
+  "files": {
+   "8K": "reasoning-text_test_K8_dep3.jsonl",
+   "32K": "reasoning-text_test_K32_dep3.jsonl",
+   "64K": "reasoning-text_test_K64_dep3.jsonl",
+   "128K": "reasoning-text_test_K128_dep3.jsonl"
+  },
+  "source_sha256": {
+   "reasoning-text_test_K8_dep3.jsonl": "fa475fcdcd840e1f",
+   "reasoning-text_test_K32_dep3.jsonl": "5224a5461741efb5",
+   "reasoning-text_test_K64_dep3.jsonl": "d3b1fbd2209e0b4e",
+   "reasoning-text_test_K128_dep3.jsonl": "359a8154935179d5"
+  }
+ },
+ "items": [
+  {
+   "uid": "nr_8K_mm-niah-460",
+   "orig_id": "mm-niah-460",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-460",
+   "orig_id": "mm-niah-460",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-460",
+   "orig_id": "mm-niah-460",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-460",
+   "orig_id": "mm-niah-460",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-493",
+   "orig_id": "mm-niah-493",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-493",
+   "orig_id": "mm-niah-493",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-493",
+   "orig_id": "mm-niah-493",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-493",
+   "orig_id": "mm-niah-493",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-135",
+   "orig_id": "mm-niah-135",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-135",
+   "orig_id": "mm-niah-135",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-135",
+   "orig_id": "mm-niah-135",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-135",
+   "orig_id": "mm-niah-135",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-342",
+   "orig_id": "mm-niah-342",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-342",
+   "orig_id": "mm-niah-342",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-342",
+   "orig_id": "mm-niah-342",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-342",
+   "orig_id": "mm-niah-342",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-59",
+   "orig_id": "mm-niah-59",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-59",
+   "orig_id": "mm-niah-59",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-59",
+   "orig_id": "mm-niah-59",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-59",
+   "orig_id": "mm-niah-59",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-556",
+   "orig_id": "mm-niah-556",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-556",
+   "orig_id": "mm-niah-556",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-556",
+   "orig_id": "mm-niah-556",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-556",
+   "orig_id": "mm-niah-556",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-479",
+   "orig_id": "mm-niah-479",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-479",
+   "orig_id": "mm-niah-479",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-479",
+   "orig_id": "mm-niah-479",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-479",
+   "orig_id": "mm-niah-479",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-384",
+   "orig_id": "mm-niah-384",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-384",
+   "orig_id": "mm-niah-384",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-384",
+   "orig_id": "mm-niah-384",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-384",
+   "orig_id": "mm-niah-384",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-548",
+   "orig_id": "mm-niah-548",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-548",
+   "orig_id": "mm-niah-548",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-548",
+   "orig_id": "mm-niah-548",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-548",
+   "orig_id": "mm-niah-548",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-434",
+   "orig_id": "mm-niah-434",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-434",
+   "orig_id": "mm-niah-434",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-434",
+   "orig_id": "mm-niah-434",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-434",
+   "orig_id": "mm-niah-434",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-301",
+   "orig_id": "mm-niah-301",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-301",
+   "orig_id": "mm-niah-301",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-301",
+   "orig_id": "mm-niah-301",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-301",
+   "orig_id": "mm-niah-301",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-573",
+   "orig_id": "mm-niah-573",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-573",
+   "orig_id": "mm-niah-573",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-573",
+   "orig_id": "mm-niah-573",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-573",
+   "orig_id": "mm-niah-573",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-227",
+   "orig_id": "mm-niah-227",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-227",
+   "orig_id": "mm-niah-227",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-227",
+   "orig_id": "mm-niah-227",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-227",
+   "orig_id": "mm-niah-227",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-363",
+   "orig_id": "mm-niah-363",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-363",
+   "orig_id": "mm-niah-363",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-363",
+   "orig_id": "mm-niah-363",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-363",
+   "orig_id": "mm-niah-363",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-228",
+   "orig_id": "mm-niah-228",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-228",
+   "orig_id": "mm-niah-228",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-228",
+   "orig_id": "mm-niah-228",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-228",
+   "orig_id": "mm-niah-228",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-186",
+   "orig_id": "mm-niah-186",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-186",
+   "orig_id": "mm-niah-186",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-186",
+   "orig_id": "mm-niah-186",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-186",
+   "orig_id": "mm-niah-186",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-333",
+   "orig_id": "mm-niah-333",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-333",
+   "orig_id": "mm-niah-333",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-333",
+   "orig_id": "mm-niah-333",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-333",
+   "orig_id": "mm-niah-333",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-79",
+   "orig_id": "mm-niah-79",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-79",
+   "orig_id": "mm-niah-79",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-79",
+   "orig_id": "mm-niah-79",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-79",
+   "orig_id": "mm-niah-79",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-234",
+   "orig_id": "mm-niah-234",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-234",
+   "orig_id": "mm-niah-234",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-234",
+   "orig_id": "mm-niah-234",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-234",
+   "orig_id": "mm-niah-234",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-390",
+   "orig_id": "mm-niah-390",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-390",
+   "orig_id": "mm-niah-390",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-390",
+   "orig_id": "mm-niah-390",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-390",
+   "orig_id": "mm-niah-390",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-190",
+   "orig_id": "mm-niah-190",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-190",
+   "orig_id": "mm-niah-190",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-190",
+   "orig_id": "mm-niah-190",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-190",
+   "orig_id": "mm-niah-190",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-166",
+   "orig_id": "mm-niah-166",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-166",
+   "orig_id": "mm-niah-166",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-166",
+   "orig_id": "mm-niah-166",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-166",
+   "orig_id": "mm-niah-166",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-409",
+   "orig_id": "mm-niah-409",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-409",
+   "orig_id": "mm-niah-409",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-409",
+   "orig_id": "mm-niah-409",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-409",
+   "orig_id": "mm-niah-409",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-543",
+   "orig_id": "mm-niah-543",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-543",
+   "orig_id": "mm-niah-543",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-543",
+   "orig_id": "mm-niah-543",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-543",
+   "orig_id": "mm-niah-543",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-192",
+   "orig_id": "mm-niah-192",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-192",
+   "orig_id": "mm-niah-192",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-192",
+   "orig_id": "mm-niah-192",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-192",
+   "orig_id": "mm-niah-192",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-430",
+   "orig_id": "mm-niah-430",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-430",
+   "orig_id": "mm-niah-430",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-430",
+   "orig_id": "mm-niah-430",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-430",
+   "orig_id": "mm-niah-430",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-506",
+   "orig_id": "mm-niah-506",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-506",
+   "orig_id": "mm-niah-506",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-506",
+   "orig_id": "mm-niah-506",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-506",
+   "orig_id": "mm-niah-506",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-396",
+   "orig_id": "mm-niah-396",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-396",
+   "orig_id": "mm-niah-396",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-396",
+   "orig_id": "mm-niah-396",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-396",
+   "orig_id": "mm-niah-396",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-289",
+   "orig_id": "mm-niah-289",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-289",
+   "orig_id": "mm-niah-289",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-289",
+   "orig_id": "mm-niah-289",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-289",
+   "orig_id": "mm-niah-289",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-97",
+   "orig_id": "mm-niah-97",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-97",
+   "orig_id": "mm-niah-97",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-97",
+   "orig_id": "mm-niah-97",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-97",
+   "orig_id": "mm-niah-97",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-514",
+   "orig_id": "mm-niah-514",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-514",
+   "orig_id": "mm-niah-514",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-514",
+   "orig_id": "mm-niah-514",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-514",
+   "orig_id": "mm-niah-514",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-68",
+   "orig_id": "mm-niah-68",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-68",
+   "orig_id": "mm-niah-68",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-68",
+   "orig_id": "mm-niah-68",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-68",
+   "orig_id": "mm-niah-68",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-343",
+   "orig_id": "mm-niah-343",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-343",
+   "orig_id": "mm-niah-343",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-343",
+   "orig_id": "mm-niah-343",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-343",
+   "orig_id": "mm-niah-343",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-155",
+   "orig_id": "mm-niah-155",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-155",
+   "orig_id": "mm-niah-155",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-155",
+   "orig_id": "mm-niah-155",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-155",
+   "orig_id": "mm-niah-155",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-93",
+   "orig_id": "mm-niah-93",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-93",
+   "orig_id": "mm-niah-93",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-93",
+   "orig_id": "mm-niah-93",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-93",
+   "orig_id": "mm-niah-93",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-110",
+   "orig_id": "mm-niah-110",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-110",
+   "orig_id": "mm-niah-110",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-110",
+   "orig_id": "mm-niah-110",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-110",
+   "orig_id": "mm-niah-110",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-184",
+   "orig_id": "mm-niah-184",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-184",
+   "orig_id": "mm-niah-184",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-184",
+   "orig_id": "mm-niah-184",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-184",
+   "orig_id": "mm-niah-184",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  },
+  {
+   "uid": "nr_8K_mm-niah-473",
+   "orig_id": "mm-niah-473",
+   "length_bucket": "8K",
+   "target_tokens": 8192
+  },
+  {
+   "uid": "nr_32K_mm-niah-473",
+   "orig_id": "mm-niah-473",
+   "length_bucket": "32K",
+   "target_tokens": 32768
+  },
+  {
+   "uid": "nr_64K_mm-niah-473",
+   "orig_id": "mm-niah-473",
+   "length_bucket": "64K",
+   "target_tokens": 65536
+  },
+  {
+   "uid": "nr_128K_mm-niah-473",
+   "orig_id": "mm-niah-473",
+   "length_bucket": "128K",
+   "target_tokens": 131072
+  }
+ ]
+}
