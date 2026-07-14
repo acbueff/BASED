@@ -94,10 +94,10 @@ fold others in as ablations/appendices, kill lanes that hit their own boundary (
 ## 5. LANE STATUS TABLE (update as lanes report)
 | Lane | Goal | Defined family to beat | Status |
 |---|---|---|---|
-| A compression | query-aware KV/token compression, methods paper + visuals | query-agnostic {H2O,FastV,LOOK-M,random,trunc}; SnapKV co-family | NOT STARTED |
-| B audio | query-conditioned audio span selection | AudioMarathon pruning family + HeadRouter + cascade | NOT STARTED |
-| C fable | a structurally new method class | (to be defined by Fable, defined-family framed) | NOT STARTED |
-| D training | a real long-context training recipe + a novel twist | frozen base + naive-FT + MMProLong recipe | NOT STARTED |
+| A compression | query-aware KV/token compression, methods paper + visuals | query-agnostic {H2O,FastV,LOOK-M,random,trunc}; SnapKV co-family | CPU-PREP RUNNING (2026-07-14, agent ae2cea7): swap ours->working in-place qattn; build FAITHFUL H2O/FastV/LOOK-M + SnapKV port; CPU faithfulness-selftest; propose bar. GPU firewalled to orchestrator. |
+| B audio | query-conditioned audio span selection | AudioMarathon pruning family + HeadRouter + cascade | CPU-PREP RUNNING (2026-07-14, agent a61e11b): HeadRouter 2604.23717 query-conditioning check (decisive) -> AudioMarathon minutes-scale subset download -> viability-screen harness. GPU firewalled. |
+| C fable | a structurally new method class | (to be defined by Fable, defined-family framed) | RUNNING (2026-07-14, Fable agent a15cf49): 1 new method class + cheapest kill-gate + red-team of A/B/D bars. Web-only. |
+| D training | a real long-context training recipe + a novel twist | frozen base + naive-FT + MMProLong recipe | STAGED — launches after C posts twist + A posts baselines (genuine consume-before-build dependency). |
 
 **One-line:** four lanes, one GPU (serialize), one shared baseline/scorer library, one findings bus
 (`CROSS_LANE_LOG.md`); every lane ships a defined-family methods win or rescopes — none may produce a boundary

@@ -25,3 +25,19 @@ Governed by `ORCHESTRATION.md`. This is how the 4 lanes contribute to each other
   D training; C is web-only until it proposes a build. Do CPU/design/paper/download in parallel.
 
 <!-- LANES: append below. Newest at bottom. -->
+
+### 2026-07-14 · ORCHESTRATOR · program LAUNCHED — 3 non-GPU lanes in parallel, GPU serialized to orchestrator
+Env scouted: GPU IDLE (175MiB, 0%), no `.haste_gpu.lock`, `ml` env OK, MMLongBench fully downloaded (107G),
+pins frozen (kg1 chmod 444). qselect_kv.py EXISTS but "ours"=ours_isolated (milestone-12 KILLED); needs swap to
+the working in-place qattn + FAITHFUL H2O/FastV/LOOK-M (currently only snapkv/h2o-stub/random/trunc). AudioMarathon
+NOT downloaded (48K metadata only).
+- **Orchestration decision (reliability + economy):** lane agents do CPU-prep only and RETURN structured reports;
+  the orchestrator is the SINGLE WRITER of this bus + git, and OWNS all GPU serialization + the discipline gates
+  (cross-family review, freeze, smoke). This firewalls GPU + git contention (the retro's open worry) instead of
+  four agents fighting a physical lock. Lanes do NOT commit and do NOT write this log.
+- **Launched in parallel NOW (no GPU):** Lane C (Fable a15cf49 — new class + red-team A/B/D), Lane A prep
+  (ae2cea7 — faithful family scorers + faithfulness selftest), Lane B prep (a61e11b — HeadRouter decisive check +
+  AudioMarathon subset + screen harness).
+- **Staged:** Lane D launches after C posts its twist + A posts its baselines (consume-before-build).
+- **GPU order (orchestrator-driven):** A gate (after cross-family review of the faithful family) -> B screen
+  (only if HeadRouter novelty survives) -> D training (last).
