@@ -1,0 +1,38 @@
+{
+  "n": 20,
+  "verdict": "NO_WIN_RESCOPE_OR_NEXT",
+  "endpoint": {
+    "qttt_acc": 0.1,
+    "panel_accs": {
+      "full": 0.35,
+      "bm25": 0.25
+    },
+    "best_panel": "full",
+    "vs_best": {
+      "delta": -0.25,
+      "lb95": -0.45,
+      "ub95": -0.1
+    },
+    "min_lb95": -0.45,
+    "WIN": false
+  },
+  "per_cell": {
+    "8K/full": 0.6,
+    "8K/bm25": 0.8,
+    "8K/oracle": 1.0,
+    "8K/qttt": 0.2,
+    "32K/full": 0.4,
+    "32K/bm25": 0.0,
+    "32K/oracle": 0.8,
+    "32K/qttt": 0.2,
+    "64K/full": 0.2,
+    "64K/bm25": 0.2,
+    "64K/oracle": 1.0,
+    "64K/qttt": 0.0,
+    "128K/full": 0.2,
+    "128K/bm25": 0.0,
+    "128K/oracle": 1.0,
+    "128K/qttt": 0.0
+  },
+  "note": "text-only cheap-kill; if WINS -> multimodal + cross-family + n>=500; if NO_WIN -> rescope to a defined baseline family OR next idea (C6/C4/C1-rescope), NO boundary"
+}

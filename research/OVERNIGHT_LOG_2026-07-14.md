@@ -108,3 +108,11 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   (not mmlongdoc); it needs a correctness-critical per-instance LoRA-TTT build best executed with the human
   awake + cross-family-reviewed (not rushed unattended). Staged: PEFT 0.19.1 verified, recipe+gate in
   selection_boundary_complete_2026-07-14.md §NEXT.
+
+- **[milestone 9] qTTT (LM-loss per-instance LoRA-TTT) on counting → NO_WIN, and COUNTERPRODUCTIVE.** Aggressive
+  diagnostic (n=20, 6 epochs, lr 3e-4): **loss drops hard** (8K 2.6→0.9, 128K 2.6→0.3 — TTT trains fine) BUT
+  qttt ties-or-HURTS full — never rescues a full=0 item, BREAKS 5 full=1 items (135/571/338). Aggregate qttt <
+  full. LM-fitting the haystack degrades counting/instruction-following (mechanism-mismatch: corpus-LM ≠ learn
+  to count needles; Fable's qTTT "least-motivated on aggregation" flag confirmed). qTTT-LM on counting DEAD.
+  → Per DOCTRINE (no boundary): 2 methods now failed (C1-selection, qTTT-LM) → Fable #3 for a fresh method
+  with a DEFINED-baseline-family win framing, armed with 3 empirical kills. `research/niah_qttt_verdict.json`.
