@@ -99,3 +99,19 @@ Independent 2nd confirmation of Lane C's HeadRouter finding, read from the sourc
 - **Rescope options parked (human-gated, low priority):** (a) resolve the 22-item haystack gold via raw DESED
   weak-label TSV → underpowered n≈22 screen; (b) reproduce HeadRouter (non-novel); (c) Whisper-cascade
   (VoiceGiraffe) as a separate empirical finding; (d) free the GPU for A/D (CHOSEN). GPU slot released to Lane A.
+
+### 2026-07-14 · ORCHESTRATOR · GPU probe-smoke of Lane A family scorers → 2 must-fix bugs (fixed before gate)
+Smoked a snapshot of the pre-PAQ family scorers (M5 lesson: GPU-smoke the full path). Caught BEFORE the GPU-day gate:
+- **BUG 1 (text/counting):** H2O/FastV via `output_attentions=True` materializes ALL layers' full LxL attention
+  at once (~77GB bf16 even at 8K) → every item errored. **BUG 2 (vision/longdocurl):** `VisionBackend.family_scores`
+  full forward with `output_attentions=True` → cuDNN CUDNN_STATUS_INTERNAL_ERROR on the conv3d patch_embed
+  (workspace exhaustion). Log: `research/paq_smoke.log`.
+- **Root cause / contrast:** the PROVEN scorers (c1_selector.load_scorer, niah_coverage.load_text_qattn) use the
+  EAGER TWO-PASS (Pass-1 prefill output_attentions=False → KV; Pass-2 short question-preview output_attentions=True
+  → tiny [n_q × L] matrix). Only the new query-agnostic self-attention family path used the naive full-forward.
+- **FIX routed to Lane A (OOM-safe + MORE faithful):** compute H2O/FastV via PER-LAYER forward HOOKS during the
+  chunked prefill (accumulate attention-received column-sum for H2O = canonical during-prefill accumulation,
+  resolves flag #4; grab layer-2 row for FastV), discard each layer's matrix immediately; reuse the c1_selector
+  two-pass for the vision path. Never call output_attentions=True on the full context. Re-smoke the ACTUAL PAQ
+  harness (both cells, all buckets incl 128K) before freeze+gate.
+- **Lesson (shared):** the family-scorer path is the one place the program's OOM/env bugs live; smoke it every time.
