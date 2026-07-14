@@ -87,3 +87,10 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   it → no query-conditioned advantage. WALL: the mandate's intersection needs lossy AND NON-LEXICAL AND
   reader-competent; text-counting = lexical (retrieval-solvable), image-counting = reader wall (Fable: dead
   ≤26B). → DISPATCHING Fable #2 on the refined wall. `research/niah_coverage_verdict.json`.
+
+- **[milestone 7] CPU pre-screen for Fable#2: reasoning-text is NON-LEXICAL.** BM25 gold-recall@n_needles +
+  question-needle lexical overlap: reasoning-text **0.38 / 0.24** (non-lexical!) vs counting-text 0.56/0.78
+  (lexical) vs retrieval-text 0.62/0.51. Reasoning needle e.g. "meeting starts at 3 PM ends at 4 PM" for
+  "What occurs at 1 PM?" → temporal reasoning, no keyword match → BM25 weak. This is the mandate profile
+  (lossy + NON-LEXICAL), pending reader-competence @≤9B. Data + screen infra ready (metric = sub_em). Awaiting
+  Fable#2's decisive rec (reasoning-text screen vs qTTT reader-pivot vs boundary-complete).
