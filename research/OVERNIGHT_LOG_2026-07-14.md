@@ -124,3 +124,16 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   budget BM25 leaves +0.27). → the FIRST cell where a query-conditioned SELECTOR (qattn, reads internal
   relevance > lexical) can plausibly beat full (0.20) AND BM25 (0.33) toward oracle (0.60). Building the
   reasoning-text qattn-selection eval now (parallel to Fable#3). Gate: qattn > max(full,bm25) LB95>0.
+
+- **[milestone 11 — Fable#3 → THE METHODS-PAPER PIVOT: QSELECT-KV].** Reframe our qattn selector as a KV/token
+  COMPRESSION method; contest the DEFINED query-agnostic/in-place compression FAMILY {SnapKV, H2O, LOOK-M,
+  MEDA, FastV, random, trunc} at MATCHED budget (5/10/20%) on MMLongBench. NEUTRALIZES both kills: full = the
+  reference CEILING (not a competitor) → longdocurl non-lossiness is an ASSET (retain 0.657@10%); retrieval is
+  OUTSIDE the family (reference rows only). Slot verified open 3rd time (no compressor on MMLongBench/64-128K).
+  Query-conditioning edge proven in text (Quest 99% vs H2O 0-10% @1K budget). CRUX: SnapKV is ALSO query-aware
+  → our edge must be MECHANISTIC (ours=chunked position-INVARIANT isolated scoring; SnapKV=in-place end-of-128K
+  attention, position-diluted); test by early-gold stratum. P(beat SnapKV)<0.5 → SnapKV IN run#1. reasoning-text
+  DEMOTED to stress cell (dense RAG +17pp; my BM25-only profile was optimistic). GATE KG-C1KV: qattn vs
+  best-of-family @10%, LB95>0 per cell, ≥+4pp on ≥1 cell, no cell <family-best−2pp; cells longdocurl(retain)+
+  counting(lossy stress); reuses pinned data+scorer. Rescope ladder: lose-only-to-SnapKV→position-invariant
+  stratum claim/hybrid; win-only-lossy→scope to lossy; lose-broadly→C6 reader-cal. Building the contest harness.
