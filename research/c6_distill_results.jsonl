@@ -1,0 +1,80 @@
+{"uid": "c6_64K_mm-niah-294", "length_bucket": "64K", "answer": "Running", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-294", "length_bucket": "128K", "answer": "Running", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-445", "length_bucket": "64K", "answer": "Mark", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-445", "length_bucket": "128K", "answer": "Mark", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-531", "length_bucket": "64K", "answer": "Gamma", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-531", "length_bucket": "128K", "answer": "Gamma", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-84", "length_bucket": "64K", "answer": "End of the day", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-84", "length_bucket": "128K", "answer": "End of the day", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-113", "length_bucket": "64K", "answer": "Banana", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-113", "length_bucket": "128K", "answer": "Banana", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-26", "length_bucket": "64K", "answer": "Dr. Carter", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-26", "length_bucket": "128K", "answer": "Dr. Carter", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-259", "length_bucket": "64K", "answer": "Lucas", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-259", "length_bucket": "128K", "answer": "Lucas", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-287", "length_bucket": "64K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-287", "length_bucket": "128K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-458", "length_bucket": "64K", "answer": "Red book", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-458", "length_bucket": "128K", "answer": "Red book", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-554", "length_bucket": "64K", "answer": "Gamma", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-554", "length_bucket": "128K", "answer": "Gamma", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-401", "length_bucket": "64K", "answer": "Cat", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-401", "length_bucket": "128K", "answer": "Cat", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-18", "length_bucket": "64K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-18", "length_bucket": "128K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-340", "length_bucket": "64K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-340", "length_bucket": "128K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-324", "length_bucket": "64K", "answer": "Cara", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-324", "length_bucket": "128K", "answer": "Cara", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-236", "length_bucket": "64K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-236", "length_bucket": "128K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-224", "length_bucket": "64K", "answer": "Tara", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-224", "length_bucket": "128K", "answer": "Tara", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-61", "length_bucket": "64K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-61", "length_bucket": "128K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-267", "length_bucket": "64K", "answer": "Painting", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-267", "length_bucket": "128K", "answer": "Painting", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-140", "length_bucket": "64K", "answer": "Beta", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-140", "length_bucket": "128K", "answer": "Beta", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-464", "length_bucket": "64K", "answer": "Red book", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-464", "length_bucket": "128K", "answer": "Red book", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-310", "length_bucket": "64K", "answer": "Tara", "arms": {"vanilla_full": 0.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-310", "length_bucket": "128K", "answer": "Tara", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-49", "length_bucket": "64K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-49", "length_bucket": "128K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-503", "length_bucket": "64K", "answer": "Bob", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-503", "length_bucket": "128K", "answer": "Bob", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-476", "length_bucket": "64K", "answer": "Cara", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-476", "length_bucket": "128K", "answer": "Cara", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-58", "length_bucket": "64K", "answer": "Mark", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-58", "length_bucket": "128K", "answer": "Mark", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-346", "length_bucket": "64K", "answer": "Decorations", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-346", "length_bucket": "128K", "answer": "Decorations", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-206", "length_bucket": "64K", "answer": "Walls", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-206", "length_bucket": "128K", "answer": "Walls", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-63", "length_bucket": "64K", "answer": "Natalie", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-63", "length_bucket": "128K", "answer": "Natalie", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-30", "length_bucket": "64K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-30", "length_bucket": "128K", "answer": "Promotion", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-364", "length_bucket": "64K", "answer": "Cat", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-364", "length_bucket": "128K", "answer": "Cat", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-510", "length_bucket": "64K", "answer": "Route Y", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-510", "length_bucket": "128K", "answer": "Route Y", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-125", "length_bucket": "64K", "answer": "Banana", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-125", "length_bucket": "128K", "answer": "Banana", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-349", "length_bucket": "64K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_128K_mm-niah-349", "length_bucket": "128K", "answer": "Visit museum", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 0.0}}
+{"uid": "c6_64K_mm-niah-161", "length_bucket": "64K", "answer": "Fireworks", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-161", "length_bucket": "128K", "answer": "Fireworks", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-355", "length_bucket": "64K", "answer": "Banana", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-355", "length_bucket": "128K", "answer": "Banana", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-496", "length_bucket": "64K", "answer": "Beta", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-496", "length_bucket": "128K", "answer": "Beta", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-325", "length_bucket": "64K", "answer": "Dragonfly", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-325", "length_bucket": "128K", "answer": "Dragonfly", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-216", "length_bucket": "64K", "answer": "Running", "arms": {"vanilla_full": 0.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-216", "length_bucket": "128K", "answer": "Running", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-455", "length_bucket": "64K", "answer": "Lunch", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-455", "length_bucket": "128K", "answer": "Lunch", "arms": {"vanilla_full": 0.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_64K_mm-niah-444", "length_bucket": "64K", "answer": "Charlie", "arms": {"vanilla_full": 1.0, "c6_distill": 0.0, "oracle": 1.0}}
+{"uid": "c6_128K_mm-niah-444", "length_bucket": "128K", "answer": "Charlie", "arms": {"vanilla_full": 1.0, "c6_distill": 1.0, "oracle": 1.0}}

@@ -146,3 +146,11 @@ Human asleep; authorized autonomous continuation + Fable deep-research on walls.
   the MODEST "query-aware qattn > query-agnostic H2O/FastV/random/trunc, ties SnapKV" (a defined-family win but
   weak novelty over SnapKV) OR pivot to C6 reader-calibration adapter (never built, higher ceiling, big train
   build). STRATEGIC FORK → human steer. `research/qselect_kv_verdict.json` (NO_WIN on the isolated edge).
+
+- **[milestone 13] C6-distill (reader-cal adapter, held-out n=40x2) → NO_WIN, HURTS.** 64K vanilla .525/c6 .275/
+  oracle .825; 128K vanilla .275/c6 .175/oracle .775. c6_distill .225 < vanilla .40 (LB95 −0.275). Adapter
+  DEGRADES held-out (overfits train; same shape as qTTT-LM: narrow LoRA training hurts the competent base).
+  Oracle .80 confirms headroom is real. Before routing away: (a) gate needs the supervised (lam=0) ablation
+  anyway; (b) 250-step/1e-4 may overfit + KL may hurt → running LIGHTER supervised-only (steps 80, lr 5e-5,
+  lam 0), the MMProLong-style gentle long-ctx FT. If that ALSO hurts → reader-side adaptation dead on this
+  cell → next idea (C4 audio / Fable#4). `research/c6_distill_results.jsonl`.
