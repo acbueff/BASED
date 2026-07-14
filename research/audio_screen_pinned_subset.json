@@ -1,0 +1,7863 @@
+{
+ "manifest": {
+  "screen": "AudioMarathon-SED",
+  "seed": 0,
+  "n_items": 150,
+  "n_gold_resolved_trivially": 124,
+  "n_multisegment_haystack": 13,
+  "n_multisegment_gold_UNRESOLVED": 13,
+  "note": "Only multisegment ('concatenated') items are a real haystack/selection test, and their gold segment is UNRESOLVED without cross-referencing segment filenames to raw DESED weak labels (not done this session). Single-segment items are reader-competence-only reference points, not selection tests."
+ },
+ "items": [
+  {
+   "uid": "sed_216",
+   "path": "Blender/Blender_single_14.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Frying",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "A",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2aPtGGf0AEg_290.000_300.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 622.875,
+     "final_duration": 300.0,
+     "time_range": [
+      290.0,
+      300.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_98",
+   "path": "Speech/Speech_single_56.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Running_water",
+    "C": "Speech",
+    "D": "Frying"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 287.789,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YJ1Qv0p8QsR8_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 437.789,
+     "final_duration": 287.789,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_194",
+   "path": "Speech/Speech_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dishes",
+    "C": "Alarm_bell_ringing",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1kBcy6e8C6U_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1100.254,
+     "final_duration": 300.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_227",
+   "path": "Dog/Dog_concatenated_07.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Blender",
+    "C": "Dishes",
+    "D": "Dog"
+   },
+   "answer_gt": "D",
+   "correct_event": "Dog",
+   "duration_seconds": 300.0,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y-7v9JCLrISM_210.000_220.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 255.512,
+     "final_duration": 10.0,
+     "time_range": [
+      210.0,
+      220.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0XouGEsWiQk_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 249.568,
+     "final_duration": 10.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0RFwwmALrBs_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 225.326,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-4H1EUXNl5s_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 221.077,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-Its_5qrHs8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 199.041,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0CgZR0f_yFs_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 138.019,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-4ZFguO-v8M_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 128.639,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-2XABjjB1tU_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 127.408,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-IHE1hhdtek_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 123.693,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0-uzle1hzoI_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 113.847,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0CRPp8k4wEo_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 109.064,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3MYe_RF-Rq8_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 108.507,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-nveMLXxLn4_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 105.976,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-3cmXbOJOoc_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 105.024,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-QhqFtXZ7NA_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 98.011,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0OLsNjg9Q_c_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 96.734,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YCvvvGRbF5mU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 95.411,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-naZXDdh9Ps_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 89.095,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YI3kPmcHvMrg_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 83.429,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-O-s44NpuEo_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 75.535,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1GAKaKWyPzA_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 74.954,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-T9PDWg_EeU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 70.774,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y41TTeZMRpzs_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 68.081,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-niT5wKbFOo_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 67.709,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-EM6qEqk_H0_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 66.966,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-kCWX1wjibc_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 65.295,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0BTCY5xhrIY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 60.976,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0EjIJRg8ub4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 60.883,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-L46ZLyp9R0_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 60.093,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-ZBKA57bVj8_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 54.288,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_107",
+   "path": "Blender/Blender_single_25.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Running_water",
+    "C": "Blender",
+    "D": "Speech"
+   },
+   "answer_gt": "C",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y4Q37R8tiQUo_370.000_380.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 452.998,
+     "final_duration": 300.0,
+     "time_range": [
+      370.0,
+      380.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_10",
+   "path": "Dog/Dog_single_03.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Dishes",
+    "C": "Vacuum_cleaner",
+    "D": "Dog"
+   },
+   "answer_gt": "D",
+   "correct_event": "Dog",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-n6rtB7rMuo_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 371.241,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_66",
+   "path": "Speech/Speech_single_84.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Alarm_bell_ringing",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 271.186,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YL7bzKI26Pek_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 271.186,
+     "final_duration": 271.186,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_130",
+   "path": "Speech/Speech_single_62.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dog",
+    "C": "Vacuum_cleaner",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 290.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9YO1aiPy2A4_280.000_290.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 388.934,
+     "final_duration": 290.0,
+     "time_range": [
+      280.0,
+      290.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_124",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Alarm_bell_ringing",
+    "C": "Vacuum_cleaner",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6I89c-rrY44_300.000_310.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 407.603,
+     "final_duration": 300.0,
+     "time_range": [
+      300.0,
+      310.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_103",
+   "path": "Alarm_bell_ringing/Alarm_bell_ringing_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Frying",
+    "C": "Alarm_bell_ringing",
+    "D": "Running_water"
+   },
+   "answer_gt": "C",
+   "correct_event": "Alarm_bell_ringing",
+   "duration_seconds": 282.533,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YMsy4mmS1DYc_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 392.533,
+     "final_duration": 282.533,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_235",
+   "path": "Running_water/Running_water_concatenated_34.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Frying",
+    "C": "Speech",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "A",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y4z2LSoUlWYk_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 252.238,
+     "final_duration": 10.0,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YFfKGh8AIuSQ_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 251.704,
+     "final_duration": 10.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YmOfTDGOGBpI_160.000_170.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 240.837,
+     "final_duration": 10.0,
+     "time_range": [
+      160.0,
+      170.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7p46zniZmQo_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 227.23,
+     "final_duration": 10.0,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-0RUcq5tkNU_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 227.138,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9mZZGZzzZvg_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 209.026,
+     "final_duration": 10.0,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YBbFqr4n4IZA_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 205.288,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5EcrQhp7We0_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 204.382,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-_SpAZLpoWw_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 202.85,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8cR_Xq27Gbw_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 201.015,
+     "final_duration": 10.0,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8FNGAEJom4k_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 195.373,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1Q2KE92L738_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 182.486,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YPsbbXhvgzKU_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 179.56,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y59UL9Up9a3o_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 177.261,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YI1Qr1n4gyik_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 175.752,
+     "final_duration": 10.0,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YIBZM13fbFHI_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 173.592,
+     "final_duration": 10.0,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YGr8s4MZs0Fo_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 165.883,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4SIuuAQ3YLk_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 159.359,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y_M6meJksXGE_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 151.859,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3P-wkugs3s4_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 149.769,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y32YmhSSVU4U_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 145.868,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YPNjr19PWgs8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 138.925,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1xXFh-z674c_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 138.786,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YIrDw7HMy630_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 135.767,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3YGtfWG_KT8_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 134.444,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1WI4qtcajVE_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 133.7,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9uZM6I0gFX8_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 131.982,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4kT1BaFHza0_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 129.405,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9HTVgGYken8_100.000_110.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 129.219,
+     "final_duration": 10.0,
+     "time_range": [
+      100.0,
+      110.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YIZmZEQiMQXo_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 128.731,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_200",
+   "path": "Blender/Blender_single_27.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Speech",
+    "C": "Blender",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "C",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3Y-bKlz6yDY_340.000_350.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 451.349,
+     "final_duration": 300.0,
+     "time_range": [
+      340.0,
+      350.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_212",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_18.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Vacuum_cleaner",
+    "C": "Dishes",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 295.195,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3Qtrq7mNpRk_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 325.195,
+     "final_duration": 295.195,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_77",
+   "path": "Frying/Frying_single_07.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Running_water",
+    "C": "Dog",
+    "D": "Frying"
+   },
+   "answer_gt": "D",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6cCRuEzXIl8_410.000_420.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 507.101,
+     "final_duration": 300.0,
+     "time_range": [
+      410.0,
+      420.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_122",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_concatenated_16.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Dog",
+    "C": "Frying",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "D",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 293.254,
+   "n_segments": 5,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "YXlFk0McqRS0_230.000_240.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 483.254,
+     "final_duration": 253.254,
+     "time_range": [
+      230.0,
+      240.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Yhy__agulHvg_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 237.981,
+     "final_duration": 10.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YfrHnRirNcZ0_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 216.619,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YOggnKrdzaQw_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 210.048,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YyixVwsu3pvc_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 164.838,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_91",
+   "path": "Speech/Speech_single_37.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Speech",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YPWG95GjByFQ_140.000_150.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 513.022,
+     "final_duration": 300.0,
+     "time_range": [
+      140.0,
+      150.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_149",
+   "path": "Frying/Frying_single_02.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Frying",
+    "C": "Speech",
+    "D": "Dishes"
+   },
+   "answer_gt": "B",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-Owu1H-JG9w_410.000_420.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 703.077,
+     "final_duration": 300.0,
+     "time_range": [
+      410.0,
+      420.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_228",
+   "path": "Blender/Blender_single_08.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Blender",
+    "C": "Cat",
+    "D": "Speech"
+   },
+   "answer_gt": "B",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YB40LYUDQXsI_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 743.782,
+     "final_duration": 300.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_232",
+   "path": "Speech/Speech_single_60.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Running_water",
+    "C": "Speech",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 282.533,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YMsy4mmS1DYc_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 392.533,
+     "final_duration": 282.533,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_55",
+   "path": "Blender/Blender_single_17.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Blender",
+    "C": "Dog",
+    "D": "Frying"
+   },
+   "answer_gt": "B",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YCFyKc5-3BF0_420.000_430.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 579.617,
+     "final_duration": 300.0,
+     "time_range": [
+      420.0,
+      430.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_129",
+   "path": "Dishes/Dishes_single_05.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Speech",
+    "C": "Blender",
+    "D": "Running_water"
+   },
+   "answer_gt": "A",
+   "correct_event": "Dishes",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YZPDVc3hNaQs_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 497.72,
+     "final_duration": 300.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_35",
+   "path": "Speech/Speech_single_42.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Running_water",
+    "C": "Cat",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YZPDVc3hNaQs_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 497.72,
+     "final_duration": 300.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_72",
+   "path": "Dishes/Dishes_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Alarm_bell_ringing",
+    "C": "Blender",
+    "D": "Speech"
+   },
+   "answer_gt": "A",
+   "correct_event": "Dishes",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YJQphdZQRTs4_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 351.829,
+     "final_duration": 300.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_243",
+   "path": "Running_water/Running_water_single_20.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Dishes",
+    "C": "Cat",
+    "D": "Running_water"
+   },
+   "answer_gt": "D",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9aN9xCyWw8Q_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 496.536,
+     "final_duration": 300.0,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_193",
+   "path": "Dishes/Dishes_single_01.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Cat",
+    "C": "Dishes",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "C",
+   "correct_event": "Dishes",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Yg42ecK_5Ql4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 574.996,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_24",
+   "path": "Running_water/Running_water_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Dog",
+    "C": "Frying",
+    "D": "Dishes"
+   },
+   "answer_gt": "A",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YNVG6edrUkZE_570.000_580.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 851.778,
+     "final_duration": 300.0,
+     "time_range": [
+      570.0,
+      580.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_158",
+   "path": "Speech/Speech_single_74.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Dog",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 292.812,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y5ohCslwvxdw_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 332.812,
+     "final_duration": 292.812,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_204",
+   "path": "Running_water/Running_water_single_27.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Speech",
+    "C": "Running_water",
+    "D": "Cat"
+   },
+   "answer_gt": "C",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y102JJRQMSWI_330.000_340.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 367.642,
+     "final_duration": 300.0,
+     "time_range": [
+      330.0,
+      340.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_64",
+   "path": "Speech/Speech_single_14.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Vacuum_cleaner",
+    "C": "Speech",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y--L9-DQKtlk_250.000_260.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 812.652,
+     "final_duration": 300.0,
+     "time_range": [
+      250.0,
+      260.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_136",
+   "path": "Speech/Speech_single_68.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Alarm_bell_ringing",
+    "C": "Speech",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y102JJRQMSWI_330.000_340.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 367.642,
+     "final_duration": 300.0,
+     "time_range": [
+      330.0,
+      340.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_180",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_13.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Running_water",
+    "D": "Cat"
+   },
+   "answer_gt": "A",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 280.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6agI5a-5TGY_270.000_280.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 382.409,
+     "final_duration": 280.0,
+     "time_range": [
+      270.0,
+      280.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_207",
+   "path": "Alarm_bell_ringing/Alarm_bell_ringing_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Alarm_bell_ringing",
+    "C": "Running_water",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Alarm_bell_ringing",
+   "duration_seconds": 271.186,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YL7bzKI26Pek_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 271.186,
+     "final_duration": 271.186,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_154",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Vacuum_cleaner",
+    "C": "Frying",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "B",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6VCV28rzgM0_590.000_600.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 700.453,
+     "final_duration": 300.0,
+     "time_range": [
+      590.0,
+      600.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_37",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_13.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Dishes",
+    "C": "Dog",
+    "D": "Blender"
+   },
+   "answer_gt": "A",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Yo0SriWFnPZc_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 357.123,
+     "final_duration": 300.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_79",
+   "path": "Speech/Speech_single_20.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Frying",
+    "C": "Blender",
+    "D": "Dog"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-Owu1H-JG9w_410.000_420.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 703.077,
+     "final_duration": 300.0,
+     "time_range": [
+      410.0,
+      420.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_25",
+   "path": "Blender/Blender_single_10.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Running_water",
+    "C": "Alarm_bell_ringing",
+    "D": "Blender"
+   },
+   "answer_gt": "D",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-H8nh3Z1__M_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 666.877,
+     "final_duration": 300.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_186",
+   "path": "Speech/Speech_single_80.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Alarm_bell_ringing",
+    "C": "Cat",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 280.172,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3MvZNrzT_yY_230.000_240.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 280.172,
+     "final_duration": 280.172,
+     "time_range": [
+      230.0,
+      240.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_18",
+   "path": "Dishes/Dishes_single_11.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Dog",
+    "C": "Frying",
+    "D": "Blender"
+   },
+   "answer_gt": "A",
+   "correct_event": "Dishes",
+   "duration_seconds": 297.773,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YB9tmpIYIBWc_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 297.773,
+     "final_duration": 297.773,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_175",
+   "path": "Dishes/Dishes_single_08.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dishes",
+    "C": "Dog",
+    "D": "Running_water"
+   },
+   "answer_gt": "B",
+   "correct_event": "Dishes",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9kMTqmnH0h8_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 389.909,
+     "final_duration": 300.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_84",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_21.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Running_water",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "D",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 280.195,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y49C15x4FItg_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 280.195,
+     "final_duration": 280.195,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_120",
+   "path": "Speech/Speech_single_01.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Blender",
+    "C": "Speech",
+    "D": "Frying"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y64coFYUI4f0_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1980.987,
+     "final_duration": 300.0,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_143",
+   "path": "Blender/Blender_single_32.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Frying",
+    "C": "Cat",
+    "D": "Blender"
+   },
+   "answer_gt": "D",
+   "correct_event": "Blender",
+   "duration_seconds": 284.816,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YCKZ6cyVKQEw_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 284.816,
+     "final_duration": 284.816,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_218",
+   "path": "Speech/Speech_single_81.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Speech",
+    "C": "Dishes",
+    "D": "Running_water"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 277.989,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-rQOBpBoyXw_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 277.989,
+     "final_duration": 277.989,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_90",
+   "path": "Speech/Speech_single_83.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Blender",
+    "C": "Dog",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 274.808,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YKOFrb2VOnqA_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 274.808,
+     "final_duration": 274.808,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_111",
+   "path": "Running_water/Running_water_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Speech",
+    "C": "Alarm_bell_ringing",
+    "D": "Running_water"
+   },
+   "answer_gt": "D",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YAxt_nGcrTR8_500.000_510.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 771.088,
+     "final_duration": 300.0,
+     "time_range": [
+      500.0,
+      510.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_80",
+   "path": "Speech/Speech_single_65.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Speech",
+    "C": "Running_water",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 282.75,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3BDYVasyc7w_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 372.75,
+     "final_duration": 282.75,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_156",
+   "path": "Speech/Speech_single_10.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Frying",
+    "C": "Dog",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YBMDKkCbuzhg_260.000_270.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 894.804,
+     "final_duration": 300.0,
+     "time_range": [
+      260.0,
+      270.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_163",
+   "path": "Speech/Speech_single_23.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Speech",
+    "C": "Dog",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-H8nh3Z1__M_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 666.877,
+     "final_duration": 300.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_52",
+   "path": "Speech/Speech_single_28.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Cat",
+    "C": "Speech",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-essyyKfJao_310.000_320.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 604.415,
+     "final_duration": 300.0,
+     "time_range": [
+      310.0,
+      320.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_141",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Vacuum_cleaner",
+    "C": "Running_water",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 280.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y0F_RFWvp8cY_270.000_280.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 479.701,
+     "final_duration": 280.0,
+     "time_range": [
+      270.0,
+      280.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_239",
+   "path": "Speech/Speech_single_58.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Speech",
+    "C": "Cat",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YAXY-pAhVEUc_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 415.869,
+     "final_duration": 300.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_113",
+   "path": "Blender/Blender_single_03.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Alarm_bell_ringing",
+    "C": "Dishes",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2U6WeaRLEds_140.000_150.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 932.212,
+     "final_duration": 300.0,
+     "time_range": [
+      140.0,
+      150.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_133",
+   "path": "Running_water/Running_water_single_19.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Alarm_bell_ringing",
+    "C": "Running_water",
+    "D": "Blender"
+   },
+   "answer_gt": "C",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YPWG95GjByFQ_140.000_150.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 513.022,
+     "final_duration": 300.0,
+     "time_range": [
+      140.0,
+      150.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_247",
+   "path": "Speech/Speech_single_49.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Alarm_bell_ringing",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-knsW4FmXus_320.000_330.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 464.887,
+     "final_duration": 300.0,
+     "time_range": [
+      320.0,
+      330.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_15",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_10.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Cat",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 270.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YdLidU5Z0sFk_260.000_270.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 447.704,
+     "final_duration": 270.0,
+     "time_range": [
+      260.0,
+      270.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_140",
+   "path": "Running_water/Running_water_concatenated_33.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Cat",
+    "D": "Running_water"
+   },
+   "answer_gt": "D",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 6,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y8-8j3bdea70_240.000_250.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 302.811,
+     "final_duration": 250.0,
+     "time_range": [
+      240.0,
+      250.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2A0V2P_k54o_140.000_150.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 268.492,
+     "final_duration": 10.0,
+     "time_range": [
+      140.0,
+      150.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8X4RhPRTYQk_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 268.121,
+     "final_duration": 10.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8X4RhPRTYQk_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 268.121,
+     "final_duration": 10.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0aFcKmzH5uM_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 265.218,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y34LsZwq04uo_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 252.889,
+     "final_duration": 10.0,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_3",
+   "path": "Speech/Speech_single_76.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Alarm_bell_ringing",
+    "C": "Speech",
+    "D": "Dog"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YMNnbPAYosw4_290.000_300.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 304.785,
+     "final_duration": 300.0,
+     "time_range": [
+      290.0,
+      300.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_23",
+   "path": "Running_water/Running_water_concatenated_36.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Dishes",
+    "C": "Running_water",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "C",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "YFofzmaOwL9I_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 69.033,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YV0ML6ZWxKtY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 68.011,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8hL72rmg56U_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 65.782,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3XZcJfZsVhA_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 65.689,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3xDZ-kdGE3o_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 65.341,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3OBX7R7QzgY_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 64.342,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4nN9QuT_OJM_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 63.042,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y879C2PIaagw_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 60.976,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3lw0xavwWGE_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 59.699,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YBHzi0r-mghI_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 59.188,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1sTktH04-fw_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 59.118,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9YHKI1kla2I_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 57.702,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8kekGAzvdlc_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 57.446,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y53jtALXeS7U_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 56.633,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7yskaISnJM8_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 55.078,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YKWxy6GNZIOM_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 54.404,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0m3vVvKpVQg_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 53.894,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YQQJqRJaYdKU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 53.522,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YAdT_D9X6sXw_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 53.313,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7xZxYm27FdA_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 51.688,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YOFPWxYhuqkM_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 51.246,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8PJoXe_XFe8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 50.132,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y88nqjULENCk_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 49.876,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5hRL4oBRP7E_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 49.133,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9mlC9bC0ZjA_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 48.553,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4ur5pqQkYGU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 48.321,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2P_Yh66CIhY_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 46.626,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6UgKM2GQR-I_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 46.393,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7HakzscblZY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 46.277,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y20nyHEh2HW0_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 46.208,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_184",
+   "path": "Dishes/Dishes_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Cat",
+    "C": "Blender",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Dishes",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6cCRuEzXIl8_410.000_420.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 507.101,
+     "final_duration": 300.0,
+     "time_range": [
+      410.0,
+      420.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_102",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_01.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Running_water",
+    "C": "Cat",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "D",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YUKoIkTJGZLg_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1313.646,
+     "final_duration": 300.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_181",
+   "path": "Running_water/Running_water_single_26.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Running_water",
+    "C": "Speech",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "B",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y28RybnaaruE_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 382.084,
+     "final_duration": 300.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_171",
+   "path": "Blender/Blender_single_20.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Vacuum_cleaner",
+    "C": "Speech",
+    "D": "Blender"
+   },
+   "answer_gt": "D",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2X6NE7dA1vw_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 510.166,
+     "final_duration": 300.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_160",
+   "path": "Frying/Frying_single_13.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Dog",
+    "C": "Vacuum_cleaner",
+    "D": "Frying"
+   },
+   "answer_gt": "D",
+   "correct_event": "Frying",
+   "duration_seconds": 290.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9YO1aiPy2A4_280.000_290.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 388.934,
+     "final_duration": 290.0,
+     "time_range": [
+      280.0,
+      290.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_0",
+   "path": "Dog/Dog_single_05.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Cat",
+    "C": "Dog",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Dog",
+   "duration_seconds": 284.236,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y0dI4cUQlAkQ_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 314.236,
+     "final_duration": 284.236,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_222",
+   "path": "Blender/Blender_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Blender",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "B",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y99cwh996lpU_540.000_550.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 853.055,
+     "final_duration": 300.0,
+     "time_range": [
+      540.0,
+      550.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_126",
+   "path": "Dog/Dog_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Blender",
+    "C": "Vacuum_cleaner",
+    "D": "Dishes"
+   },
+   "answer_gt": "A",
+   "correct_event": "Dog",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-7khzUmnlm8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 361.001,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_85",
+   "path": "Speech/Speech_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Frying",
+    "C": "Dog",
+    "D": "Running_water"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YHclaeqlHtAI_450.000_460.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 900.052,
+     "final_duration": 300.0,
+     "time_range": [
+      450.0,
+      460.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_62",
+   "path": "Speech/Speech_single_06.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Dishes",
+    "C": "Dog",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1f4p0vedfI8_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1000.919,
+     "final_duration": 300.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_83",
+   "path": "Speech/Speech_single_71.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Alarm_bell_ringing",
+    "C": "Dog",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YUOQK9dEKpwU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 346.14,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_223",
+   "path": "Speech/Speech_single_48.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Speech",
+    "C": "Running_water",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6i7qgb6DDEw_350.000_360.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 470.018,
+     "final_duration": 300.0,
+     "time_range": [
+      350.0,
+      360.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_16",
+   "path": "Speech/Speech_single_35.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Alarm_bell_ringing",
+    "C": "Dishes",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YXkhekLeZL0Q_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 525.003,
+     "final_duration": 300.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_48",
+   "path": "Speech/Speech_single_05.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Cat",
+    "C": "Alarm_bell_ringing",
+    "D": "Running_water"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2Cwb4A7_BKU_520.000_530.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1014.967,
+     "final_duration": 300.0,
+     "time_range": [
+      520.0,
+      530.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_145",
+   "path": "Speech/Speech_single_72.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Cat",
+    "C": "Speech",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YDJ1T9Es0htI_310.000_320.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 338.106,
+     "final_duration": 300.0,
+     "time_range": [
+      310.0,
+      320.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_56",
+   "path": "Frying/Frying_single_15.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Alarm_bell_ringing",
+    "C": "Frying",
+    "D": "Running_water"
+   },
+   "answer_gt": "C",
+   "correct_event": "Frying",
+   "duration_seconds": 297.773,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YB9tmpIYIBWc_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 297.773,
+     "final_duration": 297.773,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_61",
+   "path": "Speech/Speech_single_44.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dog",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Cat"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 280.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YlDDJMPAevBg_270.000_280.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 491.752,
+     "final_duration": 280.0,
+     "time_range": [
+      270.0,
+      280.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_36",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_concatenated_23.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Cat",
+    "C": "Dishes",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "A",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 300.0,
+   "n_segments": 13,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y-SPr6nTlav0_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 316.534,
+     "final_duration": 180.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7-BcamGuceQ_160.000_170.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 239.305,
+     "final_duration": 10.0,
+     "time_range": [
+      160.0,
+      170.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5U2ZiMVHMxg_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 231.015,
+     "final_duration": 10.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-OMdnou20dc_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 227.486,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2Vr7nMFnECk_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 225.21,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YDK-7X3oSVoA_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 222.238,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2eBQV6mzMfs_160.000_170.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 221.681,
+     "final_duration": 10.0,
+     "time_range": [
+      160.0,
+      170.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3yJv3ElMC4E_160.000_170.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 218.453,
+     "final_duration": 10.0,
+     "time_range": [
+      160.0,
+      170.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0UO35uIOrhg_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 213.09,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4P1kVpir3iU_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 211.162,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Yhx-l6uiP3Hs_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 204.011,
+     "final_duration": 10.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5_cdDjdyILo_160.000_170.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 201.944,
+     "final_duration": 10.0,
+     "time_range": [
+      160.0,
+      170.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1NGbZ7DAMe4_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 201.015,
+     "final_duration": 10.0,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_139",
+   "path": "Speech/Speech_single_30.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Speech",
+    "C": "Dishes",
+    "D": "Frying"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-qaeakbiv0U_430.000_440.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 575.019,
+     "final_duration": 300.0,
+     "time_range": [
+      430.0,
+      440.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_114",
+   "path": "Alarm_bell_ringing/Alarm_bell_ringing_single_05.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Alarm_bell_ringing",
+    "C": "Running_water",
+    "D": "Dishes"
+   },
+   "answer_gt": "B",
+   "correct_event": "Alarm_bell_ringing",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Yl8ImMjuK29M_330.000_340.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 511.048,
+     "final_duration": 300.0,
+     "time_range": [
+      330.0,
+      340.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_196",
+   "path": "Speech/Speech_single_18.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Cat",
+    "C": "Dishes",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y8DVSSxR87pY_300.000_310.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 755.856,
+     "final_duration": 300.0,
+     "time_range": [
+      300.0,
+      310.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_20",
+   "path": "Speech/Speech_single_70.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Alarm_bell_ringing",
+    "C": "Speech",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YJQphdZQRTs4_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 351.829,
+     "final_duration": 300.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_81",
+   "path": "Speech/Speech_single_75.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Dishes",
+    "C": "Cat",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1g_Q4M0-2Wk_300.000_310.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 325.962,
+     "final_duration": 300.0,
+     "time_range": [
+      300.0,
+      310.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_246",
+   "path": "Speech/Speech_concatenated_86.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Frying",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y34LsZwq04uo_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 252.889,
+     "final_duration": 10.0,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YFfKGh8AIuSQ_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 251.704,
+     "final_duration": 10.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y18ga5cnUrmk_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 251.426,
+     "final_duration": 10.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3T83pSxx7EY_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 247.455,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5Zlfi4rMHdA_220.000_230.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 239.978,
+     "final_duration": 10.0,
+     "time_range": [
+      220.0,
+      230.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YCNRLrz9xUwY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 238.074,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Yhy__agulHvg_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 237.981,
+     "final_duration": 10.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3rn-t1PF84A_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 231.689,
+     "final_duration": 10.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9urBm5gQ_Gs_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 230.481,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-0RUcq5tkNU_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 227.138,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0RFwwmALrBs_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 225.326,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2Vr7nMFnECk_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 225.21,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YDK-7X3oSVoA_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 222.238,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0UO35uIOrhg_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 213.09,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YOggnKrdzaQw_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 210.048,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9mZZGZzzZvg_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 209.026,
+     "final_duration": 10.0,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y257OKP3ZLD0_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 207.122,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YBbFqr4n4IZA_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 205.288,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-_SpAZLpoWw_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 202.85,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YA-KMlW676fA_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 199.274,
+     "final_duration": 10.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-Its_5qrHs8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 199.041,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YBkUdwj5JR0Q_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 195.419,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YBc2wI4c2wBI_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 190.613,
+     "final_duration": 10.0,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YD9LaKlgNuhs_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 173.174,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0yFZ4mGgqgk_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 169.761,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1BScYBNc6MA_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 166.116,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YGr8s4MZs0Fo_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 165.883,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5ioGzyY8bU0_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 165.256,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YyixVwsu3pvc_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 164.838,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4kPq4Ff9HiA_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 157.594,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_125",
+   "path": "Running_water/Running_water_single_02.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Running_water",
+    "C": "Speech",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "B",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y64coFYUI4f0_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1980.987,
+     "final_duration": 300.0,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_27",
+   "path": "Running_water/Running_water_concatenated_37.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Frying",
+    "C": "Dishes",
+    "D": "Running_water"
+   },
+   "answer_gt": "D",
+   "correct_event": "Running_water",
+   "duration_seconds": 299.471,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y-64ZmjOBlE8_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 45.929,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YJSfuu1BOwRo_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 45.441,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y154QbSZVTgw_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 43.746,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6-Ok_3WzP5k_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 43.421,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YAbt-fZfXT3g_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 42.818,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7ih9QYtw9ko_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 41.749,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YKaZqY164XkE_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 41.68,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-tF2I8HmsHg_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 41.61,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7w8SF8dYNFI_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 41.587,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YHgAWCQ5fvaY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 41.401,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2hJBV9mb1CA_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 41.262,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6iK8csUljY8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 40.821,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6iZ5R_J9wKI_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 40.426,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y79y6PHjXnd8_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 39.544,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3drnEnI8bls_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 38.568,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4pgGIwd2wto_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 38.034,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2k0odEpLIkc_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 37.384,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9XAvzOnkZhM_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 37.036,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9IcLueWEQIc_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 36.804,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6UDbuFKXaR0_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 36.316,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2QTH4_WQlgg_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 35.712,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y26-HMlPhve4_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 34.621,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6YKWV3Hcsp8_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 32.183,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1sGbBTYBxDg_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 32.044,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4psMVnfOCIs_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 30.999,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7TSU0B2adAM_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 29.977,
+     "final_duration": 9.977,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YAVuLYVe77Fg_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 28.979,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4tj_DVfp0ME_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 26.912,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2QETzhkbY6E_17.000_27.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 26.494,
+     "final_duration": 9.494,
+     "time_range": [
+      17.0,
+      27.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2d7dwiGchrg_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 26.169,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_240",
+   "path": "Running_water/Running_water_single_31.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Running_water",
+    "C": "Dog",
+    "D": "Dishes"
+   },
+   "answer_gt": "B",
+   "correct_event": "Running_water",
+   "duration_seconds": 291.225,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2cli1cg7SSA_240.000_250.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 291.225,
+     "final_duration": 291.225,
+     "time_range": [
+      240.0,
+      250.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_226",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_03.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Cat",
+    "D": "Dog"
+   },
+   "answer_gt": "B",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YTJQ2QmTpdiY_290.000_300.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 771.971,
+     "final_duration": 300.0,
+     "time_range": [
+      290.0,
+      300.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_74",
+   "path": "Dishes/Dishes_single_06.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dishes",
+    "C": "Vacuum_cleaner",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Dishes",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2O_mVjMFsuQ_340.000_350.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 484.043,
+     "final_duration": 300.0,
+     "time_range": [
+      340.0,
+      350.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_31",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_14.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Alarm_bell_ringing",
+    "C": "Dishes",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YUOQK9dEKpwU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 346.14,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_198",
+   "path": "Frying/Frying_single_11.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Cat",
+    "C": "Blender",
+    "D": "Dog"
+   },
+   "answer_gt": "A",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y7pL3UHjTnYw_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 416.52,
+     "final_duration": 300.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_187",
+   "path": "Running_water/Running_water_concatenated_35.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Speech",
+    "C": "Running_water",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "C",
+   "correct_event": "Running_water",
+   "duration_seconds": 298.624,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y6U7HcpVhQ1A_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 127.269,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YJjrgFhpGlB8_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 127.222,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YPfc9MUPk0dw_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 123.275,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y71cT7xAs4VI_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 123.066,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2T4irxX9lGs_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 120.837,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YAj5uXT-2Mps_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 120.233,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-SxC_hWxr8E_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 119.258,
+     "final_duration": 10.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YEDAJyMTNzdU_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 118.166,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y917aqwF8aAM_100.000_110.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 109.018,
+     "final_duration": 9.018,
+     "time_range": [
+      100.0,
+      110.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-yJiF8j1mBg_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 108.437,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4yiwdZ3LsN4_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 102.237,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7Eumr8sgq9I_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 100.821,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y9rcj35XGKWA_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 95.782,
+     "final_duration": 10.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y7Q0qcvdL7bc_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 89.606,
+     "final_duration": 9.606,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-JP_MEol_8I_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 89.559,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6nxejjU5uP0_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 89.374,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-ZZ16CynYAU_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 89.002,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4GqZD3eNvIs_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 88.956,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YFmhReQEt-eg_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 82.942,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6gtQ1amk3sk_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 82.918,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4MILPH5z3no_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 79.412,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-NW2pPAToFM_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 78.6,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YO8fDStDVZGc_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 76.487,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8uhjObBGV-w_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 75.186,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YIWO1f7E0CF4_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 74.002,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8yfRH5pzHDo_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 73.886,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2n4qR03SjnY_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 73.77,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3slY8qx8ZeI_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 73.468,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y52l9n3JCtSk_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 71.843,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4IF49XmNCaw_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 69.288,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_138",
+   "path": "Speech/Speech_single_39.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Speech",
+    "C": "Vacuum_cleaner",
+    "D": "Dog"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6cCRuEzXIl8_410.000_420.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 507.101,
+     "final_duration": 300.0,
+     "time_range": [
+      410.0,
+      420.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_205",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_10.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Dog",
+    "C": "Vacuum_cleaner",
+    "D": "Running_water"
+   },
+   "answer_gt": "C",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 295.15,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2WP8Vmkdv_Y_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 475.15,
+     "final_duration": 295.15,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_221",
+   "path": "Speech/Speech_single_29.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Speech",
+    "C": "Dishes",
+    "D": "Dog"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YCFyKc5-3BF0_420.000_430.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 579.617,
+     "final_duration": 300.0,
+     "time_range": [
+      420.0,
+      430.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_165",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_17.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Vacuum_cleaner",
+    "C": "Running_water",
+    "D": "Dishes"
+   },
+   "answer_gt": "B",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 270.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2nFGzlJzxEU_260.000_270.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 335.505,
+     "final_duration": 270.0,
+     "time_range": [
+      260.0,
+      270.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_150",
+   "path": "Speech/Speech_concatenated_85.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Speech",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Blender"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 6,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y8-8j3bdea70_240.000_250.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 302.811,
+     "final_duration": 250.0,
+     "time_range": [
+      240.0,
+      250.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0aFcKmzH5uM_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 265.218,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Yhtox2pJ-XVs_190.000_200.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 262.548,
+     "final_duration": 10.0,
+     "time_range": [
+      190.0,
+      200.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6PrBwQNpLvo_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 261.201,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5rq2cNIJjDY_100.000_110.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 257.091,
+     "final_duration": 10.0,
+     "time_range": [
+      100.0,
+      110.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8vH-7eaPSuQ_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 255.211,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_73",
+   "path": "Cat/Cat_concatenated_03.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Frying",
+    "C": "Alarm_bell_ringing",
+    "D": "Cat"
+   },
+   "answer_gt": "D",
+   "correct_event": "Cat",
+   "duration_seconds": 297.437,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y3dVfAVhlAVo_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 111.804,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3Glt9M8l_OA_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 104.606,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1tJdV9lG8dI_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 99.103,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1x2dJASMVi4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 95.155,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4VmVMns3514_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 95.039,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2wN-zr2MB2A_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 93.785,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3REDa7Da7Dk_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 92.74,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2OoPfRnajZQ_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 90.836,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1tHhN-4fTiU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 90.465,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0F7yaWNgTGg_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 90.001,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4VD4FGVS2nM_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 83.963,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4oDE5ldMtT4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 82.64,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2CSHWGtuxAY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 68.545,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4XHI4u7VidE_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 66.084,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4UHlvxbSsJY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 62.81,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0_K6OKtoBBU_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 62.137,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4muUnvSiceA_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 61.138,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0v87UfMga5U_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 56.935,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y369SnL621UI_0.000_10.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 55.821,
+     "final_duration": 10.0,
+     "time_range": [
+      0.0,
+      10.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1QAZc5vOLlE_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 48.483,
+     "final_duration": 10.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2DaEW8tcMvo_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 46.161,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4rZuOkQL4HY_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 43.862,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0DtJdRFPmS4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 42.005,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y34_hvcz2g3s_25.000_35.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 36.13,
+     "final_duration": 10.0,
+     "time_range": [
+      25.0,
+      35.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y221Ia1cD5dQ_22.000_32.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 35.016,
+     "final_duration": 10.0,
+     "time_range": [
+      22.0,
+      32.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y29-H4jj5UsE_24.000_34.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 33.669,
+     "final_duration": 9.669,
+     "time_range": [
+      24.0,
+      34.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2_07VckX0oU_21.000_31.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 30.674,
+     "final_duration": 9.674,
+     "time_range": [
+      21.0,
+      31.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1dgBCUaZVAQ_21.000_31.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 30.209,
+     "final_duration": 9.209,
+     "time_range": [
+      21.0,
+      31.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0QtmEs-OOsA_21.000_31.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 30.163,
+     "final_duration": 9.163,
+     "time_range": [
+      21.0,
+      31.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0E6Uaq_e6OA_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 29.722,
+     "final_duration": 9.722,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_202",
+   "path": "Running_water/Running_water_single_28.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Speech",
+    "C": "Running_water",
+    "D": "Blender"
+   },
+   "answer_gt": "C",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1g_Q4M0-2Wk_300.000_310.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 325.962,
+     "final_duration": 300.0,
+     "time_range": [
+      300.0,
+      310.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_215",
+   "path": "Speech/Speech_single_36.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Alarm_bell_ringing",
+    "C": "Frying",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2j5WqXOAQFc_290.000_300.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 522.658,
+     "final_duration": 300.0,
+     "time_range": [
+      290.0,
+      300.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_152",
+   "path": "Cat/Cat_concatenated_02.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Dog",
+    "C": "Alarm_bell_ringing",
+    "D": "Cat"
+   },
+   "answer_gt": "D",
+   "correct_event": "Cat",
+   "duration_seconds": 293.369,
+   "n_segments": 9,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "Y0crSdgvedhc_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 363.369,
+     "final_duration": 213.369,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2EuM56yo0BM_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 191.286,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3gjF-cVb_m4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 182.416,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0F40MJSfsDw_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 154.877,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2gvtmPZBNqw_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 150.489,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4BmkuLnWy1U_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 147.006,
+     "final_duration": 10.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0F8srmjGqtA_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 137.88,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0Am7X758-Ek_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 130.914,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2-dHuNPOmFg_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 114.916,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_252",
+   "path": "Speech/Speech_single_77.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Speech",
+    "C": "Blender",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 296.681,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1MMFztEi-Hk_240.000_250.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 296.681,
+     "final_duration": 296.681,
+     "time_range": [
+      240.0,
+      250.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_173",
+   "path": "Running_water/Running_water_single_22.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Running_water",
+    "C": "Blender",
+    "D": "Speech"
+   },
+   "answer_gt": "B",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YAXY-pAhVEUc_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 415.869,
+     "final_duration": 300.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_147",
+   "path": "Frying/Frying_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Vacuum_cleaner",
+    "C": "Blender",
+    "D": "Frying"
+   },
+   "answer_gt": "D",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9iGjureW7uE_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 689.006,
+     "final_duration": 300.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_179",
+   "path": "Cat/Cat_single_01.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Cat",
+    "C": "Vacuum_cleaner",
+    "D": "Running_water"
+   },
+   "answer_gt": "B",
+   "correct_event": "Cat",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2MFWzrk_KTM_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 398.176,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_167",
+   "path": "Speech/Speech_single_02.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Frying",
+    "C": "Running_water",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2aOxQ7yhhcs_490.000_500.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1493.02,
+     "final_duration": 300.0,
+     "time_range": [
+      490.0,
+      500.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_47",
+   "path": "Speech/Speech_single_31.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Dishes",
+    "C": "Speech",
+    "D": "Running_water"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Yg42ecK_5Ql4_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 574.996,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_182",
+   "path": "Speech/Speech_single_40.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Dog",
+    "C": "Vacuum_cleaner",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y51O5P0FfM4s_350.000_360.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 505.916,
+     "final_duration": 300.0,
+     "time_range": [
+      350.0,
+      360.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_237",
+   "path": "Blender/Blender_single_29.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Dishes",
+    "C": "Blender",
+    "D": "Frying"
+   },
+   "answer_gt": "C",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YDJ1T9Es0htI_310.000_320.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 338.106,
+     "final_duration": 300.0,
+     "time_range": [
+      310.0,
+      320.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_8",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_19.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Frying",
+    "C": "Speech",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "D",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 298.353,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2BdRnFt3tSY_180.000_190.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 298.353,
+     "final_duration": 298.353,
+     "time_range": [
+      180.0,
+      190.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_242",
+   "path": "Blender/Blender_single_01.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dog",
+    "C": "Blender",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "C",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y4h1GQECU4GM_330.000_340.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1036.376,
+     "final_duration": 300.0,
+     "time_range": [
+      330.0,
+      340.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_121",
+   "path": "Speech/Speech_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dog",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Cat"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y99cwh996lpU_540.000_550.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 853.055,
+     "final_duration": 300.0,
+     "time_range": [
+      540.0,
+      550.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_17",
+   "path": "Speech/Speech_single_07.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Cat",
+    "C": "Speech",
+    "D": "Dog"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2U6WeaRLEds_140.000_150.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 932.212,
+     "final_duration": 300.0,
+     "time_range": [
+      140.0,
+      150.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_22",
+   "path": "Blender/Blender_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Running_water",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Blender"
+   },
+   "answer_gt": "D",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YDgElEEFPRaE_570.000_580.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 683.735,
+     "final_duration": 300.0,
+     "time_range": [
+      570.0,
+      580.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_33",
+   "path": "Dog/Dog_single_01.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Alarm_bell_ringing",
+    "D": "Frying"
+   },
+   "answer_gt": "A",
+   "correct_event": "Dog",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-sgDyi4BY-0_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 516.667,
+     "final_duration": 300.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_38",
+   "path": "Speech/Speech_single_41.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Dog",
+    "C": "Alarm_bell_ringing",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3EJ5Yf5hkx0_150.000_160.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 503.618,
+     "final_duration": 300.0,
+     "time_range": [
+      150.0,
+      160.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_9",
+   "path": "Frying/Frying_single_14.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Dishes",
+    "C": "Frying",
+    "D": "Running_water"
+   },
+   "answer_gt": "C",
+   "correct_event": "Frying",
+   "duration_seconds": 282.75,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3BDYVasyc7w_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 372.75,
+     "final_duration": 282.75,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_174",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_11.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Dishes",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "C",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 270.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YzHlwnVWBQaQ_260.000_270.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 387.611,
+     "final_duration": 270.0,
+     "time_range": [
+      260.0,
+      270.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_100",
+   "path": "Blender/Blender_single_28.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Blender",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YAuM1rU__KQA_360.000_370.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 418.075,
+     "final_duration": 300.0,
+     "time_range": [
+      360.0,
+      370.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_134",
+   "path": "Blender/Blender_concatenated_35.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dog",
+    "C": "Vacuum_cleaner",
+    "D": "Blender"
+   },
+   "answer_gt": "D",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 30,
+   "gold_idx": null,
+   "gold_resolved": false,
+   "informative_for_lossy_gate": true,
+   "source_files": [
+    {
+     "filename": "YBkUdwj5JR0Q_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 195.419,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y6Jec5pP8JKQ_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 193.863,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2tX_nAyRSp0_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 178.26,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y585sVgKWYHg_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 170.713,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0yFZ4mGgqgk_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 169.761,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5ioGzyY8bU0_130.000_140.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 165.256,
+     "final_duration": 10.0,
+     "time_range": [
+      130.0,
+      140.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y3aau8XlZ6rk_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 155.388,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y99OwHVyV-TU_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 154.366,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YDptBcsuywGc_90.000_100.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 148.933,
+     "final_duration": 10.0,
+     "time_range": [
+      90.0,
+      100.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y16YYTRJavNE_110.000_120.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 146.17,
+     "final_duration": 10.0,
+     "time_range": [
+      110.0,
+      120.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8sVHU5ZS5zA_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 136.649,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5EZwT9M5pSA_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 135.79,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y5VRQeBUWq6Y_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 127.478,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YDvgyFP7jxh4_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 118.561,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-klrkvfrYXU_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 114.335,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YDoW-vPhJbK4_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 113.755,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YB4d09kEOrS0_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 110.341,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4nm2U07swz0_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 107.532,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y65IrP6p0D0w_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 97.756,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1j3EdSOu7ME_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 96.015,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-_UM0h1qcBM_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 95.109,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2njW17xoQHY_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 92.021,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "YAhopgeu0JLY_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 90.047,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y4xIq6W9b4jY_60.000_70.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 89.118,
+     "final_duration": 10.0,
+     "time_range": [
+      60.0,
+      70.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y1GUZ1qlXK8M_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 80.271,
+     "final_duration": 10.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y0R06GmUsGww_40.000_50.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 76.417,
+     "final_duration": 10.0,
+     "time_range": [
+      40.0,
+      50.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y-EvFB12zCk8_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 75.14,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y79se-Y2lBQ8_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 61.928,
+     "final_duration": 10.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y8ajbjZHEE84_30.000_40.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 61.185,
+     "final_duration": 10.0,
+     "time_range": [
+      30.0,
+      40.0
+     ],
+     "processing_type": "concatenated"
+    },
+    {
+     "filename": "Y2P_Yh66CIhY_20.000_30.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 46.626,
+     "final_duration": 10.0,
+     "time_range": [
+      20.0,
+      30.0
+     ],
+     "processing_type": "concatenated"
+    }
+   ]
+  },
+  {
+   "uid": "sed_70",
+   "path": "Speech/Speech_single_59.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Cat",
+    "C": "Running_water",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6I89c-rrY44_300.000_310.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 407.603,
+     "final_duration": 300.0,
+     "time_range": [
+      300.0,
+      310.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_201",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_20.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Frying",
+    "B": "Alarm_bell_ringing",
+    "C": "Vacuum_cleaner",
+    "D": "Dog"
+   },
+   "answer_gt": "C",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 281.449,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3d0dg7tCqSc_250.000_260.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 281.449,
+     "final_duration": 281.449,
+     "time_range": [
+      250.0,
+      260.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_60",
+   "path": "Speech/Speech_single_57.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Speech",
+    "C": "Alarm_bell_ringing",
+    "D": "Running_water"
+   },
+   "answer_gt": "B",
+   "correct_event": "Speech",
+   "duration_seconds": 270.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1SpHjTw56jg_260.000_270.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 421.14,
+     "final_duration": 270.0,
+     "time_range": [
+      260.0,
+      270.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_234",
+   "path": "Running_water/Running_water_single_17.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Running_water",
+    "C": "Frying",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2j5WqXOAQFc_290.000_300.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 522.658,
+     "final_duration": 300.0,
+     "time_range": [
+      290.0,
+      300.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_249",
+   "path": "Running_water/Running_water_single_14.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Vacuum_cleaner",
+    "C": "Running_water",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "C",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YFRho6fbN91k_410.000_420.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 669.64,
+     "final_duration": 300.0,
+     "time_range": [
+      410.0,
+      420.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_135",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Electric_shaver_toothbrush",
+    "B": "Speech",
+    "C": "Vacuum_cleaner",
+    "D": "Dishes"
+   },
+   "answer_gt": "A",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9PZiMMd5hwg_450.000_460.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 725.74,
+     "final_duration": 300.0,
+     "time_range": [
+      450.0,
+      460.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_115",
+   "path": "Frying/Frying_single_09.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Frying",
+    "C": "Alarm_bell_ringing",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "B",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YZPDVc3hNaQs_80.000_90.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 497.72,
+     "final_duration": 300.0,
+     "time_range": [
+      80.0,
+      90.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_188",
+   "path": "Speech/Speech_single_34.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Blender",
+    "C": "Cat",
+    "D": "Speech"
+   },
+   "answer_gt": "D",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YC9cqgHZeGxo_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 529.554,
+     "final_duration": 300.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_238",
+   "path": "Speech/Speech_single_43.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Dog",
+    "C": "Speech",
+    "D": "Cat"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-xy_iwaQckM_50.000_60.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 497.557,
+     "final_duration": 300.0,
+     "time_range": [
+      50.0,
+      60.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_248",
+   "path": "Running_water/Running_water_single_25.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Electric_shaver_toothbrush",
+    "C": "Speech",
+    "D": "Running_water"
+   },
+   "answer_gt": "D",
+   "correct_event": "Running_water",
+   "duration_seconds": 290.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2nKHeUk3hc4_280.000_290.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 387.03,
+     "final_duration": 290.0,
+     "time_range": [
+      280.0,
+      290.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_41",
+   "path": "Alarm_bell_ringing/Alarm_bell_ringing_single_06.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Blender",
+    "B": "Alarm_bell_ringing",
+    "C": "Cat",
+    "D": "Dishes"
+   },
+   "answer_gt": "B",
+   "correct_event": "Alarm_bell_ringing",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YHoBWL3qAnGU_350.000_360.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 505.173,
+     "final_duration": 300.0,
+     "time_range": [
+      350.0,
+      360.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_78",
+   "path": "Frying/Frying_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Frying",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Alarm_bell_ringing"
+   },
+   "answer_gt": "B",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9kMTqmnH0h8_70.000_80.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 389.909,
+     "final_duration": 300.0,
+     "time_range": [
+      70.0,
+      80.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_14",
+   "path": "Dishes/Dishes_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Running_water",
+    "C": "Dog",
+    "D": "Dishes"
+   },
+   "answer_gt": "D",
+   "correct_event": "Dishes",
+   "duration_seconds": 280.172,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y3MvZNrzT_yY_230.000_240.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 280.172,
+     "final_duration": 280.172,
+     "time_range": [
+      230.0,
+      240.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_217",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_15.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Blender",
+    "C": "Alarm_bell_ringing",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "D",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 284.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YQ82Zx2To3p0_274.000_284.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 337.386,
+     "final_duration": 284.0,
+     "time_range": [
+      274.0,
+      284.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_75",
+   "path": "Speech/Speech_single_27.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dog",
+    "B": "Frying",
+    "C": "Speech",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y83Txe5EAijU_260.000_270.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 609.965,
+     "final_duration": 300.0,
+     "time_range": [
+      260.0,
+      270.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_208",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_07.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Vacuum_cleaner",
+    "B": "Speech",
+    "C": "Blender",
+    "D": "Dog"
+   },
+   "answer_gt": "A",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9KhDXUt5IoM_370.000_380.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 580.569,
+     "final_duration": 300.0,
+     "time_range": [
+      370.0,
+      380.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_42",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_05.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Cat",
+    "B": "Speech",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Dishes"
+   },
+   "answer_gt": "C",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YdagkkN0WlTQ_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 691.769,
+     "final_duration": 300.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_108",
+   "path": "Electric_shaver_toothbrush/Electric_shaver_toothbrush_single_07.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Frying",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Speech"
+   },
+   "answer_gt": "C",
+   "correct_event": "Electric_shaver_toothbrush",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YDshGlHW-Gso_470.000_480.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 594.083,
+     "final_duration": 300.0,
+     "time_range": [
+      470.0,
+      480.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_236",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_14.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Running_water",
+    "C": "Vacuum_cleaner",
+    "D": "Frying"
+   },
+   "answer_gt": "C",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 290.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-mRxPWXrSsY_280.000_290.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 380.784,
+     "final_duration": 290.0,
+     "time_range": [
+      280.0,
+      290.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_166",
+   "path": "Speech/Speech_single_21.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Vacuum_cleaner",
+    "C": "Running_water",
+    "D": "Dishes"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YdagkkN0WlTQ_120.000_130.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 691.769,
+     "final_duration": 300.0,
+     "time_range": [
+      120.0,
+      130.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_2",
+   "path": "Blender/Blender_single_23.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Running_water",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Blender"
+   },
+   "answer_gt": "D",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y6i7qgb6DDEw_350.000_360.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 470.018,
+     "final_duration": 300.0,
+     "time_range": [
+      350.0,
+      360.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_93",
+   "path": "Speech/Speech_single_32.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Blender",
+    "C": "Running_water",
+    "D": "Dog"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YAq9aVc38ENg_530.000_540.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 556.536,
+     "final_duration": 300.0,
+     "time_range": [
+      530.0,
+      540.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_34",
+   "path": "Speech/Speech_single_13.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Frying",
+    "C": "Blender",
+    "D": "Electric_shaver_toothbrush"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y90WHXVizpa4_560.000_570.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 826.839,
+     "final_duration": 300.0,
+     "time_range": [
+      560.0,
+      570.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_123",
+   "path": "Frying/Frying_single_03.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Blender",
+    "C": "Frying",
+    "D": "Vacuum_cleaner"
+   },
+   "answer_gt": "C",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-g-eZBsr_3s_520.000_530.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 691.467,
+     "final_duration": 300.0,
+     "time_range": [
+      520.0,
+      530.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_210",
+   "path": "Speech/Speech_single_38.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Dog",
+    "C": "Vacuum_cleaner",
+    "D": "Dishes"
+   },
+   "answer_gt": "A",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y2X6NE7dA1vw_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 510.166,
+     "final_duration": 300.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_28",
+   "path": "Alarm_bell_ringing/Alarm_bell_ringing_single_03.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Alarm_bell_ringing",
+    "C": "Speech",
+    "D": "Cat"
+   },
+   "answer_gt": "B",
+   "correct_event": "Alarm_bell_ringing",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YylADXwDnjwY_550.000_560.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 669.64,
+     "final_duration": 300.0,
+     "time_range": [
+      550.0,
+      560.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_155",
+   "path": "Speech/Speech_single_50.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Running_water",
+    "C": "Speech",
+    "D": "Frying"
+   },
+   "answer_gt": "C",
+   "correct_event": "Speech",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y-toGk_oBULM_330.000_340.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 462.913,
+     "final_duration": 300.0,
+     "time_range": [
+      330.0,
+      340.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_101",
+   "path": "Running_water/Running_water_single_04.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Running_water",
+    "B": "Vacuum_cleaner",
+    "C": "Cat",
+    "D": "Dog"
+   },
+   "answer_gt": "A",
+   "correct_event": "Running_water",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y1kBcy6e8C6U_10.000_20.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1100.254,
+     "final_duration": 300.0,
+     "time_range": [
+      10.0,
+      20.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_21",
+   "path": "Blender/Blender_single_11.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Dishes",
+    "B": "Blender",
+    "C": "Dog",
+    "D": "Speech"
+   },
+   "answer_gt": "B",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y9Bac9Hg6ix8_200.000_210.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 634.23,
+     "final_duration": 300.0,
+     "time_range": [
+      200.0,
+      210.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_119",
+   "path": "Vacuum_cleaner/Vacuum_cleaner_single_02.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Cat",
+    "C": "Vacuum_cleaner",
+    "D": "Blender"
+   },
+   "answer_gt": "C",
+   "correct_event": "Vacuum_cleaner",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y8ENkXXxH0ek_300.000_310.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 1078.381,
+     "final_duration": 300.0,
+     "time_range": [
+      300.0,
+      310.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_54",
+   "path": "Blender/Blender_single_12.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Alarm_bell_ringing",
+    "B": "Blender",
+    "C": "Electric_shaver_toothbrush",
+    "D": "Frying"
+   },
+   "answer_gt": "B",
+   "correct_event": "Blender",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "Y5S85tBSOyWE_170.000_180.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 632.349,
+     "final_duration": 300.0,
+     "time_range": [
+      170.0,
+      180.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  },
+  {
+   "uid": "sed_104",
+   "path": "Frying/Frying_single_06.wav",
+   "question": "What sound event is present in this audio segment?",
+   "choices": {
+    "A": "Speech",
+    "B": "Alarm_bell_ringing",
+    "C": "Frying",
+    "D": "Blender"
+   },
+   "answer_gt": "C",
+   "correct_event": "Frying",
+   "duration_seconds": 300.0,
+   "n_segments": 1,
+   "gold_idx": [
+    0
+   ],
+   "gold_resolved": true,
+   "informative_for_lossy_gate": false,
+   "source_files": [
+    {
+     "filename": "YAq9aVc38ENg_530.000_540.000.wav",
+     "dataset_part": "train_weak",
+     "original_duration": 556.536,
+     "final_duration": 300.0,
+     "time_range": [
+      530.0,
+      540.0
+     ],
+     "processing_type": "single_file"
+    }
+   ]
+  }
+ ]
+}

@@ -92,12 +92,18 @@ fold others in as ablations/appendices, kill lanes that hit their own boundary (
 
 ---
 ## 5. LANE STATUS TABLE (update as lanes report)
+**CONVERGENCE (2026-07-14):** the 4 lanes collapse onto ONE program = **PAQ (Prefill-once, Ask-many)**, a
+multi-query KV-reuse compression class that beats the *reversibility-lacking* eviction family. Lane A builds v1
+(its family ports = PAQ's baselines); Lane C brokered it + red-teamed; Lane B is dead (HeadRouter already
+query-conditioned); Lane D = PAQ-v2 (amortized head) conditional on a measured ranking gap. Build spec:
+`research/design_notes/paq_build_spec_2026-07-14.md`.
+
 | Lane | Goal | Defined family to beat | Status |
 |---|---|---|---|
-| A compression | query-aware KV/token compression, methods paper + visuals | query-agnostic {H2O,FastV,LOOK-M,random,trunc}; SnapKV co-family | CPU-PREP RUNNING (2026-07-14, agent ae2cea7): swap ours->working in-place qattn; build FAITHFUL H2O/FastV/LOOK-M + SnapKV port; CPU faithfulness-selftest; propose bar. GPU firewalled to orchestrator. |
-| B audio | query-conditioned audio span selection | AudioMarathon pruning family + HeadRouter + cascade | CPU-PREP RUNNING (2026-07-14, agent a61e11b): HeadRouter 2604.23717 query-conditioning check (decisive) -> AudioMarathon minutes-scale subset download -> viability-screen harness. GPU firewalled. |
-| C fable | a structurally new method class | (to be defined by Fable, defined-family framed) | RUNNING (2026-07-14, Fable agent a15cf49): 1 new method class + cheapest kill-gate + red-team of A/B/D bars. Web-only. |
-| D training | a real long-context training recipe + a novel twist | frozen base + naive-FT + MMProLong recipe | STAGED — launches after C posts twist + A posts baselines (genuine consume-before-build dependency). |
+| A → PAQ | multi-query prefill-once-ask-many KV reuse; methods paper + visuals | reversibility-lacking one-prefill family {SnapKV-stale,H2O,FastV,LOOK-M,KVzip,random,trunc}; SnapKV-fresh + full = reference rows | PREP RUNNING (agent ae2cea7 = single-query family ports, REUSED as PAQ baselines). Next: orchestrator routes PAQ spec → build multi-query harness + exact-top-b envelope kill-gate. GPU firewalled to orchestrator. |
+| B audio | query-conditioned audio span selection | AudioMarathon pruning family + HeadRouter + cascade | **KILLED as scoped** (2026-07-14, 2 independent reads): HeadRouter 2604.23717 already query-conditioned on identical bench+model; AudioMarathon has no long-context wall + thin/broken spans. Stood down; GPU released. Rescopes parked (human-gated). |
+| C fable | a structurally new method class | (defined by Fable) | **DELIVERED** (2026-07-14, Fable a15cf49): PAQ + cheapest kill-gate + red-team of A/B/D. Note `lane_c_fable_2026-07-14.md`. Standing by to red-team the PAQ kill-gate result. |
+| D → PAQ v2 | amortized query-conditioned scorer head (frozen reader = Finding-2-immune) | exact-top-b envelope − practical qattn scorer (the measured ranking gap) | **GATED** behind PAQ's exact-top-b result; corpus assembly DEFERRED. Distillation-at-scale ruled compute-dead; anti-forgetting has no measured headroom. |
 
 **One-line:** four lanes, one GPU (serialize), one shared baseline/scorer library, one findings bus
 (`CROSS_LANE_LOG.md`); every lane ships a defined-family methods win or rescopes — none may produce a boundary

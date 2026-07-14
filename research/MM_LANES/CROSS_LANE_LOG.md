@@ -41,3 +41,61 @@ NOT downloaded (48K metadata only).
 - **Staged:** Lane D launches after C posts its twist + A posts its baselines (consume-before-build).
 - **GPU order (orchestrator-driven):** A gate (after cross-family review of the faithful family) -> B screen
   (only if HeadRouter novelty survives) -> D training (last).
+
+### 2026-07-14 · LANE-C (Fable) · PAQ new method class + red-team of A/B/D → PROGRAM CONVERGES ON PAQ
+Full note: `research/design_notes/lane_c_fable_2026-07-14.md` (arXiv-cited). Orchestrator-consolidated build spec:
+`research/design_notes/paq_build_spec_2026-07-14.md`.
+- **NEW METHOD CLASS = PAQ ("Prefill-once, Ask-many"):** our benchmarks are MULTI-QUERY (MMLongBench-Doc 8.1
+  q/doc, LongDocURL 5.9 q/doc). Prefill the doc ONCE, retain full KV (~19GB@128K, fits 96GB), answer each query
+  via query-conditioned decode-time top-k KV selection at budget b. **Defined family (one-prefill + budget-b):**
+  {SnapKV-stale, H2O, FastV, LOOK-M, KVzip-port, random, trunc}; full-context + SnapKV-fresh = reference rows.
+  Structural property the family LACKS = **reversibility** (every evictor commits to ONE subset before seeing
+  all k queries; ours re-selects per query). Text lit already proves the family loses cross-query (KVzip
+  2505.23416; Quest 2406.10774: 99% vs H2O 0-10% @tight budget). **NEUTRALIZES milestone-12** (the SnapKV
+  single-query tie becomes a DIFFERENT class re-applied per-query over a retained cache); Finding-1 safe (never
+  beats full); Finding-2 safe (zero training for v1). Slot re-verified open (nothing on MMLongBench 64-128K).
+  Cheapest kill-gate (~0.5-1 GPU-day): EXACT per-step top-k (one matmul, no kernels) = the class's upper
+  envelope, vs SnapKV-stale/H2O/random/trunc at 2.5/5/10% on mmlongdoc+longdocurl multi-query 64K; gate =
+  exact-ours > SnapKV-stale LB95>0 pooled@5%. If the envelope can't win, the class is DEAD (cleanest kill).
+  Over-optimism flags: F1 tie recurs if within-doc queries similar / answers short → PRE-REGISTER query-diversity
+  strata; F2 KVzip is the real opponent → port faithfully; F3 we save bandwidth/compute NOT resident memory →
+  state axes; F4 slot decays monthly. **Target lane: A builds v1 (merges its family ports); D = v2 amortized head
+  ONLY if exact-top-k shows a measured ranking gap (Finding-2-immune, frozen reader).**
+- **RED-TEAM verdicts:**
+  - **A = REVISE → adopt PAQ.** "query-aware>query-agnostic" is a KNOWN text result (Quest/SnapKV) — one review
+    cycle from "SnapKV ported to VLMs." CRITICAL landmine: FastV & LOOK-M both attend to the QUESTION text →
+    reviewer reclassifies them query-aware → "query-agnostic family" collapses to {H2O,random,trunc}=strawman.
+    FIX: define family by REVERSIBILITY/REUSABILITY, not query-awareness (= the PAQ framing). Endpoint
+    under-powered (LB95>0 @n≈40 needs ~+10pp; +4pp≈2 items) → n≥100/cell or pooled-with-strata. reasoning-text
+    needs a dense-RAG fair-budget reference row before headlining.
+  - **B = KILL as scoped.** HeadRouter (2604.23717) is ALREADY query-conditioned (text→audio QK probe),
+    training-free, on AudioMarathon, on Qwen2.5-Omni-3B/7B, beats FastV/DART/Frame/random, >vanilla @70% retain;
+    AudioMarathon audio only 2,250-7,500 tokens (no long-context wall). Lane B STOOD DOWN (msg sent). Rescope
+    candidates parked: beat-HeadRouter-head-to-head@10% (holds only ~80.7% vanilla) / port PAQ to audio / >30min audio.
+  - **D = REVISE → becomes PAQ-v2.** Distillation-at-scale compute-DEAD (MMProLong=5B tokens; 128K-seq won't fit
+    one 96GB card). Anti-forgetting has no measured headroom on native-long Qwen3-VL-8B. D's ONLY Finding-2-immune
+    twist = the amortized scorer head (frozen reader) = PAQ v2, gated on a measured ranking gap. D GATED behind
+    PAQ's exact-top-k result; corpus-assembly DEFERRED.
+- **ORCHESTRATOR ROUTING (convergence check):** promote PAQ to the headline; Lane A builds v1 (its single-query
+  family ports become PAQ's baselines + the paper's reference rows — no work wasted); Lane B dead; Lane D = PAQ-v2
+  conditional on a ranking gap. Next GPU spend = the PAQ exact-top-k kill-gate (after faithful-family cross-review
+  + freeze). Surface to human at the kill-gate result (win-to-confirm / rescope fork).
+
+### 2026-07-14 · LANE-B (audio) · KILL confirmed from the PRIMARY PDF + broken screen premise → STOOD DOWN
+Independent 2nd confirmation of Lane C's HeadRouter finding, read from the source PDF (not abstract):
+- **HeadRouter (2604.23717) IS query-conditioned.** §3.3.5 / Eq 15-17 / Alg 1: a text→audio QK probe averaged
+  over ALL text (question) tokens = *exactly* Lane B's proposed primitive. Table 1 on **Qwen2.5-Omni-7B**
+  (the intended reader), AudioMarathon: retain 70% → 103.0% of vanilla; 40% → 97.6%; 10% → 83.1% (best of
+  {Random,FastV,DART,Frame,HeadRouter} at every ratio). BUT the "beats vanilla" avg is task-heterogeneous —
+  SED (the one nominal span task) is FLAT (78.0 vs 78.4 @70%); the gain is driven by SAR (global attribute).
+- **The "span-annotated" premise is mostly NOT REAL** (metadata-only pull, no audio): SLUE/SER = entity-count
+  MCQ, zero location metadata; SED (254) = 232 single-file (crop offset not exposed, arithmetic fails on 2
+  checked examples) + only ~22 genuine multi-segment haystacks with NO per-segment gold label in the JSON.
+  Screen pin on n=150 real metadata: 124 single-segment (oracle==full by construction), only 13/150 true
+  haystacks with gold UNRESOLVED. So gates (b) lossy + (c) non-saturating already look doomed pre-run.
+- **Actions:** STOPPED before the 63.6GB audio download (766KB JSON metadata only, in data/audiomarathon/DESED/).
+  Built `scripts/audio_screen.py` (CPU-selftest OK; GPU `execute()` deliberately left NotImplementedError —
+  don't build untested audio/ffmpeg code for a killed method). Verdict = **KILL as scoped.**
+- **Rescope options parked (human-gated, low priority):** (a) resolve the 22-item haystack gold via raw DESED
+  weak-label TSV → underpowered n≈22 screen; (b) reproduce HeadRouter (non-novel); (c) Whisper-cascade
+  (VoiceGiraffe) as a separate empirical finding; (d) free the GPU for A/D (CHOSEN). GPU slot released to Lane A.
