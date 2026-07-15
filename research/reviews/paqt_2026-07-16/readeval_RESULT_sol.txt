@@ -1,0 +1,28 @@
+Verdict: **BLOCK belief in the non-inferiority gate for now.** The complete-case result is correctly computed, but the missingness robustness flag is not valid for an LB95-based verdict.
+
+- **[BLOCKER] `ni_fragile_to_missingness: false` tests the wrong quantity.** It compares worst-case point deltas with −3 pp:
+  - LongDocURL: −2.013 pp
+  - MMLongDoc: −1.472 pp
+
+  The primary verdict, however, is based on doc-cluster LB95. Reapplying the same bootstrap after the preregistered adverse imputation gives:
+  - LongDocURL: delta −2.013 pp, **LB95 −6.985 pp**
+  - MMLongDoc: delta −1.472 pp, **LB95 −7.416 pp**
+
+  Both fail non-inferiority. Even using known outcomes for the observed arm and adversely imputing only the missing arm gives LB95 −4.605 and −4.235 pp. Thus the verdict is missingness-fragile.
+
+- **[MAJOR] Missingness is plausibly informative and cluster-structured.** Coverage is 451/463 and 421/444. PAQ-T scoring OOM removed 12 queries from 2 LongDocURL documents and 19 from 4 MMLongDoc documents; another 4 MMLongDoc queries lack the cached retrieval result. Missing rows have longer documents on average—56.5 vs 49.3 pages and 56.3 vs 37.2—and their known ColQwen2 scores are unusually high: 0.629/0.617 versus complete-case 0.509/0.315. Complete-case analysis may favor PAQ-T.
+
+- **[MAJOR, scope caveat]** The bootstrap is appropriate for paired outcomes conditional on the frozen cross-fitted heads. It does not include uncertainty from selecting heads under the two-fold CV procedure; broader selector-generalization claims need repeated/nested CV.
+
+Checks that pass:
+
+- All frozen hashes match, including harness `95be02…`, clean gate, gate scores, and cached baseline. Harness/meta are mode 0444, and timestamps are consistent with freezing before the result.
+- Complete-case arithmetic reproduces exactly:
+  - LongDocURL: +0.594 pp, LB95 −1.795 pp
+  - MMLongDoc: +3.910 pp, LB95 +1.391 pp
+  - Equal-cell pooled: +2.252 pp, LB95 +0.477 pp
+- Both power floors pass. `BEATS` correctly fails because LongDocURL LB95 < 0; `NONINFERIOR` follows the frozen tree on complete cases.
+- The comparison is apples-to-apples: same pin, full-resolution assets, reader, rendering, scoring, target budget, and page-budget selector. Baseline producer code and pin are unchanged since the cached result.
+- Framing correctly says benchmark-supervised/not zero-shot and does not claim a beat. The result artifact should additionally state that the expert selector is CAPS-derived.
+
+Believe the descriptive complete-case result, but rerun the omitted documents—or report the outcome as missingness-fragile/inconclusive—before accepting non-inferiority.

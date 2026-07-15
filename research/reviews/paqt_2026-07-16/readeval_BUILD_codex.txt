@@ -1,0 +1,36 @@
+## Findings (most severe first)
+
+- **[BLOCKER] Non-inferiority can pass with only one cell present.**  
+  `classify()` evaluates only whatever keys exist in `percell_lb95`, and `verdict()` builds that map from observed paired cells only, so a missing cell is silently dropped (`scripts/paq_t_readeval.py:97-106`, `338-346`).  
+  This violates the stated prereg rule “both cells must pass.” A one-cell run can return `PAQ_T_ACC_NONINFERIOR` or even `PAQ_T_ACC_BEATS`.
+
+- **[BLOCKER] Fold disjointness is not auditable/enforced across runs.**  
+  Read-eval reconstructs fold membership from *current* scored docs (`scripts/paq_t_readeval.py:235-239`, `77-94`), while head selection in gate used folds from gate-time rows (`scripts/paq_t_gate.py:75-83`).  
+  `research/paq_t_gate_verdict.json` stores picked heads but not the doc->fold assignment, so any doc-set drift (OOM differences, stale score file, partial reruns) can change shuffle/folds and potentially break selection-on-test guarantees without detection.
+
+- **[MAJOR] Resumable read can silently mix stale `ACC_OUT` with current scores.**  
+  Existing `research/paq_t_readeval_acc.jsonl` rows are treated as done and skipped, with no run fingerprint/version check (`scripts/paq_t_readeval.py:242-249`, `267-269`, `302`).  
+  A stale file can contaminate the paired result and verdict.
+
+- **[MAJOR] Missingness is reported but not integrated into the decision gate.**  
+  The verdict is complete-case only (`scripts/paq_t_readeval.py:327-346`); missingness gets only a pooled-micro worst/best diagnostic (`355-372`), which does not protect the per-cell NI criterion.  
+  If missingness is non-random (e.g., paq_t read OOMs on hard queries), NI can be biased optimistic.
+
+- **[MAJOR] Cached `retrieval_fresh` comparator has no provenance guard.**  
+  Paired baseline is pulled from `research/paq_results.jsonl` (`scripts/paq_t_readeval.py:322-333`) and assumed equivalent to current run conditions.  
+  Mechanically the read path matches (`Q.select_budget` + `K.render_context` + `mmlb_scoring.score_item`) with retrieval harness (`scripts/paq_t_readeval.py:287,263-265` vs `scripts/paq_retrieval_arms.py:172,147-149`), but no code-level assertion confirms same pin/scorer/reader revision.
+
+- **[MINOR] `paq_t_hiresmean` diagnostic is not the same “hires mean” as in gate.**  
+  Readeval only captures candidate layers (`scripts/paq_t_readeval.py:159-160`) and averages over those (`205-209`), while gate’s mean baseline averages all captured layers (`scripts/paq_t_gate.py:186-192`).  
+  Primary NI test unaffected; attribution interpretation is weaker.
+
+## What looks sound
+
+- **Phase A head-score mechanism matches gate math** (question-row mean then per-page-run mean): `scripts/paq_t_readeval.py:167-170` and `scripts/paq_t_gate.py:146-149`.
+- **Score prefill settings match the frozen gate verdict intent** (`page_tokens=256`, `target_total=6000`) via defaults and verdict metadata (`scripts/paq_t_readeval.py:141`, `research/paq_t_gate_verdict.json` meta).
+- **Bootstrap implementation is the same doc-cluster equal-cell function** (`scripts/paq_t_readeval.py:316`, `scripts/paq.py:172-199`).
+- `python3 scripts/paq_t_readeval.py --selftest` passes.
+
+## Bottom line for a claim gate
+
+Current harness is **close**, but I would **not accept a positive non-inferiority claim yet** because of the two blocker-level failure modes above (missing-cell pass-through and non-auditable fold reproduction across runs).

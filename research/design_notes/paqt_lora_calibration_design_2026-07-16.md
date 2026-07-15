@@ -97,3 +97,50 @@ their reader was weaker (inflates selection gains). So the beat, if it lands, is
 - ColQwen3-4B moving bar → argue mechanism/regime, not leaderboard.
 - **Honest odds:** G1 pass ~55%; given G1, G3 beat LB95>0 both cells ~55–65%; net clean beat ~30–40% (Fable's ~20–25%
   nudged up by the de-risk showing strong selection→accuracy conversion + complementarity headroom).
+
+## 8. CROSS-FAMILY DESIGN REVIEW (2026-07-16, codex gpt-5.3-codex-high + Sol gpt-5.6-sol-xhigh, non-MAX) → REVISE/HOLD
+Verdicts: codex = conditional-go after 2 blockers; **Sol = REVISE/HOLD — do NOT build as specified.** Converge: B is
+the cheapest credible path but the current spec risks a LEAKED / test-adapted "beat" a reviewer rejects. Revised
+honest clean-win odds **~15–25%** (Sol) / 20–35% (codex). REQUIRED fixes before any build (fold ALL):
+
+1. **[BLOCKER — data provenance] DROP MoLoRAG.** Its triplets are generated from documents sampled from
+   MMLongBench + LongDocURL → NOT off-benchmark; CAPS itself imports MoLoRAG so its +10 is NOT clean OOD evidence
+   for our cells. Use **MP-DocVQA train + DUDE train** (genuinely disjoint); perceptual/MinHash-hash EVERY training
+   page against the FULL benchmarks (not just the 80-doc pin) and exclude matches.
+2. **[BLOCKER — selection leak] Select EVERYTHING externally.** layer, head/mixture, LoRA rank, Q/K targets,
+   temperature, θ, checkpoint, seed, scoring resolution — all chosen on off-benchmark dev by document. Benchmark-
+   picked layer 21 / heads 21_11,21_18 = ABLATION ONLY (they were chosen on our gold → carrying them in leaks).
+   Touch the final benchmarks ONCE.
+3. **[BLOCKER — fresh holdout] Reserve a NEW confirmatory doc set.** ~73 LongDocURL + ~45 MMLongDoc docs sit OUTSIDE
+   the current 80-doc pin — reserve them as a genuinely-new evaluation set (the pin has been reused across the
+   program). Primary beat claim on the fresh set.
+4. **[BLOCKER — razor-beat rigor] 100% baseline-pairable coverage + ONE deterministic scoring-resolution policy.**
+   No OOM-triggered per-doc tt ladder (changes the method by doc size/hardware — Sol). Any residual missing →
+   adversarially impute method=0/baseline=1 and STILL require both-cell LB95>0. (Headroom is thin: moving ALL 61
+   loss-queries→tie = only +1.8pp pooled; longdoc needs ~+1.8pp just to reach LB95=0 → the beat needs to GROW wins,
+   not just fix losses.)
+5. **[MAJOR — training matches inference] Packed-context training.** CAPS trains page triplets independently at full
+   res; PAQ-T scores pages JOINTLY inside one coarse packed-doc prefill. Train positives + in-doc hard-negs in the
+   SAME packed context, same page-token aggregation + positional regime, else the LoRA learns a different problem.
+6. **[MAJOR — invariance] LoRA-off read = a FRESH independent full-res forward; NEVER reuse scoring KV in the read.**
+   Add a test: fixed selected pages, LoRA-disabled logits/output == untouched base reader.
+7. **[MAJOR — gates] Revise:** G1 = paired doc-cluster recall improvement on EXTERNAL held-out dev, per cell,
+   answerable-only + an unanswerable/no-harm check. G2 (loss-bucket) → DIAGNOSTIC only, replaced by signed
+   recall-shortfall mass + no-new-loss. G3 = complete-coverage accuracy LB95>0 both cells (fresh set). Add codex's
+   causal falsification: cross-fit Δacc ~ Δrecall + controls (query-type/pages/evidence-source), held-out slope > 0.
+8. **[MAJOR — novelty] The wedge is ONLY:** (1) packed-doc prefill-once scoring, (2) one backbone adapter-switched
+   selector/reader, (3) MEASURED multi-query deployment advantage. Attention-scoring/hard-negs/expert-heads/relative-
+   filtering + Q/K-LoRA are all CAPS+PEFT; reversibility does NOT distinguish (CAPS is per-query too). REQUIRES a
+   fair CAPS-style per-page scorer baseline + measured latency/memory vs CAPS AND ColQwen, else "CAPS with LoRA".
+9. **[MAJOR — anti-gaming] Select ONE deployable adapter on external dev; evaluate ONCE; report all seeds as
+   robustness (no best-seed); fixed hparam budget; remove all "optional" primary components before eval.**
+
+### Revised staged sequence (cheapest-first)
+(a) Provenance-clean MP-DocVQA+DUDE + external selection harness (CPU).
+(b) **Cheapest transfer test:** train a regularized FROZEN per-head MIXTURE on cached external attention features →
+    does it lift OUR held-out (external-dev-selected) recall? If not → Q/K LoRA (bigger) unlikely to → STOP/report.
+(c) Only then packed-context Q/K LoRA (optionally ColQwen as an off-benchmark training-time TEACHER, single-model
+    inference); freeze one adapter; score-only futility gate; complete-coverage read-eval on the FRESH set.
+### Revised cost: this is a MULTI-DAY build (external data sourcing + provenance + external-selection + packed-context
+training infra + fresh confirmatory set + a fair CAPS baseline + latency/memory), NOT ~1 GPU-day. → HUMAN re-confirm
+scope before building (the reviews materially raised B's cost + lowered its odds vs the initial spec).

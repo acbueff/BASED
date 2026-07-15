@@ -1,0 +1,29 @@
+## Findings (most severe first)
+
+- **MAJOR** Missingness robustness is only checked on **point delta**, not on the **NI test statistic (LB95)**.  
+  - Reported complete-case NI is narrow in `longdocurl`: `LB95 = -0.01795` vs margin `-0.03` (only `+0.01205` slack).  
+  - Missingness is `12/463` (`2.59%`) in `longdocurl` and `23/444` (`5.18%`) in `mmlongdoc`; worst-case deltas are `-0.02013` and `-0.01472`, so `ni_fragile_to_missingness=false` is consistent with the implemented rule.  
+  - But because NI is adjudicated on LB95, non-random OOM missingness could still push LB95 below `-0.03` without flipping point delta. This is a credibility caveat, not a logic bug.
+
+- **BLOCKER** None found in the prereg/verdict implementation chain.
+  - Frozen prereg bars match implementation exactly (`b=0.05`, margin `-0.03`, both-cell requirement, floors `Q>=150`, `D>=15`, BEATS rule).  
+  - Integrity checks pass: hashes in `research/paq_t_readeval_frozen_meta.json` match current files, file is mode `444`, and frozen meta timestamp precedes verdict (`21:28:29` vs `22:09:01` local).
+
+- **MINOR** Labeling and arithmetic are internally consistent.
+  - `delta = acc_mean(paq_t) - acc_mean(retrieval_fresh)` matches per-cell values to float precision.  
+  - `pooled_equalcell.delta` equals the average of per-cell deltas exactly (`0.0225229`).  
+  - Power floors pass strongly: `n_q` = `451/421`, `n_docs` = `78/76`.
+
+## What I verified against your 6 checks
+
+1. **Verdict-tree vs prereg bars:** consistent and preregistered, not post-hoc.  
+   - Result: `PAQ_T_ACC_NONINFERIOR` is correct: both cell LB95s are `>-0.03` (`-0.01795`, `+0.01391`), but not `BEATS` because `longdocurl` LB95 is not `>0`.
+2. **Per-cell/pooled consistency + test choice:** consistent; doc-cluster paired bootstrap is the right family here (paired queries, same docs, doc-level dependence).
+3. **Missingness robustness:** by declared rule, robust (`ni_fragile=false`); caveat above on LB95-vs-point sensitivity.
+4. **Apples-to-apples:** yes, appears clean. `paq_t` and cached `retrieval_fresh` are read/scored through the same reader/render/scoring path (`K.load_reader`, `K.render_context`, `mmlb_scoring.score_item`); only selected page set differs.
+5. **Interpretation honesty:** yes. Both frozen meta and verdict scope it as cross-validated benchmark-supervised head selection (not zero-shot, CAPS-selector method, non-inferiority framing).
+6. **Reviewer-fatal hole:** none obvious from these artifacts.
+
+## Confidence call
+
+Believable enough to treat as a **provisional NI pass** with one required caveat in write-up: missingness sensitivity currently supports point-delta robustness, not NI-LB95 robustness. If you want this rock-solid for hostile review, add one extra sensitivity run: recompute doc-cluster LB95 under adversarial missing imputation (or recover OOM-missing rows).

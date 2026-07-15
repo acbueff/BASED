@@ -1,0 +1,61 @@
+## Gate Verdict
+
+**No-go on Path B exactly as written. Conditional go after 2 blocker fixes.**  
+The direction is strong, but the current protocol can produce a “win” that reviewers can dismiss as benchmark-tuned or underpowered against your own beat criterion.
+
+### Findings (most severe first)
+
+- **[BLOCKER] Residual benchmark-supervision leak in the claimed clean path.**  
+  Your eval harness is explicitly benchmark-supervised today (held-out-doc CV on the same benchmark universe), and the design still allows carrying that layer/head identity into B. That weakens the “off-benchmark trained selector” claim.
+  
+```6:15:scripts/paq_t_readeval.py
+CLAIM SCOPE (folded from cross-family build review, Sol MAJOR-5): this is NOT "zero-shot". The expert head is
+selected by held-out-DOC CV on the SAME benchmarks' gold page-recall (cross-fitted -> no row-level leakage, but
+BENCHMARK-SUPERVISED model selection). A positive here is cross-validated/exploratory; a fully clean test would
+select heads on OFF-benchmark dev docs and evaluate on untouched docs (CAPS-style). We report it as such.
+```
+
+```84:90:scripts/paq_t_readeval.py
+def load_picked_heads(path: str = GATE_VERDICT) -> Dict[str, List[str]]:
+    return json.load(open(path))["cv"]["picked_heads"]
+
+def candidate_heads(picked: Dict[str, List[str]]) -> Set[Tuple[int, int]]:
+    return {(int(h.split("_")[0]), int(h.split("_")[1])) for hs in picked.values() for h in hs}
+```
+
+  **Required fix before GPU-day:** primary run must use layer/head/hparams selected on off-benchmark dev only; keep benchmark-picked `21_11/21_18` as secondary ablation only.
+
+- **[BLOCKER] G2 gate is misaligned with the actual beat objective.**  
+  “Shrink the 61-loss bucket” is not enough by itself. Using your own table: moving a query from loss to tie gives about `+0.257` query-level delta; max pooled uplift if all 61 moved to tie is ~`+0.018` (`61*0.257/872`), which is near/under what you need to robustly clear longdoc LB>0 (currently long LB95 is `-0.0178`).  
+  **Required fix:** replace G2 metric with **expected accuracy uplift estimator per cell** (not just count shrink), and require projected uplift above predeclared thresholds.
+
+- **[MAJOR] De-risk is supportive but not causal as stated.**  
+  The stratification variable (“who wins recall on this query”) is outcome-correlated, so “calibration will beat” is suggestive, not proven. It is not circular nonsense, but it is not causal evidence yet.  
+  **Fix:** add one cheap falsification before training: cross-fit a per-cell model `Δacc ~ Δrecall + controls` (query type/pages/evidence-source), test held-out slope > 0 and stability on the 61-loss stratum.
+
+- **[MAJOR] Method soundness is mostly good; novelty claim is fragile unless quantified.**  
+  Toggleable LoRA is technically sound **if** selection uses LoRA-on and reading is a separate LoRA-off forward (no shared mutated cache into read). But novelty can collapse to “CAPS-style calibration with PEFT.”  
+  **Fix:** predeclare novelty proof as quantitative: multi-query amortized latency + memory footprint at matched accuracy, plus an explicit “LoRA-off read invariance” check (fixed pages -> identical answers).
+
+- **[MAJOR] Eval rigor is close, but anti-gaming holes remain.**  
+  Good: both-cell LB95>0 bar, paired doc-cluster bootstrap, near-full coverage concern is recognized.  
+  Missing: strict overlap audit beyond doc-id hash (OCR/text near-duplicate), and hard anti-cherry-pick rule for seeds/hparams.  
+  **Fix:** predeclare: (a) OCR-text MinHash/perceptual page hash overlap exclusion, (b) fixed hyperparam budget, (c) all 3 seeds reported, no best-seed selection, win criterion computed over all seeds.
+
+- **[MINOR] 30–40% odds are slightly optimistic under current constraints.**  
+  Given CAPS used full-FT + per-page full-res while B is LoRA + coarse scoring, I’d treat honest odds as closer to **~20–35%** unless blocker fixes land and G1/G2 are made stricter.
+
+## Direct answers to your 5 checks
+
+1. **De-risk sound?** Partly. It supports headroom and complementarity, but as inference it is associative; needs one cross-fit falsification to avoid over-claiming causality.
+2. **Method sound + novel vs CAPS?** Soundness yes (toggle can preserve frozen reader); novelty is defensible only with hard amortization/single-model/reversibility evidence, not by “LoRA instead of FT.”
+3. **Eval rigorous/un-gameable?** Almost. Bars are right direction, but leakage/seed/hparam/overlap controls must be tightened before training.
+4. **Biggest under-weighted risk?** Residual benchmark-tuning credibility risk and G2 misalignment with actual LB95>0 objective.
+5. **What must change before build?**  
+   - Clean off-benchmark layer/head selection for primary claim  
+   - Replace G2 count metric with projected cell-level uplift gate  
+   - Add causal-falsification regression (cross-fit)  
+   - Pre-register anti-leak + anti-cherry-pick protocol  
+   - Add LoRA-off read invariance test
+
+If you want, I can draft a one-page **pre-registered gate card** (exact pass/fail formulas for G1/G2/G3) in chat so you can copy into the note before any run.

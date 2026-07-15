@@ -1,0 +1,66 @@
+Verdict: **REVISE / HOLD. Do not build B as specified.** The toggleable-adapter mechanism is technically plausible, but the current data and evaluation design cannot support a credible clean beat. After the fixes below, B remains worth a tightly gated attempt. Honest clean-win odds are closer to **15–25%**, not 30–40%.
+
+## BLOCKERS
+
+1. **The proposed “off-benchmark” data is not off-benchmark.**  
+MoLoRAG’s training data was generated from document snapshots sampled directly from **MMLongBench and LongDocURL**. This contradicts §4’s disjointness claim. Filtering only against `paq_confirm_pin.json` is insufficient and could contaminate both current and future holdouts.
+
+   Required:
+   - Exclude MoLoRAG entirely unless every source page is provenance-cleared against the **full benchmarks**, not just the pin.
+   - Prefer MP-DocVQA train plus another genuinely disjoint source such as DUDE train.
+   - Hash/perceptually match every page against all benchmark documents.
+   - Treat CAPS’s reported +10 recall as a weaker existence proof: CAPS itself imports MoLoRAG annotations, so it is not clean OOD evidence for these benchmarks.
+
+2. **The de-risk is descriptive, not causal—and excludes the informative recovered cases.**  
+I reproduced the 141/670/61 table exactly on the original **872 complete cases**, not the near-full **903** used by the combined parity verdict.
+
+   Per cell:
+   - LongDocURL: 54/359/38; accuracy deltas **+0.267 / ~0 / −0.309**
+   - MMLongDoc: 87/311/23; **+0.167 / +0.017 / −0.149**, with the loss-stratum clustered CI including zero.
+
+   This is not strictly circular—accuracy did not define the strata—but it conditions on a post-selection mediator. It shows association, not that changing recall through LoRA yields the same accuracy gain. Query type, distractor identity, and ColQwen’s structural strengths remain confounded.
+
+   More importantly, even the heroic “move all 61 losses to equal” transport assumption yields only **+1.80 pp overall**. On LongDocURL, eliminating all 38 losses yields about **+2.6 pp**, while roughly **+1.8 pp** is needed merely to move the current LB95 from −0.018 to zero. That requires recovering around 70% of the apparent maximum with no new damage.
+
+   Recompute the stratification on all 903 pairable rows before using it as motivation. Make the old loss bucket diagnostic, not a success gate.
+
+3. **The selector is still benchmark-supervised.**  
+Off-benchmark adapter weights do not erase the fact that layer 21 and heads 21_11/21_18 were selected using these benchmarks’ gold recall. The claim that this “removes the caveat” is false.
+
+   Select externally, by document:
+   - layer, head/mixture;
+   - rank, Q/K targets, temperature, θ;
+   - checkpoint and seed;
+   - scoring resolution.
+
+   Then touch the final benchmarks once. The pin manifest leaves approximately **73 LongDocURL and 45 MMLongDoc eligible documents** outside the current 80-doc pin; reserve them as a genuinely new confirmatory set.
+
+4. **“Near-full coverage” is too vague for a razor-thin beat.**  
+Require 100% of baseline-pairable questions. If any remain missing, adversarially impute method=0/baseline=1 and still require both-cell LB95>0. Also freeze one deterministic scoring-resolution policy; an OOM-triggered per-document resolution ladder changes the method by hardware/document size.
+
+## MAJOR
+
+- **Method mechanics are sound if implemented carefully.** LoRA-on prefill/query scoring followed by a fresh, independent LoRA-off full-resolution read does preserve the answering weights. Add an invariance test: for fixed selected pages, LoRA-disabled logits/output must match the untouched base. Never reuse scoring KV in the read.
+
+- **Training must match packed inference.** CAPS trains page triplets independently at full resolution; PAQ-T scores pages jointly inside one coarse packed-document prefill. Train positives and in-document negatives in the same packed context, with the same page-token aggregation and positional regime. Otherwise the LoRA learns a different scoring problem.
+
+- **Novelty is thin.** Attention scoring, contrastive hard negatives, expert heads, and relative filtering are CAPS. Q/K LoRA is parameter efficiency, not a new method. Reversibility also does not distinguish PAQ-T from CAPS, which selects per query. The defensible wedge is only:
+  1. packed-document prefill-once scoring;
+  2. one backbone with an adapter-switched selector/read mode;
+  3. demonstrated multi-query deployment advantage.
+
+  This requires a fair CAPS-style per-page scorer baseline and measured latency/memory versus both CAPS and ColQwen. Otherwise “CAPS with LoRA” is a likely review verdict.
+
+- **Seeds/hyperparameters are gameable as written.** Select one deployable adapter using external dev only, then evaluate it. Report the other seeds as robustness; never choose the best benchmark seed. Remove all “optional” primary components before evaluation.
+
+- **G1/G2 need revision.** G1 should require paired doc-cluster recall improvement on external held-out data, per cell and answerable-only, plus an unanswerable/no-harm check. Replace G2’s bucket count with signed recall-shortfall mass and no-new-loss diagnostics; keep it secondary.
+
+## Recommended sequence
+
+1. Provenance-clean external data and external layer/head/hyperparameter selection.
+2. Cheapest first: train a regularized frozen per-head mixture on cached external features. Only escalate to Q/K LoRA if that cannot transfer.
+3. Train packed-context LoRA; optionally use ColQwen as an **off-benchmark training-time teacher** to target its structural strengths while retaining single-model inference.
+4. Freeze one adapter, run score-only final futility gate once, then complete-coverage read-eval.
+5. Require both-cell LB95>0; report pooled, full-context, CAPS-style, and newer retriever baselines secondarily.
+
+B is still the cheapest credible path, but the present specification would risk producing a leaked, test-adapted “beat” that reviewers should reject.

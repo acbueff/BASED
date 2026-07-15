@@ -399,3 +399,25 @@ Session (opus-4.8[1m]) built + ran the PAQ-T accuracy read-eval `scripts/paq_t_r
   (un-scooped, ceiling = full-context > ColQwen2, ~25-35%, 2-4 day spike). (A) ship-parity is out (human forbids a
   boundary/parity paper). Nothing pushed; spine NOT ingested. Artifacts: paq_t_readeval*.{py,json}, paq_kvcrop_diag*,
   paq_reversibility_crop_check.py, paq_t_gate.py(crop fix)+*.polluted backups.
+
+### 2026-07-16 · ORCHESTRATOR · PATH B (LoRA calibration) chosen by human; DESIGN reviewed = REVISE/HOLD
+Human picked B (LoRA calibration → convert PAQ-T parity to a beat) at the read-eval fork. Design note
+`research/design_notes/paqt_lora_calibration_design_2026-07-16.md`. CPU de-risk (from caches) MOTIVATES B:
+paq_t has higher recall+precision than ColQwen2 yet parity accuracy — because it's a CANCELLATION of complementary
+selection wins/losses (stratified: paq_t wins selection 141q → +0.206 acc, loses 61q → −0.249, equal 670 → +0.008);
+selection CONVERTS at ~±0.2/q, so calibration is well-motivated. Method = toggleable LoRA selection-adapter on the
+frozen reader (on for scoring, off for reading = single model), off-benchmark triplets, packed-doc prefill-once
+(amortized) = the wedge vs CAPS.
+**Cross-family DESIGN review (codex + Sol, non-MAX) = REVISE/HOLD — do NOT build as specified** (archived
+`research/reviews/paqt_2026-07-16/pathB_DESIGN_*`). Blockers: (1) MoLoRAG is NOT off-benchmark (sampled from our
+benchmarks; CAPS imports it → CAPS's +10 not clean OOD) → use MP-DocVQA+DUDE, hash vs FULL benchmarks; (2) selector
+still benchmark-supervised (layer/heads chosen on our gold) → select EVERYTHING externally + reserve a FRESH ~73long
++45mmlo held-out doc set; (3) razor headroom (all-61-losses→tie = +1.8pp; longdoc needs +1.8pp to reach LB95=0) →
+must GROW wins not just fix losses; (4) 100% coverage + ONE deterministic res policy + adversarial imputation;
+(5) packed-context training must match inference; (6) LoRA-off read = fresh forward + invariance test; (7) gates
+G1 external-recall/G2 diagnostic/G3 fresh-set accuracy + causal-falsification regression; (8) NOVELTY is thin →
+rests ONLY on packed-prefill-once + single-backbone + MEASURED multi-query deployment advantage vs a fair CAPS
+baseline; (9) anti-gaming: one adapter on external dev, eval once, all seeds reported. Odds revised to ~15–25%,
+multi-day build (NOT ~1 GPU-day). Design addendum §8 folds all fixes + a cheapest-first staged sequence
+(frozen per-head mixture transfer test BEFORE Q/K LoRA). **→ HUMAN re-confirm scope: the reviews materially raised
+B's cost + lowered odds + thinned novelty since the fork choice.** Nothing built; no GPU spent on B; unpushed.

@@ -1,0 +1,22 @@
+Verdict: BLOCK. Do not run the claim gate yet; the frozen heads were produced with a polluted KV cache and must be regenerated.
+
+1. [BLOCKER] Questions accumulate in the mutable DynamicCache. `scripts/paq_t_readeval.py:189-200` reuses `past` across queries without restoring its context-only length; the recall gate does the same at `scripts/paq_t_gate.py:169-180`. Transformers 5.x mutates this cache in place, as already documented and fixed in `scripts/eval_o13_arms.py:329-364`. Thus later queries see earlier questions, making scores order-dependent and asymmetric versus ColQwen2. Crop/reset after every preview, then rerun the recall gate and freeze new heads.
+
+2. [BLOCKER] Smoke results can contaminate the full run with wrong fold heads. Smoke scoring subsets documents (`scripts/paq_t_readeval.py:176-181`), then recomputes folds from that subset (`:235-238`). Results are appended and later skipped by key alone (`:242-248`), so a full run retains smoke rows assigned under different folds. More generally, current successful documents—not the original gate universe—define the folds. Freeze the original gate’s explicit doc→fold→head map and reject stale/incompatible ACC rows. The “cross-check” at `:129-136` only asserts that the map is nonempty.
+
+3. [BLOCKER] The verdict can pass with one cell or a tiny survivor set. Cells are inferred only from paired rows (`scripts/paq_t_readeval.py:338-345`), while `classify` accepts whatever keys are present (`:99-106`). One surviving cell—or one document per cell with a degenerate cluster bootstrap—can produce `NONINFERIOR`/`BEATS`. Require exactly `longdocurl` and `mmlongdoc`, plus preregistered query/document floors; otherwise return `INSUFFICIENT_POWER`.
+
+4. [BLOCKER] Missingness can flip a 3-point non-inferiority result but does not affect the verdict. `n_missing = n_rf_cached - len(paired)` (`:325-355`) omits PAQ-T rows whose cached baseline is absent and ignores the intended 907-query universe. The reported bound (`:356-372`) is only a pooled-micro point envelope, not per-cell LB95, and `classify` ignores it. With only 876 recall-gate scores before read OOMs, missingness is comparable to the margin. Report missingness per cell/reason and require an adversarial per-cell sensitivity analysis to retain a positive verdict.
+
+5. [MAJOR] This is not zero-shot versus ColQwen2. Head selection uses benchmark gold recall from the opposite fold (`scripts/paq_t_gate.py:80-88`). Exact cross-fitting prevents direct row-level leakage, but it is benchmark-supervised model selection, and the same corpus’s held-out recall already determined whether this accuracy experiment proceeded. A positive is exploratory/cross-validated unless tested with heads selected on separate development documents and evaluated on untouched documents.
+
+6. [MINOR] `paq_t_hiresmean` is not the recall gate’s high-resolution mean aggregate. The hook captures only candidate layers (`scripts/paq_t_readeval.py:157-170`), then averages those layers (`:205-209`); the gate averages all 36 layers (`scripts/paq_t_gate.py:136-149,185-191`). This invalidates the stated attribution diagnostic, not the primary head arm.
+
+What is otherwise correct:
+- Primary per-head reduction matches the gate: mean question rows, then mean image tokens per page.
+- The fold algorithm itself has no off-by-one if given the identical document universe.
+- Selection/render/reader/scorer match retrieval-fresh (`paq_t_readeval.py:262-264,285-290` vs `paq_retrieval_arms.py:146-148,159-175`).
+- Bootstrap and verdict inequalities are correct once both complete cells are enforced.
+- Cached retrieval is acceptable; it need not be reread in the same pass, but its artifact/pin/code/model hashes should be validated.
+
+The CPU self-test passes, but it does not exercise any blocker above.
