@@ -1,0 +1,17 @@
+ADJUST
+
+Authorize the ~1-GPU-day DEV screen only after these fixes:
+
+1. **Close the identity audit gap.** `paqc_spike_testA.json` says `PARTIAL`, not PASS: 5/6 token-exact. Compare all-true 4D mask against an otherwise identical unmasked cached decode step-by-step, recording the divergent token’s top-two margin. Any mask-specific argmax change → KILL.
+
+2. **Repair controls.**
+   - `paqkv_stale`: commit q0 blocks, evaluate only later queries; exclude q0 from the contrast.
+   - `wrongq`: deterministic different same-document question, preferably disjoint gold pages; decode the true query using wrong-query-selected blocks. Gate on cached-full-answerable queries, not floor-saturated examples.
+
+3. **Add one 2-D candidate.** Compare the 64-token stripe against one fixed 8×8 grid-aware tile at 5% DEV. Otherwise charts/tables create an avoidable false-negative channel. Freeze one geometry before final.
+
+4. **Correct accounting and smoke the largest DEV documents.** Call it “nominal-5% decode-attention,” never matched-token. Actual KV is 16.83 GiB at 122k tokens; projected screen maximum is ~25.5 GiB and final maximum ~28.2 GiB—not ≤9.2 GiB. Report realized tokens/fractions and measured peak memory.
+
+5. **Do not weaken the gates or touch sealed data.** Matching full would not clear the screen’s pooled G-B: cached screen full−rf has LB95 ≈ −0.011. G-B-long also requires slight longdocurl denoising. Any G-A/G-B/G-B-long failure stops C; failed mechanism controls also prevent sealed evaluation.
+
+Why not KILL: longdocurl denoising evidence is weak but correctly signed—PAQ-KV was +0.008 over full with no observed losses in the tiny sample. The oracle gap is confounded by gold selection and resolution, but establishes possible room. More importantly, PAQ-T does not prove a universal conversion wall: its selection-win/loss strata changed accuracy by +0.206/−0.249; parity came from cancellation. That leaves enough probability for a tightly gated one-day falsification run.

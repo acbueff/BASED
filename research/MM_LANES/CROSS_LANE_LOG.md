@@ -470,3 +470,26 @@ mandate beat. Convergent:
   B's CPU data/provenance/fresh-pin/mixture build CONCURRENT (no GPU); no B feature dump until its fixes frozen.
 Commits →8aeca23 (+ this). Nothing built/no GPU on B/C. **→ human: authorize the cheapest-first plan (C identity
 spike + B CPU prep) under the sealed-test discipline, or adjust.**
+
+### 2026-07-16 · AUTONOMOUS (human asleep; decisions routed to Fable/Sol) · C spike PASS; B prep done; Sol: ADJUST C-screen
+- **B CPU prep DONE** (`8a1c8fc`, `scripts/paqb_prep.py`): SEALED fresh pin 73long(433q)/45mmlo(244q, <250 floor) 0-overlap;
+  provenance pHash+source-id (MP-DocVQA empirically disjoint); per-head-mixture harness+selftest; MP-DocVQA val fetched
+  (5187q). GPU-gated remainder = raw-feature dump→mixture→transfer gate.
+- **C identity spike DONE** (`a54d7ea`, `scripts/paqc_spike.py`, Fable/GPU): TEST A = MECHANISM PASS (restricted-attn
+  MASK decode, NO gather → M-RoPE blocker sidestepped; keep=100% ≡ full-ctx 6/6 argmax, full_spike==cached_full; the 1
+  token diff = generate greedy kernel near-tie). TEST B (n=16): paqkv@5%≈full both cells, never <full, beats rf mmlo
+  +0.25, straddles rf longdoc −0.012 (as priced). SURPRISE: reader renders ~1976 tok/pg (not ~845) → KV 16.8 GiB@122k,
+  screen max ~25.5 GiB (design's 9.2 was ~2× low) → relabel "nominal-5%".
+- **DECISION (Sol, independent, cursor gpt-5.6-sol-xhigh non-MAX) = ADJUST** (`research/reviews/paqt_2026-07-16/
+  C_screen_decision_sol.txt`): authorize the ~1-GPU-day 30-doc DEV screen ONLY after 5 fixes — (1) CLOSE the identity
+  audit gap (all-true mask vs unmasked cached decode step-by-step + divergent-token top-2 margin; any MASK-specific
+  argmax change → KILL C); (2) repair paqkv_stale (commit q0, eval LATER q, exclude q0) + wrongq (deterministic diff
+  same-doc q, disjoint gold, decode TRUE q w/ wrong-q blocks, gate on cached-full-answerable not saturated); (3) add
+  ONE 2-D 8×8 grid-aware tile vs the 64-tok stripe @5%; (4) "nominal-5%" label + corrected memory table + smoke
+  largest DEV docs + report realized tokens/peak mem; (5) DON'T weaken gates or touch SEALED data (cached screen
+  full−rf LB95≈−0.011 → matching full won't clear pooled G-B; G-B-long needs slight longdoc denoising; any
+  G-A/G-B/G-B-long or mechanism-control fail → STOP C, no sealed eval). NOT KILL: longdoc denoise weak-but-signed;
+  PAQ-T strata (±0.206/−0.249) show parity=cancellation not a universal conversion wall → worth the gated 1-day run.
+- **EXEC:** resuming the C engineer (Fable) to fold the 5 fixes — fix#1 FIRST as a KILL-gate — freeze gates, smoke
+  largest docs, run the 30-doc DEV screen; orchestrator decides on the RESULT + routes the sealed-final fork. B GPU
+  (feature dump) serializes AFTER the C screen. GPU idle at handoff of this note.
