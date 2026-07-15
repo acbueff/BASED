@@ -245,3 +245,21 @@ clear) → the real verdict (commit b653e85). Counting cell truncated (rescope-o
   finalize paper prose ([SCREEN]→confirmatory numbers + soften best_static "best possible"→"strong gold-informed"
   + mechanism-nuance + note counting truncated) → cross-family review FINAL claims → human call on submission +
   Lane D (PAQ-v2). Counting NOT re-run (single-query, not the multi-query headline).
+
+### 2026-07-15 · ORCHESTRATOR · FINAL AAAI review (codex+Sol) = NEEDS-CHANGES; decisive experiment = RETRIEVAL BASELINE
+Note `research/design_notes/paq_aaai_review_2026-07-15.md`. Both reviewers converge: believable Qwen3-VL page-routing
+result, but weak-reject/reject as-written. **#1 threat (both): no deployable query-conditioned RETRIEVAL baseline
+→ "PAQ may just be ordinary query-conditioned retrieval."** Decisive + cheapest de-risk. Pages image-only → use
+ColPali/ColQwen2 (SOTA, downloaded) + CLIP, fresh + stale.
+- **Sequencing:** retrieval baseline FIRST (the gate — if PAQ doesn't beat it, REFRAME as a multi-query regime
+  study, not a superior router). Then the rest.
+- **Cheap CPU analyses (Lane A running now, no GPU):** independent-extension (50 NEW docs/cell — the 80-doc pin ⊇
+  the 30 screen docs, so it's NOT an independent confirmatory); FORMAL mechanism interaction test (mechanism claim
+  likely FAILS — no sig interaction; longdocurl low-pressure +0.036 not a reversal, mmlongdoc broad); missingness
+  (4 timeout-missing q + worst-case); estimand alignment.
+- **Claim fixes (fold before Fable composes):** best_static→gold_frequency_static (NOT a ceiling); LB95 relabel
+  (two-sided-95% lower bound); DEMOTE mechanism; drop "retrieval subsumed"; family stays demoted; scope = Qwen3-VL-8B
+  CASE STUDY (2nd VLM → nice-to-have, avoids 3-7 GPU-days).
+- **Deferred/nice:** static-control robustness (M/perms/agg) + efficiency table (run after retrieval gate passes);
+  aggregation/layer/head ablations; token-KV bridge; faithful KVzip/SnapKV. DROP counting (single-query).
+- Lane A building retrieval arms + relabels + paq_aaai_analyses.py (v4, un-frozen). Orchestrator runs the retrieval GPU pass, then re-freezes.
