@@ -358,3 +358,44 @@ Attribution: coarse-mean 0.494/0.443 → hires-mean 0.523/0.460 (res +0.02-0.03)
 (2) expert-head selection IS CAPS's method → novelty stays multi-query amortization; (3) res capped (OOM) not full.
 → the −10pt accuracy gap was largely a MEAN-AGG artifact. Non-inferiority (Sol bar b) now plausibly reachable
 zero-shot. NEXT: PAQ-T accuracy read-eval (read expert-head top-b pages, score vs ColQwen2). Verdict paq_t_gate_verdict.json.
+
+### 2026-07-16 · ORCHESTRATOR · PAQ-T ACCURACY READ-EVAL = NON-INFERIOR (parity, NOT a beat) + a KV-cache bug found & fixed
+Session (opus-4.8[1m]) built + ran the PAQ-T accuracy read-eval `scripts/paq_t_readeval.py` (frozen meta
+`research/paq_t_readeval_frozen_meta.json`). The disciplined pipeline caught a real bug and resolved a real BLOCK.
+- **BUILD cross-family review (codex gpt-5.3-codex-high + Sol gpt-5.6-sol-xhigh, NON-MAX per human directive):**
+  mechanism sound, but Sol BLOCK = **KV-CACHE POLLUTION** — transformers 5.x mutates the retained DynamicCache in
+  place; the per-query scoring loop reused the doc prefill WITHOUT `past.crop(n_ctx)`, so query qi saw q0..q_{i-1}
+  (documented precedent `eval_o13_arms.py`). Present in the recall gate AND the confirmatory `paq.py`
+  `HookedBackend.query_scores` (the REVERSIBILITY crown jewel). Also folded: gate-pinned auditable fold map +
+  drift assert, both-cells + power floors, smoke-isolated fingerprinted resume, per-cell missingness sensitivity,
+  all-layer hires-mean, claim reframed "cross-validated BENCHMARK-SUPERVISED (NOT zero-shot)".
+- **Blast-radius diagnostic** (`paq_kvcrop_diag.py`, 6 docs/cell): bug is NOT inert — for a FIXED head it inflates
+  recall ~+0.05 and shifts selections (top-b Jaccard 0.82), growing with query index (jacc 1.00→0.61 q0→q6).
+- **Recall gate REGENERATED CLEAN** (crop fix): STILL `PAQ_T_VIABLE`, recall ~unchanged (long 0.683 / mmlo 0.626 vs
+  polluted 0.674/0.628) — CLEAN CV picks a more-robust head (21_11 both cells); PAQ-T recall ≥ ColQwen2 both cells
+  (gaps −1.9/−9.0pt). The diagnostic's −0.05 was a small-sample fixed-head artifact; full CV compensates.
+- **Crown-jewel REVERSIBILITY verified ROBUST** (`paq_reversibility_crop_check.py`, 24 docs, clean vs polluted paq
+  vs paq_stale, confirmatory coarse 128/3500): CLEAN delta **+0.264 (LB95 +0.187)** vs POLLUTED +0.284 — bug
+  inflated it only ~0.02 (7%); paq−gold_static also survives (+0.187). The shared-scorer isolation design largely
+  cancels the pollution in the contrast. **The confirmatory reversibility claim STANDS.**
+- **READ-EVAL primary (frozen, smoked, clean crop-fix), paq_t vs cached ColQwen2-fresh @ b=5%, paired doc-cluster:**
+  complete-case = `PAQ_T_ACC_NONINFERIOR` (long +0.006 LB95 −0.018; mmlo +0.039 LB95 +0.014; pooled +0.023 LB95
+  +0.005). Secondary: **paq_t − paq (original) = +0.119**, **paq_t − hires-mean = +0.101** (expert-head IS the
+  accuracy lever; resolution ≈ 0), ColQwen2>paq reversal reconfirmed (+0.097), paq_t only −0.035 below FULL context.
+- **RESULT cross-family review:** codex = provisional NI pass, 0 BLOCKER (bars match frozen meta, hashes/mode/
+  timestamps verified, apples-to-apples). **Sol = BLOCK: INFORMATIVE MISSINGNESS** — the ~4% OOM'd queries (6 big
+  docs) have cached ColQwen2 acc 0.62 ≫ complete-case 0.51/0.32, so complete-case is optimistically biased toward
+  paq_t; adversarial-LB95 imputation fails NI (both reviewers reproduce). Valid + serious.
+- **RESOLUTION — recovered 31/35 missing** (`paq_t_readeval_recover.py`, 6 docs at adaptive tt=4000 = CONSERVATIVE
+  for paq_t; head 21_11 = leak-free, docs were outside the CV folds). **COMBINED near-full-coverage verdict
+  (463/463, 440/444; 4 mi_phone unpairable) = `PAQ_T_ACC_NONINFERIOR` and Sol was right:** recovery ERASED the
+  pooled edge → long +0.006 (LB95 −0.018, parity), mmlo +0.028 (LB95 +0.001, razor beat), **POOLED +0.017 LB95
+  −0.000**. Honest headline: **PAQ-T = accuracy PARITY / non-inferiority with ColQwen2-fresh, NOT a beat.**
+- **VERDICT vs the MANDATE ("ship a method that BEATS a baseline"):** PAQ-T reaches PARITY, training-free, no
+  separate retriever (reader-native attention), multi-query amortized — a real property but NOT a beat. Selector =
+  CAPS's expert-head; head selection is benchmark-supervised (Sol scope caveat: bootstrap omits CV-selection
+  uncertainty). → **FORK surfaced to human:** (B) CAPS-style LoRA scoring-adapter calibration on OFF-benchmark dev
+  (CAPS ~+8 → a real beat AND fixes the benchmark-supervised caveat; ~1-2 GPU-days) vs (C) below-page E2/PAQ-KV
+  (un-scooped, ceiling = full-context > ColQwen2, ~25-35%, 2-4 day spike). (A) ship-parity is out (human forbids a
+  boundary/parity paper). Nothing pushed; spine NOT ingested. Artifacts: paq_t_readeval*.{py,json}, paq_kvcrop_diag*,
+  paq_reversibility_crop_check.py, paq_t_gate.py(crop fix)+*.polluted backups.

@@ -1,33 +1,33 @@
 {
   "verdict": "PAQ_T_VIABLE",
-  "worst_gap_pt": -0.9610784398907612,
+  "worst_gap_pt": -1.884951314983141,
   "cv": {
     "per_cell": {
       "longdocurl": {
-        "heldout_expert_recall": 0.67365223251163,
+        "heldout_expert_recall": 0.6828909612625538,
         "n_q": 451
       },
       "mmlongdoc": {
-        "heldout_expert_recall": 0.6284435107376284,
+        "heldout_expert_recall": 0.6259169000933706,
         "n_q": 425
       }
     },
     "picked_heads": {
       "longdocurl": [
-        "21_10",
-        "18_15"
+        "21_11",
+        "21_18"
       ],
       "mmlongdoc": [
-        "20_15",
-        "21_10"
+        "21_11",
+        "21_11"
       ]
     },
-    "pooled_micro": 0.6517187773130562,
-    "pooled_equal_cell": 0.6510478716246292
+    "pooled_micro": 0.6552494361519341,
+    "pooled_equal_cell": 0.6544039306779622
   },
   "hires_mean": {
-    "longdocurl": 0.5228750923872875,
-    "mmlongdoc": 0.45959103641456583
+    "longdocurl": 0.5002586844050259,
+    "mmlongdoc": 0.45194397759103644
   },
   "coarse_mean": {
     "longdocurl": 0.49402447804175664,
@@ -43,7 +43,7 @@
   },
   "global_best_head": {
     "longdocurl": "21_11",
-    "mmlongdoc": "21_10"
+    "mmlongdoc": "21_11"
   },
   "meta": {
     "page_tokens": 256,

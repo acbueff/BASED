@@ -1,0 +1,58 @@
+{
+  "frozen_utc": "2026-07-15T19:28:29Z",
+  "harness": "scripts/paq_t_readeval.py",
+  "by": "orchestrator (opus-4.8[1m]), BASED-MM PAQ lane, 2026-07-15",
+  "question": "Does the recall parity found by the CLEAN recall gate (PAQ_T_VIABLE: CV-selected expert head reaches/beats ColQwen2 page-selection recall) translate into ANSWER-ACCURACY non-inferiority vs ColQwen2-fresh at b=5%?",
+  "claim_scope": "cross-validated BENCHMARK-SUPERVISED head selection (held-out-doc CV on the same benchmarks' gold page-recall; cross-fitted => no row-level leakage, but NOT zero-shot / not off-benchmark-dev). Reported as such per Sol build-review MAJOR-5.",
+  "estimand": "per-query PAGE selection via the frozen Qwen3-VL-8B reader's question->page attention, expert head, at matched PAGE budget b=0.05; downstream docQA answer accuracy read at full page resolution by the SAME sdpa reader as the cached retrieval_fresh baseline (ONLY the top-b pages differ between arms).",
+  "PREDECLARED_BARS": {
+    "b": 0.05,
+    "primary_comparison": "paq_t (held-out expert head) - retrieval_fresh (ColQwen2, cached in paq_results.jsonl)",
+    "power_floors": {
+      "expected_cells": [
+        "longdocurl",
+        "mmlongdoc"
+      ],
+      "Q_FLOOR_per_cell": 150,
+      "D_FLOOR_per_cell": 15,
+      "else": "INSUFFICIENT_POWER"
+    },
+    "PAQ_T_ACC_NONINFERIOR": "BOTH cells doc-cluster LB95(paq_t - retrieval_fresh) > -0.03 (Sol non-inferiority bar a)",
+    "PAQ_T_ACC_BEATS": "pooled(equal-cell) AND both per-cell LB95 > 0",
+    "PAQ_T_ACC_INFERIOR": "either cell LB95 <= -0.03 (recall parity does NOT buy accuracy -> below-page E2/PAQ-KV)",
+    "missingness": "per-cell n_missing vs pin universe + adversarial worst-case delta (missing imputed paq_t=0/retrieval=1); a positive verdict flagged ni_fragile if worst-case flips it"
+  },
+  "KV_CACHE_FIX": "transformers 5.x mutates the retained DynamicCache in place; every question preview is followed by past.crop(n_ctx) so query qi sees ONLY [context + its own question]. Same fix applied to paq_t_gate.py; the recall gate was REGENERATED CLEAN before this freeze. Bug found by cross-family build review (codex gpt-5.3-codex-high + Sol gpt-5.6-sol-xhigh, non-MAX); documented precedent scripts/eval_o13_arms.py.",
+  "clean_gate_dependency": {
+    "verdict": "research/paq_t_gate_verdict.json (CLEAN, crop-fixed)",
+    "picked_heads": {
+      "longdocurl": [
+        "21_11",
+        "21_18"
+      ],
+      "mmlongdoc": [
+        "21_11",
+        "21_11"
+      ]
+    },
+    "clean_expert_heldout_recall": {
+      "longdocurl": 0.683,
+      "mmlongdoc": 0.626
+    },
+    "colqwen2_inharness_recall": {
+      "longdocurl": 0.664,
+      "mmlongdoc": 0.536
+    },
+    "clean_verdict": "PAQ_T_VIABLE (PAQ-T recall >= ColQwen2 both cells; worst gap -1.9pt)"
+  },
+  "sha256_at_prep": {
+    "scripts/paq_t_readeval.py": "95be02f9abe489423058e6286f347eeb9d39e5a7f6bd8709f01d6dbb0bd4d377",
+    "scripts/paq_t_gate.py": "4efb9b9098a6cd5dcd20022bd00256f315929e8676bfc4fd153c5c46dc83696c",
+    "research/paq_t_gate_verdict.json": "cba4fb1d11821a87404569d530e88c9417351e5f8999bb199f10c1ea157022e1",
+    "research/paq_t_gate_scores.json": "85339ee91cc68a6ea36d81e2209f2e513ae538b64174fe39e82d2ad65e0683e7",
+    "research/paq_results.jsonl (cached retrieval_fresh baseline)": "a079e8d642555dd731ca780d740621fa0075d8911c091c7894fef85587a030bb"
+  },
+  "run": "python scripts/paq_t_readeval.py --run  (Phase A hires score + crop, Phase B read paq_t + hiresmean, Phase C verdict)",
+  "reviewed": "build cross-family (codex + Sol) folded: KV-crop fix, gate-pinned auditable fold map + drift assert, both-cells + power floors, smoke-isolated fingerprinted resume, per-cell missingness sensitivity, all-layer hires-mean, claim reframed. Result review pending post-run.",
+  "git_HEAD_at_prep": "544e252"
+}

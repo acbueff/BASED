@@ -1,0 +1,31 @@
+{"cell": "longdocurl", "doc_name": "4088173", "qi": 0, "tt": 4000, "head_used": "21_11", "gold": [34], "n_pages": 53, "recovered": true, "paq_t": 0.4, "paq_t_hiresmean": 0.4}
+{"cell": "longdocurl", "doc_name": "4088173", "qi": 1, "tt": 4000, "head_used": "21_11", "gold": [33], "n_pages": 53, "recovered": true, "paq_t": 0.6666666666666666, "paq_t_hiresmean": 0.6666666666666666}
+{"cell": "longdocurl", "doc_name": "4088173", "qi": 2, "tt": 4000, "head_used": "21_11", "gold": [33], "n_pages": 53, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "longdocurl", "doc_name": "4088173", "qi": 3, "tt": 4000, "head_used": "21_11", "gold": [17], "n_pages": 53, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "longdocurl", "doc_name": "4088173", "qi": 4, "tt": 4000, "head_used": "21_11", "gold": [29], "n_pages": 53, "recovered": true, "paq_t": 0.4, "paq_t_hiresmean": 0.4}
+{"cell": "longdocurl", "doc_name": "4088173", "qi": 5, "tt": 4000, "head_used": "21_11", "gold": [35, 36], "n_pages": 53, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "longdocurl", "doc_name": "4093172", "qi": 0, "tt": 4000, "head_used": "21_11", "gold": [12], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "longdocurl", "doc_name": "4093172", "qi": 1, "tt": 4000, "head_used": "21_11", "gold": [14, 15, 16], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 0.18181818181818182}
+{"cell": "longdocurl", "doc_name": "4093172", "qi": 2, "tt": 4000, "head_used": "21_11", "gold": [47], "n_pages": 60, "recovered": true, "paq_t": 0.0784313725490196, "paq_t_hiresmean": 0.30769230769230765}
+{"cell": "longdocurl", "doc_name": "4093172", "qi": 3, "tt": 4000, "head_used": "21_11", "gold": [45], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 0.0}
+{"cell": "longdocurl", "doc_name": "4093172", "qi": 4, "tt": 4000, "head_used": "21_11", "gold": [43], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "longdocurl", "doc_name": "4093172", "qi": 5, "tt": 4000, "head_used": "21_11", "gold": [40, 41], "n_pages": 60, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "Macbook_air", "qi": 0, "tt": 4000, "head_used": "21_11", "gold": [53, 54], "n_pages": 76, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "Macbook_air", "qi": 1, "tt": 4000, "head_used": "21_11", "gold": [25], "n_pages": 76, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 1.0}
+{"cell": "mmlongdoc", "doc_name": "Macbook_air", "qi": 2, "tt": 4000, "head_used": "21_11", "gold": [32], "n_pages": 76, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "mmlongdoc", "doc_name": "Macbook_air", "qi": 3, "tt": 4000, "head_used": "21_11", "gold": [44, 48, 49], "n_pages": 76, "recovered": true, "paq_t": 0.19999999999999998, "paq_t_hiresmean": 0.19999999999999998}
+{"cell": "mmlongdoc", "doc_name": "Macbook_air", "qi": 4, "tt": 4000, "head_used": "21_11", "gold": [29], "n_pages": 76, "recovered": true, "paq_t": 0.3333333333333333, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "Macbook_air", "qi": 5, "tt": 4000, "head_used": "21_11", "gold": [65, 66, 67], "n_pages": 76, "recovered": true, "paq_t": 0.04166666666666666, "paq_t_hiresmean": 0.016666666666666666}
+{"cell": "mmlongdoc", "doc_name": "PRE_2022.09.29_NSL-politics_REPORT", "qi": 0, "tt": 4000, "head_used": "21_11", "gold": [24, 46], "n_pages": 60, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "PRE_2022.09.29_NSL-politics_REPORT", "qi": 1, "tt": 4000, "head_used": "21_11", "gold": [8, 17], "n_pages": 60, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "PRE_2022.09.29_NSL-politics_REPORT", "qi": 2, "tt": 4000, "head_used": "21_11", "gold": [48], "n_pages": 60, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "PRE_2022.09.29_NSL-politics_REPORT", "qi": 3, "tt": 4000, "head_used": "21_11", "gold": [37], "n_pages": 60, "recovered": true, "paq_t": 0.16666666666666666, "paq_t_hiresmean": 0.125}
+{"cell": "mmlongdoc", "doc_name": "2309.17421v2", "qi": 0, "tt": 4000, "head_used": "21_11", "gold": [47], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "mmlongdoc", "doc_name": "2309.17421v2", "qi": 1, "tt": 4000, "head_used": "21_11", "gold": [37], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "mmlongdoc", "doc_name": "2309.17421v2", "qi": 2, "tt": 4000, "head_used": "21_11", "gold": [25], "n_pages": 60, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "2309.17421v2", "qi": 3, "tt": 4000, "head_used": "21_11", "gold": [12], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "mmlongdoc", "doc_name": "2309.17421v2", "qi": 4, "tt": 4000, "head_used": "21_11", "gold": [35], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 1.0}
+{"cell": "mmlongdoc", "doc_name": "2309.17421v2", "qi": 5, "tt": 4000, "head_used": "21_11", "gold": [31], "n_pages": 60, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "owners-manual-2170416", "qi": 0, "tt": 4000, "head_used": "21_11", "gold": [6, 7], "n_pages": 30, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "owners-manual-2170416", "qi": 1, "tt": 4000, "head_used": "21_11", "gold": [9, 12], "n_pages": 30, "recovered": true, "paq_t": 0.0, "paq_t_hiresmean": 0.0}
+{"cell": "mmlongdoc", "doc_name": "owners-manual-2170416", "qi": 2, "tt": 4000, "head_used": "21_11", "gold": [16], "n_pages": 30, "recovered": true, "paq_t": 1.0, "paq_t_hiresmean": 0.0}

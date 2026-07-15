@@ -1,0 +1,41 @@
+{
+  "verdict_combined": "PAQ_T_ACC_NONINFERIOR",
+  "coverage": {
+    "longdocurl": "463/463 (12 recovered)",
+    "mmlongdoc": "440/444 (19 recovered)"
+  },
+  "acc": {
+    "paq_t": {
+      "longdocurl": 0.5181830935949636,
+      "mmlongdoc": 0.3567280142494477
+    },
+    "retrieval_fresh": {
+      "longdocurl": 0.5123937723726295,
+      "mmlongdoc": 0.32835886005244264
+    }
+  },
+  "per_cell": {
+    "longdocurl": {
+      "delta": 0.00578932122233412,
+      "lb95": -0.017801331111938618,
+      "ub95": 0.02951358946271108,
+      "n_docs": 80,
+      "n_q": 463
+    },
+    "mmlongdoc": {
+      "delta": 0.028369154197005076,
+      "lb95": 0.0008439725096902891,
+      "ub95": 0.05491779291108852,
+      "n_docs": 80,
+      "n_q": 440
+    }
+  },
+  "pooled_equalcell": {
+    "delta": 0.017079237709669598,
+    "lb95": -0.0004001783251139988,
+    "ub95": 0.035057428387875636,
+    "n_docs": 160,
+    "n_q": 903
+  },
+  "unpairable_remaining": 4
+}

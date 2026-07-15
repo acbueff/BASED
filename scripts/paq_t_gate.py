@@ -178,8 +178,11 @@ def score(smoke, page_tokens, target_total, r=0.05):
                         model(input_ids=torch.tensor([q_ids], device=model.device),
                               past_key_values=past, use_cache=True, output_attentions=False)
                 except torch.cuda.OutOfMemoryError:
-                    torch.cuda.empty_cache(); cap["mode"] = "off"; print(f"  {d['doc_name']} q{qi} qOOM", flush=True); continue
+                    torch.cuda.empty_cache(); cap["mode"] = "off"; past.crop(n_ctx)
+                    print(f"  {d['doc_name']} q{qi} qOOM", flush=True); continue
                 cap["mode"] = "off"
+                past.crop(n_ctx)   # KV-CACHE FIX (transformers 5.x mutates DynamicCache in place): undo the
+                #                    in-place question append so query qi+1 sees ONLY [context + its own question]
                 gold = qq["gold_page_indices"]
                 rec_lh = {}
                 meanacc = torch.zeros(n)
