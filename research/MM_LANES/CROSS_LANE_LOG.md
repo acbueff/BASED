@@ -421,3 +421,30 @@ baseline; (9) anti-gaming: one adapter on external dev, eval once, all seeds rep
 multi-day build (NOT ~1 GPU-day). Design addendum §8 folds all fixes + a cheapest-first staged sequence
 (frozen per-head mixture transfer test BEFORE Q/K LoRA). **→ HUMAN re-confirm scope: the reviews materially raised
 B's cost + lowered odds + thinned novelty since the fork choice.** Nothing built; no GPU spent on B; unpushed.
+
+### 2026-07-16 · ORCHESTRATOR · TWO-LANE B+C launched (human: run both, orchestrated) — designs + CPU pricing in
+Human chose to pursue BOTH paths concurrently. Two design/scoping lanes ran in parallel (no GPU); combined
+cross-family review (codex+Sol non-MAX) in flight.
+- **C-lane (Fable) — `research/design_notes/paqc_e2_paqkv_design_2026-07-16.md`: BUILD-WORTHY, CPU gate PASSED.**
+  E2/PAQ-KV = per-query REVERSIBLE token/KV-block selection over the retained full-context cache (V0 needs NO
+  Quest approximation — uses the exact question-preview attention). NEW CPU pricing (paq_results.jsonl, 903q):
+  **LB95(full−ColQwen2) = −0.001 longdocurl / +0.032 mmlongdoc → the CEILING STRADDLES the bar on longdocurl**
+  (matching full ≠ enough there; must denoise above full — room oracle−full +0.032 LB95 in that cell). Pooled
+  LB95(full−rf)+0.026. Cheapest-first GPU = an ≤3-doc IDENTITY test (gathered-cache decode ≡ vanilla full;
+  M-RoPE/DeepStack go/no-go), then a 30-doc/cell screen (~1 GPU-day), ~4 GPU-days to confirmatory w/ STOP gates.
+  Odds ~15-25% clean both-cell beat; ~35-40% pooled/mmlo-led. Risks: longdocurl straddle; raster-stripe render
+  under-resolving CHA/TAB; M-RoPE positions (countered by the identity oracle). SparseVILA table-verify before submit.
+- **B-lane (scout) — `research/design_notes/paqb_data_harness_spec_2026-07-16.md`: no hard blocker.** Fresh
+  held-out set CONFIRMED **73 longdocurl + 45 mmlongdoc** docs outside the pin (clean eligible\pinned, images
+  present) → thin `build_fresh_pin(exclude=)`. Off-benchmark dev = **MP-DocVQA val** (~5GB image-native, gold
+  pages, disjoint, IPv4-fetchable); DUDE deferred (needs poppler); MoLoRAG EXCLUDED (benchmark-contaminated).
+  Provenance = 64-bit pHash over all 40,442 benchmark pages (Hamming ≤6), no OCR. KEY: per-head MIXTURE needs a
+  NEW raw per-(layer,head,page) attention dump (cached scores are recall-only) — reuse frozen gate hook + crop.
+  Buildable-now CPU: fresh-pin builder, pHash index, provenance filter, mixture+gate + selftests. Flags:
+  benchmark-picked heads DIAGNOSTIC-only (external selection or it leaks); mixture must GROW wins; ColQwen2
+  fresh-set recall NOT cached (needs a pass on the 73/45).
+- **Sequencing (cheapest-kill-first, GPU serialized to orchestrator):** C's ≤3-doc identity spike (hours) is the
+  cheapest decisive GPU step → before B's feature dump. Both ~15-25% for the mandate beat. Shared failure mode to
+  watch: the reader's recall→accuracy CONVERSION may be the real wall (page-selection already converts ±0.2/q yet
+  nets to parity) → neither below-page nor calibration may beat rf. Human gates the multi-GPU-day builds. Nothing
+  built/no GPU spent on B/C yet.
