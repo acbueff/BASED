@@ -278,3 +278,14 @@ The reviewers' #1 threat REALIZED. PAQ vs deployable retrievers @ b=5%, 903 q, d
   the strongest deployable baseline (ColQwen2-fresh). LaTeX/Fable build HALTED. SURFACED to human as a hard fork:
   reframe-to-regime (forbidden?) / pivot to a method that beats ColQwen2 (Lane D learned head or hybrid; speculative,
   GPU-days) / efficiency-angle (PAQ training-free+reader-reused but LESS accurate → weak) / human reconsiders scope.
+
+### 2026-07-15 · ORCHESTRATOR · PIVOT (human: beat ColQwen2) — fusion cheap-kill DEAD; learned-head is the last shot
+Human chose "pivot to beat ColQwen2." Cheap-kill (CPU, cached scores, 903 q):
+- oracle-best-of-{ColQwen2,PAQ} − ColQwen2-fresh = **+0.035 (LB95 +0.024)** → even a PERFECT fuser gains ~3.5pt.
+- Complementarity WEAK: ColQwen2 wrong on 419 q, PAQ rescues only 6%; reverse 19%. PAQ's attention ≈ redundant with + weaker than ColQwen2.
+- → **fusion/rerank sub-path DEAD.** Remaining shot = a LEARNED HEAD on RICHER reader features (per-layer/head
+  attention, not PAQ's mean-agg), Finding-2-immune (frozen reader). Honest odds LOW.
+- **Disciplined plan:** learned-head CHEAP FEASIBILITY GATE first — dump per-page reader attention features
+  (all layers/heads) via a GPU feature-only pass; train a PROBE (logistic reg) on gold with HELD-OUT-DOC CV;
+  gate = probe top-b beats ColQwen2-fresh in gold-recall (LB95>0) on held-out docs. If probe can't beat ColQwen2
+  → learned head DEAD → report (pivot exhausted). If it rescues → build the full head + read-eval. Routed to Lane A.
