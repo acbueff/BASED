@@ -1,0 +1,347 @@
+{
+  "verdict": "PASS",
+  "n_pairs": 6,
+  "mask_specific_argmax_changes_TOTAL": 0,
+  "criterion": "KILL iff any position where all-true-4D-mask argmax != native-causal argmax (EAGER, same cache/positions). PASS => the 4D-mask machinery is identical to native causal; testA greedy divergences are generate's is_causal-fastpath kernel (mask-independent).",
+  "rows": [
+    {
+      "cell": "longdocurl",
+      "doc": "4055352",
+      "qid": "longdocurl_34",
+      "T": 122563,
+      "ctx_end": 122518,
+      "G": 3,
+      "n_mask_specific": 0,
+      "n_greedy_neartie_vs_van": 0,
+      "max_masked_vs_unmasked_absdiff": 0.0,
+      "positions": [
+        {
+          "i": 0,
+          "masked_argmax": 4787,
+          "unmasked_argmax": 4787,
+          "van_tok": 4787,
+          "mask_specific": false,
+          "top2_margin": 12.0,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 1,
+          "masked_argmax": 5159,
+          "unmasked_argmax": 5159,
+          "van_tok": 5159,
+          "mask_specific": false,
+          "top2_margin": 18.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 2,
+          "masked_argmax": 151645,
+          "unmasked_argmax": 151645,
+          "van_tok": 151645,
+          "mask_specific": false,
+          "top2_margin": 22.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        }
+      ]
+    },
+    {
+      "cell": "longdocurl",
+      "doc": "4081036",
+      "qid": "longdocurl_226",
+      "T": 76682,
+      "ctx_end": 76628,
+      "G": 6,
+      "n_mask_specific": 0,
+      "n_greedy_neartie_vs_van": 0,
+      "max_masked_vs_unmasked_absdiff": 0.0,
+      "positions": [
+        {
+          "i": 0,
+          "masked_argmax": 400,
+          "unmasked_argmax": 400,
+          "van_tok": 400,
+          "mask_specific": false,
+          "top2_margin": 1.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 1,
+          "masked_argmax": 15,
+          "unmasked_argmax": 15,
+          "van_tok": 15,
+          "mask_specific": false,
+          "top2_margin": 0.0,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 2,
+          "masked_argmax": 13,
+          "unmasked_argmax": 13,
+          "van_tok": 13,
+          "mask_specific": false,
+          "top2_margin": 17.875,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 3,
+          "masked_argmax": 16,
+          "unmasked_argmax": 16,
+          "van_tok": 16,
+          "mask_specific": false,
+          "top2_margin": 12.375,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 4,
+          "masked_argmax": 15,
+          "unmasked_argmax": 15,
+          "van_tok": 15,
+          "mask_specific": false,
+          "top2_margin": 17.625,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 5,
+          "masked_argmax": 151645,
+          "unmasked_argmax": 151645,
+          "van_tok": 151645,
+          "mask_specific": false,
+          "top2_margin": 14.625,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        }
+      ]
+    },
+    {
+      "cell": "longdocurl",
+      "doc": "4097933",
+      "qid": "longdocurl_584",
+      "T": 81104,
+      "ctx_end": 81043,
+      "G": 7,
+      "n_mask_specific": 0,
+      "n_greedy_neartie_vs_van": 0,
+      "max_masked_vs_unmasked_absdiff": 0.0,
+      "positions": [
+        {
+          "i": 0,
+          "masked_argmax": 6938,
+          "unmasked_argmax": 6938,
+          "van_tok": 6938,
+          "mask_specific": false,
+          "top2_margin": 12.5,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 1,
+          "masked_argmax": 24,
+          "unmasked_argmax": 24,
+          "van_tok": 24,
+          "mask_specific": false,
+          "top2_margin": 2.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 2,
+          "masked_argmax": 11,
+          "unmasked_argmax": 11,
+          "van_tok": 11,
+          "mask_specific": false,
+          "top2_margin": 14.75,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 3,
+          "masked_argmax": 19,
+          "unmasked_argmax": 19,
+          "van_tok": 19,
+          "mask_specific": false,
+          "top2_margin": 19.75,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 4,
+          "masked_argmax": 16,
+          "unmasked_argmax": 16,
+          "van_tok": 16,
+          "mask_specific": false,
+          "top2_margin": 18.875,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 5,
+          "masked_argmax": 19,
+          "unmasked_argmax": 19,
+          "van_tok": 19,
+          "mask_specific": false,
+          "top2_margin": 18.375,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 6,
+          "masked_argmax": 151645,
+          "unmasked_argmax": 151645,
+          "van_tok": 151645,
+          "mask_specific": false,
+          "top2_margin": 16.875,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        }
+      ]
+    },
+    {
+      "cell": "mmlongdoc",
+      "doc": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95",
+      "qid": "mmlongdoc_76",
+      "T": 43627,
+      "ctx_end": 43543,
+      "G": 2,
+      "n_mask_specific": 0,
+      "n_greedy_neartie_vs_van": 0,
+      "max_masked_vs_unmasked_absdiff": 0.0,
+      "positions": [
+        {
+          "i": 0,
+          "masked_argmax": 5573,
+          "unmasked_argmax": 5573,
+          "van_tok": 5573,
+          "mask_specific": false,
+          "top2_margin": 4.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 1,
+          "masked_argmax": 151645,
+          "unmasked_argmax": 151645,
+          "van_tok": 151645,
+          "mask_specific": false,
+          "top2_margin": 11.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        }
+      ]
+    },
+    {
+      "cell": "mmlongdoc",
+      "doc": "05-03-18-political-release",
+      "qid": "mmlongdoc_214",
+      "T": 32722,
+      "ctx_end": 32657,
+      "G": 5,
+      "n_mask_specific": 0,
+      "n_greedy_neartie_vs_van": 0,
+      "max_masked_vs_unmasked_absdiff": 0.0,
+      "positions": [
+        {
+          "i": 0,
+          "masked_argmax": 220,
+          "unmasked_argmax": 220,
+          "van_tok": 220,
+          "mask_specific": false,
+          "top2_margin": 9.75,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 1,
+          "masked_argmax": 18,
+          "unmasked_argmax": 18,
+          "van_tok": 18,
+          "mask_specific": false,
+          "top2_margin": 5.0,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 2,
+          "masked_argmax": 21,
+          "unmasked_argmax": 21,
+          "van_tok": 21,
+          "mask_specific": false,
+          "top2_margin": 10.0,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 3,
+          "masked_argmax": 4,
+          "unmasked_argmax": 4,
+          "van_tok": 4,
+          "mask_specific": false,
+          "top2_margin": 9.0,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 4,
+          "masked_argmax": 151645,
+          "unmasked_argmax": 151645,
+          "van_tok": 151645,
+          "mask_specific": false,
+          "top2_margin": 13.25,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        }
+      ]
+    },
+    {
+      "cell": "mmlongdoc",
+      "doc": "AMAZON_2017_10K",
+      "qid": "mmlongdoc_485",
+      "T": 90221,
+      "ctx_end": 90167,
+      "G": 6,
+      "n_mask_specific": 0,
+      "n_greedy_neartie_vs_van": 0,
+      "max_masked_vs_unmasked_absdiff": 0.0,
+      "positions": [
+        {
+          "i": 0,
+          "masked_argmax": 400,
+          "unmasked_argmax": 400,
+          "van_tok": 400,
+          "mask_specific": false,
+          "top2_margin": 0.75,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 1,
+          "masked_argmax": 18,
+          "unmasked_argmax": 18,
+          "van_tok": 18,
+          "mask_specific": false,
+          "top2_margin": 8.5,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 2,
+          "masked_argmax": 13,
+          "unmasked_argmax": 13,
+          "van_tok": 13,
+          "mask_specific": false,
+          "top2_margin": 14.5,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 3,
+          "masked_argmax": 15,
+          "unmasked_argmax": 15,
+          "van_tok": 15,
+          "mask_specific": false,
+          "top2_margin": 17.375,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 4,
+          "masked_argmax": 7094,
+          "unmasked_argmax": 7094,
+          "van_tok": 7094,
+          "mask_specific": false,
+          "top2_margin": 4.0,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        },
+        {
+          "i": 5,
+          "masked_argmax": 151645,
+          "unmasked_argmax": 151645,
+          "van_tok": 151645,
+          "mask_specific": false,
+          "top2_margin": 20.75,
+          "masked_vs_unmasked_maxabsdiff": 0.0
+        }
+      ]
+    }
+  ]
+}

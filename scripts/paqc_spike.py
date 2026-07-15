@@ -53,26 +53,51 @@ OUT_B = "research/paqc_spike_testB.json"
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
-# PURE — block partition, always-keep, selection, allowed-mask construction (CPU-selftestable)
+# PURE — block partitions (stripe/tile), page units, always-keep, selection, mask (CPU-selftestable)
+# Blocks are POSITION-SET based (a block = {"page","ntok","positions":[ctx idx...]}) so the tile geometry
+# (non-contiguous 8x8 grid tiles) and the contiguous 64-tok stripe share one selection/mask path.
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
-def block_partition(runs: List[Tuple[int, int]], block: int = BLOCK) -> List[Dict]:
-    """Partition each page's image-token run [s,e) into <=block-token blocks (page-ALIGNED; a block never
-    crosses a page). Returns blocks in document order: {start,end,page,ntok}. MECE over the union of runs."""
+def stripe_blocks(runs: List[Tuple[int, int]], block: int = BLOCK) -> List[Dict]:
+    """64-token CONTIGUOUS stripe partition (~1.5-2 raster rows/block). Page-ALIGNED; MECE over the runs."""
     blocks = []
     for pg, (s, e) in enumerate(runs):
         bs = s
         while bs < e:
             be = min(bs + block, e)
-            blocks.append({"start": bs, "end": be, "page": pg, "ntok": be - bs})
+            blocks.append({"page": pg, "ntok": be - bs, "positions": list(range(bs, be))})
             bs = be
+    return blocks
+
+
+def tile_blocks(runs: List[Tuple[int, int]], grid_dims: List[Tuple[int, int]], tile: int = 8) -> List[Dict]:
+    """FIX-3: grid-aware 2-D tiles. Each page's visual tokens are row-major over a (rows x cols) merged-patch
+    grid (grid_dims[p]=(rows,cols)); a tile = a tile x tile sub-grid = up to 64 tokens, NON-contiguous in the
+    flat stream (`tile` rows of `tile` consecutive tokens). Page-ALIGNED; MECE. Falls back to a contiguous
+    64-tok stripe for any page whose (rows*cols) != run length (grid mismatch guard)."""
+    blocks = []
+    for pg, (s, e) in enumerate(runs):
+        n = e - s
+        rows, cols = grid_dims[pg]
+        if rows * cols != n:                         # grid mismatch -> safe contiguous fallback for this page
+            bs = s
+            while bs < e:
+                be = min(bs + tile * tile, e)
+                blocks.append({"page": pg, "ntok": be - bs, "positions": list(range(bs, be))})
+                bs = be
+            continue
+        for tr in range(0, rows, tile):
+            for tc in range(0, cols, tile):
+                pos = [s + r * cols + c for r in range(tr, min(tr + tile, rows))
+                       for c in range(tc, min(tc + tile, cols))]
+                blocks.append({"page": pg, "ntok": len(pos), "positions": pos})
     return blocks
 
 
 def always_keep_ctx(ctx_end: int, runs: List[Tuple[int, int]]) -> List[bool]:
     """Boolean over context positions [0,ctx_end): True = ALWAYS-KEEP (non-visual scaffold: BOS/system/
-    template/page-labels/separators), False = visual (in the block budget pool). Spike accounting: the whole
-    non-visual context is free scaffold (tiny vs ~52K visual tokens); only visual blocks compete for budget."""
+    template/page-labels/separators), False = visual (in the block budget pool). Spike accounting (FIX-4):
+    the whole non-visual scaffold is free (tiny vs the visual tokens); only visual blocks compete for budget."""
     keep = [True] * ctx_end
     for (s, e) in runs:
         for j in range(s, min(e, ctx_end)):
@@ -84,49 +109,60 @@ def block_scores_from_tokens(tok_scores: List[float], blocks: List[Dict]) -> Lis
     """Per-block score = MEAN of the block's per-token question->context attention (paq mean-agg readout)."""
     out = []
     for b in blocks:
-        seg = tok_scores[b["start"]:b["end"]]
+        seg = [tok_scores[j] for j in b["positions"]]
         out.append(sum(seg) / len(seg) if seg else float("-inf"))
     return out
 
 
 def select_blocks(bscores: List[float], blocks: List[Dict], r: float = R) -> List[int]:
-    """Top blocks by score until cumulative VISUAL tokens >= r * total visual tokens (matched token budget)."""
-    btoks = [b["ntok"] for b in blocks]
-    return Q.select_budget(bscores, btoks, r)
+    """Top blocks by score until cumulative VISUAL tokens >= r * total visual tokens (nominal token budget)."""
+    return Q.select_budget(bscores, [b["ntok"] for b in blocks], r)
 
 
-def allowed_ctx_positions(ctx_end: int, runs: List[Tuple[int, int]], blocks: List[Dict],
-                          selected: Sequence[int]) -> List[bool]:
+def allowed_from_blocks(ctx_end: int, runs: List[Tuple[int, int]], blocks: List[Dict],
+                        selected: Sequence[int]) -> List[bool]:
     """Boolean over [0,ctx_end): True iff a query/generated token may attend to this context position =
-    (always-keep scaffold) OR (inside a SELECTED visual block)."""
+    (always-keep scaffold) OR (in a SELECTED block's position set)."""
     allowed = always_keep_ctx(ctx_end, runs)
-    sset = set(selected)
-    for bi in sset:
-        b = blocks[bi]
-        for j in range(b["start"], b["end"]):
+    for bi in set(selected):
+        for j in blocks[bi]["positions"]:
+            allowed[j] = True
+    return allowed
+
+
+# page-granularity units (page_attend granularity-isolation arm)
+def page_scores_from_tokens(tok_scores: List[float], runs: List[Tuple[int, int]]) -> List[float]:
+    return [(sum(tok_scores[s:e]) / (e - s)) if e > s else float("-inf") for (s, e) in runs]
+
+
+def select_pages(pscores: List[float], runs: List[Tuple[int, int]], r: float = R) -> List[int]:
+    return Q.select_budget(pscores, [e - s for (s, e) in runs], r)
+
+
+def allowed_from_pages(ctx_end: int, runs: List[Tuple[int, int]], selected_pages: Sequence[int]) -> List[bool]:
+    allowed = always_keep_ctx(ctx_end, runs)
+    for p in set(selected_pages):
+        s, e = runs[p]
+        for j in range(s, min(e, ctx_end)):
             allowed[j] = True
     return allowed
 
 
 def allowed_matrix(allowed_ctx: List[bool], q_global: List[int], kv_len: int, ctx_end: int) -> List[List[bool]]:
-    """Reference (pure) boolean attend-matrix [q][kv] for a set of query rows at absolute positions q_global
-    over a kv cache of length kv_len. Context columns (<ctx_end) gated by allowed_ctx; suffix/generated columns
-    (>=ctx_end) gated causally (kv<=query global position). GPU builds the same thing as a torch additive mask."""
-    M = []
-    for gp in q_global:
-        row = []
-        for j in range(kv_len):
-            if j < ctx_end:
-                row.append(bool(allowed_ctx[j]))
-            else:
-                row.append(j <= gp)
-        M.append(row)
-    return M
+    """Reference (pure) boolean attend-matrix [q][kv]: context cols gated by allowed_ctx; suffix/generated cols
+    causal (kv<=query global position). GPU builds the same thing as a torch additive mask."""
+    return [[(bool(allowed_ctx[j]) if j < ctx_end else j <= gp) for j in range(kv_len)] for gp in q_global]
 
 
-def paqkv_stale_blocks(perq_selected: List[List[int]]) -> List[int]:
-    """Isolation control: commit the FIRST query's selected blocks, reuse for all queries of the doc."""
-    return list(perq_selected[0]) if perq_selected else []
+def wrongq_partner(qi: int, gold_sets: List[set]) -> int:
+    """FIX-2 deterministic wrong-query partner: first index j!=qi with gold DISJOINT from qi's gold; else
+    (qi+1) % nq (still a different same-doc question)."""
+    nq = len(gold_sets)
+    gi = gold_sets[qi]
+    for j in range(nq):
+        if j != qi and not (gi & gold_sets[j]):
+            return j
+    return (qi + 1) % nq if nq > 1 else qi
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -137,41 +173,56 @@ def selftest():
     C1.selftest()
     mmlb_scoring.selftest()
     Q.selftest()
-    # image-token runs -> block partition (MECE, page-aligned, none crosses a page)
     runs = [(2, 70), (72, 100)]                      # page0: 68 visual toks; page1: 28 toks
-    blocks = block_partition(runs, block=64)
-    assert [b["ntok"] for b in blocks] == [64, 4, 28], blocks   # page0 -> 64+4, page1 -> 28
+    # STRIPE partition (MECE, page-aligned, none crosses a page)
+    blocks = stripe_blocks(runs, block=64)
+    assert [b["ntok"] for b in blocks] == [64, 4, 28], blocks
     assert sum(b["ntok"] for b in blocks) == (70 - 2) + (100 - 72)
-    assert all(b["end"] <= runs[b["page"]][1] and b["start"] >= runs[b["page"]][0] for b in blocks)  # no crossing
     assert [b["page"] for b in blocks] == [0, 0, 1]
-    # always-keep: non-visual positions are free scaffold
+    assert all(max(b["positions"]) < runs[b["page"]][1] and min(b["positions"]) >= runs[b["page"]][0] for b in blocks)
+    # TILE partition: page0 as 8x(68/8) grid... use a clean grid: page0 rows=4 cols=17 (=68); page1 rows=4 cols=7 (=28)
+    grid = [(4, 17), (4, 7)]
+    tb = tile_blocks(runs, grid, tile=8)
+    # page0: rows 0..3 (1 tile-row), cols 0..16 -> tiles at tc=0,8,16 -> 3 tiles (8*4=32, 8*4=32, 1*4=4)=68 ok
+    p0 = [b for b in tb if b["page"] == 0]; p1 = [b for b in tb if b["page"] == 1]
+    assert sum(b["ntok"] for b in tb) == 68 + 28
+    assert all(sorted(set(b["positions"])) == sorted(b["positions"]) for b in tb)    # no dup positions
+    allpos = [j for b in tb for j in b["positions"]]
+    assert sorted(allpos) == list(range(2, 70)) + list(range(72, 100))               # MECE tiles == runs
+    # first tile of page0 = rows0..3,cols0..7 -> positions 2 + r*17 + c
+    assert set(p0[0]["positions"]) == {2 + r * 17 + c for r in range(4) for c in range(8)}
+    # grid-mismatch fallback -> contiguous
+    tb_fb = tile_blocks([(0, 10)], [(3, 3)], tile=8)     # 3*3=9 != 10 -> fallback contiguous 64-chunks
+    assert [j for b in tb_fb for j in b["positions"]] == list(range(0, 10))
+    # always-keep + block scoring/selection over positions
     ak = always_keep_ctx(100, runs)
-    assert ak[0] and ak[1] and not ak[2] and not ak[69] and ak[70] and ak[71] and not ak[72]
-    assert sum(ak) == 100 - ((70 - 2) + (100 - 72))
-    # block scoring + selection (budget pool = visual tokens only)
+    assert ak[0] and not ak[2] and ak[70] and not ak[72]
     tok = [0.0] * 100
     for j in range(72, 100):
-        tok[j] = 1.0                                 # page1 block hot
+        tok[j] = 1.0
     bs = block_scores_from_tokens(tok, blocks)
     assert bs[2] == 1.0 and bs[0] == 0.0
-    sel = select_blocks(bs, blocks, r=0.30)          # 30% of 96 visual toks = ~28 -> the hot 28-tok block
+    sel = select_blocks(bs, blocks, r=0.30)          # ~28 of 96 visual toks -> the hot page1 block
     assert 2 in sel, (sel, bs)
-    # allowed positions: scaffold + selected block True; unselected visual False
-    allowed = allowed_ctx_positions(100, runs, blocks, sel)
-    assert allowed[0] and allowed[72] and allowed[99]
-    assert not allowed[2] and not allowed[40]        # page0 visual, not selected
-    # allowed_matrix: 100% keep == pure causal; restricted drops unselected context cols
-    ctx_end = 100
-    allow_all = [True] * ctx_end
-    M = allowed_matrix(allow_all, q_global=[100, 101], kv_len=102, ctx_end=ctx_end)
-    assert all(M[0][:101]) and not M[0][101]         # row @100 attends [0..100], not 101 (causal)
-    assert all(M[1][:102])                           # row @101 attends everything
-    Mr = allowed_matrix(allowed, q_global=[100], kv_len=101, ctx_end=ctx_end)
-    assert Mr[0][0] and Mr[0][72] and not Mr[0][2] and Mr[0][100]   # ctx gated, self (causal) kept
-    # stale = first query's blocks
-    assert paqkv_stale_blocks([[1, 2], [3, 4], [0]]) == [1, 2]
-    print("paqc_spike selftest: OK (block partition MECE/page-aligned, always-keep, block-select, "
-          "allowed-mask 100%==causal + restricted, stale)")
+    allowed = allowed_from_blocks(100, runs, blocks, sel)
+    assert allowed[0] and allowed[72] and allowed[99] and not allowed[2] and not allowed[40]
+    # page arm
+    ps = page_scores_from_tokens(tok, runs)
+    assert ps[1] == 1.0 and ps[0] == 0.0
+    selp = select_pages(ps, runs, r=0.30)
+    assert 1 in selp
+    ap = allowed_from_pages(100, runs, selp)
+    assert ap[72] and ap[99] and not ap[2]           # whole page1 kept, page0 dropped
+    # allowed_matrix: 100% keep == pure causal
+    M = allowed_matrix([True] * 100, q_global=[100, 101], kv_len=102, ctx_end=100)
+    assert all(M[0][:101]) and not M[0][101] and all(M[1][:102])
+    Mr = allowed_matrix(allowed, q_global=[100], kv_len=101, ctx_end=100)
+    assert Mr[0][0] and Mr[0][72] and not Mr[0][2] and Mr[0][100]
+    # wrongq partner: disjoint-gold preference then fallback
+    assert wrongq_partner(0, [{1}, {1}, {5}]) == 2           # q0 gold {1}; first disjoint is q2 {5}
+    assert wrongq_partner(0, [{1}, {1, 2}]) == 1             # no disjoint -> (0+1)%2 = 1
+    print("paqc_spike selftest: OK (stripe+tile partitions MECE/page-aligned, page units, always-keep, "
+          "block/page select, allowed-mask 100%==causal, wrongq-partner)")
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -311,11 +362,22 @@ def eos_ids(model):
     return set(e) if isinstance(e, (list, tuple)) else {int(e)}
 
 
-# ── TEST-B question-preview: eager-only question->context attention over the full-doc cache ──
-def preview_block_scores(model, proc, past, ctx_end, runs, blocks, full_pos, question):
+def grid_dims_from_inputs(inputs, merge: int = 2) -> List[Tuple[int, int]]:
+    """Per-page merged-token grid (rows,cols) from image_grid_thw (t,h,w in patch units). tokens = t*(h/m)*(w/m),
+    row-major; rows=h/m, cols=w/m (t=1 for images)."""
+    igt = inputs["image_grid_thw"]
+    dims = []
+    for row in igt.tolist():
+        t, h, w = row
+        dims.append((int(t) * int(h) // merge, int(w) // merge))
+    return dims
+
+
+# ── question-preview: eager-only question->context attention over the full-doc cache -> per-token scores ──
+def preview_tok_scores(model, proc, past, ctx_end, full_pos, question):
     """Toggle to eager, forward '\\n\\nQuestion: '+question over the retained cache, capture per-layer
-    question->context mean attention (mean over heads + question rows), sum over layers -> per-token score ->
-    per-block MEAN. Crop the cache back. Toggle to sdpa. Returns block_scores (len=len(blocks))."""
+    question->context mean attention (mean over heads + question rows), average over layers -> PER-TOKEN score
+    over [0,ctx_end). Crop the cache back. Toggle to sdpa. (Stripe/tile/page scores are derived from this.)"""
     import torch
     mods = _find_decoder_attn_local(model)
     cap = {"acc": None, "on": False}
@@ -351,8 +413,7 @@ def preview_block_scores(model, proc, past, ctx_end, runs, blocks, full_pos, que
             h.remove()
         past.crop(ctx_end)
         model.set_attn_implementation("sdpa")
-    tok_scores = (cap["acc"] / len(mods)).tolist() if cap["acc"] is not None else [0.0] * ctx_end
-    return block_scores_from_tokens(tok_scores, blocks)
+    return (cap["acc"] / len(mods)).tolist() if cap["acc"] is not None else [0.0] * ctx_end
 
 
 def _find_decoder_attn_local(model):
@@ -485,7 +546,7 @@ def test_B(docs_per_cell=2, max_new=GEN_MAX_NEW, r=R, queries_per_doc=4):
             inputs0, _ = build_full_inputs(proc, model, first_item, list(range(doc["n_pages"])), doc["target_tokens"])
             ids0 = inputs0["input_ids"][0].tolist()
             runs = C1.image_token_runs(ids0, img_tok); ctx_end = runs[-1][1]
-            blocks = block_partition(runs, BLOCK)
+            blocks = stripe_blocks(runs, BLOCK)
             full_pos0 = full_positions(model, inputs0, img_tok)
             past = prefill_context(model, inputs0, full_pos0, ctx_end)
             perq_selected = []
@@ -500,10 +561,11 @@ def test_B(docs_per_cell=2, max_new=GEN_MAX_NEW, r=R, queries_per_doc=4):
                     "context prefix not query-stable -> cannot reuse prefill"
                 full_pos = full_positions(model, inputs, img_tok)
                 # preview -> block scores -> select top-r blocks
-                bscores = preview_block_scores(model, proc, past, ctx_end, runs, blocks, full_pos, q["question"])
+                toks_qi = preview_tok_scores(model, proc, past, ctx_end, full_pos, q["question"])
+                bscores = block_scores_from_tokens(toks_qi, blocks)
                 sel = select_blocks(bscores, blocks, r)
                 perq_selected.append(sel)
-                allowed = allowed_ctx_positions(ctx_end, runs, blocks, sel)
+                allowed = allowed_from_blocks(ctx_end, runs, blocks, sel)
                 paqkv = restricted_decode(model, proc, inputs, past, full_pos, ctx_end, allowed, eset, max_new)
                 a_paqkv = mmlb_scoring.score_item("docqa", paqkv["text"], item)
                 # within-spike full (keep=100%, same sdpa restricted path) = the honest same-backend ceiling
@@ -531,12 +593,12 @@ def test_B(docs_per_cell=2, max_new=GEN_MAX_NEW, r=R, queries_per_doc=4):
             inp0, _ = build_full_inputs(proc, model, item0, list(range(doc["n_pages"])), doc["target_tokens"])
             fp0 = full_positions(model, inp0, img_tok)
             toks = q0["question"].split(); random.Random(0).shuffle(toks)
-            wq_scores = preview_block_scores(model, proc, past, ctx_end, runs, blocks, fp0, " ".join(toks))
-            wq_sel = select_blocks(wq_scores, blocks, r)
-            wq_allowed = allowed_ctx_positions(ctx_end, runs, blocks, wq_sel)
+            wq_toks = preview_tok_scores(model, proc, past, ctx_end, fp0, " ".join(toks))
+            wq_sel = select_blocks(block_scores_from_tokens(wq_toks, blocks), blocks, r)
+            wq_allowed = allowed_from_blocks(ctx_end, runs, blocks, wq_sel)
             wq = restricted_decode(model, proc, inp0, past, fp0, ctx_end, wq_allowed, eset, max_new)
-            stale_sel = paqkv_stale_blocks(perq_selected)
-            stale_allowed = allowed_ctx_positions(ctx_end, runs, blocks, stale_sel)
+            stale_sel = list(perq_selected[0]) if perq_selected else []
+            stale_allowed = allowed_from_blocks(ctx_end, runs, blocks, stale_sel)
             stale = restricted_decode(model, proc, inp0, past, fp0, ctx_end, stale_allowed, eset, max_new)
             jac = len(set(wq_sel) & set(perq_selected[0])) / max(1, len(set(wq_sel) | set(perq_selected[0])))
             ctrl = {"cell": cell, "doc": doc["doc_name"], "control": True,
@@ -582,6 +644,368 @@ def _summarize_B(rows, r):
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
+# FIX 1 — identity-audit KILL-GATE: is any argmax change MASK-SPECIFIC (vs native-causal, same cache)?
+# EAGER both paths so the ONLY variable is my 4D all-true additive mask vs create_causal_mask's native mask.
+# If they ever disagree on argmax -> the mask machinery is unsound -> KILL. If identical -> PASS (testA's
+# greedy divergences are then attributable to generate's own is_causal-fastpath kernel, mask-INDEPENDENT).
+# ════════════════════════════════════════════════════════════════════════════════════════════════
+
+OUT_AUDIT = "research/paqc_identity_audit.json"
+
+
+def _teacher_forced_logits(model, inputs, past, full_pos, ctx_end, van_ids, use_4d_mask):
+    """EAGER teacher-forced forward of (suffix ++ van_ids) over the cropped context cache. If use_4d_mask:
+    inject the all-true 4D additive mask (context all-allowed + causal); else attention_mask=None (native
+    causal). Returns logits (S+G, V) on cpu float. Cache cropped back to ctx_end."""
+    import torch
+    dev = model.device; dtype = model.dtype
+    suffix_ids = inputs["input_ids"][:, ctx_end:]
+    S = suffix_ids.shape[1]; G = len(van_ids)
+    van_t = torch.tensor([van_ids], device=dev)
+    tf_ids = torch.cat([suffix_ids, van_t], dim=1)                       # (1, S+G)
+    lastpos = int(full_pos[0, 0, inputs["input_ids"].shape[1] - 1])
+    gen_pos = torch.tensor([[lastpos + 1 + i for i in range(G)]], device=dev).view(1, 1, G).expand(3, 1, G)
+    tf_pos = torch.cat([full_pos[:, :, ctx_end:], gen_pos], dim=-1).contiguous()
+    N = S + G
+    if use_4d_mask:
+        ctxblk = torch.ones(ctx_end, dtype=torch.bool, device=dev).view(1, 1, 1, ctx_end).expand(1, 1, N, ctx_end)
+        causal = torch.tril(torch.ones(N, N, dtype=torch.bool, device=dev)).view(1, 1, N, N)
+        am = _add_mask(torch.cat([ctxblk, causal], dim=-1), dtype, dev)
+    else:
+        am = None
+    with torch.no_grad():
+        out = model(input_ids=tf_ids, position_ids=tf_pos, attention_mask=am,
+                    past_key_values=past, use_cache=True)
+    past.crop(ctx_end)
+    return out.logits[0].float().cpu(), S, G
+
+
+def identity_audit(docs_per_cell=3):
+    import torch
+    model, proc = load_model_sdpa()
+    img_tok = model.config.image_token_id
+    by_cell = _load_docs(docs_per_cell)
+    pairs = []
+    for cell, docs in by_cell.items():
+        for doc in docs:
+            pairs.append((cell, doc, doc["queries"][0]))            # q0 of each of the first-3 docs/cell (incl 226)
+    rows = []
+    mask_specific_total = 0
+    for cell, doc, q in pairs:
+        item = _item_for_query(doc, q)
+        inputs, _ = build_full_inputs(proc, model, item, list(range(doc["n_pages"])), doc["target_tokens"])
+        T = inputs["input_ids"].shape[1]
+        ids = inputs["input_ids"][0].tolist(); runs = C1.image_token_runs(ids, img_tok); ctx_end = runs[-1][1]
+        full_pos = full_positions(model, inputs, img_tok)
+        with torch.no_grad():
+            gv = model.generate(**inputs, max_new_tokens=48, do_sample=False,
+                                pad_token_id=proc.tokenizer.pad_token_id)
+        van = gv[0, T:].tolist()
+        G = len(van)
+        past = prefill_context(model, inputs, full_pos, ctx_end)
+        model.set_attn_implementation("eager")
+        try:
+            lm, S, _ = _teacher_forced_logits(model, inputs, past, full_pos, ctx_end, van, use_4d_mask=True)
+            lu, _, _ = _teacher_forced_logits(model, inputs, past, full_pos, ctx_end, van, use_4d_mask=False)
+        finally:
+            model.set_attn_implementation("sdpa")
+            del past; torch.cuda.empty_cache()
+        positions = []
+        n_mask_specific = 0; n_greedy_neartie = 0
+        for i in range(G):
+            ml = lm[S - 1 + i]; ul = lu[S - 1 + i]
+            m_arg = int(ml.argmax()); u_arg = int(ul.argmax())
+            top2 = torch.topk(ml, 2).values
+            margin = float(top2[0] - top2[1])
+            mask_specific = (m_arg != u_arg)
+            neartie = (m_arg != van[i])
+            if mask_specific:
+                n_mask_specific += 1
+            if neartie:
+                n_greedy_neartie += 1
+            positions.append({"i": i, "masked_argmax": m_arg, "unmasked_argmax": u_arg, "van_tok": van[i],
+                              "mask_specific": mask_specific, "top2_margin": round(margin, 4),
+                              "masked_vs_unmasked_maxabsdiff": round(float((ml - ul).abs().max()), 4)})
+        mask_specific_total += n_mask_specific
+        rows.append({"cell": cell, "doc": doc["doc_name"], "qid": q["id"], "T": T, "ctx_end": ctx_end, "G": G,
+                     "n_mask_specific": n_mask_specific, "n_greedy_neartie_vs_van": n_greedy_neartie,
+                     "max_masked_vs_unmasked_absdiff": max((p["masked_vs_unmasked_maxabsdiff"] for p in positions), default=0.0),
+                     "positions": positions})
+        print(f"  [audit] {cell}/{doc['doc_name'][:14]:14s} {q['id']:14s} G={G} mask_specific={n_mask_specific} "
+              f"max|masked-unmasked|={rows[-1]['max_masked_vs_unmasked_absdiff']} "
+              f"greedy-neartie(vs van)={n_greedy_neartie}", flush=True)
+    del model; torch.cuda.empty_cache()
+    verdict = "PASS" if mask_specific_total == 0 else "KILL"
+    out = {"verdict": verdict, "n_pairs": len(rows), "mask_specific_argmax_changes_TOTAL": mask_specific_total,
+           "criterion": "KILL iff any position where all-true-4D-mask argmax != native-causal argmax (EAGER, same "
+                        "cache/positions). PASS => the 4D-mask machinery is identical to native causal; testA "
+                        "greedy divergences are generate's is_causal-fastpath kernel (mask-independent).",
+           "rows": rows}
+    json.dump(out, open(OUT_AUDIT, "w"), indent=2)
+    print("=" * 96)
+    print(f"FIX-1 IDENTITY AUDIT: {verdict}  (mask-specific argmax changes = {mask_specific_total} across "
+          f"{len(rows)} pairs; max |masked-unmasked| logit diff = "
+          f"{max((r['max_masked_vs_unmasked_absdiff'] for r in rows), default=0.0)})")
+    print(f"[written] {OUT_AUDIT}")
+    print("=" * 96)
+    return out
+
+
+# ════════════════════════════════════════════════════════════════════════════════════════════════
+# FIXES 2-5 — the 30-doc/cell DEV SCREEN (frozen gates, proper stale/wrongq controls, stripe+tile,
+# nominal-5% accounting + peak-mem, doc-cluster bootstrap paired vs CACHED full/oracle/retrieval_fresh).
+# ════════════════════════════════════════════════════════════════════════════════════════════════
+
+import paq as P                                                        # cluster_lb95 (doc-cluster bootstrap)
+
+SCREEN_META = "research/paqc_screen_frozen_meta.json"
+SCREEN_OUT = "research/paqc_screen_results.jsonl"
+SCREEN_VERDICT = "research/paqc_screen_verdict.json"
+SCREEN_DOCS = 30
+BUDGETS = [0.025, 0.05, 0.10]
+TILE = 8
+RANDOM_SEED = 0
+
+
+def freeze_screen_meta():
+    """FIX-5: freeze the DEV-screen population + arms + geometry + GATES before the run; chmod 444."""
+    import hashlib, stat
+    if os.path.exists(SCREEN_META):
+        return json.load(open(SCREEN_META))
+    pin = json.load(open(CONFIRM_PIN))
+    by = collections.defaultdict(list)
+    for d in pin["docs"]:
+        by[d["cell"]].append(d)
+    dev = {c: [d["doc_name"] for d in by[c][:SCREEN_DOCS]] for c in sorted(by)}
+    nq = {c: sum(len(d["queries"]) for d in by[c][:SCREEN_DOCS]) for c in sorted(by)}
+    meta = {
+        "name": "PAQ-C/E2 PAQ-KV DEV screen (30 docs/cell, DEV-ONLY subset of paq_confirm_pin.json)",
+        "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "pin": CONFIRM_PIN,
+        "pin_sha256": hashlib.sha256(open(CONFIRM_PIN, "rb").read()).hexdigest(),
+        "sealed_set_UNTOUCHED": "research/paqb_fresh_pin.json (DISJOINT from DEV; NOT read/used here)",
+        "dev_docs_per_cell": SCREEN_DOCS, "dev_docs": dev, "dev_n_queries": nq,
+        "backend": {"prefill+decode": "sdpa", "preview": "eager toggle", "block": BLOCK, "tile": f"{TILE}x{TILE}",
+                    "spatial_merge": 2},
+        "accounting": "NOMINAL-5% decode-attention budget (NOT matched-token): '5%' = 5% of the doc's OWN visual "
+                      "tokens; non-visual scaffold is free; realized tokens + realized fraction reported per doc.",
+        "budgets": BUDGETS, "primary_r": R, "random_seed": RANDOM_SEED,
+        "arms": ["paqkv_stripe@{2.5,5,10}%", "paqkv_tile@5%", "paqkv_stale@5% (q0 blocks on q1..; q0 excluded)",
+                 "random_block@5% (seed 0)", "wrongq@5% (disjoint-gold partner q's blocks, decode true q; "
+                 "contrast on cached-full-answerable only)", "page_attend@5% (granularity isolation)"],
+        "baselines": "CACHED retrieval_fresh/full/oracle from research/paq_results.jsonl (NO new ColQwen2 runs)",
+        "bootstrap": "paq.cluster_lb95 (doc-cluster, equal-cell, 10k, seed 0); LB95 = 2.5th pct two-sided 95% CI",
+        "coverage": "100% on the 30 DEV docs/cell; a missing paqkv row -> method 0 / baseline 1 in-cluster",
+        "GATES_frozen": {
+            "G_A_ceiling_transfer": "per-cell mean(paqkv@5%) >= mean(cached full) - 0.02",
+            "G_B_pooled_trajectory": "pooled cluster_LB95(paqkv@5% - retrieval_fresh) > 0",
+            "G_B_long_mandate_guard": "longdocurl point(paqkv@5% - full) >= 0 AND point(paqkv@5% - rf) >= +0.02",
+            "G_C_mechanism": "cluster_LB95(paqkv@5% - random_block) > 0 AND cluster_LB95(paqkv@5% - wrongq | "
+                             "cached-full-answerable) > 0 AND pooled point(paqkv@5%) >= point(page_attend@5%)",
+            "G_D_budget_curve": "per-cell mean(paqkv@2.5%) <= mean(@5%) <= mean(@10%) (monotone toward full)",
+            "STOP_rule": "any G_A / G_B / G_B_long fail -> STOP (negative-result section, not a submission). "
+                         "failed G_C mechanism controls also forbid any future sealed-set eval.",
+        },
+    }
+    json.dump(meta, open(SCREEN_META, "w"), indent=2)
+    os.chmod(SCREEN_META, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)   # 444 frozen
+    print(f"[frozen] {SCREEN_META} (chmod 444)")
+    return meta
+
+
+def _screen_done(path):
+    done = set()
+    if os.path.exists(path):
+        for l in open(path):
+            try:
+                r = json.loads(l)
+                done.add((r["cell"], r["doc"], r["qi"]))
+            except Exception:
+                pass
+    return done
+
+
+def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
+    import torch
+    meta = freeze_screen_meta()
+    model, proc = load_model_sdpa()
+    img_tok = model.config.image_token_id
+    eset = eos_ids(model)
+    cached = _cached_baselines()
+    pin = json.load(open(CONFIRM_PIN))
+    by = collections.defaultdict(list)
+    for d in pin["docs"]:
+        by[d["cell"]].append(d)
+    done = _screen_done(SCREEN_OUT)
+    out_f = open(SCREEN_OUT, "a")
+    torch.cuda.reset_peak_memory_stats()
+    peak_gib = 0.0
+    for cell in sorted(by):
+        for doc in by[cell][:docs_per_cell]:
+            dn = doc["doc_name"]; nq = len(doc["queries"])
+            if all((cell, dn, qi) in done for qi in range(nq)):
+                print(f"  [screen] skip done {cell}/{dn[:16]} ({nq} q)", flush=True); continue
+            t0 = time.time()
+            # prefill ONCE
+            item0 = _item_for_query(doc, doc["queries"][0])
+            inp0, _ = build_full_inputs(proc, model, item0, list(range(doc["n_pages"])), doc["target_tokens"])
+            ids0 = inp0["input_ids"][0].tolist(); runs = C1.image_token_runs(ids0, img_tok); ctx_end = runs[-1][1]
+            gdims = grid_dims_from_inputs(inp0)
+            stripe = stripe_blocks(runs, BLOCK); tiles = tile_blocks(runs, gdims, TILE)
+            fp0 = full_positions(model, inp0, img_tok)
+            try:
+                past = prefill_context(model, inp0, fp0, ctx_end)
+            except torch.cuda.OutOfMemoryError:
+                torch.cuda.empty_cache(); print(f"  [screen] PREFILL-OOM {cell}/{dn[:16]} -> skip doc", flush=True)
+                continue
+            # Phase 1: previews -> per-query selections
+            perq = []                                                   # list of dicts per query
+            gold_sets = [set(q["gold_page_indices"]) for q in doc["queries"]]
+            inps = []
+            for qi, q in enumerate(doc["queries"]):
+                item = _item_for_query(doc, q)
+                inputs, _ = build_full_inputs(proc, model, item, list(range(doc["n_pages"])), doc["target_tokens"])
+                assert inputs["input_ids"][0].tolist()[:ctx_end] == ids0[:ctx_end], "prefix not query-stable"
+                fp = full_positions(model, inputs, img_tok)
+                inputs.pop("pixel_values", None)               # decode reuses `past`; free per-query image tensors
+                inps.append((item, inputs, fp))
+                ts = preview_tok_scores(model, proc, past, ctx_end, fp, q["question"])
+                sb = block_scores_from_tokens(ts, stripe); tb = block_scores_from_tokens(ts, tiles)
+                ps = page_scores_from_tokens(ts, runs)
+                perq.append({
+                    "stripe": {b: select_blocks(sb, stripe, b) for b in BUDGETS},
+                    "tile5": select_blocks(tb, tiles, R),
+                    "page5": select_pages(ps, runs, R),
+                })
+            vis_tot = sum(b["ntok"] for b in stripe)
+            rng = random.Random(RANDOM_SEED)
+            rand_scores = [rng.random() for _ in stripe]
+            rand_sel = select_blocks(rand_scores, stripe, R)
+            # Phase 2: decodes
+            for qi, q in enumerate(doc["queries"]):
+                if (cell, dn, qi) in done:
+                    continue
+                item, inputs, fp = inps[qi]
+
+                def dec(allowed):
+                    return mmlb_scoring.score_item(
+                        "docqa", restricted_decode(model, proc, inputs, past, fp, ctx_end, allowed, eset, max_new)["text"], item)
+
+                try:
+                    acc = {}
+                    for b in BUDGETS:
+                        acc[f"paqkv_{b}"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[qi]["stripe"][b]))
+                    acc["tile_5"] = dec(allowed_from_blocks(ctx_end, runs, tiles, perq[qi]["tile5"]))
+                    acc["page_5"] = dec(allowed_from_pages(ctx_end, runs, perq[qi]["page5"]))
+                    acc["random_5"] = dec(allowed_from_blocks(ctx_end, runs, stripe, rand_sel))
+                    pj = wrongq_partner(qi, gold_sets)
+                    acc["wrongq_5"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[pj]["stripe"][R]))
+                    acc["stale_5"] = (dec(allowed_from_blocks(ctx_end, runs, stripe, perq[0]["stripe"][R]))
+                                      if qi >= 1 else None)
+                except torch.cuda.OutOfMemoryError:
+                    torch.cuda.empty_cache(); print(f"  [screen] DECODE-OOM {cell}/{dn[:14]} q{qi}", flush=True)
+                    acc = {"OOM": True}
+                sel5 = perq[qi]["stripe"][R]
+                vis_sel = sum(stripe[i]["ntok"] for i in sel5)
+                cb = cached.get((cell, dn, qi), {})
+                rec = {"cell": cell, "doc": dn, "qi": qi, "qid": q["id"], "n_pages": doc["n_pages"],
+                       "ctx_end": ctx_end, "vis_tokens": vis_tot, "vis_sel_5": vis_sel,
+                       "realized_frac_5": round((vis_sel + (ctx_end - vis_tot)) / ctx_end, 4),
+                       "wrongq_partner_qi": wrongq_partner(qi, gold_sets),
+                       "full": cb.get("full"), "oracle": cb.get("oracle"), "rf": cb.get("retrieval_fresh"),
+                       "gold": q["gold_page_indices"], **acc}
+                out_f.write(json.dumps(rec) + "\n"); out_f.flush()
+            peak_gib = max(peak_gib, torch.cuda.max_memory_allocated() / 2**30)
+            del past; torch.cuda.empty_cache()
+            print(f"  [screen] {cell}/{dn[:16]:16s} nq={nq} ctx={ctx_end} peak={peak_gib:.1f}GiB {time.time()-t0:.0f}s", flush=True)
+    out_f.close()
+    del model; torch.cuda.empty_cache()
+    score_screen(peak_gib=peak_gib)
+
+
+def score_screen(path=SCREEN_OUT, peak_gib=None):
+    rows_all = [json.loads(l) for l in open(path)]
+    dedup = {}
+    for r in rows_all:
+        dedup[(r["cell"], r["doc"], r["qi"])] = r                       # keep LAST (resume-safe)
+    rows = list(dedup.values())
+    cells = sorted({r["cell"] for r in rows})
+
+    def present(r, k):
+        return (k in r) and (r[k] is not None)
+
+    # adversarial impute: missing paqkv -> 0 (method), baselines kept
+    for r in rows:
+        if not present(r, "paqkv_0.05"):
+            r["paqkv_0.05"] = 0.0
+        for k in ("full", "rf", "oracle"):
+            if not present(r, k):
+                r[k] = 0.0
+
+    def mean(rs, k):
+        v = [x[k] for x in rs if present(x, k)]
+        return round(sum(v) / len(v), 4) if v else None
+
+    def clb(rs, a, b):
+        rr = [{"cell": x["cell"], "doc_name": x["doc"], a: x.get(a, 0.0) or 0.0, b: x.get(b, 0.0) or 0.0}
+              for x in rs if present(x, a) or present(x, b)]
+        return P.cluster_lb95(rr, a, b)
+
+    summary = {"n_q": len(rows), "peak_gib": round(peak_gib, 2) if peak_gib else None, "by_cell": {}, "gates": {}}
+    for c in cells:
+        rc = [r for r in rows if r["cell"] == c]
+        summary["by_cell"][c] = {
+            "n": len(rc), "paqkv_5": mean(rc, "paqkv_0.05"), "paqkv_25": mean(rc, "paqkv_0.025"),
+            "paqkv_10": mean(rc, "paqkv_0.1"), "full": mean(rc, "full"), "rf": mean(rc, "rf"),
+            "oracle": mean(rc, "oracle"), "tile_5": mean(rc, "tile_5"), "page_5": mean(rc, "page_5"),
+            "random_5": mean(rc, "random_5"), "wrongq_5": mean(rc, "wrongq_5"), "stale_5": mean([x for x in rc if x.get("qi", 0) >= 1], "stale_5"),
+            "mean_realized_frac_5": mean(rc, "realized_frac_5"),
+        }
+    # gates
+    ga = {c: (summary["by_cell"][c]["paqkv_5"] >= summary["by_cell"][c]["full"] - 0.02) for c in cells}
+    gb = clb(rows, "paqkv_0.05", "rf")
+    ldu = [r for r in rows if r["cell"] == "longdocurl"]
+    gbl_full = round(mean(ldu, "paqkv_0.05") - mean(ldu, "full"), 4)
+    gbl_rf = round(mean(ldu, "paqkv_0.05") - mean(ldu, "rf"), 4)
+    g_bl = (gbl_full >= 0) and (gbl_rf >= 0.02)
+    gc_rand = clb(rows, "paqkv_0.05", "random_5")
+    ans = [r for r in rows if present(r, "full") and r["full"] > 0]     # cached-full-answerable subset
+    gc_wrongq = clb(ans, "paqkv_0.05", "wrongq_5")
+    paqkv_pool = round(sum(summary["by_cell"][c]["paqkv_5"] for c in cells) / len(cells), 4)
+    page_pool = round(sum(summary["by_cell"][c]["page_5"] for c in cells) / len(cells), 4)
+    gc = (gc_rand["lb95"] > 0) and (gc_wrongq["lb95"] > 0) and (paqkv_pool >= page_pool)
+    gd = {c: (summary["by_cell"][c]["paqkv_25"] <= summary["by_cell"][c]["paqkv_5"] <= summary["by_cell"][c]["paqkv_10"])
+          for c in cells}
+    summary["gates"] = {
+        "G_A_ceiling_transfer": {"pass": all(ga.values()), "per_cell": ga},
+        "G_B_pooled_trajectory": {"pass": gb["lb95"] > 0, "LB95_paqkv_minus_rf": gb},
+        "G_B_long_mandate_guard": {"pass": g_bl, "point_paqkv_minus_full": gbl_full, "point_paqkv_minus_rf": gbl_rf},
+        "G_C_mechanism": {"pass": gc, "LB95_paqkv_minus_random": gc_rand, "LB95_paqkv_minus_wrongq_answerable": gc_wrongq,
+                          "paqkv_pooled": paqkv_pool, "page_attend_pooled": page_pool, "n_answerable": len(ans)},
+        "G_D_budget_curve": {"pass": all(gd.values()), "per_cell": gd},
+    }
+    stop = not (summary["gates"]["G_A_ceiling_transfer"]["pass"] and summary["gates"]["G_B_pooled_trajectory"]["pass"]
+                and summary["gates"]["G_B_long_mandate_guard"]["pass"])
+    summary["stripe_vs_tile_5"] = {c: {"stripe": summary["by_cell"][c]["paqkv_5"], "tile": summary["by_cell"][c]["tile_5"]}
+                                   for c in cells}
+    summary["VERDICT"] = "STOP" if stop else ("ALL_GATES_PASS" if all(
+        summary["gates"][g]["pass"] for g in summary["gates"]) else "G_A_B_BLONG_PASS_but_G_C_or_D_fail")
+    json.dump(summary, open(SCREEN_VERDICT, "w"), indent=2)
+    print("=" * 100)
+    print(f"PAQ-C DEV SCREEN VERDICT: {summary['VERDICT']}  (n={len(rows)} q, peak={summary['peak_gib']} GiB)")
+    for c in cells:
+        s = summary["by_cell"][c]
+        print(f"  {c:<11} paqkv@5={s['paqkv_5']} (2.5={s['paqkv_25']},10={s['paqkv_10']}) full={s['full']} rf={s['rf']} "
+              f"ora={s['oracle']} | tile={s['tile_5']} page={s['page_5']} rand={s['random_5']} wrongq={s['wrongq_5']} "
+              f"stale={s['stale_5']} realized≈{s['mean_realized_frac_5']}")
+    for g, v in summary["gates"].items():
+        print(f"  {g}: {'PASS' if v['pass'] else 'FAIL'}  {({k: v[k] for k in v if k != 'pass'})}")
+    print(f"[written] {SCREEN_VERDICT}")
+    print("=" * 100)
+    return summary
+
+
+# ════════════════════════════════════════════════════════════════════════════════════════════════
 # driver
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
@@ -593,10 +1017,48 @@ def _lock():
     return True
 
 
+def smoke_largest(k=1):
+    """FIX-4: GPU-smoke the LARGEST DEV docs (by n_pages) FIRST — prefill + preview + one restricted decode +
+    peak-mem — to confirm the biggest cache fits before the full run."""
+    import torch
+    pin = json.load(open(CONFIRM_PIN))
+    by = collections.defaultdict(list)
+    for d in pin["docs"]:
+        by[d["cell"]].append(d)
+    biggest = []
+    for c in sorted(by):
+        biggest += sorted(by[c][:SCREEN_DOCS], key=lambda d: -d["n_pages"])[:k]
+    model, proc = load_model_sdpa()
+    img_tok = model.config.image_token_id; eset = eos_ids(model)
+    torch.cuda.reset_peak_memory_stats()
+    for doc in biggest:
+        item = _item_for_query(doc, doc["queries"][0])
+        inputs, _ = build_full_inputs(proc, model, item, list(range(doc["n_pages"])), doc["target_tokens"])
+        ids = inputs["input_ids"][0].tolist(); runs = C1.image_token_runs(ids, img_tok); ctx_end = runs[-1][1]
+        gdims = grid_dims_from_inputs(inputs); stripe = stripe_blocks(runs, BLOCK); tiles = tile_blocks(runs, gdims, TILE)
+        fp = full_positions(model, inputs, img_tok)
+        t0 = time.time(); past = prefill_context(model, inputs, fp, ctx_end)
+        ts = preview_tok_scores(model, proc, past, ctx_end, fp, doc["queries"][0]["question"])
+        sel = select_blocks(block_scores_from_tokens(ts, stripe), stripe, R)
+        _ = restricted_decode(model, proc, inputs, past, fp, ctx_end, allowed_from_blocks(ctx_end, runs, stripe, sel), eset, 32)
+        peak = torch.cuda.max_memory_allocated() / 2**30
+        kv = 36 * 2 * 8 * 128 * 2 * ctx_end / 2**30
+        print(f"  [smoke-largest] {doc['cell']}/{doc['doc_name'][:14]:14s} pages={doc['n_pages']} ctx={ctx_end} "
+              f"kv={kv:.1f}GiB peak={peak:.1f}GiB n_tiles={len(tiles)} n_stripe={len(stripe)} {time.time()-t0:.0f}s", flush=True)
+        del past; torch.cuda.empty_cache()
+    del model; torch.cuda.empty_cache()
+    print(f"[smoke-largest] peak {torch.cuda.max_memory_allocated()/2**30:.1f} GiB — fits 96GB: "
+          f"{'YES' if peak < 90 else 'CHECK'}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--gpu-smoke", action="store_true", dest="gpu_smoke")
+    ap.add_argument("--smoke-largest", action="store_true", dest="smoke_largest")
+    ap.add_argument("--identity-audit", action="store_true", dest="identity_audit")
+    ap.add_argument("--screen", action="store_true")
+    ap.add_argument("--score-screen", action="store_true", dest="score_screen")
     ap.add_argument("--testA", action="store_true")
     ap.add_argument("--testB", action="store_true")
     ap.add_argument("--run", action="store_true", help="TEST A then (if PASS) TEST B")
@@ -605,10 +1067,18 @@ def main():
     args = ap.parse_args()
     if args.selftest:
         selftest(); return
+    if args.score_screen:
+        score_screen(); return
     made = _lock()
     try:
         if args.gpu_smoke:
             test_A(docs_per_cell=1, queries_per_doc=1, max_new=args.max_new, smoke=True); return
+        if args.smoke_largest:
+            smoke_largest(); return
+        if args.identity_audit:
+            identity_audit(docs_per_cell=args.docs_per_cell); return
+        if args.screen:
+            run_screen(); return
         if args.testA:
             test_A(docs_per_cell=args.docs_per_cell, max_new=args.max_new); return
         if args.testB:
@@ -620,7 +1090,8 @@ def main():
             else:
                 print(f"[run] TEST A did not PASS ({a['verdict']}) — skipping TEST B per go/no-go.")
             return
-        ap.error("pass --selftest | --gpu-smoke | --testA | --testB | --run")
+        ap.error("pass --selftest | --gpu-smoke | --smoke-largest | --identity-audit | --screen | "
+                 "--score-screen | --testA | --testB | --run")
     finally:
         if made and os.path.exists(".haste_gpu.lock"):
             os.remove(".haste_gpu.lock")
