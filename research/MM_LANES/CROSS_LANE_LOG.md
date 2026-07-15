@@ -301,3 +301,12 @@ doc-encoding, cheap MaxSim; PAQ adds reader-scale coarse prefill PER QUERY — m
 realized fusion beats ColQwen2 by ≥~2 pts (narrow). Efficiency measurement must report cold/warm start, retriever
 co-resident vs sequential, index bytes/page, over several queries-per-doc. → real prize = close the accuracy gap
 (Fable tweaks); efficiency table (Lane A) must SHOW savings for framing (b).
+
+### 2026-07-15 · LANE-A/ORCHESTRATOR · fusion ceiling CONFIRMED dead; pivot rides on closing the ~10pt gap
+`scripts/paq_fusion_arms.py` (fusion_fresh held-out-weight + rerank_fresh) + `scripts/paq_efficiency.py` built,
+CPU-selftest green. CPU ceiling (--analyze, n=903, doc-cluster): oracle-best-of-{PAQ,ColQwen2} − ColQwen2 =
++0.035 pooled (long +0.041 / mmlo +0.030); PAQ rescues ColQwen2 2.9%, loses 11.3%; ColQwen2 gold-recall 0.754.
+→ realized fusion << Sol's +2pt bar. **DECISIVE: paq−ColQwen2 ≈ −0.099 (~10pt) meets NEITHER win bar → fusion +
+efficiency are SUPPORTING, not the win. The win REQUIRES closing the ~10pt accuracy gap (Fable scorer tweak) —
+a hard bet vs a purpose-trained SOTA retriever.** GPU DEFERRED (fusion reads + efficiency table only matter IF the
+gap closes; CPU ceiling already conclusive) — economize; everything rides on Fable's accuracy path.
