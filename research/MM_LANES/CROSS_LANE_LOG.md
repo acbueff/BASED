@@ -347,3 +347,14 @@ inference + E2E QA @ matched-TOKEN budget vs page-retrieval + long docs + multi-
 - **Unifying thesis: "page → region → token reversibility" — page-quantization is the binding constraint.** Verdict:
   a genuine beats-baseline contribution CAPS/ColQwen2 don't own EXISTS below page level; nothing >~1-in-3. E2 = the
   only accuracy-target-above-baseline route. → consolidate with the PAQ-T page-gate result, surface to human.
+
+### 2026-07-15 · ORCHESTRATOR · PAQ-T zero-shot gate = PAQ_T_VIABLE (recall gap to ColQwen2 CLOSED via expert-head)
+`scripts/paq_t_gate.py --run` (target-total 6000, all 903 q, held-out-doc expert-head CV). VERDICT PAQ_T_VIABLE,
+worst per-cell recall gap = **−0.96pt** (parity). Held-out expert-head recall@b: longdocurl **0.674** vs ColQwen2
+0.664 (in-harness); mmlongdoc **0.628** vs 0.536 → PAQ-T matches/beats ColQwen2 on page-selection recall, ZERO-SHOT.
+Attribution: coarse-mean 0.494/0.443 → hires-mean 0.523/0.460 (res +0.02-0.03) → expert-heldout 0.674/0.628
+(**expert-head gain +0.15-0.17** = the big lever; CAPS's insight — mean-agg dilutes). Picked heads layers 18-21
+(21_10 in both cells; CAPS ~layer27). CAVEATS: (1) RECALL parity ≠ ACCURACY parity → PAQ-T read-eval REQUIRED next;
+(2) expert-head selection IS CAPS's method → novelty stays multi-query amortization; (3) res capped (OOM) not full.
+→ the −10pt accuracy gap was largely a MEAN-AGG artifact. Non-inferiority (Sol bar b) now plausibly reachable
+zero-shot. NEXT: PAQ-T accuracy read-eval (read expert-head top-b pages, score vs ColQwen2). Verdict paq_t_gate_verdict.json.
