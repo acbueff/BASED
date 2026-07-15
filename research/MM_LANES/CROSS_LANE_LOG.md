@@ -448,3 +448,25 @@ cross-family review (codex+Sol non-MAX) in flight.
   watch: the reader's recall→accuracy CONVERSION may be the real wall (page-selection already converts ±0.2/q yet
   nets to parity) → neither below-page nor calibration may beat rf. Human gates the multi-GPU-day builds. Nothing
   built/no GPU spent on B/C yet.
+
+### 2026-07-16 · ORCHESTRATOR · B+C combined design review (codex+Sol non-MAX) = HOLD BOTH (no kill); fixes folded
+Archived `research/reviews/paqt_2026-07-16/BC_DESIGN_{codex,sol}.txt`. Both lanes fixable, ~15-25% each for the
+mandate beat. Convergent:
+- **[PROGRAM-LEVEL, dominant] The 80-doc pin has been tuned on across the program → make it DEVELOPMENT-ONLY for
+  BOTH lanes; SEAL the fresh 73/45 doc set for ONE joint one-touch final eval** (ColQwen2 run there once; both-cell
+  adversarially-imputed doc-cluster LB95>0 = the ONLY mandate claim). B must NOT consume it as its transfer gate.
+- **Better DECISION bet = C** (cheap falsification); **better MANDATE bet = B** (starts at parity, native-res read).
+- **Shared wall (real):** paq_t already has higher recall+precision than ColQwen2 yet parity → both lanes may be
+  polishing selection while the reader's recall→ACCURACY CONVERSION is the true wall; C adds a coarse-stripe loss.
+- **C fixes:** S1 must use ORIGINAL M-RoPE positions incl. rope_delta (NOT scalar n_ctx; the page-scoring crop
+  doesn't transfer to gathered-cache decode) + a sparse-gather≡full-mask stepwise-logit test = HARD go/no-go (kill C
+  if it fails); relabel "matched-token"→nominal-5% OR impose a common absolute budget; 903/907 coverage → impute
+  in-cluster; raster-stripe → grid-aware 2-D tiles on dev, freeze one shape; longdoc mandate-guard on the screen.
+- **B fixes:** external doc-disjoint train/dev + sealed test (no transfer-gate-on-test); specify the FINAL
+  mandate-harness (bootstrap-internal missingness + adversarial imputation + one res policy); pHash alone
+  insufficient → add OCR/text-MinHash provenance; fresh mmlo = 244 q/45 docs (BELOW the 250-q floor → needs a
+  >3-4pt effect or more docs); specify packed Q/K-LoRA + LoRA-off invariance test; freeze ONE seed (no CV-select).
+- **GPU order (cheapest-first, human-gated):** C's corrected ≤3-doc IDENTITY spike first (hours; the go/no-go);
+  B's CPU data/provenance/fresh-pin/mixture build CONCURRENT (no GPU); no B feature dump until its fixes frozen.
+Commits →8aeca23 (+ this). Nothing built/no GPU on B/C. **→ human: authorize the cheapest-first plan (C identity
+spike + B CPU prep) under the sealed-test discipline, or adjust.**

@@ -147,3 +147,22 @@ honest clean-win odds **~15–25%** (Sol) / 20–35% (codex). REQUIRED fixes bef
 ### Revised cost: this is a MULTI-DAY build (external data sourcing + provenance + external-selection + packed-context
 training infra + fresh confirmatory set + a fair CAPS baseline + latency/memory), NOT ~1 GPU-day. → HUMAN re-confirm
 scope before building (the reviews materially raised B's cost + lowered its odds vs the initial spec).
+
+## Cross-family review round 2 (codex + Sol, 2026-07-16) — HOLD; folded fixes
+Verdict: **HOLD; no GPU until the split/provenance/packed-training/final-harness are frozen.** Better MANDATE bet
+than C (starts from parity, keeps native-res reading), but:
+- **[PROGRAM-LEVEL, dominant] The fresh 73/45 set must NOT be consumed by the transfer gate.** Transfer/selection
+  happens on OFF-benchmark dev (MP-DocVQA val, document-disjoint train/dev) + the 80-doc pin as dev; the 73/45 set
+  is SEALED for the one-touch joint final eval (shared with C). Using it for the transfer gate = selection-on-test.
+- **[BLOCKER] Specify the FINAL mandate-enforcing harness** (not just recall-vs-head transfer): reuse
+  paq_t_readeval's doc-cluster bootstrap with missingness INSIDE the bootstrap + adversarial imputation + ONE
+  deterministic resolution policy (no OOM ladder).
+- **[BLOCKER] pHash alone insufficient provenance** → add OCR/text-MinHash (or source-doc provenance), thresholds
+  frozen externally.
+- **[MAJOR] Fresh-set power:** exact 433 long-q/73 docs, 244 mmlo-q/45 docs → mmlongdoc BELOW the 250-q floor;
+  likely needs a >3–4pt effect to clear LB95 with 45 clusters. Budget for this (may need more fresh mmlo docs or a
+  larger-effect target).
+- **[MAJOR] Packed-context matching partial:** MP-DocVQA ≤20 pages vs targets up to ~108 → specify the packed
+  Q/K-LoRA training procedure + the LoRA-off invariance test concretely.
+- **[MAJOR] Anti-gaming contradiction** ("select seed by CV" vs "no best seed") → freeze ONE primary seed/config;
+  others = robustness only.

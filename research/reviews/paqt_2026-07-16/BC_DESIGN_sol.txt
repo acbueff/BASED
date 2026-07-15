@@ -1,0 +1,61 @@
+The cached pricing reproduces exactly. A more serious cross-lane issue emerged: C tunes on 30 docs then “confirms” on an 80-doc superset, while B uses the proposed fresh set as a transfer gate before final evaluation. Neither leaves an untouched final test as written. I’m finishing the two independent lane audits before the gate verdict.
+The [Lane B audit](3a43f75c-2156-4d09-aafa-2314fe3ce6db) has completed; Lane C remains in progress.## Gate verdict
+Both independent audits ([C](9548c54d-30f0-455c-88f9-25209a99f3d9), [B](3a43f75c-2156-4d09-aafa-2314fe3ce6db)) converge: **HOLD both current designs.** Retain C’s tiny engineering spike; do not start B’s feature dump yet.
+
+## Lane C — PAQ-KV
+CPU pricing verified exactly on 903 baseline-pairable queries:
+
+- LongDocURL full−ColQwen2: **+0.0332, LB95 −0.0010**.
+- MMLongDoc: **+0.0681, LB95 +0.0317**.
+- Oracle−full denoising room is established only on LongDocURL: **+0.0637, LB95 +0.0316**. MMLongDoc is **+0.0349, LB95 −0.0020**.
+- Oracle rereads gold pages at higher resolution, so oracle−full does not isolate distractor removal from resolution.
+
+1. **[BLOCKER] Adaptive confirmation.** The 30-doc screen is contained in the 80-doc “confirmatory” set, and it selects readout/block/configuration. A beat on all 80 would be benchmark-adapted.
+
+2. **[BLOCKER] S1 is necessary but insufficient—and P4’s stated position rule is wrong.** Qwen3-VL text continuation uses the original M-RoPE position including `rope_delta`, not scalar `n_ctx`. Require:
+   - 100%-gather versus vanilla, and
+   - noncontiguous 5%-gather versus a full-cache additive mask over identical positions,
+   
+   with stepwise-logit equality. The second test is what validates sparse gathering. DeepStack itself is not fatal.
+
+3. **[BLOCKER] Primary comparison is not matched-token.** It compares 5% coarse-cache tokens against 5% native-resolution pages “by each method’s own unit.” A cell-mean \(r'\) sensitivity does not remove that confound. Either impose one common absolute resource budget or call the primary comparison nominal-5%, not matched-token.
+
+4. **[BLOCKER] Coverage is currently 903/907.** The pin has 463+444 queries; cached ColQwen2 has 463+440. Rerun those four baseline rows or predeclare the baseline-pairable universe. Missing PAQ-KV rows must be inserted as method=0/baseline=1 inside each document cluster before bootstrap.
+
+5. **[MAJOR] Partition accounting is inconsistent.** The prose budgets page-label scaffold, while the build plan partitions visual runs and treats outside-run tokens separately. Make the full prefix MECE.
+
+6. **[MAJOR] Raster stripes are a serious accuracy risk, not an implementation blocker.** A 64-token block is only ~1.5–2 rows at the coarse render. That is especially dangerous for tables/charts, where LongDocURL cannot afford any loss relative to full. Add grid-aware 2-D tiles to development comparison and freeze one shape before final evaluation.
+
+7. **[MINOR] KV arithmetic:** 147,456 B/token × 65,536 is **9.0 GiB** (9.66 GB), not 9.2 GiB.
+
+**C verdict:** authorize only the corrected ≤3-doc identity spike. No screen until sparse-mask equivalence passes.
+
+## Lane B — calibration
+The motivating numbers reproduce, but the interpretation is too strong:
+
+- PAQ-T recall: **0.683 vs 0.664** and **0.626 vs 0.536**.
+- Accuracy: LongDocURL **+0.0058, LB95 −0.0178**; MMLongDoc **+0.0284, LB95 +0.0008**.
+- The 141/670/61 strata and ±0.2 effects are exact, but cover the original **872**, not combined 903 rows. They are associative post-selection strata, not evidence that training-induced recall changes cause equal accuracy changes.
+
+1. **[BLOCKER] The fresh test is consumed by the transfer gate.** The mixture is evaluated on the fresh 73/45 docs to decide whether LoRA proceeds, then those docs become final evaluation. That is method selection on the test set.
+
+2. **[BLOCKER] No final mandate-enforcing harness is specified.** The proposed scripts stop at recall-versus-single-head transfer. The existing harness performs missingness only as a point diagnostic, outside bootstrap, and permits an adaptive resolution ladder.
+
+3. **[BLOCKER] pHash alone is insufficient provenance.** It can miss crops, rerenders, or text-equivalent pages. Add OCR/text MinHash or equivalent source-text/document provenance, with thresholds frozen externally.
+
+4. **[MAJOR] Fresh-set power was overstated.** Exact eligible counts are **433 LongDocURL queries / 73 docs** and **244 MMLongDoc queries / 45 docs**. MMLongDoc is below the claimed 250-query floor and likely needs roughly a >3–4-point effect to clear LB95 with 45 clusters.
+
+5. **[MAJOR] Packed-context matching is only partial.** The feature dump uses the same renderer, but MP-DocVQA has ≤20 pages versus target documents up to 108–110. The actual packed Q/K-LoRA training procedure and LoRA-off invariance test remain unspecified.
+
+6. **[MAJOR] Anti-gaming remains contradictory.** “Select seed by CV” conflicts with “no best seed.” Freeze one primary seed/configuration; treat other seeds as robustness. External estimates need document-disjoint train/dev/locked-test or nested CV.
+
+**B verdict:** better accuracy bet than C, but no GPU until the split, provenance, packed-training, and final accuracy harness are frozen.
+
+## Cross-lane decision
+- **Better mandate bet: B.** It starts from accuracy parity and retains native-resolution reading. C must discard 95% of cache tokens and still outperform full on LongDocURL.
+- **GPU order: correct with modification.** Run C’s corrected ≤3-doc identity spike first; it is cheaper than B’s ~5k-query external feature dump. CPU data/provenance work for B can proceed concurrently.
+- **Shared failure mode: real.** Higher page recall and precision already failed to yield a robust two-cell accuracy beat. Both lanes may be manipulating selection while reader conversion remains the wall; C adds a coarse-stripe loss channel.
+- **Kill now?** No hypothesis-level kill. Hold B’s GPU dump; kill C immediately if sparse gather≠full-mask or original M-RoPE positions cannot be preserved.
+
+## Single most important change
+Make the current 80-doc pin **development-only** for both lanes and seal the 73/45 set for one joint final evaluation after every surviving configuration is frozen. Do not use it for B’s transfer gate. Run ColQwen2 once there, require one deterministic policy, and compute both-cell adversarially imputed doc-cluster LB95>0.

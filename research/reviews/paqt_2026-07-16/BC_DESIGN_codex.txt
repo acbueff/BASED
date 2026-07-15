@@ -1,0 +1,105 @@
+## Blocker-First Review
+
+### Lane C (`PAQ-KV / E2`) — `research/design_notes/paqc_e2_paqkv_design_2026-07-16.md`
+
+- **[BLOCKER C1] Longdoc mandate math is brutally thin and correctly priced, but it changes what “success” means.**  
+  Recomputed from `research/paq_results.jsonl` with `paq.cluster_lb95` logic:  
+  - `longdocurl`: `full - retrieval_fresh = +0.0332`, `LB95 = -0.0010` (straddles zero)  
+  - `mmlongdoc`: `+0.0681`, `LB95 = +0.0317`  
+  So on `longdocurl`, **matching full is not enough**; you need denoising above full.  
+  Denoise room (`oracle - full`) is **robust only on longdocurl**:  
+  - `longdocurl`: `+0.0637`, `LB95 = +0.0316`  
+  - `mmlongdoc`: `+0.0349`, `LB95 = -0.0020` (not robust)
+
+- **[MAJOR C2] Screen gate can greenlight the lane while still missing the mandate on longdocurl.**  
+  Current G-B is pooled-only at screen. Given your mandate is both-cell `LB95 > 0`, this can pass on mmlongdoc strength while longdocurl remains dead-on-arrival.
+
+- **[MAJOR C3] Identity test is valid and should remain hard go/no-go.**  
+  The planned gathered-cache identity check (text identity + per-step logits tolerance) is the right test for M-RoPE/cache-position correctness before any scaling.
+
+- **[MAJOR C4] “Matched token budget vs page budget” is still a fairness attack surface unless the realized-token arm is co-primary.**  
+  You are comparing method-native units (token blocks vs pages) and allowing full prefill amortization. That is defendable, but only if realized token accounting and amortized prefill costs are front-and-center in the main table, not appendix.
+
+- **[MAJOR C5] Raster-stripe risk is real, and on this margin it can be fatal.**  
+  At 64-token blocks + coarse render, CHA/TAB/figure evidence may be under-resolved; because longdocurl needs denoising-over-full, not parity-to-full, this is a true kill-risk, not just noise.
+
+### Lane B (`LoRA calibration`) — `research/design_notes/paqt_lora_calibration_design_2026-07-16.md` + `paqb_data_harness_spec_2026-07-16.md`
+
+- **[BLOCKER B1] Internal spec conflict must be resolved before implementation starts.**  
+  §2 still describes benchmark-picked expert heads (`21_11/21_18`), while §8 correctly says **everything must be selected externally**. If not resolved in one canonical spec, this is a leak risk in practice.
+
+- **[BLOCKER B2] Clean-claim requirements are now mostly correct, but only if enforced exactly.**  
+  The revised plan (drop MoLoRAG, external selection, fresh `73/45` set, one-touch benchmark) is the right direction. If any of these are relaxed, a “beat” is reviewer-rejectable.
+
+- **[MAJOR B3] The transfer premise is numerically sound, but the headroom is thin.**  
+  I recomputed your stratum math on paired rows (`n=872`):  
+  - PAQ-T recall-higher stratum (`n=141`): `Δacc = +0.206`  
+  - ColQ recall-higher stratum (`n=61`): `Δacc = -0.249`  
+  This supports the premise that selection quality converts to accuracy, but it also means you must **shrink losses and grow wins**; tie-only fixes are not enough for a robust two-cell beat.
+
+- **[MAJOR B4] Packed-context train/infer match is addressed in the harness spec, good.**  
+  The external feature dump path is explicitly designed to mirror the benchmark packed render path; that directly addresses a major prior credibility hole.
+
+- **[MINOR B5] MP-DocVQA-val + pHash + fresh set is sufficient for an off-benchmark claim if fully frozen/audited.**  
+  It’s not perfect (domain mismatch risk remains), but methodologically it is defensible if the provenance report and one-touch eval discipline are strict.
+
+---
+
+## Cross-Lane Call
+
+- **Better bet right now:** **C** for immediate decision value (cheap, fast falsification, no training provenance burden).  
+- **GPU sequencing:** **Yes**, `C`’s ≤3-doc identity spike before `B`’s feature dump is the right order.  
+- **Shared failure mode:** both lanes can still lose at recall→accuracy conversion (different mechanisms, same wall).  
+- **Kill decision now:**  
+  - Kill **old B spec** (pre-§8 assumptions).  
+  - Keep **revised B** only behind its cheap transfer gate.  
+  - Do **not** kill C before S1/S2 spike; it’s the highest information-per-GPU-hour step you have.
+
+---
+
+## Single Most Important Change Before Any GPU
+
+- **Add a mandate-aligned longdoc guard to C’s screen gate** (not pooled-only).  
+  Concretely: require a **longdocurl-specific positive trajectory** (at minimum `LB95(paqkv-rf) > 0` on screen or a predeclared equivalent denoise-above-full proxy), otherwise stop.  
+  This one change prevents spending confirmatory GPU on a path that can never satisfy your two-cell mandate.
+
+---
+
+```172:199:scripts/paq.py
+def cluster_lb95(rows: List[Dict], key_a: str, key_b: str, n_boot: int = 10000, seed: int = 0) -> Dict:
+    """Doc-CLUSTER paired bootstrap with EQUAL CELL weighting...
+    ...
+    for _ in range(n_boot):
+        cm = []
+        for c in cells:
+            docs = list(by[c])
+            samp = [docs[rng.randrange(len(docs))] for _ in docs]     # resample DOCS with replacement
+            cm.append(cell_mean(by[c], samp))
+```
+
+```181:190:research/design_notes/paqc_e2_paqkv_design_2026-07-16.md
+**Primary (the mandate bar, frozen before any GPU):**
+`PAQKV_BEATS` iff doc-cluster paired LB95(paqkv − retrieval_fresh) > 0 in **BOTH** cells {longdocurl,
+mmlongdoc} at r=5%, with `paq.cluster_lb95` (10k boot, seed 0) on 100%-coverage pairs...
+...
+Any residual missing row is adversarially imputed paqkv=0 / retrieval_fresh=1 INSIDE the bootstrap...
+```
+
+```343:347:research/design_notes/paqc_e2_paqkv_design_2026-07-16.md
+**Screen gates (frozen before the run):**
+- G-A (ceiling transfer): per-cell mean(paqkv@5%) ≥ mean(full) − 0.02 on the screen pairs.
+- G-B (bar trajectory): pooled LB95(paqkv − rf) > 0 on screen n...
+```
+
+```35:37:research/design_notes/paqt_lora_calibration_design_2026-07-16.md
+- **Adapter:** LoRA on the reader's ... at the expert layer(s) identified by the
+  clean recall gate (layer 21; heads 21_11/21_18)...
+```
+
+```110:113:research/design_notes/paqt_lora_calibration_design_2026-07-16.md
+2. **[BLOCKER — selection leak] Select EVERYTHING externally.**
+...
+Benchmark-picked layer 21 / heads 21_11,21_18 = ABLATION ONLY ...
+```
+
+

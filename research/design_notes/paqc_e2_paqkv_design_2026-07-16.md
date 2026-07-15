@@ -479,3 +479,22 @@ org spend — the screen answers G-A/G-B/G-C in ONE GPU-day because every baseli
 - §3 pricing script: scratchpad `e2_pricing.py` (doc-cluster bootstrap identical to `paq.cluster_lb95`,
   10k boot, seed 0); re-run cost ≈ 1 min CPU. Key outputs quoted verbatim in §3 tables.
 - KV math: 36 × 2 × 8 × 128 × 2 B = 147,456 B/token; 64K tokens → 9.2 GiB.
+
+## Cross-family review round 2 (codex + Sol, 2026-07-16) — HOLD; folded fixes
+Verdict: **HOLD (not kill); authorize ONLY the corrected ≤3-doc identity spike.** Fixes (Sol + codex):
+- **[PROGRAM-LEVEL, dominant] SEAL the fresh 73/45 doc set as a ONE-TOUCH joint final test; the 80-doc pin is
+  DEVELOPMENT-ONLY for BOTH lanes.** The 30-doc screen ⊂ 80-doc "confirmatory" (adaptive confirmation) → a beat on
+  80 is benchmark-adapted. All config/readout/block-shape frozen on dev (30/80-doc pin); ColQwen2 run ONCE on the
+  sealed 73/45; both-cell adversarially-imputed doc-cluster LB95>0 there = the ONLY mandate claim.
+- **[BLOCKER] S1 correction:** Qwen3-VL text continuation uses the ORIGINAL M-RoPE position incl. `rope_delta`, NOT
+  scalar n_ctx (the `past.crop(n_ctx)` page-scoring fix does NOT transfer to gathered-cache decode). Hard go/no-go =
+  (a) 100%-gather ≡ vanilla AND (b) noncontiguous 5%-gather ≡ full-cache ADDITIVE MASK over identical positions,
+  stepwise-logit equality. KILL C immediately if sparse-gather ≠ full-mask or positions can't be preserved.
+- **[BLOCKER] Matched-token honesty:** 5% coarse-cache tokens vs 5% native-res pages is NOT matched-token → either
+  impose ONE common absolute resource budget OR relabel the primary comparison "nominal-5%" (not "matched-token").
+- **[BLOCKER] Coverage 903/907:** rerun the 4 mi_phone baseline rows or predeclare the pairable universe; missing
+  paqkv rows = method 0/baseline 1 IN-CLUSTER before bootstrap.
+- **[MAJOR] Raster stripes:** 64-tok block ≈ 1.5–2 rows at coarse render → dangerous for tables/charts (longdocurl
+  can't afford loss vs full). Add grid-aware 2-D tiles to DEV comparison; freeze one shape before the sealed eval.
+- **[MAJOR] MECE partition; KV = 9.0 GiB (not 9.2).**  Better immediate DECISION bet = C (cheap falsification);
+  better MANDATE bet = B (Sol). Shared wall = reader recall→accuracy conversion (C adds a coarse-stripe loss channel).
