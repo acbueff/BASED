@@ -310,3 +310,21 @@ CPU-selftest green. CPU ceiling (--analyze, n=903, doc-cluster): oracle-best-of-
 efficiency are SUPPORTING, not the win. The win REQUIRES closing the ~10pt accuracy gap (Fable scorer tweak) —
 a hard bet vs a purpose-trained SOTA retriever.** GPU DEFERRED (fusion reads + efficiency table only matter IF the
 gap closes; CPU ceiling already conclusive) — economize; everything rides on Fable's accuracy path.
+
+### 2026-07-15 · FABLE + ORCHESTRATOR · CAPS scooped the method; only PAQ-T has headroom; regime escape DEAD
+Fable note `research/design_notes/fable_paq_vs_colqwen_2026-07-15.md`.
+- **CAPS (ACL 2026, Zhu et al.) already publishes reader-attention page selection beating ColPali on OUR benchmarks**
+  (MMLongBench R@5 78.9 vs 72.0); its TRAINING-FREE variant lands just below ColPali (70.9) — matching our result —
+  and light LoRA calibration (scoring adapter, reader frozen, 6.4k off-benchmark triplets, expert-head not mean,
+  full page res) flips the sign. → the "attention selects pages" METHOD is NOT novel; training-free PAQ can't beat
+  a trained retriever (us + 2 papers).
+- **Priced on cached data (zero GPU):** REGIME escape DEAD — PAQ loses BOTH strata (single-gold −0.110, multi-gold
+  −0.086); no question-type where attention>retrieval. Cascade headroom exists (ColQwen2 recall@3b 0.84/0.76 vs @b
+  0.69/0.56) but realizing it needs a reranker better-than-ColQwen2-within-its-shortlist → a CALIBRATED head, not raw PAQ.
+- **Only viable win-path = PAQ-T** (expert-head + higher scoring-res + CAPS-style LoRA calibration; ~20-40% for
+  parity/win, requires a scoring-adapter LoRA build). Oracle headroom +0.10 real (not saturation); coarse ~70 tok/page
+  vs ColQwen2 ~1024 patches = resolution starvation likely a big chunk of the −0.10. Cheap PAQ-T gate FIRST (Fable):
+  4×-res + expert-head ZERO-SHOT recall vs ColQwen2 — stop if >10pt below (LoRA won't close it).
+- **Surviving narrative (even if PAQ-T wins) = "one coarse prefill, MANY queries" (multi-query amortization +
+  reversibility)** — CAPS is single-query + concedes this regime; NOT "attention beats retrievers." Best realistic
+  outcome = non-inferiority + multi-query-amortization/efficiency, not a clean beat. → SURFACED to human as strategic fork.
