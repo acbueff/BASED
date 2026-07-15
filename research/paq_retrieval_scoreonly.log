@@ -1,0 +1,116 @@
+=== paq_retrieval_arms --score-only (ColQwen2+CLIP embed/rank, no reads) start 2026-07-15T07:06:18Z ===
+[paq_retrieval] pin=research/paq_confirm_pin.json budgets=[0.025, 0.05, 0.1] | PHASE A (ColQwen2 + CLIP) ...
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   0%|          | 3/731 [00:00<01:01, 11.82it/s]Loading weights:  19%|█▊        | 137/731 [00:00<00:01, 483.81it/s]Loading weights:  29%|██▉       | 214/731 [00:00<00:00, 570.09it/s]Loading weights:  40%|███▉      | 290/731 [00:00<00:00, 619.58it/s]Loading weights:  53%|█████▎    | 389/731 [00:00<00:00, 734.51it/s]Loading weights:  75%|███████▌  | 550/731 [00:00<00:00, 1001.48it/s]Loading weights:  98%|█████████▊| 716/731 [00:00<00:00, 1201.28it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 823.13it/s] 
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 6046.93it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Traceback (most recent call last):
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1773, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 684, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/auto/configuration_auto.py", line 1483, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/hub.py", line 498, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1773, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_retrieval_arms.py", line 226, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_retrieval_arms.py", line 221, in main
+    execute(args.score_only, budgets); return
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_retrieval_arms.py", line 198, in execute
+    scores = phase_a(pin, budgets)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_retrieval_arms.py", line 94, in phase_a
+    cqp = ColQwen2Processor.from_pretrained(COLQWEN_ID)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/colpali_engine/models/qwen2/colqwen2/processing_colqwen2.py", line 52, in from_pretrained
+    instance = super().from_pretrained(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/processing_utils.py", line 1421, in from_pretrained
+    args = cls._get_arguments_from_pretrained(pretrained_model_name_or_path, processor_dict, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/processing_utils.py", line 1535, in _get_arguments_from_pretrained
+    tokenizer = cls._load_tokenizer_from_pretrained(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/processing_utils.py", line 1482, in _load_tokenizer_from_pretrained
+    tokenizer = auto_processor_class.from_pretrained(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 688, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/configuration_utils.py", line 629, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/hub.py", line 498, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+=== EXIT 1 (2026-07-15T07:06:25Z) ===

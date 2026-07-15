@@ -263,3 +263,18 @@ ColPali/ColQwen2 (SOTA, downloaded) + CLIP, fresh + stale.
 - **Deferred/nice:** static-control robustness (M/perms/agg) + efficiency table (run after retrieval gate passes);
   aggregation/layer/head ablations; token-KV bridge; faithful KVzip/SnapKV. DROP counting (single-query).
 - Lane A building retrieval arms + relabels + paq_aaai_analyses.py (v4, un-frozen). Orchestrator runs the retrieval GPU pass, then re-freezes.
+
+### 2026-07-15 · ORCHESTRATOR · DECISIVE RETRIEVAL GATE = REVERSAL — PAQ LOSES to ColQwen2-fresh
+The reviewers' #1 threat REALIZED. PAQ vs deployable retrievers @ b=5%, 903 q, doc-cluster LB95:
+- **PAQ − ColQwen2-FRESH (SOTA doc retriever, re-rank/query): delta −0.099, LB95 −0.129 → PAQ LOSES.**
+  (ColQwen2-fresh 0.512 vs paq 0.385 longdocurl; 0.328 vs 0.258 mmlongdoc.)
+- PAQ − ColQwen2-STALE (commit once): +0.145 (LB95 +0.101) ✅ ; PAQ − CLIP-fresh: +0.162 (+0.128) ✅.
+- **Interpretation:** REVERSIBILITY (re-select > commit-once) is REAL + GENERAL — holds for PAQ's attention scorer
+  AND for ColQwen2 (fresh 0.512 >> stale 0.216). But PAQ's attention selector is NOT the best selector — a SOTA
+  dense retriever re-ranked per query BEATS it. So PAQ is NOT a superior routing METHOD; the honest finding is the
+  multi-query REVERSIBILITY REGIME (exactly Sol's predicted reframe). The frozen gate (paq vs paq_stale/gold_static)
+  still passes — but that gate never included a strong deployable retriever; the secondary retrieval comparison is decisive.
+- **MANDATE TENSION:** human forbids a boundary/regime paper + expects a METHOD that beats baselines. PAQ loses to
+  the strongest deployable baseline (ColQwen2-fresh). LaTeX/Fable build HALTED. SURFACED to human as a hard fork:
+  reframe-to-regime (forbidden?) / pivot to a method that beats ColQwen2 (Lane D learned head or hybrid; speculative,
+  GPU-days) / efficiency-angle (PAQ training-free+reader-reused but LESS accurate → weak) / human reconsiders scope.

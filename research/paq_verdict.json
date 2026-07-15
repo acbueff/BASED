@@ -17,7 +17,6 @@
       "per_b_means": {
         "0.025": {
           "paq_stale": 0.0574,
-          "best_static": 0.1942,
           "snapkv_stale": 0.0294,
           "h2o": 0.0295,
           "fastv": 0.0261,
@@ -28,12 +27,12 @@
           "paq": 0.2786,
           "attn_max": 0.1684,
           "snapkv_fresh": 0.1085,
+          "gold_frequency_static": 0.1942,
           "full": 0.5456,
           "oracle": 0.6092
         },
         "0.05": {
           "paq_stale": 0.128,
-          "best_static": 0.2778,
           "snapkv_stale": 0.0834,
           "h2o": 0.0453,
           "fastv": 0.0452,
@@ -44,12 +43,15 @@
           "paq": 0.3855,
           "attn_max": 0.3367,
           "snapkv_fresh": 0.2977,
+          "gold_frequency_static": 0.2778,
+          "retrieval_fresh": 0.5124,
+          "clip_fresh": 0.1549,
+          "retrieval_stale": 0.216,
           "full": 0.5456,
           "oracle": 0.6092
         },
         "0.1": {
           "paq_stale": 0.2801,
-          "best_static": 0.4101,
           "snapkv_stale": 0.2355,
           "h2o": 0.0827,
           "fastv": 0.072,
@@ -60,6 +62,7 @@
           "paq": 0.5183,
           "attn_max": 0.4887,
           "snapkv_fresh": 0.4873,
+          "gold_frequency_static": 0.4101,
           "full": 0.5456,
           "oracle": 0.6092
         }
@@ -67,7 +70,7 @@
       "isolation": {
         "paq_acc": 0.38546608835857443,
         "paq_stale_acc": 0.12799952142294613,
-        "best_static_acc": 0.27775853585369853,
+        "gold_frequency_static_acc": 0.27775853585369853,
         "LB95_paq_minus_paq_stale": {
           "delta": 0.25746656693562814,
           "lb95": 0.18439674020198435,
@@ -75,7 +78,7 @@
           "n_docs": 80,
           "n_q": 463
         },
-        "LB95_paq_minus_best_static": {
+        "LB95_paq_minus_gold_frequency_static": {
           "delta": 0.10770755250487568,
           "lb95": 0.044575427448874765,
           "ub95": 0.16417257504879396,
@@ -148,7 +151,7 @@
           "isolation": {
             "paq_acc": 0.39206254016662834,
             "paq_stale_acc": 0.15018422481657775,
-            "best_static_acc": 0.3564515345765346,
+            "gold_frequency_static_acc": 0.3564515345765346,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.24187831535005053,
               "lb95": 0.13719256897343418,
@@ -156,7 +159,7 @@
               "n_docs": 27,
               "n_q": 110
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.03561100559009375,
               "lb95": -0.08138649746571257,
               "ub95": 0.13995203820785215,
@@ -173,7 +176,7 @@
           "isolation": {
             "paq_acc": 0.395655653074864,
             "paq_stale_acc": 0.12184455543223577,
-            "best_static_acc": 0.257162823200559,
+            "gold_frequency_static_acc": 0.257162823200559,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.27381109764262823,
               "lb95": 0.13505208333333335,
@@ -181,7 +184,7 @@
               "n_docs": 27,
               "n_q": 212
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.13849282987430497,
               "lb95": 0.030284036319841952,
               "ub95": 0.22198730816664494,
@@ -198,7 +201,7 @@
           "isolation": {
             "paq_acc": 0.39206254016662834,
             "paq_stale_acc": 0.15018422481657775,
-            "best_static_acc": 0.3564515345765346,
+            "gold_frequency_static_acc": 0.3564515345765346,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.24187831535005053,
               "lb95": 0.13719256897343418,
@@ -206,7 +209,7 @@
               "n_docs": 27,
               "n_q": 110
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.03561100559009375,
               "lb95": -0.08138649746571257,
               "ub95": 0.13995203820785215,
@@ -223,7 +226,7 @@
           "isolation": {
             "paq_acc": 0.395655653074864,
             "paq_stale_acc": 0.12184455543223577,
-            "best_static_acc": 0.257162823200559,
+            "gold_frequency_static_acc": 0.257162823200559,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.27381109764262823,
               "lb95": 0.13505208333333335,
@@ -231,7 +234,7 @@
               "n_docs": 27,
               "n_q": 212
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.13849282987430497,
               "lb95": 0.030284036319841952,
               "ub95": 0.22198730816664494,
@@ -251,7 +254,6 @@
       "per_b_means": {
         "0.025": {
           "paq_stale": 0.0486,
-          "best_static": 0.1096,
           "snapkv_stale": 0.0338,
           "h2o": 0.0338,
           "fastv": 0.0264,
@@ -262,12 +264,12 @@
           "paq": 0.2065,
           "attn_max": 0.0701,
           "snapkv_fresh": 0.06,
+          "gold_frequency_static": 0.1096,
           "full": 0.3965,
           "oracle": 0.4314
         },
         "0.05": {
           "paq_stale": 0.0949,
-          "best_static": 0.1536,
           "snapkv_stale": 0.0745,
           "h2o": 0.0393,
           "fastv": 0.0313,
@@ -278,12 +280,15 @@
           "paq": 0.2577,
           "attn_max": 0.1521,
           "snapkv_fresh": 0.157,
+          "gold_frequency_static": 0.1536,
+          "retrieval_fresh": 0.3284,
+          "clip_fresh": 0.1638,
+          "retrieval_stale": 0.1377,
           "full": 0.3965,
           "oracle": 0.4314
         },
         "0.1": {
           "paq_stale": 0.1823,
-          "best_static": 0.2754,
           "snapkv_stale": 0.1748,
           "h2o": 0.0696,
           "fastv": 0.0486,
@@ -294,6 +299,7 @@
           "paq": 0.3169,
           "attn_max": 0.3163,
           "snapkv_fresh": 0.2951,
+          "gold_frequency_static": 0.2754,
           "full": 0.3965,
           "oracle": 0.4314
         }
@@ -301,7 +307,7 @@
       "isolation": {
         "paq_acc": 0.2576859443601771,
         "paq_stale_acc": 0.0949069264069264,
-        "best_static_acc": 0.15356191637916206,
+        "gold_frequency_static_acc": 0.15356191637916206,
         "LB95_paq_minus_paq_stale": {
           "delta": 0.16277901795325067,
           "lb95": 0.12581550396060123,
@@ -309,7 +315,7 @@
           "n_docs": 80,
           "n_q": 440
         },
-        "LB95_paq_minus_best_static": {
+        "LB95_paq_minus_gold_frequency_static": {
           "delta": 0.10412402798101507,
           "lb95": 0.06280668800822194,
           "ub95": 0.14351339624688145,
@@ -382,7 +388,7 @@
           "isolation": {
             "paq_acc": 0.3209254236152971,
             "paq_stale_acc": 0.13443339361060883,
-            "best_static_acc": 0.2177927557674393,
+            "gold_frequency_static_acc": 0.2177927557674393,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.18649203000468825,
               "lb95": 0.11188524590163933,
@@ -390,7 +396,7 @@
               "n_docs": 27,
               "n_q": 158
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.10313266784785771,
               "lb95": 0.02114381246325691,
               "ub95": 0.18245334727370655,
@@ -407,7 +413,7 @@
           "isolation": {
             "paq_acc": 0.2088599758549466,
             "paq_stale_acc": 0.08401725790987537,
-            "best_static_acc": 0.12450150763544403,
+            "gold_frequency_static_acc": 0.12450150763544403,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.12484271794507121,
               "lb95": 0.07380347952385465,
@@ -415,7 +421,7 @@
               "n_docs": 27,
               "n_q": 149
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.08435846821950257,
               "lb95": 0.020183401827884438,
               "ub95": 0.1401864956508919,
@@ -432,7 +438,7 @@
           "isolation": {
             "paq_acc": 0.3209254236152971,
             "paq_stale_acc": 0.13443339361060883,
-            "best_static_acc": 0.2177927557674393,
+            "gold_frequency_static_acc": 0.2177927557674393,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.18649203000468825,
               "lb95": 0.11188524590163933,
@@ -440,7 +446,7 @@
               "n_docs": 27,
               "n_q": 158
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.10313266784785771,
               "lb95": 0.02114381246325691,
               "ub95": 0.18245334727370655,
@@ -457,7 +463,7 @@
           "isolation": {
             "paq_acc": 0.2088599758549466,
             "paq_stale_acc": 0.08401725790987537,
-            "best_static_acc": 0.12450150763544403,
+            "gold_frequency_static_acc": 0.12450150763544403,
             "LB95_paq_minus_paq_stale": {
               "delta": 0.12484271794507121,
               "lb95": 0.07380347952385465,
@@ -465,7 +471,7 @@
               "n_docs": 27,
               "n_q": 149
             },
-            "LB95_paq_minus_best_static": {
+            "LB95_paq_minus_gold_frequency_static": {
               "delta": 0.08435846821950257,
               "lb95": 0.020183401827884438,
               "ub95": 0.1401864956508919,
@@ -480,11 +486,11 @@
     }
   },
   "belief_gate": {
-    "metric": "ISOLATION: reversibility real iff LB95(paq - paq_stale) > 0 AND LB95(paq - best_static) > 0, ACCURACY, doc-cluster bootstrap (equal cell weighting), pooled over vision cells @ b=5%; LB95 := one-sided 2.5th pct",
+    "metric": "ISOLATION: reversibility real iff LB95(paq - paq_stale) > 0 AND LB95(paq - gold_frequency_static) > 0, ACCURACY, doc-cluster bootstrap (equal cell weighting), pooled over vision cells @ b=5%; LB95 := 2.5th pct = lower end of a two-sided 95% CI (one-sided 97.5% bound)",
     "isolation_all_queries": {
       "paq_acc": 0.32320333823753916,
       "paq_stale_acc": 0.11187466892344593,
-      "best_static_acc": 0.217241910639085,
+      "gold_frequency_static_acc": 0.217241910639085,
       "LB95_paq_minus_paq_stale": {
         "delta": 0.2101227924444394,
         "lb95": 0.1684280972398185,
@@ -492,7 +498,7 @@
         "n_docs": 160,
         "n_q": 903
       },
-      "LB95_paq_minus_best_static": {
+      "LB95_paq_minus_gold_frequency_static": {
         "delta": 0.10591579024294537,
         "lb95": 0.06731400230798738,
         "ub95": 0.14064529372012852,
@@ -505,7 +511,7 @@
     "isolation_answerable_subset": {
       "paq_acc": 0.5826371826371827,
       "paq_stale_acc": 0.18181818181818182,
-      "best_static_acc": 0.3820638820638821,
+      "gold_frequency_static_acc": 0.3820638820638821,
       "LB95_paq_minus_paq_stale": {
         "delta": 0.3947467538903756,
         "lb95": 0.32421003246094543,
@@ -513,7 +519,7 @@
         "n_docs": 137,
         "n_q": 407
       },
-      "LB95_paq_minus_best_static": {
+      "LB95_paq_minus_gold_frequency_static": {
         "delta": 0.20355461393596985,
         "lb95": 0.13522549438042397,
         "ub95": 0.2657738095238095,
@@ -534,10 +540,10 @@
       "mmlongdoc": 80
     },
     "floors_ok": true,
-    "note": "BELIEF GATE (v2). paq is THE method. best_static uses gold -> an ORACLE-STATIC upper bound (ceiling, not a deployable baseline). oracle is NOT a strict ceiling (n_paq_beats_oracle). answerable subset = queries where oracle==1 (reported for robustness)."
+    "note": "BELIEF GATE (v2). paq is THE method. gold_frequency_static uses gold -> a strong GOLD-INFORMED static (NOT accuracy-optimal, NOT a ceiling, not deployable). oracle is NOT a strict ceiling. answerable subset = queries where oracle==1 (reported for robustness)."
   },
   "secondary": {
-    "note": "REPORTED, not the belief gate. h2o/fastv/lookm/kvzip are <= random gold-recall (strawman-attackable) -> the honest comparators are paq_stale/best_static/snapkv_stale/snapkv_fresh; beating snapkv_fresh is NOT required (weak port).",
+    "note": "REPORTED, not the belief gate. h2o/fastv/lookm/kvzip are <= random gold-recall (strawman-attackable) -> the honest comparators are paq_stale/gold_frequency_static/snapkv_stale/snapkv_fresh; beating snapkv_fresh is NOT required (weak port).",
     "endpoint_best_of_family": {
       "method": "paq",
       "method_acc": 0.32320333823753916,
@@ -602,7 +608,7 @@
         "n_docs": 160,
         "n_q": 903
       },
-      "best_static": {
+      "gold_frequency_static": {
         "delta": 0.10591579024294537,
         "lb95": 0.06731400230798738,
         "ub95": 0.14064529372012852,
@@ -624,6 +630,47 @@
         "n_q": 903
       }
     },
+    "paq_vs_DEPLOYABLE_RETRIEVAL": {
+      "retrieval_fresh": {
+        "paq_minus_retrieval_fresh": {
+          "delta": -0.09880029985316036,
+          "lb95": -0.12856491483930385,
+          "ub95": -0.07160669581299041,
+          "n_docs": 160,
+          "n_q": 903
+        },
+        "n_q": 903,
+        "n_docs": 160,
+        "paq_acc": 0.32320333823753916,
+        "retrieval_fresh_acc": 0.4227200609430809
+      },
+      "retrieval_stale": {
+        "paq_minus_retrieval_stale": {
+          "delta": 0.1447089254109296,
+          "lb95": 0.1005733435849781,
+          "ub95": 0.18483667853036997,
+          "n_docs": 160,
+          "n_q": 903
+        },
+        "n_q": 903,
+        "n_docs": 160,
+        "paq_acc": 0.32320333823753916,
+        "retrieval_stale_acc": 0.17786377891010774
+      },
+      "clip_fresh": {
+        "paq_minus_clip_fresh": {
+          "delta": 0.16220784206440336,
+          "lb95": 0.12828944233427736,
+          "ub95": 0.19686942084494935,
+          "n_docs": 160,
+          "n_q": 903
+        },
+        "n_q": 903,
+        "n_docs": 160,
+        "paq_acc": 0.32320333823753916,
+        "clip_fresh_acc": 0.15925418042913098
+      }
+    },
     "fresh_safeguard_lb95(paq-snapkv_fresh)": {
       "delta": 0.09423936507492078,
       "lb95": 0.06854665781333902,
@@ -633,5 +680,5 @@
     }
   },
   "verdict": "REVERSIBILITY_ISOLATED",
-  "route": "PAQ (per-query re-selection) beats BOTH its OWN commit-once scorer (paq_stale) AND the oracle-static best single commitment (best_static), LB95>0 doc-clustered -> reversibility IS the mechanism -> fund the >=500 confirmatory (headline: per-query re-selection > commit-once at matched page budget)."
+  "route": "PAQ (per-query re-selection) beats BOTH its OWN commit-once scorer (paq_stale) AND the gold-informed static (gold_frequency_static), LB95>0 doc-clustered -> reversibility IS the mechanism -> fund the >=500 confirmatory (headline: per-query re-selection > commit-once at matched page budget)."
 }
