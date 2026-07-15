@@ -32,8 +32,11 @@ Read-eval combined near-full coverage (872 paired q; `paq_t_readeval_recover.py`
   reader-attention can't recover even trained → §7 risk. Stratify these by evidence-source/cross-page before/after.
 
 ## 2. Method — PAQ-T-LoRA (toggleable selection-adapter on the frozen reader)
-- **Adapter:** LoRA on the reader's (Qwen3-VL-8B) attention Q/K projections at the expert layer(s) identified by the
-  clean recall gate (layer 21; heads 21_11/21_18). Rank small (r=8–16). **Enabled ONLY for the scoring forward**
+- **Adapter:** LoRA on the reader's (Qwen3-VL-8B) attention Q/K projections at expert layer(s). **[CANONICAL —
+  supersedes any benchmark-picked reference below; codex BC-review B1 + §8 BLOCKER-2]: the expert layer(s)/head(s)
+  and ALL hyperparameters are selected on OFF-benchmark dev (MP-DocVQA val) by document — NOT on our benchmarks.
+  The clean-recall-gate layer 21 / heads 21_11,21_18 are DIAGNOSTIC/ABLATION ONLY (they were chosen on our gold →
+  carrying them into the primary claim leaks).** Rank small (r=8–16). **Enabled ONLY for the scoring forward**
   (question preview over the coarse doc prefill); **DISABLED for the answer-generation read** (full-res selected
   pages) → the reader that ANSWERS is byte-identical to the frozen baseline (Finding-2-immune; single deployed
   model + a small selection adapter). PEFT enable/disable per forward.

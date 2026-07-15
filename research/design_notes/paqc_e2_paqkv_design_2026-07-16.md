@@ -344,11 +344,18 @@ the granularity isolation), optional `noreq@5%` (question-KV not recomputed — 
 - G-A (ceiling transfer): per-cell mean(paqkv@5%) ≥ mean(full) − 0.02 on the screen pairs.
 - G-B (bar trajectory): pooled LB95(paqkv − rf) > 0 on screen n (per-cell CIs will be wide at 30 docs; pooled
   is the honest screen statistic; per-cell is the confirmatory's job).
+- **G-B-long [MANDATE GUARD, codex BC-review C2 — added 2026-07-16]:** because the mandate needs BOTH cells and
+  longdocurl requires DENOISING ABOVE full (full−rf LB95=−0.001 there; the win must come from oracle−full room
+  +0.064/LB95+0.032), the screen must show a longdocurl-specific positive TRAJECTORY, else STOP before
+  confirmatory: require per-cell longdocurl point-delta(paqkv − full) ≥ 0 AND point-delta(paqkv − rf) ≥ +0.02 on
+  the screen pairs (a denoise-above-full proxy; per-cell LB95>0 is under-powered at 30 docs but the sign+margin
+  must be there). Pooled-only G-B can pass on mmlongdoc strength while longdocurl is dead-on-arrival — this guard
+  prevents spending confirmatory GPU on a path that can never satisfy the two-cell mandate.
 - G-C (mechanism): LB95(paqkv − random_block) > 0 AND wrongq collapses (paqkv − wrongq LB95 > 0) AND
   paqkv ≥ page_attend (granularity actually pays; if page_attend ≈ paqkv, the win — if any — is
   "attend-don't-re-read," a different, weaker paper).
 - G-D: budget curve monotone toward full.
-Any G-A/G-B fail → STOP; the residual is a negative-result section, not a submission (mandate forbids it).
+Any G-A/G-B/G-B-long fail → STOP; the residual is a negative-result section, not a submission (mandate forbids it).
 G-C page_attend-parity → re-scope claim before confirmatory or stop.
 
 ### 4.4 Confirmatory (only on full screen pass; ~1.5–2 GPU-days)
