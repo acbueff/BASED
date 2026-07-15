@@ -289,3 +289,15 @@ Human chose "pivot to beat ColQwen2." Cheap-kill (CPU, cached scores, 903 q):
   (all layers/heads) via a GPU feature-only pass; train a PROBE (logistic reg) on gold with HELD-OUT-DOC CV;
   gate = probe top-b beats ColQwen2-fresh in gold-recall (LB95>0) on held-out docs. If probe can't beat ColQwen2
   → learned head DEAD → report (pivot exhausted). If it rescues → build the full head + read-eval. Routed to Lane A.
+
+### 2026-07-15 · SOL (efficiency red-team) · efficiency-ONLY = WEAK-REJECT; concrete bars for a defensible win
+PAQ = "lower-dependency operating point," NOT "better than retrieval" (gives up 7-12.7 acc pts). "Training-free/
+no-retriever" is a real DEPENDENCY property but NOT auto an efficiency result (ColQwen2 off-the-shelf, amortizes
+doc-encoding, cheap MaxSim; PAQ adds reader-scale coarse prefill PER QUERY — may cost MORE). Efficiency-only AAAI
+= weak-reject; rebuttal "−7 to −12.7 pts for an unmeasured efficiency claim" is currently correct. 6%-rescue +
++3.5 oracle-fusion ceiling = weak complementarity.
+**Concrete WIN bars (predeclare):** (a) PAQ within 2-3 pts of ColQwen2, LB95 > −0.03, BOTH cells [non-inferiority
++ dependency story]; OR (b) within 5 pts + a MEASURED ≥2× latency/storage saving or cheaper GPU tier; OR (c)
+realized fusion beats ColQwen2 by ≥~2 pts (narrow). Efficiency measurement must report cold/warm start, retriever
+co-resident vs sequential, index bytes/page, over several queries-per-doc. → real prize = close the accuracy gap
+(Fable tweaks); efficiency table (Lane A) must SHOW savings for framing (b).
