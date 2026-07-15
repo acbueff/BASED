@@ -228,3 +228,20 @@ self-stamped provisional/final) + `paper/figs/` (8 PNGs, currently from partial 
   "consistent with, pending"; (5) refresh 37%-oracle-unanswerable + n_paq_beats_oracle from the confirmatory;
   (6) verify citation keys vs based-wiki bib; (7) version paper/ via nested-repo / git add -f (gitignored);
   (8) cross-family review the FINAL paper's claims before any submission. Then Artifact visual-story (optional).
+
+### 2026-07-15 · ORCHESTRATOR · CONFIRMATORY RESULT (903/907 vision q, 80 docs/cell) = **REVERSIBILITY_ISOLATED, STRENGTHENED**
+Run hit the 10h timeout mid-final-scoring (EXIT 124) at 903/907 vision q; re-scored the flushed rows (CPU, lock
+clear) → the real verdict (commit b653e85). Counting cell truncated (rescope-only, not the primary claim).
+- **BOTH cells now beat BOTH baselines** (screen heterogeneity RESOLVED at 80 docs): paq−paq_stale LB95
+  **+0.184** longdocurl / **+0.126** mmlongdoc; paq−best_static LB95 **+0.045** / **+0.063** (screen mmlongdoc was
+  −0.017). Pooled +0.168 / +0.067. Answerable subset (n=407) stronger: +0.324 / +0.135. floors_ok, 80 docs/cell.
+- **Budget curves monotone all 3 budgets (2.5/5/10%), both cells:** paq > paq_stale + best_static throughout;
+  longdocurl paq@10% 0.518 ≈ full 0.546 (10% of pages ≈ full-context accuracy = the efficiency story).
+- **Mechanism (nuanced, honest):** longdocurl pressure gradient CLEAN (paq−best_static high +0.138 / low +0.036,
+  low not isolated); mmlongdoc benefit BROAD across pressure (low +0.103 / high +0.084, no clean gradient) → frame
+  as "reversibility signature clear on longdocurl; broad benefit on mmlongdoc," NOT a universal gradient.
+- **n_paq_beats_oracle 28** (oracle not a strict ceiling). Figures re-rendered on the final verdict.
+- **STATUS: the first genuine, scrutiny-surviving, confirmatory-STRENGTHENED positive of the program.** Next:
+  finalize paper prose ([SCREEN]→confirmatory numbers + soften best_static "best possible"→"strong gold-informed"
+  + mechanism-nuance + note counting truncated) → cross-family review FINAL claims → human call on submission +
+  Lane D (PAQ-v2). Counting NOT re-run (single-query, not the multi-query headline).
