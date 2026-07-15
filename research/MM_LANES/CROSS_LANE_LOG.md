@@ -328,3 +328,22 @@ Fable note `research/design_notes/fable_paq_vs_colqwen_2026-07-15.md`.
 - **Surviving narrative (even if PAQ-T wins) = "one coarse prefill, MANY queries" (multi-query amortization +
   reversibility)** — CAPS is single-query + concedes this regime; NOT "attention beats retrievers." Best realistic
   outcome = non-inferiority + multi-query-amortization/efficiency, not a clean beat. → SURFACED to human as strategic fork.
+
+### 2026-07-15 · FABLE (extensions) · un-scooped contribution EXISTS but only BELOW page granularity
+Note `research/design_notes/fable_paq_caps_extensions_2026-07-15.md`. **Reframe: page QUANTIZATION (not selection
+quality) is the binding constraint** — ColQwen2 wins page-level, but whole-page budget is wasteful; go below page.
+Open cell (triple-confirmed vs RegionRAG/Snappy/AGREE/VRAG-RL/ViCrop): reader's-own-attention REGION selection @
+inference + E2E QA @ matched-TOKEN budget vs page-retrieval + long docs + multi-query amortized. Nobody has ≥3/4.
+- **E2 "PAQ-KV" (highest EV, 25-35%):** per-query Quest-style REVERSIBLE KV-block selection from the retained
+  full-ctx cache (= the deferred token-level "v2"); no re-read, zero fragmentation. **Accuracy TARGET = full-context,
+  which ALREADY beats ColQwen2-fresh in our confirmatory (+0.033/+0.069)** — only route with target above baseline.
+  Cost = 2-4 day engineering spike (Qwen3-VL block-top-k; M-RoPE/DeepStack caveats) → 150-q screen vs cached arms.
+  Weak point: longdocurl +0.033 inside CI (40-45% pooled-only).
+- **E1 "PAQ-Fovea" (highest novelty = CAPS's own L2 open problem, 15-25%):** expert-head page-rank + within-page
+  heatmap → merged regions → foveated native-res re-read @ token budget matched to ColQwen2@5%-pages; budget from
+  ~2-3 whole pages → evidence regions from ~8-10 pages (attacks the recall deficit). Patch-map = ~free rider on the
+  feature dump; screen MUST include a ColQwen2-patch-region control. Needs a ~+0.14 swing (biggest ask).
+- L1 high-res-alone DEAD (CAPS pre-claims); cross-page-reasoning DEAD (our strata).
+- **Unifying thesis: "page → region → token reversibility" — page-quantization is the binding constraint.** Verdict:
+  a genuine beats-baseline contribution CAPS/ColQwen2 don't own EXISTS below page level; nothing >~1-in-3. E2 = the
+  only accuracy-target-above-baseline route. → consolidate with the PAQ-T page-gate result, surface to human.
