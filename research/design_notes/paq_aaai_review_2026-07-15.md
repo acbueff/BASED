@@ -54,3 +54,20 @@ scale; 2.5th pct = two-sided-95% lower bound (relabel); 80-doc pin ⊇ 30 screen
 (BM25-OCR min + dense; 1-3 GPU-d), static-control robustness (2-4 GPU-d), independent-extension (hours),
 efficiency (hours-1d), 2nd VLM or frame as Qwen3-VL case study, formal mechanism test (hours). Highest de-risk:
 **BM25/retrieval page rank @b=5% on all 903 q, PAQ−retrieval doc-cluster CI + recall + latency.**
+
+---
+## CPU ANALYSES RESULTS (2026-07-15, Lane A, ran on the 903-row confirmatory) — PAPER CORRECTIONS
+**(a) Independent-extension HOLDS (50 NEW docs/cell, n=582):** paq−paq_stale +0.216 [+0.159,+0.269];
+paq−gold_frequency_static +0.108 [+0.059,+0.150]; both LB>0 → REVERSIBILITY_ISOLATED out-of-screen. Per-cell new
+docs: longdocurl gfs +0.089 [+0.004,+0.162]; mmlongdoc +0.127 [+0.083,+0.173]. → the confirmatory IS an independent
+replication. **CORRECTION: PAQ beats gold_frequency_static on BOTH cells (long +0.108, mmlo +0.104); screen mmlo
+−0.017 was small-n noise. Paper "holds on longdocurl not mmlongdoc" → "holds on BOTH."**
+**(b) Mechanism — pressure/reversal FAILS formal test → DEMOTE + drop Fig C.** high−low pressure interaction
+doc-cluster CI: paq−gfs +0.042 [−0.048,+0.130], paq−paq_stale −0.015 [−0.116,+0.080] — both include 0.
+Recall: goldrecall(paq)−goldrecall(gfs) = **+0.092** (NOT ~0 — earlier "recall≈static" was WRONG). Matched-recall
+(n=415): paq−gfs +0.049 [+0.021,+0.076] LB>0. **CORRECTED mechanism: PAQ helps via BOTH coverage (+0.092) AND
+matched-coverage reading (+0.049) — NOT "reading quality not coverage."**
+**(c) Missingness robust:** 4 missing = mmlongdoc doc `mi_phone` qi2-5 (per-doc timeout); worst-case both dirs → still ISOLATED.
+**(d) Estimand:** micro-avg ≈ equal-cell (balanced); gate = equal-cell doc-cluster. Agree here.
+**Scripts:** `scripts/paq_aaai_analyses.py` (CPU); `scripts/paq_retrieval_arms.py` (GPU retrieval producer, incremental,
+ColQwen2+CLIP fresh/stale, migrates best_static→gold_frequency_static). paq.py v4 = relabels only (gate math unchanged).

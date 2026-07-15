@@ -4,7 +4,7 @@
 Spec: research/design_notes/paq_build_spec_2026-07-14.md (Lane C reframe) + TWO rounds of cross-family review
 (codex code-faithfulness + Sol methodology, 2026-07-14): the pre-freeze REVISE and the post-gate RESULT review.
 v2 = the ISOLATION belief gate (below): the v1 best-of-family gate PASSED but was NOT believable — a good single
-commitment (best_static 0.392) nearly matched per-query paq (0.438), so reversibility was never isolated.
+commitment (gold_frequency_static 0.392) nearly matched per-query paq (0.438), so reversibility was never isolated.
 
 ESTIMAND (v1, honest — do NOT overclaim): this harness coarse-scores each doc (~3500 tok), SELECTS a subset of
 PAGES, RE-RENDERS them at full res, and reads. That is **query-conditioned PAGE SELECTION at matched PAGE
@@ -15,7 +15,7 @@ decode over a retained cache is the v2 generalization (state it; don't claim it 
 THE AXIS = REVERSIBILITY (not query-awareness — that fixes the FastV/LOOK-M strawman landmine). Every family
 member runs its CANONICAL algorithm but is deployed STALE: it COMMITS to ONE page subset per doc and reuses it
 for all k queries; it cannot reverse that commitment. PAQ RE-SELECTS per query. Neutralises milestone-12
-(single-query qattn tie -> a different method class re-applied per query). Finding-1 safe (full = ceiling ref),
+(single-query qattn tie -> a different method class re-applied per query). Finding-1 safe (full-context = reference row, not a competitor),
 Finding-2 safe (no training in v1). Benchmarks are multi-query (MMLongBench-Doc ~6.97 q/doc, LongDocURL ~3.6).
 
 ARMS (per query, at page budget b):
@@ -24,16 +24,16 @@ ARMS (per query, at page budget b):
   paq_stale    [ISOLATION]  paq's OWN scorer committed ONCE (min-max-normalised MEAN over first M=min(3,k)
                             queries' paq vectors), reused. SAME scorer as paq -> LB95(paq - paq_stale) isolates
                             REVERSIBILITY and nothing else.
-  best_static  [ISOLATION, oracle-static UPPER BOUND]  the top-k pages by GOLD-frequency across the doc's queries,
-                            one fixed subset reused. The best single commitment possible (uses gold -> a ceiling,
+  gold_frequency_static  [ISOLATION, gold-informed static]  the top-k pages by GOLD-frequency across the doc's queries,
+                            one fixed subset reused. A STRONG gold-informed static (uses gold; NOT accuracy-optimal, NOT a ceiling,
                             not deployable). If paq can't beat this, reversibility buys nothing over a fixed subset.
   snapkv_stale [reported]  SnapKV obs-window, committed from a normalised MEAN over the first M queries, reused.
   h2o/fastv/lookm/kvzip [reported, DEMOTED]  canonical evictors, committed once — but <= random gold-recall
                             (strawman-attackable), so they are NOT the honest comparators. fastv = context-only
                             proxy; lookm -> H2O on image-only pages; kvzip = recv_max proxy (Kim 2505.23416).
   random,trunc [reported]  fixed subset, committed once.
-  snapkv_fresh [REFERENCE]  SnapKV re-run per query (query-aware upper bound; beating it is NOT required — weak port).
-  full, oracle [REFERENCE]  ceiling / gold-evidence (oracle is NOT a strict ceiling — paq beat it on ~13 q @smoke).
+  snapkv_fresh [REFERENCE]  SnapKV re-run per query (query-aware reference; beating it is NOT required — weak port).
+  full, oracle [REFERENCE]  reference rows / gold-evidence (oracle is NOT a strict ceiling — paq beat it on ~13 q).
 
 OOM-SAFE CAPTURE (smoke-GREEN on Qwen3-VL): H2O/FastV/KVzip via PER-LAYER FORWARD HOOKS during a CHUNKED prefill
 with output_attentions=FALSE — under eager attention each layer materialises its (1,H,q,k) weights inside the
@@ -44,13 +44,13 @@ crash). A capture guard hard-fails if no hook sees weights. paq/attn_max/snapkv 
 BELIEF GATE (orchestrator FREEZES before GPU) — ISOLATION of the reversibility mechanism (reviewers' demand;
 the old best-of-family gate false-passed because snapkv_stale is a weak static selector):
   PRIMARY: pooled over the two vision cells, complete-cases, DOC-CLUSTER paired bootstrap (equal cell weighting;
-  LB95 := one-sided 2.5th pct), in ACCURACY. Reversibility is ISOLATED iff BOTH
-      LB95(paq - paq_stale) > 0   AND   LB95(paq - best_static) > 0.
+  LB95 := lower end of a two-sided 95% CI [2.5th pct]), in ACCURACY. Reversibility is ISOLATED iff BOTH
+      LB95(paq - paq_stale) > 0   AND   LB95(paq - gold_frequency_static) > 0.
   REVERSIBILITY_ISOLATED -> fund the >=500 confirmatory (headline: per-query re-selection > commit-once at
   matched page budget, mechanism-isolated). REVERSIBILITY_NOT_ISOLATED (either includes 0) -> a good single
   commitment matches per-query re-selection -> only the thin/known 'qattn > SnapKV' survives -> DO NOT fund.
   Power floors (enforced): both vision cells + >=50 complete queries & >=15 docs per cell (else INSUFFICIENT).
-  SECONDARY (reported, not belief): best-of-family endpoint + paq-vs-honest-comparators (paq_stale/best_static/
+  SECONDARY (reported, not belief): best-of-family endpoint + paq-vs-honest-comparators (paq_stale/gold_frequency_static/
   snapkv_stale/snapkv_fresh) + all-query AND answerable(oracle>0) subset.
   Strata are EXPLORATORY (document-level split; NOT gate criteria): commitment_pressure (=distinct_gold /
   (0.05*n_pages)), gold_dispersion — reversibility is HYPOTHESISED largest under high commitment pressure.
@@ -105,18 +105,22 @@ STALE_M = 3                        # stale arms commit from an aggregate over th
 
 # reversibility taxonomy (the heart of PAQ) — enforced in select_arm + proven in the selftest.
 # THE BELIEF GATE (v2, reviewer-demanded ISOLATION): reversibility is real ONLY if PAQ (re-select per query)
-# beats its OWN scorer committed once (paq_stale) AND the ORACLE-STATIC best single commitment (best_static).
-# paq_stale isolates the mechanism (SAME scorer, only reversibility differs); best_static is the upper bound of
+# beats its OWN scorer committed once (paq_stale) AND the GOLD-INFORMED static (gold_frequency_static).
+# paq_stale isolates the mechanism (SAME scorer, only reversibility differs); gold_frequency_static is a strong gold-informed static of
 # any commit-once strategy. snapkv_stale's weakness was a weak-static-selector artifact, not the cost of committing.
-STALE_ARMS = ("paq_stale", "best_static", "snapkv_stale", "h2o", "fastv", "lookm", "kvzip", "random", "trunc")
+STALE_ARMS = ("paq_stale", "gold_frequency_static", "snapkv_stale", "h2o", "fastv", "lookm", "kvzip", "random", "trunc")
 RESELECT_ARMS = ("paq", "attn_max", "snapkv_fresh")                                  # re-select per query
-ISOLATION_COMPARATORS = ("paq_stale", "best_static")     # BOTH must be beaten (LB95>0) to believe the mechanism
-HONEST_COMPARATORS = ("paq_stale", "best_static", "snapkv_stale", "snapkv_fresh")    # the fair comparators
+ISOLATION_COMPARATORS = ("paq_stale", "gold_frequency_static")     # BOTH must be beaten (LB95>0) to believe the mechanism
+HONEST_COMPARATORS = ("paq_stale", "gold_frequency_static", "snapkv_stale", "snapkv_fresh")    # the fair comparators
+# DEPLOYABLE query-conditioned RETRIEVAL comparators (the AAAI #1-threat experiment). Produced by the GPU merge
+# script scripts/paq_retrieval_arms.py and REPORTED here if present; they are NOT in ALL_ARMS/the gate, so the
+# frozen belief-gate math and re-scoring of the retrieval-free confirmatory are unchanged.
+RETRIEVAL_ARMS = ("retrieval_fresh", "retrieval_stale", "clip_fresh")
 QUERY_AGNOSTIC_FAMILY = ("h2o", "fastv", "lookm", "kvzip", "random", "trunc")        # SECONDARY (<= random recall)
 BEAT_FAMILY = ("snapkv_stale",) + QUERY_AGNOSTIC_FAMILY   # secondary best-of-family endpoint (reported, not belief)
 ALL_ARMS = (*STALE_ARMS, *RESELECT_ARMS)
 # --gate-only = ALL arms but only at b=5% and skipping the full-context read (the isolation gate needs paq,
-# paq_stale, best_static, and oracle; the secondary endpoints need the rest).
+# paq_stale, gold_frequency_static, and oracle; the secondary endpoints need the rest).
 GATE_ARMS = ALL_ARMS
 
 
@@ -170,7 +174,7 @@ def cluster_lb95(rows: List[Dict], key_a: str, key_b: str, n_boot: int = 10000, 
     key_a,key_b. Resamples DOCUMENTS (not queries) with replacement within each cell — a doc's queries move
     together because they share the doc AND the one committed stale subset, so query-level bootstrap is
     anti-conservative pseudoreplication (Sol #5). Statistic = UNWEIGHTED mean over cells of each cell's mean
-    per-query diff. LB95 := one-sided 2.5th percentile; UB95 := 97.5th percentile of the bootstrap distribution."""
+    per-query diff. LB95 := 2.5th percentile = lower end of a TWO-sided 95% CI (equivalently a one-sided 97.5% bound), NOT 'one-sided 95%'; UB95 := 97.5th percentile."""
     import random as _r
     by = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in rows:
@@ -219,18 +223,18 @@ def endpoint_cluster(rows: List[Dict], method_key: str, family: Sequence[str] = 
 
 def isolation_verdict(rows: List[Dict]) -> Optional[Dict]:
     """THE BELIEF GATE (reviewer-demanded). Reversibility is ISOLATED iff PAQ (re-select per query) beats BOTH
-    (a) paq_stale — its OWN scorer committed once (same scorer -> the delta IS reversibility) AND (b) best_static
-    — the oracle-static best single commitment (upper bound of commit-once). Both LB95>0 in ACCURACY,
+    (a) paq_stale — its OWN scorer committed once (same scorer -> the delta IS reversibility) AND (b) gold_frequency_static
+    — a strong GOLD-INFORMED static commitment (uses gold; not accuracy-optimal, not a ceiling). Both LB95>0 in ACCURACY,
     doc-clustered, pooled over cells. If EITHER includes 0 -> REVERSIBILITY_NOT_ISOLATED (the only surviving
     claim is the thin/known 'our qattn selector > SnapKV'; do NOT fund the confirmatory)."""
     if not rows or "paq" not in rows[0]:
         return None
     vs_stale = cluster_lb95(rows, "paq", "paq_stale")
-    vs_static = cluster_lb95(rows, "paq", "best_static")
+    vs_static = cluster_lb95(rows, "paq", "gold_frequency_static")
     isolated = (vs_stale["lb95"] > 0) and (vs_static["lb95"] > 0)
     acc = lambda k: sum(r[k] for r in rows) / len(rows)
-    return {"paq_acc": acc("paq"), "paq_stale_acc": acc("paq_stale"), "best_static_acc": acc("best_static"),
-            "LB95_paq_minus_paq_stale": vs_stale, "LB95_paq_minus_best_static": vs_static,
+    return {"paq_acc": acc("paq"), "paq_stale_acc": acc("paq_stale"), "gold_frequency_static_acc": acc("gold_frequency_static"),
+            "LB95_paq_minus_paq_stale": vs_stale, "LB95_paq_minus_gold_frequency_static": vs_static,
             "ISOLATED": isolated,
             "verdict": "REVERSIBILITY_ISOLATED" if isolated else "REVERSIBILITY_NOT_ISOLATED"}
 
@@ -368,9 +372,9 @@ def selftest():
     cl = cluster_lb95(rows_cluster, "m", "f", n_boot=2000)
     assert cl["n_docs"] == 2 and cl["lb95"] <= 0.0, cl        # 2 clusters -> wide CI, not significant
 
-    # ── THE BELIEF GATE = ISOLATION. paq must beat BOTH paq_stale AND best_static in ACCURACY. ──
-    def isorows(paq, paq_stale, best_static, ndocs=8):
-        return [{"cell": c, "doc_name": f"{c}{d}", "paq": paq, "paq_stale": paq_stale, "best_static": best_static}
+    # ── THE BELIEF GATE = ISOLATION. paq must beat BOTH paq_stale AND gold_frequency_static in ACCURACY. ──
+    def isorows(paq, paq_stale, gold_frequency_static, ndocs=8):
+        return [{"cell": c, "doc_name": f"{c}{d}", "paq": paq, "paq_stale": paq_stale, "gold_frequency_static": gold_frequency_static}
                 for c in ("c1", "c2") for d in range(ndocs)]
     # (a) paq beats both -> ISOLATED
     iv = isolation_verdict(isorows(1, 0, 0))
@@ -379,9 +383,9 @@ def selftest():
     iv2 = isolation_verdict(isorows(1, 1, 0))
     assert not iv2["ISOLATED"] and iv2["verdict"] == "REVERSIBILITY_NOT_ISOLATED", iv2
     assert iv2["LB95_paq_minus_paq_stale"]["lb95"] <= 0
-    # (c) best_static (oracle-static) matches paq even though paq beats paq_stale -> still NOT isolated
+    # (c) gold_frequency_static (gold-informed static) matches paq even though paq beats paq_stale -> still NOT isolated
     iv3 = isolation_verdict(isorows(1, 0, 1))
-    assert not iv3["ISOLATED"] and iv3["LB95_paq_minus_best_static"]["lb95"] <= 0
+    assert not iv3["ISOLATED"] and iv3["LB95_paq_minus_gold_frequency_static"]["lb95"] <= 0
 
     # ── SECONDARY best-of-family endpoint still works with paq as method (kvzip counterexample) ──
     def mkrows(accs):
@@ -647,10 +651,10 @@ def stale_paq(perq_paq: List[List[float]], m: int = STALE_M) -> List[float]:
 
 
 def gold_frequency(queries: List[Dict], n_pages: int) -> List[float]:
-    """best_static score = per-page GOLD-frequency across the doc's queries (# queries whose gold set includes
-    the page). select_budget on this = the top-k pages by gold-frequency = the ORACLE-STATIC best single
-    commitment (commit-once UPPER BOUND; uses gold, so it is a ceiling not a deployable baseline). If per-query
-    paq cannot beat even this, reversibility buys nothing over the best possible fixed subset."""
+    """gold_frequency_static score = per-page GOLD-frequency across the doc's queries (# queries whose gold set includes
+    the page). select_budget on this = the top-k pages by gold-frequency = a STRONG GOLD-INFORMED static
+    commitment (uses gold, so it is NOT deployable and NOT accuracy-optimal — a strong gold-informed reference,
+    not a ceiling). If per-query paq cannot beat even this, reversibility buys little over a strong fixed subset."""
     freq = [0.0] * n_pages
     for q in queries:
         for g in q["gold_page_indices"]:
@@ -712,7 +716,7 @@ def _score_docs_vision(cell, docs, be, model, proc, budgets=BUDGETS, arms=ALL_AR
         stale = dict(stale_fam)
         stale["snapkv_stale"] = stale_snapkv([perq[qi]["snapkv"] for qi in range(len(d["queries"]))])  # first-M agg
         stale["paq_stale"] = stale_paq([perq[qi]["paq"] for qi in range(len(d["queries"]))])   # OWN scorer, once
-        stale["best_static"] = gold_frequency(d["queries"], n)                                 # oracle-static UB
+        stale["gold_frequency_static"] = gold_frequency(d["queries"], n)                            # strong gold-informed static
         stale["random"] = [rng.random() for _ in range(n)]
         stale["trunc"] = [-i for i in range(n)]
         for qi, qq in enumerate(d["queries"]):
@@ -801,7 +805,7 @@ def contest_counting(be, reader, smoke=0, budgets=BUDGETS, arms=ALL_ARMS, read_f
         rng = random.Random(0)
         stale["snapkv_stale"] = stale_snapkv([qu["snapkv"]])   # 1 query -> M=1 (stale==fresh trivially here)
         stale["paq_stale"] = stale_paq([qu["paq"]])            # 1 query -> == paq ranking (no reversibility)
-        stale["best_static"] = gold_frequency([{"gold_page_indices": needle}], len(ctxs))
+        stale["gold_frequency_static"] = gold_frequency([{"gold_page_indices": needle}], len(ctxs))
         stale["random"] = [rng.random() for _ in ctxs]
         stale["trunc"] = [-i for i in range(len(ctxs))]
         pq = {"paq": qu["paq"], "attn_max": qu["attn_max"], "snapkv_fresh": qu["snapkv"]}
@@ -910,6 +914,9 @@ def _complete_rows(rows, b, need):
             row["full"] = r["single"]["full"]
         for a in need:
             row[a] = acc[a]
+        for a in RETRIEVAL_ARMS:                 # OPTIONAL deployable-retrieval comparators (carried if present)
+            if acc.get(a) is not None:
+                row[a] = acc[a]
         out.append(row)
     return out
 
@@ -985,37 +992,48 @@ def score_and_route(path: str = OUT, pin_path: str = PIN) -> Dict:
     fam_ep = endpoint_cluster(pooled, "paq") if pooled else None
     fresh = cluster_lb95(pooled, "paq", "snapkv_fresh") if pooled else None
     honest = {c: cluster_lb95(pooled, "paq", c) for c in HONEST_COMPARATORS if pooled and c in pooled[0]}
+    # DEPLOYABLE RETRIEVAL comparison (AAAI #1 threat): PAQ vs each retrieval arm on rows where that arm scored
+    # (paired doc-cluster). Present only after scripts/paq_retrieval_arms.py has merged them; empty otherwise.
+    retrieval = {}
+    for c in RETRIEVAL_ARMS:
+        sub = [r for r in pooled if c in r]
+        if len(sub) >= 50 and len({r["doc_name"] for r in sub}) >= 15:
+            retrieval[c] = {"paq_minus_" + c: cluster_lb95(sub, "paq", c),
+                            "n_q": len(sub), "n_docs": len({r["doc_name"] for r in sub}),
+                            "paq_acc": sum(r["paq"] for r in sub) / len(sub),
+                            f"{c}_acc": sum(r[c] for r in sub) / len(sub)}
 
     if not floors_ok:
         verdict, route = "INSUFFICIENT_POWER", ("both vision cells + >=50 complete queries & >=15 docs/cell "
                                                 "required; expand the pin / investigate OOM skips before gating")
     elif iso_all and iso_all["ISOLATED"]:
         verdict, route = "REVERSIBILITY_ISOLATED", (
-            "PAQ (per-query re-selection) beats BOTH its OWN commit-once scorer (paq_stale) AND the oracle-static "
-            "best single commitment (best_static), LB95>0 doc-clustered -> reversibility IS the mechanism -> fund "
+            "PAQ (per-query re-selection) beats BOTH its OWN commit-once scorer (paq_stale) AND the "
+            "gold-informed static (gold_frequency_static), LB95>0 doc-clustered -> reversibility IS the mechanism -> fund "
             "the >=500 confirmatory (headline: per-query re-selection > commit-once at matched page budget).")
     else:
         verdict, route = "REVERSIBILITY_NOT_ISOLATED", (
-            "a GOOD single commitment (paq_stale and/or best_static) matches per-query re-selection (LB95 includes "
+            "a GOOD single commitment (paq_stale and/or gold_frequency_static) matches per-query re-selection (LB95 includes "
             "0) -> reversibility is NOT isolated -> the only surviving claim is the thin/known 'our qattn selector "
             "> SnapKV' -> DO NOT fund the confirmatory; recede / rescope per the ladder.")
 
     summary["belief_gate"] = {
-        "metric": "ISOLATION: reversibility real iff LB95(paq - paq_stale) > 0 AND LB95(paq - best_static) > 0, "
+        "metric": "ISOLATION: reversibility real iff LB95(paq - paq_stale) > 0 AND LB95(paq - gold_frequency_static) > 0, "
                   "ACCURACY, doc-cluster bootstrap (equal cell weighting), pooled over vision cells @ b=5%; "
-                  "LB95 := one-sided 2.5th pct",
+                  "LB95 := 2.5th pct = lower end of a two-sided 95% CI (one-sided 97.5% bound)",
         "isolation_all_queries": iso_all, "isolation_answerable_subset": iso_ans,
         "n_answerable": len(answerable), "n_paq_beats_oracle": n_paq_beats_oracle,
         "n_complete_by_cell": per_cell_n, "n_docs_by_cell": per_cell_docs, "floors_ok": floors_ok,
-        "note": "BELIEF GATE (v2). paq is THE method. best_static uses gold -> an ORACLE-STATIC upper bound "
-                "(ceiling, not a deployable baseline). oracle is NOT a strict ceiling (n_paq_beats_oracle). "
+        "note": "BELIEF GATE (v2). paq is THE method. gold_frequency_static uses gold -> a strong GOLD-INFORMED static "
+                "(NOT accuracy-optimal, NOT a ceiling, not deployable). oracle is NOT a strict ceiling. "
                 "answerable subset = queries where oracle==1 (reported for robustness)."}
     summary["secondary"] = {
         "note": "REPORTED, not the belief gate. h2o/fastv/lookm/kvzip are <= random gold-recall (strawman-"
-                "attackable) -> the honest comparators are paq_stale/best_static/snapkv_stale/snapkv_fresh; "
+                "attackable) -> the honest comparators are paq_stale/gold_frequency_static/snapkv_stale/snapkv_fresh; "
                 "beating snapkv_fresh is NOT required (weak port).",
         "endpoint_best_of_family": fam_ep,
         "paq_vs_honest_comparators": {c: honest[c] for c in honest},
+        "paq_vs_DEPLOYABLE_RETRIEVAL": retrieval or "not yet merged (run scripts/paq_retrieval_arms.py)",
         "fresh_safeguard_lb95(paq-snapkv_fresh)": fresh}
     summary["verdict"] = verdict
     summary["route"] = route
