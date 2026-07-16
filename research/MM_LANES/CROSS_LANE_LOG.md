@@ -630,3 +630,18 @@ BRANCH B — DEV-bar process died without a verdict (crash/OOM): diagnose (likel
 GLOBAL: freeze bars before GPU; cross-family-review any positive before belief; commit+bus+memory continuously; keep
 the sealed set chmod-guarded; give Fable the retro blind-spot (reader-bound longdocurl) when it decides A3.
 Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
+
+### 2026-07-16 · ORCHESTRATOR · DEV-bar CRASH #2 (mmlongdoc) — V1 longdocurl 80/80 DONE; segmented-resume fix → Fable
+- Monitor bpuspjxsl fired: PID 8623 EXITED WITHOUT VERDICT. V1 progress at death: **longdocurl 80/80 COMPLETE + clean
+  (0 corrupt)**, mmlongdoc 4 complete + 1 partial (died mid q1-2023-bilibili, right after PI_2017 = the SAME large-
+  mmlongdoc region as the original screen crash). No V2, no verdict. GPU freed (165MiB), lock released cleanly (finally
+  ran → Python-level exit, not a bare SIGKILL).
+- DIAGNOSIS: the prefill+preview OOM guard + recorded-skip does NOT prevent this — likely GPU-memory FRAGMENTATION
+  accumulated over the long single-process run (80 longdocurl THEN mmlongdoc); the earlier screen fix only worked
+  because the RESUMED screen ran mmlongdoc in a FRESH short process. dmesg unreadable (can't confirm kernel OOM).
+- FIX (engineering → Fable): run remaining DEV-bar work in SEPARATE FRESH PROCESSES per (variant,cell) segment,
+  resume-skipping only COMPLETE docs and RE-DOING partial docs (drop incomplete q1-2023-bilibili rows, redo fully);
+  add gc/empty_cache between docs + guard the DECODE phase like prefill/preview. PRIORITY: (1) complete V1-mmlongdoc
+  (25 remaining) fresh process → V1 both cells; (2) score_scorer_bar → write paqc_scorer_verdict.json (the decisive V1
+  GO/NO-GO vs the sharpened bar); (3) V2 diagnostic-only, lower priority. Commit per segment. Scoring UNCHANGED
+  (config_hash 8900dffe); sealed pin UNTOUCHED. Orchestrator re-arms a verdict-file/crash monitor.
