@@ -1,0 +1,114 @@
+{
+ "config_hash": "8900dffe...(scoring harness unchanged; segmentation via paqc_seg, no scoring edit)",
+ "bar": "V1 SOLE primary; V2 diagnostic-only. GO iff (a) both-cell LB95(V1-rf)>0 AND (b) longdocurl LB95(V1-V0)>0 AND (c) 73-doc power-matched longdocurl LB95(V1-rf)>0.",
+ "V2_present": false,
+ "means": {
+  "v0": {
+   "longdocurl": {
+    "paqkv": 0.5315,
+    "rf": 0.5124
+   },
+   "mmlongdoc": {
+    "paqkv": 0.4023,
+    "rf": 0.2944
+   }
+  },
+  "v1": {
+   "longdocurl": {
+    "paqkv": 0.5364,
+    "rf": 0.5124
+   },
+   "mmlongdoc": {
+    "paqkv": 0.3811,
+    "rf": 0.2944
+   }
+  },
+  "v2": {
+   "longdocurl": {
+    "paqkv": null,
+    "rf": null
+   },
+   "mmlongdoc": {
+    "paqkv": null,
+    "rf": null
+   }
+  }
+ },
+ "percell_LB95_variant_minus_rf": {
+  "v0": {
+   "longdocurl": {
+    "delta": 0.019069828908366972,
+    "lb95": -0.019177002675012055,
+    "ub95": 0.05920724645758268,
+    "n_docs": 80,
+    "n_q": 463
+   },
+   "mmlongdoc": {
+    "delta": 0.10786359783175072,
+    "lb95": 0.04552439544050282,
+    "ub95": 0.17075720464274682,
+    "n_docs": 30,
+    "n_q": 157
+   }
+  },
+  "v1": {
+   "longdocurl": {
+    "delta": 0.02404569674944593,
+    "lb95": -0.012231653017039476,
+    "ub95": 0.06605849187759005,
+    "n_docs": 80,
+    "n_q": 463
+   },
+   "mmlongdoc": {
+    "delta": 0.08671052938568861,
+    "lb95": 0.02585978835978836,
+    "ub95": 0.14486837540116226,
+    "n_docs": 30,
+    "n_q": 157
+   }
+  },
+  "v2": {
+   "longdocurl": null,
+   "mmlongdoc": null
+  }
+ },
+ "alignment": {
+  "longdocurl": {
+   "expected": 463,
+   "v1": 463,
+   "v0": 463,
+   "v1_complete": true,
+   "v1_v0_aligned": true
+  },
+  "mmlongdoc": {
+   "expected": 157,
+   "v1": 157,
+   "v0": 157,
+   "v1_complete": true,
+   "v1_v0_aligned": true
+  }
+ },
+ "longdocurl_LB95_V1_minus_V0": {
+  "delta": 0.004975867841078953,
+  "lb95": -0.011247140840778488,
+  "ub95": 0.022654432497114435,
+  "n_docs": 80,
+  "n_q": 463
+ },
+ "longdocurl_73doc_LB95_V1_minus_rf": {
+  "delta": 0.02404569674944593,
+  "lb95": -0.013790786077011041,
+  "ub95": 0.06754827749182225,
+  "ndraw": 73,
+  "n_docs": 80,
+  "n_q": 463
+ },
+ "conditions": {
+  "a_both_cell_V1_gt_rf": false,
+  "b_long_V1_gt_V0": false,
+  "c_long_73doc_V1_gt_rf": false
+ },
+ "GO": false,
+ "CALL": "NO-GO",
+ "sealed_UNTOUCHED": "research/paqb_fresh_pin.json not read/used"
+}
