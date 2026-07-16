@@ -660,3 +660,23 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - BRANCH A3 (per overnight plan): pose to FABLE — one more cheap probe (coarse→fine two-stage selection, aimed at the
   real oracle−selection gap) OR stop overnight work and HOLD the framing/scope decision for the HUMAN. Framing (mmlongdoc-
   primary method vs new benchmark vs attack reader ceiling) stays the human's call. Do NOT touch sealed pin.
+
+### 2026-07-17 · ORCHESTRATOR · OVERNIGHT STAND-DOWN — extension NO-GO; all method lanes fail both-cell; HELD for human
+- V1 expert-head scorer = clean NEGATIVE (verdict b7df7f0/839bc85). Fresh-process-per-segment fix WORKED (paqc_seg.py;
+  V1-mmlongdoc 30/30, 0 OOM incl. the crash doc; config_hash 8900dffe intact, paqc_spike.py byte-identical).
+- PROGRAM STATE: all three BUILT method-variants fail the both-cell mandate on the SAME wall (longdocurl):
+  B (LoRA/mixture)=STOP; C-V0 (diffuse scorer)=HOLD (long LB95 −0.019); C-V1 (sharp L21.H18)=NO-GO (long LB95 −0.012,
+  LB95(V1−V0) −0.011 n.s., and HURTS mmlongdoc 0.402→0.381). The longdocurl beat is a real-but-sub-significant ~+0.02
+  that NO selection variant converts; high per-doc variance. (NB oracle−rf=+0.071 on longdocurl → perfect selection
+  WOULD win, but our selectors reach only 0.53 vs oracle 0.583.)
+- DECISION (orchestrator): STAND DOWN overnight experimentation. The authorized extension (novel scorer) is exhausted
+  with a clean negative. Remaining options are the HUMAN's framing/scope call (reserved) or a NEW unauthorized axis —
+  not launched autonomously (org spend constrained; avoid the defer-the-decision trap). V2 diagnostic + read-resolution
+  probe DEFERRED as human-steer items. No runaway; GPU idle; lock free; all committed (unpushed); sealed pin UNTOUCHED.
+- MORNING FORK for the human: (1) ACCEPT the honest scoped result (training-free below-page reversible selector BEATS
+  ColQwen2 on mmlongdoc +0.108/LB95 clears, MATCHES on longdocurl) — human judges vs the must-beat-both mandate; (2) a
+  NON-selection longdocurl lever (read-RESOLUTION on selected content) — de-risk FIRST with a cheap diagnostic (does
+  higher-res reading of GOLD longdocurl pages exceed the 0.583 oracle?) before any build; (3) revisit the target
+  benchmark/cell, or attack the reader-conversion ceiling (larger project). Orchestrator rec: (1) is the in-hand result
+  (framing = human's call); if pushing for both-cell, run (2)'s cheap diagnostic before a bigger spend; avoid (3)'s
+  power-chasing. Retro: retro/RETRO_2026-07-16.md. Overnight loop stood down cleanly.
