@@ -545,6 +545,7 @@ def dump_raw_features(pin_path: str, out_path: str = RAW_FEATURES, page_tokens: 
                 assert len(runs) == n
                 with torch.no_grad():
                     o = model(**enc, use_cache=True, output_attentions=False); past = o.past_key_values; del o
+                del enc; torch.cuda.empty_cache()          # free prefill pixel_values + transient eager-attn buffers
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache(); print(f"  {d['doc_name'][:24]} prefill-OOM skip", flush=True); continue
             cap["runs"] = runs
@@ -564,6 +565,7 @@ def dump_raw_features(pin_path: str, out_path: str = RAW_FEATURES, page_tokens: 
                 Hn = S.shape[0]
                 rows.append({"cell": d["cell"], "doc_name": d["doc_name"], "qi": qi, "n_pages": n,
                              "gold": qq["gold_page_indices"], "S": S.half().tolist()})
+            del past; cap["scores"] = {}; torch.cuda.empty_cache()   # per-doc hygiene: drop KV + defrag before next
             print(f"  {d['cell']}/{d['doc_name'][:20]:20s} n={n} q={len(d['queries'])} dumped", flush=True)
         for h in handles:
             h.remove()

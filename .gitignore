@@ -7,6 +7,8 @@ paper_results_*.json
 *_corpus*.json
 *_labels_*.json
 *_train_s*.json
+research/paqb_*_features.json
+research/paqb_smoke_features.json
 logs/
 scratchpad/
 __pycache__/
