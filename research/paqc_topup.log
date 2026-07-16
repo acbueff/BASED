@@ -1,0 +1,102 @@
+[lock] .haste_gpu.lock present: paqc_topup 6068 2026-07-16T21:46:36+0200 (fable C-lane topup) (single-owner assumed)
+[topup] seeded 164 frozen-screen longdocurl rows into research/paqc_topup_results.jsonl
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:43, 17.16it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:05, 144.02it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:03, 176.04it/s]Loading weights:  10%|█         | 78/750 [00:00<00:03, 212.34it/s]Loading weights:  14%|█▎        | 103/750 [00:00<00:02, 220.56it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:02, 221.34it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:02, 220.24it/s]Loading weights:  24%|██▍       | 180/750 [00:00<00:02, 239.93it/s]Loading weights:  27%|██▋       | 204/750 [00:00<00:02, 227.86it/s]Loading weights:  31%|███       | 231/750 [00:01<00:02, 238.53it/s]Loading weights:  34%|███▍      | 257/750 [00:01<00:02, 242.46it/s]Loading weights:  38%|███▊      | 282/750 [00:01<00:01, 237.29it/s]Loading weights:  42%|████▏     | 312/750 [00:01<00:01, 248.59it/s]Loading weights:  45%|████▍     | 337/750 [00:01<00:01, 241.17it/s]Loading weights:  49%|████▉     | 367/750 [00:01<00:01, 249.49it/s]Loading weights:  52%|█████▏    | 392/750 [00:01<00:01, 237.06it/s]Loading weights:  85%|████████▍ | 635/750 [00:01<00:00, 840.73it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 391.56it/s]
+  [screen] skip done longdocurl/4055352 (9 q)
+  [screen] skip done longdocurl/4081036 (20 q)
+  [screen] skip done longdocurl/4097933 (4 q)
+  [screen] skip done longdocurl/4160263 (3 q)
+  [screen] skip done longdocurl/4186893 (7 q)
+  [screen] skip done longdocurl/4192639 (7 q)
+  [screen] skip done longdocurl/4036827 (3 q)
+  [screen] skip done longdocurl/4139004 (7 q)
+  [screen] skip done longdocurl/4114758 (10 q)
+  [screen] skip done longdocurl/4145761 (3 q)
+  [screen] skip done longdocurl/4057714 (6 q)
+  [screen] skip done longdocurl/4056678 (4 q)
+  [screen] skip done longdocurl/4028159 (10 q)
+  [screen] skip done longdocurl/4159151 (3 q)
+  [screen] skip done longdocurl/4080557 (3 q)
+  [screen] skip done longdocurl/4179257 (3 q)
+  [screen] skip done longdocurl/4090028 (6 q)
+  [screen] skip done longdocurl/4096779 (4 q)
+  [screen] skip done longdocurl/4137832 (4 q)
+  [screen] skip done longdocurl/4143372 (3 q)
+  [screen] skip done longdocurl/4174181 (5 q)
+  [screen] skip done longdocurl/4098000 (5 q)
+  [screen] skip done longdocurl/4177235 (3 q)
+  [screen] skip done longdocurl/4031704 (3 q)
+  [screen] skip done longdocurl/4033497 (4 q)
+  [screen] skip done longdocurl/4151215 (9 q)
+  [screen] skip done longdocurl/4056089 (3 q)
+  [screen] skip done longdocurl/4064501 (4 q)
+  [screen] skip done longdocurl/4111897 (4 q)
+  [screen] skip done longdocurl/4146508 (5 q)
+  [screen] longdocurl/4138347          nq=9 ctx=82370 peak=41.6GiB 60s
+  [screen] longdocurl/4034235          nq=4 ctx=132393 peak=56.9GiB 61s
+  [screen] longdocurl/4098399          nq=3 ctx=51746 peak=56.9GiB 14s
+  [screen] longdocurl/4027862          nq=34 ctx=52496 peak=56.9GiB 111s
+  [screen] longdocurl/4064830          nq=8 ctx=75500 peak=56.9GiB 45s
+  [screen] longdocurl/4153823          nq=7 ctx=74714 peak=56.9GiB 44s
+  [screen] longdocurl/4183202          nq=5 ctx=176156 peak=70.3GiB 97s
+  [screen] longdocurl/4023221          nq=3 ctx=107252 peak=70.3GiB 37s
+  [screen] longdocurl/4188879          nq=9 ctx=116822 peak=70.3GiB 85s
+  [screen] longdocurl/4190947          nq=5 ctx=82370 peak=70.3GiB 36s
+  [screen] longdocurl/4156965          nq=8 ctx=55368 peak=70.3GiB 58s
+  [screen] longdocurl/4091457          nq=4 ctx=47918 peak=70.3GiB 17s
+  [screen] longdocurl/4173940          nq=14 ctx=97682 peak=70.3GiB 97s
+  [screen] longdocurl/4187159          nq=4 ctx=49443 peak=70.3GiB 17s
+  [screen] longdocurl/4063909          nq=13 ctx=104743 peak=70.3GiB 97s
+  [screen] longdocurl/4035900          nq=4 ctx=53660 peak=70.3GiB 18s
+  [screen] longdocurl/4055861          nq=5 ctx=57488 peak=70.3GiB 27s
+  [screen] longdocurl/4169843          nq=6 ctx=49443 peak=70.3GiB 24s
+  [screen] longdocurl/4060991          nq=3 ctx=116593 peak=70.3GiB 51s
+  [screen] longdocurl/4022936          nq=5 ctx=59402 peak=70.3GiB 24s
+  [screen] longdocurl/4077046          nq=4 ctx=61316 peak=70.3GiB 23s
+  [screen] longdocurl/4131533          nq=3 ctx=103424 peak=70.3GiB 39s
+  [screen] longdocurl/4091930          nq=10 ctx=51746 peak=70.3GiB 35s
+  [screen] longdocurl/4170122          nq=3 ctx=101510 peak=70.3GiB 36s
+  [screen] longdocurl/4157143          nq=3 ctx=59318 peak=70.3GiB 17s
+  [screen] longdocurl/4040209          nq=3 ctx=88112 peak=70.3GiB 32s
+  [screen] longdocurl/4039789          nq=4 ctx=48532 peak=70.3GiB 17s
+  [screen] longdocurl/4088173          nq=6 ctx=73314 peak=70.3GiB 35s
+  [screen] longdocurl/4181043          nq=3 ctx=85118 peak=70.3GiB 33s
+  [screen] longdocurl/4045421          nq=3 ctx=86198 peak=70.3GiB 27s
+  [screen] longdocurl/4197991          nq=8 ctx=72800 peak=70.3GiB 58s
+  [screen] longdocurl/4165730          nq=4 ctx=48868 peak=70.3GiB 16s
+  [screen] longdocurl/4093172          nq=6 ctx=114908 peak=70.3GiB 69s
+  [screen] longdocurl/4030203          nq=6 ctx=61428 peak=70.3GiB 27s
+  [screen] longdocurl/4033721          nq=7 ctx=88112 peak=70.3GiB 56s
+  [screen] longdocurl/4064762          nq=5 ctx=51746 peak=70.3GiB 30s
+  [screen] longdocurl/4061601          nq=17 ctx=116822 peak=70.3GiB 159s
+  [screen] longdocurl/4022454          nq=4 ctx=98660 peak=70.3GiB 38s
+  [screen] longdocurl/4086173          nq=4 ctx=97682 peak=70.3GiB 39s
+  [screen] longdocurl/4156327          nq=4 ctx=94252 peak=70.3GiB 37s
+  [screen] longdocurl/4155062          nq=3 ctx=56096 peak=70.3GiB 19s
+  [screen] longdocurl/4127644          nq=6 ctx=68972 peak=70.3GiB 38s
+  [screen] longdocurl/4016274          nq=4 ctx=92893 peak=70.3GiB 35s
+  [screen] longdocurl/4140425          nq=3 ctx=83548 peak=70.3GiB 28s
+  [screen] longdocurl/4048779          nq=5 ctx=84284 peak=70.3GiB 33s
+  [screen] longdocurl/4032453          nq=3 ctx=68972 peak=70.3GiB 22s
+  [screen] longdocurl/4005038          nq=5 ctx=88112 peak=70.3GiB 45s
+  [screen] longdocurl/4066338          nq=3 ctx=67058 peak=70.3GiB 22s
+  [screen] longdocurl/4106696          nq=3 ctx=49993 peak=70.3GiB 18s
+  [screen] longdocurl/4082886          nq=4 ctx=110668 peak=70.3GiB 52s
+{
+ "cell": "longdocurl",
+ "n_docs": 80,
+ "n_q": 463,
+ "n_skip_rows": 0,
+ "paqkv5_mean": 0.5315,
+ "rf_mean": 0.5124,
+ "LB95_paqkv5_minus_rf": {
+  "delta": 0.019069828908366972,
+  "lb95": -0.019177002675012055,
+  "ub95": 0.05920724645758268,
+  "n_docs": 80,
+  "n_q": 463
+ },
+ "GO": false,
+ "CALL": "HOLD"
+}
+[topup] wrote research/paqc_topup_verdict.json

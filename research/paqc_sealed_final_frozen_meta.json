@@ -1,0 +1,50 @@
+{
+ "name": "PAQ-C / PAQ-KV SEALED ONE-TOUCH FINAL \u2014 FROZEN CONFIG (NOT YET RUN; awaits GO + Sol sign-off + human go)",
+ "created": "2026-07-16T21:48:49",
+ "status": "FROZEN-PENDING-GO \u2014 do NOT run until the longdocurl DEV top-up bar GO + Sol sign-off + human go",
+ "config": {
+  "method": "PAQ-KV (E2): restricted-attention MASK over the retained full-doc KV (NO gather); positions unchanged (sidesteps M-RoPE/rope_delta)",
+  "selection": "reader question->context attention via eager PREVIEW over the full-doc cache; score 64-tok STRIPE blocks; keep top blocks until cumulative VISUAL tokens >= r*total_visual (nominal budget)",
+  "block": 64,
+  "stripe": "1D contiguous 64-token blocks over visual runs",
+  "tile_control": "8x8 (control arm only; NOT primary)",
+  "spatial_merge": 2,
+  "budget_r": 0.05,
+  "budget_accounting": "NOMINAL-5% of the doc's OWN visual tokens; non-visual scaffold free; realized fraction reported per doc",
+  "backends": {
+   "prefill": "sdpa",
+   "decode": "sdpa (custom 4D additive restricted mask)",
+   "preview": "eager toggle for the tiny question-forward ONLY"
+  },
+  "always_keep": "non-visual scaffold (template/page-labels/separators) + question/generated (causal)",
+  "generation": {
+   "do_sample": false,
+   "max_new_tokens": 128
+  },
+  "target_tokens": 65536,
+  "seed": 0,
+  "identity_guarantee": "keep=100% reproduces vanilla greedy token-for-token (TEST A PASS, paqc_identity_audit.json)",
+  "baseline_for_beat": "FRESH ColQwen2 retrieval pass on the sealed 73/45 docs at b=5%, SAME render/scoring (NO cache exists for the fresh set)",
+  "metric": "doc-cluster paired LB95(paqkv@5% - ColQwen2_fresh) per cell (paq.cluster_lb95, n_boot=10000, seed=0, equal-cell weighting)",
+  "pass_rule": "BOTH cells {longdocurl, mmlongdoc} LB95 > 0",
+  "coverage": "sdpa-prefill/eager-preview two-pass -> 0 OOM at 64-82K ctx; any residual missing -> adversarial impute (paqkv=0 / baseline=1 in-cluster) and STILL require both-cell LB95>0"
+ },
+ "config_hash_sha256": "2fae550700e05caa06b81c9475462e7a76511b93a7b7f7782f93254c5c8a2414",
+ "components": {
+  "harness_file": "scripts/paqc_spike.py",
+  "harness_sha256": "534ab56ad6b0f395e75a122e3f1fc93e305f52bf40a71a7e72a1e618d464f510",
+  "config_json_sha256": "1cf637c8faf6f02411bb2cb0ec70945efe3400a140bfc0be0be744adb6dce4f9",
+  "config_hash = sha256(harness_bytes + canonical_config_json)": "2fae550700e05caa06b81c9475462e7a76511b93a7b7f7782f93254c5c8a2414"
+ },
+ "sealed_set": {
+  "file": "research/paqb_fresh_pin.json",
+  "sha256": "1def74399dc9287d2188da520746994c40b13b519eaec0006ba71dad63267a2c",
+  "cells": {
+   "longdocurl": "73 docs / 433 q",
+   "mmlongdoc": "45 docs / 244 q"
+  },
+  "discipline": "chmod-444 + UNTOUCHED until the one-touch; evaluated EXACTLY ONCE"
+ },
+ "gate_precondition": "longdocurl 80-doc DEV per-cell LB95(paqkv@5% - rf) > 0 (research/paqc_topup_verdict.json). If HOLD, this sealed-final is NOT run (C is mmlongdoc-only, not a mandate pass alone).",
+ "power_caveat": "mmlongdoc 244 q < the 250-q confirmatory floor -> report CI width; longdocurl is the BINDING cell."
+}

@@ -1,0 +1,20 @@
+{
+ "cell": "longdocurl",
+ "n_docs": 80,
+ "n_q": 463,
+ "n_skip_rows": 0,
+ "peak_gib": 70.29,
+ "paqkv5_mean": 0.5315,
+ "rf_mean": 0.5124,
+ "LB95_paqkv5_minus_rf": {
+  "delta": 0.019069828908366972,
+  "lb95": -0.019177002675012055,
+  "ub95": 0.05920724645758268,
+  "n_docs": 80,
+  "n_q": 463
+ },
+ "PRE_FROZEN_BAR": "per-cell doc-cluster LB95(paqkv@5% - rf) > 0 -> GO to one-touch; <=0 -> HOLD",
+ "GO": false,
+ "CALL": "HOLD",
+ "note": "frozen 30-doc SCREEN_OUT/VERDICT untouched; sealed fresh pin UNTOUCHED; paqkv@5% arm byte-identical to the frozen screen (control arms skipped for economy)."
+}

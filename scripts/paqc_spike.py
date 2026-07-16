@@ -765,6 +765,8 @@ SCREEN_META = "research/paqc_screen_frozen_meta.json"
 SCREEN_OUT = "research/paqc_screen_results.jsonl"
 SCREEN_VERDICT = "research/paqc_screen_verdict.json"
 SCREEN_DOCS = 30
+TOPUP_OUT = "research/paqc_topup_results.jsonl"          # longdocurl 80-doc DEV top-up (paqkv@5% only)
+TOPUP_VERDICT = "research/paqc_topup_verdict.json"
 BUDGETS = [0.025, 0.05, 0.10]
 TILE = 8
 RANDOM_SEED = 0
@@ -845,7 +847,12 @@ def _write_skip_rows(out_f, cell, doc, done, cached, reason, ctx_end=None):
     out_f.flush()
 
 
-def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
+def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW, cells=None, paqkv_only=False,
+               out_path=SCREEN_OUT, do_score=True):
+    """cells: restrict to a subset of cells (e.g. ['longdocurl']) for a per-cell top-up. paqkv_only: score ONLY
+    the paqkv@5% (R) arm (the paqkv_0.05 decode is byte-identical to the full-arm run; the control arms are just
+    skipped) — for the pre-frozen per-cell LB95(paqkv@5% - rf) bar. out_path/do_score let a top-up write to a
+    SEPARATE file and skip clobbering the frozen 30-doc SCREEN_VERDICT."""
     import torch
     meta = freeze_screen_meta()
     model, proc = load_model_sdpa()
@@ -856,11 +863,13 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
     by = collections.defaultdict(list)
     for d in pin["docs"]:
         by[d["cell"]].append(d)
-    done = _screen_done(SCREEN_OUT)
-    out_f = open(SCREEN_OUT, "a")
+    done = _screen_done(out_path)
+    out_f = open(out_path, "a")
     torch.cuda.reset_peak_memory_stats()
     peak_gib = 0.0
     for cell in sorted(by):
+        if cells is not None and cell not in cells:
+            continue
         for doc in by[cell][:docs_per_cell]:
             dn = doc["doc_name"]; nq = len(doc["queries"])
             if all((cell, dn, qi) in done for qi in range(nq)):
@@ -922,15 +931,18 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
 
                 try:
                     acc = {}
-                    for b in BUDGETS:
-                        acc[f"paqkv_{b}"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[qi]["stripe"][b]))
-                    acc["tile_5"] = dec(allowed_from_blocks(ctx_end, runs, tiles, perq[qi]["tile5"]))
-                    acc["page_5"] = dec(allowed_from_pages(ctx_end, runs, perq[qi]["page5"]))
-                    acc["random_5"] = dec(allowed_from_blocks(ctx_end, runs, stripe, rand_sel))
-                    pj = wrongq_partner(qi, gold_sets)
-                    acc["wrongq_5"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[pj]["stripe"][R]))
-                    acc["stale_5"] = (dec(allowed_from_blocks(ctx_end, runs, stripe, perq[0]["stripe"][R]))
-                                      if qi >= 1 else None)
+                    if paqkv_only:                          # top-up: ONLY the paqkv@5% (R) arm for the LB95 bar
+                        acc["paqkv_0.05"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[qi]["stripe"][R]))
+                    else:
+                        for b in BUDGETS:
+                            acc[f"paqkv_{b}"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[qi]["stripe"][b]))
+                        acc["tile_5"] = dec(allowed_from_blocks(ctx_end, runs, tiles, perq[qi]["tile5"]))
+                        acc["page_5"] = dec(allowed_from_pages(ctx_end, runs, perq[qi]["page5"]))
+                        acc["random_5"] = dec(allowed_from_blocks(ctx_end, runs, stripe, rand_sel))
+                        pj = wrongq_partner(qi, gold_sets)
+                        acc["wrongq_5"] = dec(allowed_from_blocks(ctx_end, runs, stripe, perq[pj]["stripe"][R]))
+                        acc["stale_5"] = (dec(allowed_from_blocks(ctx_end, runs, stripe, perq[0]["stripe"][R]))
+                                          if qi >= 1 else None)
                 except torch.cuda.OutOfMemoryError:
                     torch.cuda.empty_cache(); print(f"  [screen] DECODE-OOM {cell}/{dn[:14]} q{qi}", flush=True)
                     acc = {"OOM": True}
@@ -949,7 +961,9 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
             print(f"  [screen] {cell}/{dn[:16]:16s} nq={nq} ctx={ctx_end} peak={peak_gib:.1f}GiB {time.time()-t0:.0f}s", flush=True)
     out_f.close()
     del model; torch.cuda.empty_cache()
-    score_screen(peak_gib=peak_gib)
+    if do_score:
+        score_screen(peak_gib=peak_gib)
+    return peak_gib
 
 
 def score_screen(path=SCREEN_OUT, peak_gib=None):
@@ -1080,6 +1094,62 @@ def smoke_largest(k=1):
           f"{'YES' if peak < 90 else 'CHECK'}")
 
 
+def run_topup(cell="longdocurl", docs_per_cell=80):
+    """Pre-frozen-bar DEV TOP-UP: score paqkv@5% on ALL `cell` docs of the 80-doc confirm pin (reusing the 30
+    already-scored screen rows), then the per-cell doc-cluster LB95(paqkv@5% - rf) at full power. The frozen
+    30-doc SCREEN_OUT/SCREEN_VERDICT are LEFT INTACT; the top-up writes its own files. Sealed fresh pin UNTOUCHED.
+    Imputation matches the frozen screen (missing paqkv/rf -> 0)."""
+    # 1) SEED the top-up file with the `cell` rows already scored in the frozen screen (so resume skips them and
+    #    they enter the 80-doc LB95 with their full-arm paqkv_0.05/rf).
+    seeded = 0
+    if not os.path.exists(TOPUP_OUT):
+        dedup = {}
+        if os.path.exists(SCREEN_OUT):
+            for l in open(SCREEN_OUT):
+                try:
+                    r = json.loads(l)
+                except Exception:
+                    continue
+                if r.get("cell") == cell:
+                    dedup[(r["cell"], r["doc"], r["qi"])] = r
+        with open(TOPUP_OUT, "w") as f:
+            for r in dedup.values():
+                f.write(json.dumps(r) + "\n"); seeded += 1
+    print(f"[topup] seeded {seeded} frozen-screen {cell} rows into {TOPUP_OUT}", flush=True)
+    # 2) score the remaining `cell` docs (paqkv@5% only), resume-safe, no clobber of the frozen screen verdict.
+    peak = run_screen(docs_per_cell=docs_per_cell, max_new=GEN_MAX_NEW, cells=[cell], paqkv_only=True,
+                      out_path=TOPUP_OUT, do_score=False)
+    # 3) per-cell LB95(paqkv@5% - rf) at full power (frozen-screen imputation + paq.cluster_lb95 10k seed 0).
+    dedup = {}
+    for l in open(TOPUP_OUT):
+        r = json.loads(l); dedup[(r["cell"], r["doc"], r["qi"])] = r
+    rows = [r for r in dedup.values() if r.get("cell") == cell]
+    for r in rows:
+        if r.get("paqkv_0.05") is None:
+            r["paqkv_0.05"] = 0.0
+        if r.get("rf") is None:
+            r["rf"] = 0.0
+    rr = [{"cell": r["cell"], "doc_name": r["doc"], "paqkv_0.05": r["paqkv_0.05"], "rf": r["rf"]} for r in rows]
+    lb = P.cluster_lb95(rr, "paqkv_0.05", "rf")
+    n_docs = len({r["doc"] for r in rows})
+    n_skip = sum(1 for r in rows if r.get("skip"))
+    go = lb["lb95"] > 0
+    verdict = {"cell": cell, "n_docs": n_docs, "n_q": len(rows), "n_skip_rows": n_skip,
+               "peak_gib": round(peak, 2) if peak else None,
+               "paqkv5_mean": round(sum(r["paqkv_0.05"] for r in rows) / len(rows), 4),
+               "rf_mean": round(sum(r["rf"] for r in rows) / len(rows), 4),
+               "LB95_paqkv5_minus_rf": lb,
+               "PRE_FROZEN_BAR": "per-cell doc-cluster LB95(paqkv@5% - rf) > 0 -> GO to one-touch; <=0 -> HOLD",
+               "GO": go, "CALL": "GO" if go else "HOLD",
+               "note": "frozen 30-doc SCREEN_OUT/VERDICT untouched; sealed fresh pin UNTOUCHED; paqkv@5% arm "
+                       "byte-identical to the frozen screen (control arms skipped for economy)."}
+    json.dump(verdict, open(TOPUP_VERDICT, "w"), indent=1)
+    print(json.dumps({k: verdict[k] for k in ("cell", "n_docs", "n_q", "n_skip_rows", "paqkv5_mean", "rf_mean",
+                                              "LB95_paqkv5_minus_rf", "GO", "CALL")}, indent=1))
+    print(f"[topup] wrote {TOPUP_VERDICT}")
+    return verdict
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
@@ -1087,6 +1157,7 @@ def main():
     ap.add_argument("--smoke-largest", action="store_true", dest="smoke_largest")
     ap.add_argument("--identity-audit", action="store_true", dest="identity_audit")
     ap.add_argument("--screen", action="store_true")
+    ap.add_argument("--topup", action="store_true", help="longdocurl 80-doc DEV top-up (paqkv@5% bar)")
     ap.add_argument("--score-screen", action="store_true", dest="score_screen")
     ap.add_argument("--testA", action="store_true")
     ap.add_argument("--testB", action="store_true")
@@ -1108,6 +1179,8 @@ def main():
             identity_audit(docs_per_cell=args.docs_per_cell); return
         if args.screen:
             run_screen(); return
+        if args.topup:
+            run_topup(); return
         if args.testA:
             test_A(docs_per_cell=args.docs_per_cell, max_new=args.max_new); return
         if args.testB:
