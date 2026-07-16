@@ -221,8 +221,33 @@ def selftest():
     # wrongq partner: disjoint-gold preference then fallback
     assert wrongq_partner(0, [{1}, {1}, {5}]) == 2           # q0 gold {1}; first disjoint is q2 {5}
     assert wrongq_partner(0, [{1}, {1, 2}]) == 1             # no disjoint -> (0+1)%2 = 1
+    # ── SCORER ROUTING (Sol #1: prove --scorer v1 actually applies V1, and differs from V0) ──
+    import torch as _t
+    nL, H, Sq, k = 36, 32, 2, 12
+    layers = []
+    for li in range(nL):
+        ah = _t.zeros(H, Sq, k)
+        ah[:, :, 0] = 1.0                                    # every head/layer points at token 0 (the diffuse mass)
+        if li == EXPERT_LAYER:
+            ah[EXPERT_HEAD, :, :] = 0.0; ah[EXPERT_HEAD, :, 7] = 1.0   # L21.H18 alone points at token 7
+            ah[11, :, :] = 0.0; ah[11, :, 9] = 1.0                     # L21.H11 points at token 9 (for V2)
+        layers.append(ah)
+    def _reduce(scorer):
+        acc, n = None, 0
+        for li, ah in enumerate(layers):
+            c = _scorer_layer_contrib(ah, li, scorer, k)
+            if c is None:
+                continue
+            acc = c.clone() if acc is None else acc + c; n += 1
+        return (acc / n), n
+    v0, n0 = _reduce("v0"); v1, n1 = _reduce("v1"); v2, n2 = _reduce("v2")
+    assert n0 == nL and n1 == 1 and n2 == 1, (n0, n1, n2)            # v0 all layers; v1/v2 only the expert layer
+    assert int(v0.argmax()) == 0, v0                                # diffuse -> token 0 dominates
+    assert int(v1.argmax()) == 7, v1                                # V1 = L21.H18 -> token 7 (DIFFERS from V0)
+    assert int(v0.argmax()) != int(v1.argmax())                     # the head swap changes the ranking
+    assert v2[7] > 0 and v2[9] > 0                                  # V2 {18,11} spreads mass over tokens 7 and 9
     print("paqc_spike selftest: OK (stripe+tile partitions MECE/page-aligned, page units, always-keep, "
-          "block/page select, allowed-mask 100%==causal, wrongq-partner)")
+          "block/page select, allowed-mask 100%==causal, wrongq-partner, scorer-routing v0!=v1 applies L21.H18)")
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -378,13 +403,26 @@ def grid_dims_from_inputs(inputs, merge: int = 2) -> List[Tuple[int, int]]:
 
 # ── question-preview: eager-only question->context attention over the full-doc cache -> per-token scores ──
 # ── SCORER VARIANTS for the block-selection preview (ONLY the scoring signal changes; block/select/mask/budget
-#    all stay identical). L21.H18 was independently rediscovered off-benchmark by the B-lane doc-CV as a high-recall
-#    retrieval head (head 690 = 21*nH + 18, nH=32) -> V1 is anti-leak clean. V2's SET was picked on OUR benchmark
-#    gold -> DEV-derived -> DIAGNOSTIC only, reported honestly. ──
+#    all stay identical). V1 head L21.H18 was OFF-BENCHMARK SELECTED: on MP-DocVQA dev (disjoint from our
+#    benchmarks) H690 = 21*nH+18 (nH=32) was the FULL external-dev recall optimum. It is NOT a per-fold consensus
+#    (per-fold winners were [746,708,690,655]; 690 won 1/4 folds). V2's SET {18,11} was picked on OUR benchmark
+#    gold -> DEV-derived -> DIAGNOSTIC only, cannot authorize anything. ──
 EXPERT_LAYER = 21
-EXPERT_HEAD = 18                                          # V1: single transfer-validated retrieval head (L21.H18)
-EXPERT_HEAD_SET = [18, 11]                                # V2: layer-21 expert-head set (DEV-derived; diagnostic)
+EXPERT_HEAD = 18                                          # V1: off-benchmark-selected head (full external-dev optimum)
+EXPERT_HEAD_SET = [18, 11]                                # V2: layer-21 head set (benchmark-derived; diagnostic)
 SCORERS = ("v0", "v1", "v2")
+
+
+def _scorer_layer_contrib(ah, li, scorer, ctx_end):
+    """Per-token contribution of ONE decoder layer's question->context attention `ah` (H, Sq, k) under `scorer`.
+    Pure (CPU-testable): v0 -> mean over ALL heads + q-rows (every layer contributes); v1/v2 -> ONLY the expert
+    layer contributes (mean over the expert head(s) + q-rows), else None. Returns a (<=ctx_end,) tensor or None."""
+    if scorer == "v0":
+        return ah.mean(dim=0).mean(dim=0)[:ctx_end]
+    if li != EXPERT_LAYER:
+        return None
+    heads = [EXPERT_HEAD] if scorer == "v1" else EXPERT_HEAD_SET
+    return ah[heads].mean(dim=0).mean(dim=0)[:ctx_end]
 
 
 def preview_tok_scores(model, proc, past, ctx_end, full_pos, question, scorer="v0"):
@@ -410,14 +448,10 @@ def preview_tok_scores(model, proc, past, ctx_end, full_pos, question, scorer="v
                     a = o; break
             if a is None:
                 return
-            ah = a[0].float()                                            # (H, Sq, k)
-            if scorer == "v0":
-                s = ah.mean(dim=0).mean(dim=0)[:ctx_end].cpu()           # mean heads + q-rows (per layer)
-            else:
-                if li != EXPERT_LAYER:
-                    return                                               # only the expert layer contributes
-                heads = [EXPERT_HEAD] if scorer == "v1" else EXPERT_HEAD_SET
-                s = ah[heads].mean(dim=0).mean(dim=0)[:ctx_end].cpu()     # mean selected heads + q-rows
+            c = _scorer_layer_contrib(a[0].float(), li, scorer, ctx_end)  # (<=ctx_end,) or None
+            if c is None:
+                return                                                   # non-expert layer under v1/v2
+            s = c.cpu()
             cap["acc"] = s if cap["acc"] is None else cap["acc"] + s
             cap["n"] += 1
         return hook
@@ -871,7 +905,7 @@ def _write_skip_rows(out_f, cell, doc, done, cached, reason, ctx_end=None):
 
 
 def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW, cells=None, paqkv_only=False,
-               out_path=SCREEN_OUT, do_score=True, scorer="v0"):
+               out_path=SCREEN_OUT, do_score=True, scorer="v0", cell_docs=None):
     """cells: restrict to a subset of cells (e.g. ['longdocurl']) for a per-cell top-up. paqkv_only: score ONLY
     the paqkv@5% (R) arm (the paqkv_0.05 decode is byte-identical to the full-arm run; the control arms are just
     skipped) — for the pre-frozen per-cell LB95(paqkv@5% - rf) bar. out_path/do_score let a top-up write to a
@@ -894,7 +928,8 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW, cells=None, paqkv
     for cell in sorted(by):
         if cells is not None and cell not in cells:
             continue
-        for doc in by[cell][:docs_per_cell]:
+        lim = (cell_docs or {}).get(cell, docs_per_cell)     # per-cell doc counts (e.g. long=80, mmlo=30)
+        for doc in by[cell][:lim]:
             dn = doc["doc_name"]; nq = len(doc["queries"])
             if all((cell, dn, qi) in done for qi in range(nq)):
                 print(f"  [screen] skip done {cell}/{dn[:16]} ({nq} q)", flush=True); continue
@@ -974,7 +1009,7 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW, cells=None, paqkv
                 vis_sel = sum(stripe[i]["ntok"] for i in sel5)
                 cb = cached.get((cell, dn, qi), {})
                 rec = {"cell": cell, "doc": dn, "qi": qi, "qid": q["id"], "n_pages": doc["n_pages"],
-                       "ctx_end": ctx_end, "vis_tokens": vis_tot, "vis_sel_5": vis_sel,
+                       "scorer": scorer, "ctx_end": ctx_end, "vis_tokens": vis_tot, "vis_sel_5": vis_sel,
                        "realized_frac_5": round((vis_sel + (ctx_end - vis_tot)) / ctx_end, 4),
                        "wrongq_partner_qi": wrongq_partner(qi, gold_sets),
                        "full": cb.get("full"), "oracle": cb.get("oracle"), "rf": cb.get("retrieval_fresh"),
@@ -1118,11 +1153,13 @@ def smoke_largest(k=1):
           f"{'YES' if peak < 90 else 'CHECK'}")
 
 
-def run_topup(cell="longdocurl", docs_per_cell=80):
+def run_topup(cell="longdocurl", docs_per_cell=80, scorer="v0"):
     """Pre-frozen-bar DEV TOP-UP: score paqkv@5% on ALL `cell` docs of the 80-doc confirm pin (reusing the 30
     already-scored screen rows), then the per-cell doc-cluster LB95(paqkv@5% - rf) at full power. The frozen
     30-doc SCREEN_OUT/SCREEN_VERDICT are LEFT INTACT; the top-up writes its own files. Sealed fresh pin UNTOUCHED.
-    Imputation matches the frozen screen (missing paqkv/rf -> 0)."""
+    Imputation matches the frozen screen (missing paqkv/rf -> 0). V0-ONLY: it reuses V0 frozen-screen rows, so a
+    non-v0 scorer here would silently mix scorers -> use run_scorer_bar() for variants."""
+    assert scorer == "v0", "run_topup reuses V0 frozen-screen rows; for V1/V2 use run_scorer_bar()"
     # 1) SEED the top-up file with the `cell` rows already scored in the frozen screen (so resume skips them and
     #    they enter the 80-doc LB95 with their full-arm paqkv_0.05/rf).
     seeded = 0
@@ -1142,7 +1179,7 @@ def run_topup(cell="longdocurl", docs_per_cell=80):
     print(f"[topup] seeded {seeded} frozen-screen {cell} rows into {TOPUP_OUT}", flush=True)
     # 2) score the remaining `cell` docs (paqkv@5% only), resume-safe, no clobber of the frozen screen verdict.
     peak = run_screen(docs_per_cell=docs_per_cell, max_new=GEN_MAX_NEW, cells=[cell], paqkv_only=True,
-                      out_path=TOPUP_OUT, do_score=False)
+                      out_path=TOPUP_OUT, do_score=False, scorer=scorer)
     # 3) per-cell LB95(paqkv@5% - rf) at full power (frozen-screen imputation + paq.cluster_lb95 10k seed 0).
     dedup = {}
     for l in open(TOPUP_OUT):
@@ -1175,6 +1212,142 @@ def run_topup(cell="longdocurl", docs_per_cell=80):
 
 
 SCORER_SMOKE = "research/paqc_scorer_smoke.json"
+SCORER_FILES = {"v1": "research/paqc_scorer_v1_results.jsonl", "v2": "research/paqc_scorer_v2_results.jsonl"}
+SCORER_VERDICT = "research/paqc_scorer_verdict.json"
+BAR_CELL_DOCS = {"longdocurl": 80, "mmlongdoc": 30}      # longdocurl 80 confirm docs; mmlongdoc 30 frozen-screen docs
+POWER_MATCH_NDRAW = 73                                    # non-razor: match the smaller sealed set (73 long docs)
+
+
+def _cluster_lb95_ndraw(rows, a, b, ndraw, n_boot=10000, seed=0):
+    """Single-cell doc-cluster paired bootstrap drawing `ndraw` docs/replicate (power-matched to a smaller n).
+    rows: dicts with 'doc_name' and 0/1 acc at a,b. LB95 = 2.5th pct of the mean per-query (a-b)."""
+    import random as _r
+    by_doc = collections.defaultdict(list)
+    for r in rows:
+        by_doc[r["doc_name"]].append(r[a] - r[b])
+    docs = list(by_doc)
+
+    def dmean(sample):
+        vals = [d for doc in sample for d in by_doc[doc]]
+        return (sum(vals) / len(vals)) if vals else 0.0
+    point = dmean(docs)
+    rng = _r.Random(seed); dist = []
+    for _ in range(n_boot):
+        samp = [docs[rng.randrange(len(docs))] for _ in range(ndraw)]
+        dist.append(dmean(samp))
+    dist.sort()
+    return {"delta": point, "lb95": dist[int(0.025 * n_boot)], "ub95": dist[int(0.975 * n_boot)],
+            "ndraw": ndraw, "n_docs": len(docs), "n_q": len(rows)}
+
+
+def _load_variant_rows(path):
+    dd = {}
+    if os.path.exists(path):
+        for l in open(path):
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            dd[(r["cell"], r["doc"], r["qid"])] = r          # dedup, keep last (resume-safe)
+    return dd
+
+
+def run_scorer_bar():
+    """DEV BAR (Sol-adjusted): run V1 + V2 (paqkv@5% only) on longdocurl (80 confirm docs) + mmlongdoc (30
+    frozen-screen docs), cached rf/full (NO new ColQwen2). Aborts BEFORE GPU if any scored query lacks cached rf
+    (Sol #2: never impute a missing baseline). Then computes the sharpened verdict."""
+    cached = _cached_baselines()
+    pin = json.load(open(CONFIRM_PIN))
+    by = collections.defaultdict(list)
+    for d in pin["docs"]:
+        by[d["cell"]].append(d)
+    missing = []                                             # Sol #2: complete cached rf REQUIRED or ABORT
+    for cell, nd in BAR_CELL_DOCS.items():
+        for doc in by[cell][:nd]:
+            for qi, q in enumerate(doc["queries"]):
+                if cached.get((cell, doc["doc_name"], qi), {}).get("retrieval_fresh") is None:
+                    missing.append((cell, doc["doc_name"], q["id"]))
+    if missing:
+        raise SystemExit(f"ABORT: {len(missing)} scored queries lack a cached rf (ColQwen2) baseline; never impute "
+                         f"a missing baseline to 0. Missing (cell,doc,qid): {missing[:25]}"
+                         f"{' ...' if len(missing) > 25 else ''}")
+    print(f"[bar] cached rf complete for all {sum(len(by[c][:n]) for c, n in BAR_CELL_DOCS.items())} docs; running V1,V2", flush=True)
+    for scorer in ("v1", "v2"):
+        run_screen(paqkv_only=True, out_path=SCORER_FILES[scorer], do_score=False, scorer=scorer,
+                   cells=list(BAR_CELL_DOCS), cell_docs=BAR_CELL_DOCS)
+    return score_scorer_bar()
+
+
+def score_scorer_bar():
+    """Sharpened GO bar (Sol #3): V1 is the SOLE GO-eligible primary; V2 diagnostic-only. GO iff ALL of:
+    (a) both-cell LB95(V1-rf)>0; (b) longdocurl LB95(V1-V0)>0; (c) 73-doc power-matched longdocurl LB95(V1-rf)>0.
+    Method-only imputation (paqkv missing->0, ACTUAL rf retained); missing rf is a hard error (should not occur)."""
+    v0 = {k: v for k, v in _load_variant_rows(TOPUP_OUT).items() if k[0] == "longdocurl"}
+    v0.update({k: v for k, v in _load_variant_rows(SCREEN_OUT).items() if k[0] == "mmlongdoc"})
+    V = {"v1": _load_variant_rows(SCORER_FILES["v1"]), "v2": _load_variant_rows(SCORER_FILES["v2"])}
+
+    def prep(dd, name):
+        for k, r in dd.items():
+            if r.get("paqkv_0.05") is None:
+                r["paqkv_0.05"] = 0.0                        # method failure -> 0 (Sol #2: only the METHOD imputes)
+            assert r.get("rf") is not None, f"{name}: missing cached rf at {k} (must have aborted pre-run)"
+        return dd
+    prep(v0, "v0"); prep(V["v1"], "v1"); prep(V["v2"], "v2")
+
+    def percell_lb_vs_rf(dd, cell):
+        rows = [{"cell": cell, "doc_name": k[1], "m": r["paqkv_0.05"], "rf": r["rf"]} for k, r in dd.items() if k[0] == cell]
+        return P.cluster_lb95(rows, "m", "rf") if rows else None
+
+    def mean_acc(dd, cell, key="paqkv_0.05"):
+        vs = [r[key] for k, r in dd.items() if k[0] == cell]
+        return round(sum(vs) / len(vs), 4) if vs else None
+
+    # per-cell LB95(variant - rf), all variants both cells
+    percell = {}
+    for name, dd in (("v0", v0), ("v1", V["v1"]), ("v2", V["v2"])):
+        percell[name] = {c: percell_lb_vs_rf(dd, c) for c in BAR_CELL_DOCS}
+    means = {name: {c: {"paqkv": mean_acc(dd, c), "rf": mean_acc(dd, c, "rf")} for c in BAR_CELL_DOCS}
+             for name, dd in (("v0", v0), ("v1", V["v1"]), ("v2", V["v2"]))}
+
+    # alignment: V1 (doc,qid) set must equal V0's per cell (Sol #3: pair on identical (doc,qid))
+    align = {}
+    for c in BAR_CELL_DOCS:
+        kv1 = {k for k in V["v1"] if k[0] == c}
+        kv0 = {k for k in v0 if k[0] == c}
+        align[c] = {"v1_n": len(kv1), "v0_n": len(kv0), "aligned": kv1 == kv0,
+                    "v1_minus_v0": sorted(list(kv1 - kv0))[:10], "v0_minus_v1": sorted(list(kv0 - kv1))[:10]}
+        assert kv1 == kv0, f"{c}: V1/V0 (doc,qid) mismatch (v1 {len(kv1)} vs v0 {len(kv0)}) -> cannot pair; {align[c]}"
+
+    # (b) longdocurl paired LB95(V1 - V0)
+    lkeys = [k for k in V["v1"] if k[0] == "longdocurl"]
+    paired = [{"cell": "longdocurl", "doc_name": k[1], "v1": V["v1"][k]["paqkv_0.05"], "v0": v0[k]["paqkv_0.05"]} for k in lkeys]
+    lb_v1_v0 = P.cluster_lb95(paired, "v1", "v0")
+    # (c) 73-doc power-matched longdocurl LB95(V1 - rf)
+    long_v1_rf = [{"doc_name": k[1], "m": V["v1"][k]["paqkv_0.05"], "rf": V["v1"][k]["rf"]} for k in lkeys]
+    lb73 = _cluster_lb95_ndraw(long_v1_rf, "m", "rf", POWER_MATCH_NDRAW)
+
+    a = (percell["v1"]["longdocurl"]["lb95"] > 0) and (percell["v1"]["mmlongdoc"]["lb95"] > 0)
+    b = lb_v1_v0["lb95"] > 0
+    c = lb73["lb95"] > 0
+    GO = bool(a and b and c)
+    verdict = {
+        "bar": "V1 SOLE primary (V2 diagnostic-only). GO iff (a) both-cell LB95(V1-rf)>0 AND (b) longdocurl "
+               "LB95(V1-V0)>0 AND (c) 73-doc power-matched longdocurl LB95(V1-rf)>0.",
+        "means": means, "percell_LB95_variant_minus_rf": percell, "alignment": align,
+        "longdocurl_LB95_V1_minus_V0": lb_v1_v0, "longdocurl_73doc_LB95_V1_minus_rf": lb73,
+        "conditions": {"a_both_cell_V1_gt_rf": a, "b_long_V1_gt_V0": b, "c_long_73doc_V1_gt_rf": c},
+        "GO": GO, "CALL": "GO" if GO else "NO-GO",
+        "V2_note": "DIAGNOSTIC ONLY (benchmark-derived head set) — cannot authorize GO.",
+        "sealed_UNTOUCHED": "research/paqb_fresh_pin.json not read/used",
+    }
+    json.dump(verdict, open(SCORER_VERDICT, "w"), indent=1)
+    print(json.dumps({"CALL": verdict["CALL"], "conditions": verdict["conditions"],
+                      "V1_percell_minus_rf": {c: round(percell["v1"][c]["lb95"], 4) for c in BAR_CELL_DOCS},
+                      "long_V1_minus_V0_lb95": round(lb_v1_v0["lb95"], 4),
+                      "long_73doc_V1_minus_rf_lb95": round(lb73["lb95"], 4),
+                      "V2_percell_minus_rf": {c: round(percell["v2"][c]["lb95"], 4) for c in BAR_CELL_DOCS}}, indent=1))
+    print(f"[bar] wrote {SCORER_VERDICT}")
+    return verdict
 
 
 def smoke_scorer(docs_per_cell=3, max_new=GEN_MAX_NEW, decode_per_doc=2):
@@ -1261,6 +1434,8 @@ def main():
     ap.add_argument("--screen", action="store_true")
     ap.add_argument("--topup", action="store_true", help="longdocurl 80-doc DEV top-up (paqkv@5% bar)")
     ap.add_argument("--smoke-scorer", action="store_true", dest="smoke_scorer", help="GPU smoke V0 vs V1 scorer")
+    ap.add_argument("--dev-bar", action="store_true", dest="dev_bar", help="run V1+V2 DEV bar (both cells) + verdict")
+    ap.add_argument("--score-bar", action="store_true", dest="score_bar", help="recompute the DEV-bar verdict (CPU)")
     ap.add_argument("--scorer", default="v0", choices=list(SCORERS), help="block-selection scorer variant")
     ap.add_argument("--score-screen", action="store_true", dest="score_screen")
     ap.add_argument("--testA", action="store_true")
@@ -1273,6 +1448,8 @@ def main():
         selftest(); return
     if args.score_screen:
         score_screen(); return
+    if args.score_bar:
+        score_scorer_bar(); return
     made = _lock()
     try:
         if args.gpu_smoke:
@@ -1282,9 +1459,11 @@ def main():
         if args.identity_audit:
             identity_audit(docs_per_cell=args.docs_per_cell); return
         if args.screen:
-            run_screen(); return
+            run_screen(scorer=args.scorer); return          # Sol #1: thread --scorer (was dead-wired -> silent V0)
         if args.topup:
             run_topup(); return
+        if args.dev_bar:
+            run_scorer_bar(); return
         if args.smoke_scorer:
             smoke_scorer(docs_per_cell=args.docs_per_cell if args.docs_per_cell > 1 else 3); return
         if args.testA:
@@ -1298,8 +1477,8 @@ def main():
             else:
                 print(f"[run] TEST A did not PASS ({a['verdict']}) — skipping TEST B per go/no-go.")
             return
-        ap.error("pass --selftest | --gpu-smoke | --smoke-largest | --identity-audit | --screen | "
-                 "--score-screen | --testA | --testB | --run")
+        ap.error("pass --selftest | --gpu-smoke | --smoke-largest | --identity-audit | --screen | --topup | "
+                 "--dev-bar | --score-bar | --smoke-scorer | --score-screen | --testA | --testB | --run")
     finally:
         if made and os.path.exists(".haste_gpu.lock"):
             os.remove(".haste_gpu.lock")

@@ -1,13 +1,14 @@
 {
- "name": "PAQ-C longdocurl SELECTION-STRENGTHENING scorer variants \u2014 FROZEN DEV BAR (pre-registered; NOT run)",
- "created": "2026-07-16T22:37:47",
- "status": "BUILT + CPU-selftested + GPU-smoked; STOPPED before the full DEV bar pending Sol design review + human go",
+ "name": "PAQ-C longdocurl SELECTION-STRENGTHENING scorer variants \u2014 RE-FROZEN DEV BAR (Sol-adjusted; pre-run)",
+ "created": "2026-07-16T22:56:56",
+ "supersedes": "the pre-review meta (config_hash f4e6c6af...) \u2014 re-frozen after folding Sol's 4 fixes",
+ "status": "RE-FROZEN; about to run the DEV bar (V1 GO-eligible after Sol ADJUST->GO)",
  "config": {
-  "goal": "Strengthen C's longdocurl SELECTION via a sharper block scorer; only the preview scoring signal changes.",
+  "goal": "Strengthen C's longdocurl SELECTION via a sharper block scorer; ONLY the preview scoring signal changes.",
   "variants": {
    "v0": "baseline (existing): mean over ALL heads + query rows, averaged over ALL layers (diffuse). MEASURED: longdocurl 80-doc LB95(paqkv@5%-rf)=-0.019; mmlongdoc 30-doc screen LB95=+0.0455.",
-   "v1_PRIMARY": "single expert head L21.H18 (layer 21, head 18; nH=32), mean over query rows. Off-benchmark validated (B-lane doc-CV rediscovered head 690=21*32+18) -> ANTI-LEAK CLEAN.",
-   "v2_diagnostic": "layer-21 expert-head SET {18,11} mean. The set was picked on OUR benchmark gold -> DEV-derived -> DIAGNOSTIC only; reported honestly, not a clean claim."
+   "v1_PRIMARY": "single head L21.H18, mean over query rows. OFF-BENCHMARK SELECTED: on MP-DocVQA dev (disjoint), H690 = 21*32+18 was the FULL external-dev recall optimum. NOT a per-fold consensus (per-fold winners were [746,708,690,655]; 690 won 1/4 folds). Selected off-benchmark, not on our benchmark gold.",
+   "v2_diagnostic": "layer-21 head SET {18,11} mean. Picked on OUR benchmark gold -> BENCHMARK-DERIVED -> DIAGNOSTIC ONLY; reported, cannot authorize GO."
   },
   "invariants_held": {
    "selection": "top-5% by cumulative visual tokens",
@@ -20,28 +21,41 @@
    "target_tokens": 65536,
    "generation": "greedy max_new=128"
   },
-  "DEV_BAR": {
+  "DEV_BAR_sharpened": {
    "metric": "per-cell doc-cluster LB95(variant paqkv@5% - rf) (paq.cluster_lb95, n_boot=10000, seed=0)",
    "cells": {
     "longdocurl": "ALL 80 confirm-pin docs",
     "mmlongdoc": "the 30 frozen-screen docs, RE-SCORED with the new scorer"
    },
-   "pass_rule": "winning variant must clear LB95>0 in BOTH cells",
-   "report": "ALL variants (v0, v1, v2); NO cherry-pick. rf/full baselines are CACHED (paq_results.jsonl); NO new ColQwen2.",
-   "imputation": "frozen-screen rule (missing paqkv/rf -> 0); target 100% coverage via the two-pass",
-   "anti_overfit": "the fresh sealed-final (paqb_fresh_pin.json) is the confirmation; DEV bar is selection-only."
+   "V1_is_SOLE_GO_PRIMARY": true,
+   "V2_is_diagnostic_only": true,
+   "GO_requires_ALL": {
+    "a": "both-cell LB95(V1 - rf) > 0",
+    "b": "longdocurl paired LB95(V1 - V0) > 0  (the extension itself must help, not just beat rf)",
+    "c": "NON-RAZOR: longdocurl LB95(V1 - rf) > 0 under a 73-doc power-matched bootstrap (n=73 to match the smaller sealed set)"
+   },
+   "pairing": "V1 paired vs EXISTING V0 rows on identical (cell,doc,qid); alignment ASSERTED (V1 key set == V0 key set per cell).",
+   "V0_sources": {
+    "longdocurl": "research/paqc_topup_results.jsonl (80-doc)",
+    "mmlongdoc": "research/paqc_screen_results.jsonl (30-doc)"
+   },
+   "imputation": "Sol #2: cached rf REQUIRED for every scored query or ABORT (never impute a missing baseline). Only the METHOD (paqkv) imputes to 0 on decode-failure, with the ACTUAL rf retained.",
+   "baselines": "CACHED rf/full from paq_results.jsonl; NO new ColQwen2.",
+   "anti_overfit": "the fresh sealed-final (paqb_fresh_pin.json) is the confirmation; DEV bar is selection-only.",
+   "report": "ALL variants (v0/v1/v2, both cells); no cherry-pick."
   },
-  "PLANNED_RUN (post Sol review + human go; NOT run yet)": {
-   "longdocurl": "run_screen(docs_per_cell=80, cells=['longdocurl'], paqkv_only=True, scorer='v1', out_path='research/paqc_scorer_v1_results.jsonl', do_score=False)",
-   "mmlongdoc": "run_screen(docs_per_cell=30, cells=['mmlongdoc'], paqkv_only=True, scorer='v1', out_path='research/paqc_scorer_v1_results.jsonl', do_score=False)",
-   "then": "per-cell paq.cluster_lb95(paqkv_0.05 - rf) over each cell; repeat for scorer='v2'; V0 already have (topup + screen).",
-   "cost_note": "longdocurl 80 docs ~35-45 min/variant (measured on the topup); mmlongdoc 30 docs ~10-15 min/variant."
-  },
-  "code_change": "scripts/paqc_spike.py: preview_tok_scores gains scorer param (v0/v1/v2); EXPERT_LAYER=21, EXPERT_HEAD=18, EXPERT_HEAD_SET=[18,11]; run_screen gains scorer pass-through; smoke_scorer()+--smoke-scorer, --scorer flags."
+  "run": "run_scorer_bar(): pre-checks rf completeness (abort+list if missing), runs V1+V2 (paqkv@5% only) on BAR_CELL_DOCS={longdocurl:80, mmlongdoc:30} via run_screen(cell_docs=...), then score_scorer_bar().",
+  "code_change": "scripts/paqc_spike.py: preview_tok_scores scorer param + _scorer_layer_contrib (CPU-tested v0!=v1); run_screen scorer+cell_docs pass-through, records 'scorer' per row; run_scorer_bar/score_scorer_bar + --dev-bar/--score-bar/--scorer (CLI dead-wire FIXED, Sol #1); selftest asserts v1 applies L21.H18.",
+  "Sol_adjustments_folded": [
+   "#1 CLI dead-wire + record scorer + variant paths + alignment/completeness assert + CPU v1-applies check",
+   "#2 rf-complete-or-abort; method-only imputation",
+   "#3 V1 sole primary + V2 diagnostic + GO=(a&b&c) incl 73-doc non-razor",
+   "#4 honest framing: OFF-BENCHMARK SELECTED optimum; dropped 'CV-consensus'/'anti-leak clean'"
+  ]
  },
- "config_hash_sha256": "f4e6c6af296af42c7f62cffe128660d21a8b8c35cc923919fdb41148ebb86474",
- "harness_sha256": "b0f51a2fa9ca3cb30d721ee0b7d8b81d2439089ee9a2bb526fdefc0488ee8743",
- "config_json_sha256": "3745c6e2bd1edb70633ba8587d1c1660d63283eb39e42c3d400a1c0e90d131a4",
+ "config_hash_sha256": "8900dffea68bd0739c9f2bd8040ea826200dcabd77ef309380a617fc408959d5",
+ "harness_sha256": "d2be5713218035343bb02dfd998203789a12bb4dc82ed38903097db78fda056c",
+ "config_json_sha256": "d8c40d486a32fb18aff859c952c518afcc3b8f71410340d320e00cb23ae3e369",
  "sealed_set_UNTOUCHED": "research/paqb_fresh_pin.json (NOT read/used)",
  "frozen_screen_UNTOUCHED": "research/paqc_screen_results.jsonl + paqc_screen_verdict.json (V0, 30-doc)"
 }

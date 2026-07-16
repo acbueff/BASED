@@ -536,3 +536,97 @@ spike + B CPU prep) under the sealed-test discipline, or adjust.**
 - **NEXT (fork, core decision → consult Fable per human directive):** spend the one-touch sealed-final (fresh 73/45) on C?
   + how to handle G_D. Sealed protocol MUST get Sol sign-off before touching the sealed pin. B stays the parallel bet.
 - Committed the recovered fix + complete results + verdict this entry.
+
+### 2026-07-16 · ORCHESTRATOR · B=DEAD (transfer-gate FAIL); C per-cell VERIFIED — longdocurl DEV top-up REQ before one-touch
+- **B (PAQ-T-LoRA) = STOP** (Fable, committed b0b6529): frozen §8(b) futility gate FAILS — off-benchmark 1152-head linear
+  MIXTURE is significantly WORSE than the off-benchmark-selected SINGLE head on our DEV, both cells (long LB95 −0.0411;
+  mmlo −0.0445; pooled −0.0371). In-dev +0.006 INVERTS to −0.023 on transfer = overfit. Per the frozen gate, the Q/K
+  LoRA is NOT justified → do NOT build B. BYPRODUCT (paper asset): the doc-CV single-head independently rediscovered
+  L21.H18 (a benchmark-picked expert head) from purely OFF-benchmark data → the expert head TRANSFERS; recombining is
+  futile. (Infra note: dump_raw_features naive eager single-pass OOMs on ~30k-tok prefills; Fable used a validated
+  sdpa-prefill/eager-query TWO-PASS, 0 OOM — the stub needs that fix before any future B.)
+- **C per-cell DEV LB95(paqkv@5%−rf) — VERIFIED by orchestrator from cached screen data (the screen reported POOLED only):**
+  longdocurl delta +0.0215 **LB95 −0.0466** (straddles 0, UB +0.097) = NOT significant; mmlongdoc delta +0.1079 **LB95
+  +0.0455** = clears; pooled +0.0647 LB95 +0.0194. → **C's pooled beat is carried ENTIRELY by mmlongdoc; longdocurl is a
+  coin-flip at 30-doc DEV power.** The mandate needs BOTH cells >0.
+- **DECISION (orchestrator, on Fable's independent rec + verified numbers): do NOT spend the ONE-TOUCH sealed-final yet.**
+  Fable's projection: 30→73 docs shrinks CI only ~0.64× → projected longdocurl sealed LB95 ≈ −0.02 → burning risk.
+  FIRST run a longdocurl DEV TOP-UP (C paqkv@5%, frozen config, on ALL 80 confirm-pin longdocurl docs = the 30 screened +
+  ~50 more already available; reuse CACHED ColQwen2/full; sealed fresh pin UNTOUCHED; budget frozen@5% so NO leak).
+- **PRE-FROZEN GO/NO-GO BAR (set before the GPU run):** longdocurl 80-doc DEV per-cell doc-cluster LB95(paqkv@5%−rf) > 0
+  → GO to the one-touch sealed-final (Sol sign-off first). ≤ 0 → HOLD; C is mmlongdoc-only → reconsider longdocurl (NOT a
+  mandate pass on its own; human refuses a boundary paper). G_D handling: FREEZE budget@5% (pre-reg primary), report as
+  caveat, do NOT re-tune (would leak).
+- **EXEC:** re-engage Fable to run the top-up + freeze the C config-hash + draft the sealed protocol for Sol. GPU free,
+  lock released, sealed pin chmod-guarded. Then: GO→Sol→one-touch; NO_GO→reconsider longdocurl.
+
+### 2026-07-16 · ORCHESTRATOR · longdocurl DEV top-up = HOLD (GO=false) — mandate NOT met by either lane as-is; fork to human
+- **Top-up RESULT (Fable, committed aac8c37, no push; sealed pin + frozen screen UNTOUCHED):** longdocurl FULL 80 confirm-pin
+  docs / 463 q, 0 skip / 0 OOM (two-pass, ctx≤132k, 70GiB peak). **paqkv@5% 0.5315 vs rf 0.5124; delta +0.0191; per-cell
+  doc-cluster LB95 = −0.0192** (UB +0.0592). Against the pre-frozen bar (LB95>0 → GO) → **CALL = HOLD**.
+- **Interpretation:** the longdocurl effect is a STABLE small positive (+0.0191 @80 docs ≈ +0.0215 @30 docs) — real-ish but
+  too small to clear LB95>0; CI narrowed −0.047→−0.019 but still spans 0. The sealed 73-doc set has LESS power → sealed
+  longdocurl would very likely HOLD/fail. Verified by orchestrator earlier: no budget/geometry variant clears longdocurl
+  (@2.5/@5/@10 stripe + 8×8 tile all LB95<0); even pooling all available longdocurl (~150 docs) a +0.02 effect projects
+  LB95≈−0.01 → NOT a power problem, the EFFECT is too small. Tuning/more-data cannot rescue it.
+- **PROGRAM STATE:** BOTH method lanes walled on the BINDING cell (longdocurl). B (LoRA/mixture)=STOP. C (PAQ-KV)=HOLD,
+  mmlongdoc-only (mmlongdoc DEV LB95 +0.0455 = a REAL beat there; +0.108 pt). **The both-cell mandate is NOT met as-is.**
+  One-touch NOT spent (correct). Sealed-final config FROZEN-PENDING-GO: `research/paqc_sealed_final_frozen_meta.json`
+  (config_hash 2fae5507…), protocol note `research/design_notes/paqc_sealed_final_protocol_2026-07-16.md` ready for Sol.
+- **FORK (human-level; Fable + orchestrator converge, Fable: "your/the human's call"):**
+  (1) NOVEL EXTENSION — strengthen C's longdocurl SELECTION specifically (L21.H18 transferable expert-head scorer and/or
+      coarse→fine below-page geometry) to capture more of the +0.086 oracle−rf headroom; re-run the 80-doc DEV bar before
+      any sealed-final. The ONLY clean path to a both-cell beat. [orchestrator RECOMMENDS]
+  (2) REFRAME to a method paper PRIMARY on mmlongdoc (below-page reversible selection beats ColQwen2 +0.108 on dispersed
+      multi-fact QA; longdocurl an honest limitation) — a REAL method beat on one cell; human must judge vs the
+      "must-beat-both / no boundary paper" mandate.
+  (3) More fresh longdocurl docs for power — orchestrator+Fable ADVISE AGAINST (marginal, reviewer-discounted; power isn't
+      the binding constraint, effect size is).
+- **NEXT:** surface the fork to the human (they are engaged/checking in); do NOT spend the one-touch or launch a big
+  extension build without their steer. GPU idle, lock free, all committed (aac8c37), restart clean.
+
+### 2026-07-16 · ORCHESTRATOR · Sol design review of the longdocurl scorer extension = ADJUST → GO(V1) after 4 fixes
+- Sol (cursor gpt-5.6-sol-xhigh, non-MAX, off Claude-meter) reviewed the frozen bar + build (38efd49). Verdict ADJUST,
+  explicitly "do NOT kill; GO for V1 after narrow fixes". Archived scratchpad sol_scorer_verdict.txt.
+- **Must-fixes folded BEFORE GPU:** (1) CLI BUG — `--scorer` is dead-wired (run_screen/run_topup ignore it → planned run
+  would silently use V0); thread scorer through, record it in every row+meta, variant-specific out-paths, assert complete
+  query keys. (2) IMPUTATION BIAS — never impute a missing cached rf(ColQwen2) baseline to 0 (flatters the method);
+  require complete rf or ABORT; only the METHOD (paqkv) may impute to 0. (3) SHARPER BAR — V1 sole GO-eligible primary, V2
+  diagnostic-only; GO requires BOTH-cell LB95(V1−rf)>0 AND longdocurl paired LB95(V1−V0)>0 (the extension itself helps)
+  AND non-razor: longdocurl LB95(V1−rf) must survive a 73-doc power-matched bootstrap subsample (>0 at n=73, since the
+  sealed set is smaller). (4) HONESTY — "off-benchmark selected" NOT "CV-consensus/anti-leak clean" (H690 = full
+  external-dev optimum; fold winners were [746,708,690,655]).
+- **Post-GO note (not now):** a V1 GO requires a ColQwen2 fresh-vs-cached parity audit + REFREEZE of the sealed protocol/
+  hash (currently pinned to the V0 harness 2fae…/534ab…) before touching fresh data.
+- **EXEC:** Fable folds fixes (1)-(4) + re-freezes the bar meta (new config_hash) → runs the DEV bar V0/V1/V2 both cells
+  (longdocurl 80 confirm docs, mmlongdoc 30 frozen-screen docs; pair V1 vs existing V0 rows) → reports ALL variants +
+  per-cell LB95(V−rf) + longdocurl LB95(V1−V0) + GO/NO-GO against the sharpened bar. Sealed pin UNTOUCHED. ~2 GPU-hr.
+
+### 2026-07-16 · ORCHESTRATOR · OVERNIGHT AUTOMATION PLAN (human asleep; research decisions → Fable; Sol=off-meter review)
+Trigger loop: the tracked monitor bpuspjxsl (+ agent-completion notifications) re-invokes the orchestrator on the
+DEV-bar verdict or a crash. Orchestrator owns GPU-lock serialization + git + bus + monitors. Route research decisions
+to Fable (Claude, model=fable); route reviews to Sol (cursor gpt-5.6-sol-xhigh, NON-MAX, off Claude-meter). Economize
+Claude subagents. Sealed pin paqb_fresh_pin.json touched ONLY under the double-gate in A1. Paper FRAMING/scope decisions
+stay for the HUMAN — not Fable, not autonomous.
+
+BRANCH A — DEV-bar wrote research/paqc_scorer_verdict.json:
+  Read it; evaluate V1 vs the sharpened bar = [both-cell LB95(V1−rf)>0] AND [longdocurl LB95(V1−V0)>0] AND [73-doc
+  power-matched longdocurl LB95(V1−rf)>0, non-razor]. First ensure results+verdict are COMMITTED (preserve).
+  A1 — V1 GO (all three clear, NOT razor): pose to FABLE "authorize spending the ONE-TOUCH sealed-final on V1?" AND
+       require, before any sealed touch, ALL of: (i) Fable authorization, (ii) Sol sign-off on the V1-refrozen sealed
+       protocol, (iii) ColQwen2 fresh-vs-cached PARITY-AUDIT passes (run fresh ColQwen2 on a few confirm docs w/ cached
+       rf; if fresh≠cached → ABORT+HOLD), (iv) refreeze sealed config/hash for V1. If all pass → run one-touch sealed-
+       final (fresh ColQwen2 + V1 on 73/45) → Sol result review → report. If ANY gate is marginal/hesitant → HOLD for
+       human with a ready-state brief. (This is the mandate-deciding step; double-gated autonomy is authorized by the
+       human's delegation, but a razor/hesitant GO HOLDS.)
+  A2 — V1 partial (beats rf but not V0, or razor / fails 73-doc, or clears longdocurl but breaks mmlongdoc): do NOT
+       spend the one-touch. Pose to Fable: one more cheap DEV probe (coarse→fine) worth it, or HOLD? Scope stays human.
+  A3 — V1 NO_GO (longdocurl still straddles): the expert-head lever is exhausted. Per the retro blind-spot, recommend
+       Fable authorize ONE cheap decision-relevant probe — the READER-BOUND diagnostic: does the reader clear ~0.58 on
+       longdocurl GIVEN gold pages? (if not, longdocurl is reader-conversion-bound → no selector wins it). Then HOLD the
+       scope/framing decision for the human. Do NOT reframe the paper autonomously.
+BRANCH B — DEV-bar process died without a verdict (crash/OOM): diagnose (likely a large-longdocurl OOM; two-pass held
+  for the top-up so less likely); re-engage Fable to fix + RESUME under the frozen bar; re-arm a tracked monitor.
+GLOBAL: freeze bars before GPU; cross-family-review any positive before belief; commit+bus+memory continuously; keep
+the sealed set chmod-guarded; give Fable the retro blind-spot (reader-bound longdocurl) when it decides A3.
+Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
