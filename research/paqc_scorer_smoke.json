@@ -1,0 +1,117 @@
+{
+ "n_docs": 3,
+ "n_q": 6,
+ "n_oom": 0,
+ "peak_gib": 53.85,
+ "mean_sel_jaccard_v0_v1": 0.435,
+ "n_q_selection_differs": 6,
+ "paqkv_v0_mean": 0.507,
+ "paqkv_v1_mean": 0.507,
+ "rows": [
+  {
+   "doc": "4055352",
+   "qi": 0,
+   "ctx_end": 122518,
+   "n_blocks": 1922,
+   "n_sel_v0": 97,
+   "n_sel_v1": 97,
+   "sel_overlap": 59,
+   "sel_jaccard": 0.437,
+   "sel_differs": true,
+   "paqkv_v0": 1.0,
+   "paqkv_v1": 1.0,
+   "rf": 1.0,
+   "gold": [
+    13
+   ]
+  },
+  {
+   "doc": "4055352",
+   "qi": 1,
+   "ctx_end": 122518,
+   "n_blocks": 1922,
+   "n_sel_v0": 98,
+   "n_sel_v1": 97,
+   "sel_overlap": 69,
+   "sel_jaccard": 0.548,
+   "sel_differs": true,
+   "paqkv_v0": 0.0,
+   "paqkv_v1": 0.0,
+   "rf": 0.0,
+   "gold": [
+    12
+   ]
+  },
+  {
+   "doc": "4081036",
+   "qi": 0,
+   "ctx_end": 76628,
+   "n_blocks": 1200,
+   "n_sel_v0": 60,
+   "n_sel_v1": 60,
+   "sel_overlap": 38,
+   "sel_jaccard": 0.463,
+   "sel_differs": true,
+   "paqkv_v0": 0.6666666666666666,
+   "paqkv_v1": 0.6666666666666666,
+   "rf": 0.6666666666666666,
+   "gold": [
+    3
+   ]
+  },
+  {
+   "doc": "4081036",
+   "qi": 1,
+   "ctx_end": 76628,
+   "n_blocks": 1200,
+   "n_sel_v0": 60,
+   "n_sel_v1": 60,
+   "sel_overlap": 34,
+   "sel_jaccard": 0.395,
+   "sel_differs": true,
+   "paqkv_v0": 0.375,
+   "paqkv_v1": 0.375,
+   "rf": 0.375,
+   "gold": [
+    21
+   ]
+  },
+  {
+   "doc": "4097933",
+   "qi": 0,
+   "ctx_end": 81043,
+   "n_blocks": 1271,
+   "n_sel_v0": 64,
+   "n_sel_v1": 64,
+   "sel_overlap": 36,
+   "sel_jaccard": 0.391,
+   "sel_differs": true,
+   "paqkv_v0": 0.0,
+   "paqkv_v1": 0.0,
+   "rf": 1.0,
+   "gold": [
+    18,
+    19
+   ]
+  },
+  {
+   "doc": "4097933",
+   "qi": 1,
+   "ctx_end": 81043,
+   "n_blocks": 1271,
+   "n_sel_v0": 64,
+   "n_sel_v1": 64,
+   "sel_overlap": 35,
+   "sel_jaccard": 0.376,
+   "sel_differs": true,
+   "paqkv_v0": 1.0,
+   "paqkv_v1": 1.0,
+   "rf": 1.0,
+   "gold": [
+    20,
+    21
+   ]
+  }
+ ],
+ "NOTE": "SMOKE only (2-3 docs) \u2014 NOT the DEV bar; no statistical claim. Confirms V1 runs/0-OOM and the head swap changes block selection."
+}

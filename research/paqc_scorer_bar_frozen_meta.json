@@ -1,0 +1,47 @@
+{
+ "name": "PAQ-C longdocurl SELECTION-STRENGTHENING scorer variants \u2014 FROZEN DEV BAR (pre-registered; NOT run)",
+ "created": "2026-07-16T22:37:47",
+ "status": "BUILT + CPU-selftested + GPU-smoked; STOPPED before the full DEV bar pending Sol design review + human go",
+ "config": {
+  "goal": "Strengthen C's longdocurl SELECTION via a sharper block scorer; only the preview scoring signal changes.",
+  "variants": {
+   "v0": "baseline (existing): mean over ALL heads + query rows, averaged over ALL layers (diffuse). MEASURED: longdocurl 80-doc LB95(paqkv@5%-rf)=-0.019; mmlongdoc 30-doc screen LB95=+0.0455.",
+   "v1_PRIMARY": "single expert head L21.H18 (layer 21, head 18; nH=32), mean over query rows. Off-benchmark validated (B-lane doc-CV rediscovered head 690=21*32+18) -> ANTI-LEAK CLEAN.",
+   "v2_diagnostic": "layer-21 expert-head SET {18,11} mean. The set was picked on OUR benchmark gold -> DEV-derived -> DIAGNOSTIC only; reported honestly, not a clean claim."
+  },
+  "invariants_held": {
+   "selection": "top-5% by cumulative visual tokens",
+   "block": 64,
+   "budget_r": 0.05,
+   "mask_decode": "restricted 4D additive mask (no gather)",
+   "two_pass": "sdpa prefill / eager preview",
+   "kv_crop": "past.crop(ctx_end)",
+   "seed": 0,
+   "target_tokens": 65536,
+   "generation": "greedy max_new=128"
+  },
+  "DEV_BAR": {
+   "metric": "per-cell doc-cluster LB95(variant paqkv@5% - rf) (paq.cluster_lb95, n_boot=10000, seed=0)",
+   "cells": {
+    "longdocurl": "ALL 80 confirm-pin docs",
+    "mmlongdoc": "the 30 frozen-screen docs, RE-SCORED with the new scorer"
+   },
+   "pass_rule": "winning variant must clear LB95>0 in BOTH cells",
+   "report": "ALL variants (v0, v1, v2); NO cherry-pick. rf/full baselines are CACHED (paq_results.jsonl); NO new ColQwen2.",
+   "imputation": "frozen-screen rule (missing paqkv/rf -> 0); target 100% coverage via the two-pass",
+   "anti_overfit": "the fresh sealed-final (paqb_fresh_pin.json) is the confirmation; DEV bar is selection-only."
+  },
+  "PLANNED_RUN (post Sol review + human go; NOT run yet)": {
+   "longdocurl": "run_screen(docs_per_cell=80, cells=['longdocurl'], paqkv_only=True, scorer='v1', out_path='research/paqc_scorer_v1_results.jsonl', do_score=False)",
+   "mmlongdoc": "run_screen(docs_per_cell=30, cells=['mmlongdoc'], paqkv_only=True, scorer='v1', out_path='research/paqc_scorer_v1_results.jsonl', do_score=False)",
+   "then": "per-cell paq.cluster_lb95(paqkv_0.05 - rf) over each cell; repeat for scorer='v2'; V0 already have (topup + screen).",
+   "cost_note": "longdocurl 80 docs ~35-45 min/variant (measured on the topup); mmlongdoc 30 docs ~10-15 min/variant."
+  },
+  "code_change": "scripts/paqc_spike.py: preview_tok_scores gains scorer param (v0/v1/v2); EXPERT_LAYER=21, EXPERT_HEAD=18, EXPERT_HEAD_SET=[18,11]; run_screen gains scorer pass-through; smoke_scorer()+--smoke-scorer, --scorer flags."
+ },
+ "config_hash_sha256": "f4e6c6af296af42c7f62cffe128660d21a8b8c35cc923919fdb41148ebb86474",
+ "harness_sha256": "b0f51a2fa9ca3cb30d721ee0b7d8b81d2439089ee9a2bb526fdefc0488ee8743",
+ "config_json_sha256": "3745c6e2bd1edb70633ba8587d1c1660d63283eb39e42c3d400a1c0e90d131a4",
+ "sealed_set_UNTOUCHED": "research/paqb_fresh_pin.json (NOT read/used)",
+ "frozen_screen_UNTOUCHED": "research/paqc_screen_results.jsonl + paqc_screen_verdict.json (V0, 30-doc)"
+}

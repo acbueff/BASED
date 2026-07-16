@@ -377,15 +377,30 @@ def grid_dims_from_inputs(inputs, merge: int = 2) -> List[Tuple[int, int]]:
 
 
 # ── question-preview: eager-only question->context attention over the full-doc cache -> per-token scores ──
-def preview_tok_scores(model, proc, past, ctx_end, full_pos, question):
-    """Toggle to eager, forward '\\n\\nQuestion: '+question over the retained cache, capture per-layer
-    question->context mean attention (mean over heads + question rows), average over layers -> PER-TOKEN score
-    over [0,ctx_end). Crop the cache back. Toggle to sdpa. (Stripe/tile/page scores are derived from this.)"""
-    import torch
-    mods = _find_decoder_attn_local(model)
-    cap = {"acc": None, "on": False}
+# ── SCORER VARIANTS for the block-selection preview (ONLY the scoring signal changes; block/select/mask/budget
+#    all stay identical). L21.H18 was independently rediscovered off-benchmark by the B-lane doc-CV as a high-recall
+#    retrieval head (head 690 = 21*nH + 18, nH=32) -> V1 is anti-leak clean. V2's SET was picked on OUR benchmark
+#    gold -> DEV-derived -> DIAGNOSTIC only, reported honestly. ──
+EXPERT_LAYER = 21
+EXPERT_HEAD = 18                                          # V1: single transfer-validated retrieval head (L21.H18)
+EXPERT_HEAD_SET = [18, 11]                                # V2: layer-21 expert-head set (DEV-derived; diagnostic)
+SCORERS = ("v0", "v1", "v2")
 
-    def mk():
+
+def preview_tok_scores(model, proc, past, ctx_end, full_pos, question, scorer="v0"):
+    """Toggle to eager, forward '\\n\\nQuestion: '+question over the retained cache, capture question->context
+    attention, reduce to a PER-TOKEN score over [0,ctx_end). Crop the cache back. Toggle to sdpa.
+    scorer:
+      v0 (default, UNCHANGED): mean over ALL heads + query rows, averaged over ALL layers (the diffuse baseline).
+      v1 (PRIMARY): layer-21 head-18 ONLY, mean over query rows (a single sharp transfer-validated retrieval head).
+      v2 (secondary/diagnostic): layer-21 heads {18,11} mean, mean over query rows.
+    Only the reduction changes; the block/page/stripe derivation downstream is identical for every scorer."""
+    import torch
+    assert scorer in SCORERS, scorer
+    mods = _find_decoder_attn_local(model)
+    cap = {"acc": None, "n": 0, "on": False}
+
+    def mk(li):
         def hook(module, inp, out):
             if not cap["on"]:
                 return
@@ -395,18 +410,26 @@ def preview_tok_scores(model, proc, past, ctx_end, full_pos, question):
                     a = o; break
             if a is None:
                 return
-            s = a[0].float().mean(dim=0).mean(dim=0)[:ctx_end].cpu()          # (ctx_end,) mean heads+q-rows
+            ah = a[0].float()                                            # (H, Sq, k)
+            if scorer == "v0":
+                s = ah.mean(dim=0).mean(dim=0)[:ctx_end].cpu()           # mean heads + q-rows (per layer)
+            else:
+                if li != EXPERT_LAYER:
+                    return                                               # only the expert layer contributes
+                heads = [EXPERT_HEAD] if scorer == "v1" else EXPERT_HEAD_SET
+                s = ah[heads].mean(dim=0).mean(dim=0)[:ctx_end].cpu()     # mean selected heads + q-rows
             cap["acc"] = s if cap["acc"] is None else cap["acc"] + s
+            cap["n"] += 1
         return hook
 
     model.set_attn_implementation("eager")
-    handles = [m.register_forward_hook(mk()) for _, m in mods]
+    handles = [m.register_forward_hook(mk(li)) for li, (_, m) in enumerate(mods)]
     try:
         q_ids = proc.tokenizer.encode("\n\nQuestion: " + question, add_special_tokens=False)
         Sq = len(q_ids)
         base = full_pos[:, :, ctx_end].view(3, 1, 1)                          # next text position after context
         prev_pos = (base + torch.arange(Sq, device=model.device).view(1, 1, Sq)).contiguous()
-        cap["acc"] = None; cap["on"] = True
+        cap["acc"] = None; cap["n"] = 0; cap["on"] = True
         with torch.no_grad():
             model(input_ids=torch.tensor([q_ids], device=model.device), position_ids=prev_pos,
                   attention_mask=None, past_key_values=past, use_cache=True)
@@ -416,7 +439,7 @@ def preview_tok_scores(model, proc, past, ctx_end, full_pos, question):
             h.remove()
         past.crop(ctx_end)
         model.set_attn_implementation("sdpa")
-    return (cap["acc"] / len(mods)).tolist() if cap["acc"] is not None else [0.0] * ctx_end
+    return (cap["acc"] / cap["n"]).tolist() if (cap["acc"] is not None and cap["n"]) else [0.0] * ctx_end
 
 
 def _find_decoder_attn_local(model):
@@ -848,11 +871,12 @@ def _write_skip_rows(out_f, cell, doc, done, cached, reason, ctx_end=None):
 
 
 def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW, cells=None, paqkv_only=False,
-               out_path=SCREEN_OUT, do_score=True):
+               out_path=SCREEN_OUT, do_score=True, scorer="v0"):
     """cells: restrict to a subset of cells (e.g. ['longdocurl']) for a per-cell top-up. paqkv_only: score ONLY
     the paqkv@5% (R) arm (the paqkv_0.05 decode is byte-identical to the full-arm run; the control arms are just
     skipped) — for the pre-frozen per-cell LB95(paqkv@5% - rf) bar. out_path/do_score let a top-up write to a
-    SEPARATE file and skip clobbering the frozen 30-doc SCREEN_VERDICT."""
+    SEPARATE file and skip clobbering the frozen 30-doc SCREEN_VERDICT. scorer: block-selection signal
+    (v0 diffuse all-head / v1 L21.H18 / v2 layer-21 set) — ONLY the preview scoring changes."""
     import torch
     meta = freeze_screen_meta()
     model, proc = load_model_sdpa()
@@ -902,7 +926,7 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW, cells=None, paqkv
                     fp = full_positions(model, inputs, img_tok)
                     inputs.pop("pixel_values", None)           # decode reuses `past`; free per-query image tensors
                     inps.append((item, inputs, fp))
-                    ts = preview_tok_scores(model, proc, past, ctx_end, fp, q["question"])
+                    ts = preview_tok_scores(model, proc, past, ctx_end, fp, q["question"], scorer=scorer)
                     sb = block_scores_from_tokens(ts, stripe); tb = block_scores_from_tokens(ts, tiles)
                     ps = page_scores_from_tokens(ts, runs)
                     perq.append({
@@ -1150,6 +1174,84 @@ def run_topup(cell="longdocurl", docs_per_cell=80):
     return verdict
 
 
+SCORER_SMOKE = "research/paqc_scorer_smoke.json"
+
+
+def smoke_scorer(docs_per_cell=3, max_new=GEN_MAX_NEW, decode_per_doc=2):
+    """GPU SMOKE (2-3 longdocurl docs): confirm V1 (L21.H18) runs, 0 OOM, and its selected 5% STRIPE blocks DIFFER
+    from V0's (sanity that the head swap changes selection). Decodes a couple queries per doc for a taste of the
+    paqkv accuracy under each scorer. Does NOT run the DEV bar. Uses ONE prefill/doc reused across v0/v1
+    (preview + restricted_decode both crop the cache back to ctx_end)."""
+    import torch
+    model, proc = load_model_sdpa()
+    img_tok = model.config.image_token_id
+    eset = eos_ids(model)
+    cached = _cached_baselines()
+    pin = json.load(open(CONFIRM_PIN))
+    by = collections.defaultdict(list)
+    for d in pin["docs"]:
+        by[d["cell"]].append(d)
+    docs = by["longdocurl"][:docs_per_cell]
+    torch.cuda.reset_peak_memory_stats()
+    rows, n_oom = [], 0
+    for doc in docs:
+        dn = doc["doc_name"]
+        torch.cuda.empty_cache()
+        item0 = _item_for_query(doc, doc["queries"][0])
+        inp0, _ = build_full_inputs(proc, model, item0, list(range(doc["n_pages"])), doc["target_tokens"])
+        ids0 = inp0["input_ids"][0].tolist(); runs = C1.image_token_runs(ids0, img_tok); ctx_end = runs[-1][1]
+        stripe = stripe_blocks(runs, BLOCK)
+        fp0 = full_positions(model, inp0, img_tok)
+        try:
+            past = prefill_context(model, inp0, fp0, ctx_end)
+        except torch.cuda.OutOfMemoryError:
+            torch.cuda.empty_cache(); n_oom += 1; print(f"  [smoke] PREFILL-OOM {dn[:16]}", flush=True); continue
+        for qi, q in enumerate(doc["queries"][:decode_per_doc]):
+            item = _item_for_query(doc, q)
+            inputs, _ = build_full_inputs(proc, model, item, list(range(doc["n_pages"])), doc["target_tokens"])
+            fp = full_positions(model, inputs, img_tok); inputs.pop("pixel_values", None)
+            sels = {}
+            try:
+                for sc in ("v0", "v1"):
+                    ts = preview_tok_scores(model, proc, past, ctx_end, fp, q["question"], scorer=sc)
+                    sels[sc] = set(select_blocks(block_scores_from_tokens(ts, stripe), stripe, R))
+                acc = {}
+                for sc in ("v0", "v1"):
+                    allowed = allowed_from_blocks(ctx_end, runs, stripe, sorted(sels[sc]))
+                    acc[sc] = mmlb_scoring.score_item(
+                        "docqa", restricted_decode(model, proc, inputs, past, fp, ctx_end, allowed, eset, max_new)["text"], item)
+            except torch.cuda.OutOfMemoryError:
+                torch.cuda.empty_cache(); n_oom += 1; print(f"  [smoke] DECODE/PREVIEW-OOM {dn[:14]} q{qi}", flush=True); continue
+            inter = len(sels["v0"] & sels["v1"]); union = len(sels["v0"] | sels["v1"]) or 1
+            cb = cached.get(("longdocurl", dn, qi), {})
+            rec = {"doc": dn, "qi": qi, "ctx_end": ctx_end, "n_blocks": len(stripe),
+                   "n_sel_v0": len(sels["v0"]), "n_sel_v1": len(sels["v1"]),
+                   "sel_overlap": inter, "sel_jaccard": round(inter / union, 3),
+                   "sel_differs": sels["v0"] != sels["v1"],
+                   "paqkv_v0": acc["v0"], "paqkv_v1": acc["v1"], "rf": cb.get("retrieval_fresh"),
+                   "gold": q["gold_page_indices"]}
+            rows.append(rec)
+            print(f"  [smoke] {dn[:16]} q{qi} ctx={ctx_end} jaccard={rec['sel_jaccard']} differs={rec['sel_differs']} "
+                  f"paqkv v0={acc['v0']:.2f} v1={acc['v1']:.2f} rf={cb.get('retrieval_fresh')}", flush=True)
+        del past; torch.cuda.empty_cache()
+    peak = torch.cuda.max_memory_allocated() / 2**30
+    n = len(rows) or 1
+    summary = {"n_docs": len(docs), "n_q": len(rows), "n_oom": n_oom, "peak_gib": round(peak, 2),
+               "mean_sel_jaccard_v0_v1": round(sum(r["sel_jaccard"] for r in rows) / n, 3),
+               "n_q_selection_differs": sum(1 for r in rows if r["sel_differs"]),
+               "paqkv_v0_mean": round(sum(r["paqkv_v0"] for r in rows) / n, 3),
+               "paqkv_v1_mean": round(sum(r["paqkv_v1"] for r in rows) / n, 3),
+               "rows": rows,
+               "NOTE": "SMOKE only (2-3 docs) — NOT the DEV bar; no statistical claim. Confirms V1 runs/0-OOM and "
+                       "the head swap changes block selection."}
+    json.dump(summary, open(SCORER_SMOKE, "w"), indent=1)
+    del model; torch.cuda.empty_cache()
+    print(json.dumps({k: summary[k] for k in ("n_docs", "n_q", "n_oom", "peak_gib", "mean_sel_jaccard_v0_v1",
+                                              "n_q_selection_differs", "paqkv_v0_mean", "paqkv_v1_mean")}, indent=1))
+    print(f"[smoke] wrote {SCORER_SMOKE}")
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
@@ -1158,6 +1260,8 @@ def main():
     ap.add_argument("--identity-audit", action="store_true", dest="identity_audit")
     ap.add_argument("--screen", action="store_true")
     ap.add_argument("--topup", action="store_true", help="longdocurl 80-doc DEV top-up (paqkv@5% bar)")
+    ap.add_argument("--smoke-scorer", action="store_true", dest="smoke_scorer", help="GPU smoke V0 vs V1 scorer")
+    ap.add_argument("--scorer", default="v0", choices=list(SCORERS), help="block-selection scorer variant")
     ap.add_argument("--score-screen", action="store_true", dest="score_screen")
     ap.add_argument("--testA", action="store_true")
     ap.add_argument("--testB", action="store_true")
@@ -1181,6 +1285,8 @@ def main():
             run_screen(); return
         if args.topup:
             run_topup(); return
+        if args.smoke_scorer:
+            smoke_scorer(docs_per_cell=args.docs_per_cell if args.docs_per_cell > 1 else 3); return
         if args.testA:
             test_A(docs_per_cell=args.docs_per_cell, max_new=args.max_new); return
         if args.testB:
