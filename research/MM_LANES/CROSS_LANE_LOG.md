@@ -645,3 +645,18 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   (25 remaining) fresh process → V1 both cells; (2) score_scorer_bar → write paqc_scorer_verdict.json (the decisive V1
   GO/NO-GO vs the sharpened bar); (3) V2 diagnostic-only, lower priority. Commit per segment. Scoring UNCHANGED
   (config_hash 8900dffe); sealed pin UNTOUCHED. Orchestrator re-arms a verdict-file/crash monitor.
+
+### 2026-07-17 00:20 · ORCHESTRATOR · V1 expert-head scorer = NO-GO (extension FAILED; Branch A3)
+- Resumed via segmented fresh-process fix → V1 both cells COMPLETE (longdocurl 80/463q, mmlongdoc 30/157q; aligned to V0).
+- VERDICT (research/paqc_scorer_verdict.json): **GO=false, CALL=NO-GO**, all 3 conditions fail:
+  * longdocurl LB95(V1−rf) = −0.0122 (delta +0.024; V0 was −0.019) — marginally higher point, still straddles 0.
+  * longdocurl LB95(V1−V0) = **−0.0112** (delta +0.0050) — the sharp expert head does NOT beat the diffuse V0 scorer.
+  * 73-doc power-matched longdocurl LB95(V1−rf) = −0.0138.
+  * mmlongdoc: V1 0.3811 vs V0 0.4023 — **V1 HURT the cell we win** (LB95 +0.0455→+0.0259).
+- READ: the expert-head-scorer lever is EXHAUSTED. Both principled cheap scorers (V0 diffuse, V1 sharp L21.H18) fail to
+  clear longdocurl, and V1 regresses mmlongdoc → V0 remains the best config (mmlongdoc-only). Confirms the retro blind-
+  spot: longdocurl is a low-selection-leverage / high-variance regime — but NB oracle−rf=+0.071 there, so PERFECT
+  selection WOULD beat rf; our selectors just don't reach it (0.53 vs oracle 0.583) and per-doc variance is high.
+- BRANCH A3 (per overnight plan): pose to FABLE — one more cheap probe (coarse→fine two-stage selection, aimed at the
+  real oracle−selection gap) OR stop overnight work and HOLD the framing/scope decision for the HUMAN. Framing (mmlongdoc-
+  primary method vs new benchmark vs attack reader ceiling) stays the human's call. Do NOT touch sealed pin.
