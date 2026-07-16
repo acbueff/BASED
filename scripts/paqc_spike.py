@@ -306,8 +306,11 @@ def prefill_context(model, inputs, full_pos, ctx_end):
     ids = inputs["input_ids"][:, :ctx_end]
     ctx_pos = full_pos[:, :, :ctx_end].contiguous()
     with torch.no_grad():
+        # logits_to_keep=1: prefill logits are DISCARDED (only past_key_values is consumed) — skipping the
+        # full-sequence lm_head removes the dominant T x vocab peak-memory spike (~41 GiB bf16 at 135K ctx).
+        # Output-identical: the KV cache is upstream of the logits head.
         out = model(input_ids=ids, pixel_values=inputs["pixel_values"], image_grid_thw=inputs.get("image_grid_thw"),
-                    position_ids=ctx_pos, attention_mask=None, use_cache=True)
+                    position_ids=ctx_pos, attention_mask=None, use_cache=True, logits_to_keep=1)
     return out.past_key_values
 
 
@@ -825,6 +828,23 @@ def _screen_done(path):
     return done
 
 
+def _write_skip_rows(out_f, cell, doc, done, cached, reason, ctx_end=None):
+    """CRASH-FIX (2026-07-16): an OOM-skipped doc must be VISIBLE and COUNTED, per the frozen coverage rule
+    ('a missing paqkv row -> method 0 / baseline 1 in-cluster'). One explicit skip row per not-yet-done query:
+    no paqkv_* keys (score_screen adversarially imputes paqkv_0.05=0), cached baselines KEPT. No silent loss."""
+    dn = doc["doc_name"]
+    for qi, q in enumerate(doc["queries"]):
+        if (cell, dn, qi) in done:
+            continue
+        cb = cached.get((cell, dn, qi), {})
+        rec = {"cell": cell, "doc": dn, "qi": qi, "qid": q["id"], "n_pages": doc["n_pages"],
+               "ctx_end": ctx_end, "skip": reason,
+               "full": cb.get("full"), "oracle": cb.get("oracle"), "rf": cb.get("retrieval_fresh"),
+               "gold": q["gold_page_indices"]}
+        out_f.write(json.dumps(rec) + "\n")
+    out_f.flush()
+
+
 def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
     import torch
     meta = freeze_screen_meta()
@@ -846,6 +866,7 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
             if all((cell, dn, qi) in done for qi in range(nq)):
                 print(f"  [screen] skip done {cell}/{dn[:16]} ({nq} q)", flush=True); continue
             t0 = time.time()
+            torch.cuda.empty_cache()                     # CRASH-FIX: defragment between docs (covers all paths)
             # prefill ONCE
             item0 = _item_for_query(doc, doc["queries"][0])
             inp0, _ = build_full_inputs(proc, model, item0, list(range(doc["n_pages"])), doc["target_tokens"])
@@ -856,27 +877,35 @@ def run_screen(docs_per_cell=SCREEN_DOCS, max_new=GEN_MAX_NEW):
             try:
                 past = prefill_context(model, inp0, fp0, ctx_end)
             except torch.cuda.OutOfMemoryError:
-                torch.cuda.empty_cache(); print(f"  [screen] PREFILL-OOM {cell}/{dn[:16]} -> skip doc", flush=True)
+                torch.cuda.empty_cache(); print(f"  [screen] PREFILL-OOM {cell}/{dn[:16]} -> skip doc (RECORDED)", flush=True)
+                _write_skip_rows(out_f, cell, doc, done, cached, "prefill-oom", ctx_end)
                 continue
-            # Phase 1: previews -> per-query selections
+            # Phase 1: previews -> per-query selections (CRASH-FIX: OOM here was UNCAUGHT -> killed the run;
+            # now guarded like prefill, with the skip RECORDED)
             perq = []                                                   # list of dicts per query
             gold_sets = [set(q["gold_page_indices"]) for q in doc["queries"]]
             inps = []
-            for qi, q in enumerate(doc["queries"]):
-                item = _item_for_query(doc, q)
-                inputs, _ = build_full_inputs(proc, model, item, list(range(doc["n_pages"])), doc["target_tokens"])
-                assert inputs["input_ids"][0].tolist()[:ctx_end] == ids0[:ctx_end], "prefix not query-stable"
-                fp = full_positions(model, inputs, img_tok)
-                inputs.pop("pixel_values", None)               # decode reuses `past`; free per-query image tensors
-                inps.append((item, inputs, fp))
-                ts = preview_tok_scores(model, proc, past, ctx_end, fp, q["question"])
-                sb = block_scores_from_tokens(ts, stripe); tb = block_scores_from_tokens(ts, tiles)
-                ps = page_scores_from_tokens(ts, runs)
-                perq.append({
-                    "stripe": {b: select_blocks(sb, stripe, b) for b in BUDGETS},
-                    "tile5": select_blocks(tb, tiles, R),
-                    "page5": select_pages(ps, runs, R),
-                })
+            try:
+                for qi, q in enumerate(doc["queries"]):
+                    item = _item_for_query(doc, q)
+                    inputs, _ = build_full_inputs(proc, model, item, list(range(doc["n_pages"])), doc["target_tokens"])
+                    assert inputs["input_ids"][0].tolist()[:ctx_end] == ids0[:ctx_end], "prefix not query-stable"
+                    fp = full_positions(model, inputs, img_tok)
+                    inputs.pop("pixel_values", None)           # decode reuses `past`; free per-query image tensors
+                    inps.append((item, inputs, fp))
+                    ts = preview_tok_scores(model, proc, past, ctx_end, fp, q["question"])
+                    sb = block_scores_from_tokens(ts, stripe); tb = block_scores_from_tokens(ts, tiles)
+                    ps = page_scores_from_tokens(ts, runs)
+                    perq.append({
+                        "stripe": {b: select_blocks(sb, stripe, b) for b in BUDGETS},
+                        "tile5": select_blocks(tb, tiles, R),
+                        "page5": select_pages(ps, runs, R),
+                    })
+            except torch.cuda.OutOfMemoryError:
+                del past; torch.cuda.empty_cache()
+                print(f"  [screen] PHASE1-OOM {cell}/{dn[:16]} -> skip doc (RECORDED)", flush=True)
+                _write_skip_rows(out_f, cell, doc, done, cached, "phase1-oom", ctx_end)
+                continue
             vis_tot = sum(b["ntok"] for b in stripe)
             rng = random.Random(RANDOM_SEED)
             rand_scores = [rng.random() for _ in stripe]

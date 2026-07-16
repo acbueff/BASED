@@ -493,3 +493,46 @@ spike + B CPU prep) under the sealed-test discipline, or adjust.**
 - **EXEC:** resuming the C engineer (Fable) to fold the 5 fixes — fix#1 FIRST as a KILL-gate — freeze gates, smoke
   largest docs, run the 30-doc DEV screen; orchestrator decides on the RESULT + routes the sealed-final fork. B GPU
   (feature dump) serializes AFTER the C screen. GPU idle at handoff of this note.
+
+### 2026-07-16 · ORCHESTRATOR · C DEV screen crashed PARTIAL; longdocurl PASSES the mandate gate; completing mmlongdoc
+- **Screen launched** (`d30f877`) with ALL 5 Sol fixes folded; fix#1 identity-audit = PASS (KILL-gate cleared, 0
+  mask-specific argmax changes). It then **crashed overnight at 01:42** partway through the mmlongdoc cell.
+- **Coverage:** longdocurl **30/30 docs (164 q) COMPLETE**; mmlongdoc **3/30 docs (23 q)** then died entering
+  `PI_2017.10.04_Automation_FINAL`. No kernel OOM trace visible (dmesg unreadable). NOTE longdocurl handled a
+  134,900-vis-token doc fine, so it is NOT a simple size ceiling → needs diagnosis (frag over long run / an
+  eager-preview spike / a bad doc). GPU idle+free at 10:04.
+- **Partial verdict (`--score-screen`, CPU, cached) = STOP — but the STOP is an ARTIFACT of the crash:**
+  - COMPLETE longdocurl cell PASSES every gate incl. the HARD **G_B_long_mandate_guard**: paqkv@5% denoises
+    ABOVE full (+0.0031) AND beats rf by **+0.0215** (clears the +0.02 bar). G_A PASS, G_D-long monotone PASS.
+  - **G_C mechanism PASS (strong):** paqkv−random +0.396 (LB95 +0.22); paqkv−wrongq +0.678 (LB95 +0.616 →
+    wrongq collapses = genuinely query-dependent); paqkv (0.465) ≥ page_attend (0.424) = below-page > page.
+  - STOP is driven ONLY by G_B_pooled (LB95 −0.014) + G_D-mmlongdoc monotonicity — BOTH computed on just 3
+    mmlongdoc docs → NOT decision-grade. Pooled verdict is INVALID until mmlongdoc is complete.
+- **EXEC:** Fable (C builder, GPU) to diagnose the crash, apply a targeted memory/robustness fix, and RESUME only
+  the 27 missing mmlongdoc docs (append; do NOT redo longdocurl/the 3 done; no silent truncation), then re-score
+  for a VALID pooled verdict. Sealed fresh 73/45 set UNTOUCHED. B GPU (feature dump) still serializes AFTER C.
+  On a valid pooled PASS → route the sealed-final fork to Sol; on a valid pooled FAIL → STOP C, free GPU for B.
+
+### 2026-07-16 · ORCHESTRATOR · POWER-OUTAGE RECOVERY (fenhabbanis rebooted 15:18) — C screen COMPLETE + PASSES mandate gates
+- **Outage:** fenhabbanis lost power mid-orchestration; rebooted 15:18, GPU healthy (96GB free). All detached procs dead;
+  GPU lock (409936) STALE -> cleared. No corruption: paqc_screen_results.jsonl = 321 rows, 0 corrupt, both cells 30/30.
+- **RECOVERED STATE:** the C 30-doc DEV screen RAN TO COMPLETION before the outage, and Fable had already RE-SCORED the
+  complete data (verdict n_q=321) — but had NOT committed or reported (power died first). No re-run needed.
+- **Fable's crash fix (uncommitted, now recovered):** root cause = an UNCAUGHT OOM in the Phase-1 eager preview pass on a
+  large mmlongdoc doc (prefill OOM was guarded; preview was not). Fix in scripts/paqc_spike.py: empty_cache() defrag
+  between docs + guard the preview pass like prefill + `_write_skip_rows()` (OOM-skip = RECORDED + adversarially imputed
+  paqkv=0, no silent loss). Result: 0 skip rows — all 60 docs fully scored.
+- **COMPLETE VERDICT = G_A_B_BLONG_PASS_but_G_D_fail (NOT a STOP):**
+  - G_A PASS; **G_B_pooled PASS (paqkv@5%-rf delta +0.0647, LB95 +0.0194 > 0, n=60 docs/321 q)**; G_B_long PASS
+    (+0.0031 vs full, +0.0215 vs rf); **G_C mechanism PASS** (paqkv-random +0.376 LB95+0.312; paqkv-wrongq +0.652
+    LB95+0.582 = query-dependent; paqkv 0.460 > page_attend 0.414 = below-page beats page).
+  - Per-cell: longdocurl paqkv@5%=0.5172 (full 0.5141, rf 0.4957); mmlongdoc paqkv@5%=0.4023 (full 0.3442, rf 0.2944,
+    ORACLE 0.388 — paqkv EDGES oracle). BOTH cells beat rf (+0.0215 / +0.108) AND denoise above full (+0.0031 / +0.058).
+  - **G_D FAIL** (mmlongdoc non-monotone: @2.5=0.3974, @5=0.4023, @10=0.3984 — more budget adds noise). CAVEAT, not a
+    STOP gate. longdocurl monotone PASS.
+- **READ:** C (PAQ-KV below-page reversible KV selection, restricted-attention MASK, no gather, sidesteps M-RoPE;
+  distinct from CAPS/page-level) BEATS ColQwen2(rf) on the complete DEV screen, both cells, pooled LB95>0 → has EARNED
+  the one-touch sealed-final. G_D caveat to investigate/report.
+- **NEXT (fork, core decision → consult Fable per human directive):** spend the one-touch sealed-final (fresh 73/45) on C?
+  + how to handle G_D. Sealed protocol MUST get Sol sign-off before touching the sealed pin. B stays the parallel bet.
+- Committed the recovered fix + complete results + verdict this entry.

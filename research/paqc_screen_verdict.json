@@ -1,0 +1,98 @@
+{
+  "n_q": 321,
+  "peak_gib": null,
+  "by_cell": {
+    "longdocurl": {
+      "n": 164,
+      "paqkv_5": 0.5172,
+      "paqkv_25": 0.4722,
+      "paqkv_10": 0.5222,
+      "full": 0.5141,
+      "rf": 0.4957,
+      "oracle": 0.583,
+      "tile_5": 0.5202,
+      "page_5": 0.4784,
+      "random_5": 0.0939,
+      "wrongq_5": 0.0712,
+      "stale_5": 0.102,
+      "mean_realized_frac_5": 0.0587
+    },
+    "mmlongdoc": {
+      "n": 157,
+      "paqkv_5": 0.4023,
+      "paqkv_25": 0.3974,
+      "paqkv_10": 0.3984,
+      "full": 0.3442,
+      "rf": 0.2944,
+      "oracle": 0.388,
+      "tile_5": 0.3864,
+      "page_5": 0.3486,
+      "random_5": 0.0734,
+      "wrongq_5": 0.021,
+      "stale_5": 0.0111,
+      "mean_realized_frac_5": 0.0604
+    }
+  },
+  "gates": {
+    "G_A_ceiling_transfer": {
+      "pass": true,
+      "per_cell": {
+        "longdocurl": true,
+        "mmlongdoc": true
+      }
+    },
+    "G_B_pooled_trajectory": {
+      "pass": true,
+      "LB95_paqkv_minus_rf": {
+        "delta": 0.064677474217155,
+        "lb95": 0.0194328729937558,
+        "ub95": 0.11425633123791588,
+        "n_docs": 60,
+        "n_q": 321
+      }
+    },
+    "G_B_long_mandate_guard": {
+      "pass": true,
+      "point_paqkv_minus_full": 0.0031,
+      "point_paqkv_minus_rf": 0.0215
+    },
+    "G_C_mechanism": {
+      "pass": true,
+      "LB95_paqkv_minus_random": {
+        "delta": 0.3760520325233924,
+        "lb95": 0.31246274923575595,
+        "ub95": 0.4365681034055507,
+        "n_docs": 60,
+        "n_q": 321
+      },
+      "LB95_paqkv_minus_wrongq_answerable": {
+        "delta": 0.6519064777446719,
+        "lb95": 0.5823839524518093,
+        "ub95": 0.7128308825424109,
+        "n_docs": 54,
+        "n_q": 184
+      },
+      "paqkv_pooled": 0.4597,
+      "page_attend_pooled": 0.4135,
+      "n_answerable": 184
+    },
+    "G_D_budget_curve": {
+      "pass": false,
+      "per_cell": {
+        "longdocurl": true,
+        "mmlongdoc": false
+      }
+    }
+  },
+  "stripe_vs_tile_5": {
+    "longdocurl": {
+      "stripe": 0.5172,
+      "tile": 0.5202
+    },
+    "mmlongdoc": {
+      "stripe": 0.4023,
+      "tile": 0.3864
+    }
+  },
+  "VERDICT": "G_A_B_BLONG_PASS_but_G_C_or_D_fail"
+}
