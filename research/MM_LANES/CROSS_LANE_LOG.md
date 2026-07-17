@@ -803,3 +803,27 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   recall taxonomy + causal classification; +0.02 kill-trigger / +0.03 graduation staging. Control-15 pinned to the
   harness's deterministic sorted() list (protocol v2.1). Orch runs GPU after the revision lands + selftest passes.
 - Two metered Fable tasks in flight (A + P0-revise); all 5 reviews so far off-meter Sol. Sealed pin UNTOUCHED; GPU idle.
+
+### 2026-07-17 · ORCHESTRATOR · Credits restored → resumed A+P0; TWO independent frontier docs CONVERGE on PAQ-ALR
+- Org spend limit cleared; the two Fable agents that died mid-task RESUMED via SendMessage: Stream A (finish paq_aaai.tex,
+  fix 2 overfull tables, clean compile) + P0 harness (finish the v2 fold: stratified estimator/matched-budget arm/drop
+  cap/recall taxonomy/staging; CPU only — orch runs GPU).
+- VERIFIED the frontier reframe (orch, on 80-doc topup rows): longdocurl full-context **0.5456 > paqkv 0.5315 > rf 0.5124**;
+  paqkv−full −0.014 (n.s., paqkv BELOW full at power); **oracle−full +0.0637, LB95 +0.0316** (proven SUPER-FULL headroom).
+  So selection is NOT the lever on longdocurl — the wall is READ-MODE (masked sparse read at original positions vs the
+  oracle's fresh contiguous gold-page read) + CONVERSION.
+- TWO independent frontier research docs (human commissioned): Fable `research/design_notes/paqc_longdocurl_frontier_
+  extensions_2026-07-17.md` (923 lines; F0-F8 ladder; net p≈20-28% for the selection-side ladder, F0 mask-tax probe first)
+  + Sol `research/design_notes/paq_longdocurl_training_architecture_extensions_2026-07-17.md` (headline PAQ-ALR). **They
+  CONVERGE:** the wall is CONVERSION; the credible STANDALONE lever is a **suffix-only cache-preserving LoRA trained UNDER
+  PAQ's exact restricted-attention mask** (Sol PAQ-ALR ≡ Fable F2; ≡ aLoRA suffix-only so the shared cache stays
+  byte-identical). Lit support: DocSeeker +6.4 LongDocURL (ALR-SFT) / +2.6 (evidence-GRPO); DocR1 +6.9 from 4.8K grounded;
+  page-index training +2.8. PAQ needs only ~+0.021 more. **p(LB95>0 on 80-doc DEV) ≈ 0.35-0.50** (vs ~20% selection-side).
+  FAIRNESS GATE (both): the adapter must help the MASKED regime AND NOT transfer fully to ColQwen2 pages (else it's a
+  reader-tuning win, not a PAQ win) — measured via a parity control.
+- CONVERGED PROGRAM (cheapest-first): Step-0 = run P0 (~2-3 GPU-hr, built) to gate STRUCT/R2 + inform ALR masks + (add)
+  measure the mask/read-mode tax; Step-1 = PAQ-ALR mini QLoRA screen (~6-12 GPU-hr, off-benchmark MP-DocVQA/DUDE, suffix-only
+  rank-16 q/o LoRA); staged full train only if the mini clears +0.03 restricted-mask. **PAQ-ALR = a NEW multi-day TRAINING
+  lane = a human scope/spend authorization (beyond the authorized bounded P0).**
+- NEXT: finish paper + run P0; bring the human the converged PAQ-ALR recommendation + spend authorization + the P0-ordering/
+  F0-mask-tax call. Sealed pin UNTOUCHED.
