@@ -1,0 +1,21 @@
+You are Sol, an independent cross-family (GPT) reviewer for the BASED-MM PAQ research program. Adversarially assess a design note that ranks extensions to beat ColQwen2 on the longdocurl cell. Repo root is your cwd.
+
+READ: research/design_notes/paqc_longdocurl_extensions_2026-07-17.md (the note); for grounding research/paqc_topup_verdict.json and research/paqc_mmlongdoc_audit_verdict.json. The ONLY valid significance instrument is cluster_lb95 in scripts/paq.py (doc-cluster paired bootstrap).
+
+CONTEXT: mmlongdoc is WON (paqkv beats ColQwen2 +0.108, LB95 +0.0455; audited: query-specific, reversible, matches gold-page oracle at 5% budget). longdocurl is the wall: paqkv 0.5315 vs ColQwen2(rf) 0.5124, LB95(paqkv-rf) -0.019 (does NOT clear); oracle (read gold pages) 0.583. MANDATE (human, non-negotiable): submit a METHOD that BEATS ColQwen2 on accuracy with doc-cluster LB95>0; the human REFUSED a boundary/parity paper.
+
+The note's key claims (the orchestrator already independently reproduced a,b,c on the 80-doc rows):
+(a) real bar at 80 docs is delta >= +0.039 (bootstrap SE ~0.020); >=+0.040 at the sealed 73.
+(b) every PURE-selection ceiling is below the bar: V0-or-V1 scorer ensemble +0.021, best-of-budgets gate +0.023, tile-or-stripe geometry +0.024 -> dead with zero GPU.
+(c) the ONLY selection-side ceiling that clears is the paqkv-union-ColQwen2: LB95(union-rf) = +0.061 (~= the oracle ceiling +0.0605; they err on different queries).
+(d) read-resolution (a separately planned "Stream C" GPU diagnostic: does reading GOLD pages at higher res beat the 0.583 oracle) is structurally DEAD -- the corpus is JPG at native res already >= the prefill per-page pixel cap for 79/80 docs, no higher-DPI source.
+(e) recommended first probe = a ~2-3 GPU-hr miss-anatomy probe (P0) on 27 miss-docs that gates the router/struct/iter lanes.
+
+Assess ADVERSARIALLY and independently. Be concise, specific, skeptical; flag anything overclaimed:
+1. Is the SE->bar derivation sound? Any statistical error?
+2. Is (c) logically forced -- is the only clearing lever really a ColQwen2-hybrid, or did the note miss a pure-selection avenue?
+3. THE CRUX: is an agreement-gated paqkv||ColQwen2 router that "beats ColQwen2" a legitimate "method that beats ColQwen2", or a WRAPPER reviewers reject as "you used ColQwen2 to beat ColQwen2"? Give your honest reviewer-side framing verdict (final call is the human's).
+4. Kill read-resolution (Stream C) on the CPU evidence, or does the 3-doc sanity check still matter?
+5. Given mmlongdoc is already a won, audited scoped result: is the P0 probe (~2-3 GPU-hr) worth it, or does it just delay accepting the scoped paper? What would YOU do?
+
+Your output goes to the orchestrator, not the human. No preamble; lead with your verdicts.

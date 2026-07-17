@@ -1,0 +1,26 @@
+Overall verdict: REVISE/BLOCK. The elimination argument is statistically wrong, and C-ROUTE is a hybrid wrapper—not a clean PAQ method beating ColQwen2.
+
+1. SE → bar: heuristic, then misapplied.
+- Inferring SE≈0.0195 assumes a symmetric normal CI; `cluster_lb95` is a percentile bootstrap. The +0.038 figure is only a planning approximation for the current PAQ−RF outcome distribution. Method-specific variance can move it; +0.040 at 73 docs is not known without those docs.
+- More seriously, +0.04 is the required total method−RF delta, not the required gain over PAQ.
+- Directly running the frozen instrument gives V0∨V1: delta versus RF +0.04033, LB95 +0.00338. It clears. Thus claim (b) is false.
+- On the 30-doc screen, budget-union and tile∨stripe have total deltas +0.0441 and +0.0489 versus RF, but LB95 −0.0152/−0.0163. They are inconclusive due to uncertainty—not dead because +0.023/+0.024 is “below +0.04.”
+
+2. Claim (c): not logically forced.
+- V0∨V1 already disproves “only clearing ceiling,” although its margin is knife-edge and its perfect answer chooser is undeployable.
+- Maxing two decoded answers is not a ceiling for score fusion, combined keepsets, or structural completion: those can produce a new answer that neither original run produced.
+- The note also mixes samples: the referenced 80-doc rows have oracle mean 0.6092, not 0.583; oracle−PAQ is +0.0778, not +0.05. The 0.583 oracle belongs to the 30-doc screen. “Entire selection-capturable pool” is additionally too strong because the gold-page oracle is explicitly not a strict ceiling.
+- Bottom line: the ColQwen2 union is the only measured option with comfortable headroom, not the only possible clearing lever.
+
+3. Router framing: legitimate hybrid result, invalid standalone-beat claim.
+My reviewer-side call is that it does not satisfy the strict mandate. “PAQ+ColQwen2 beats ColQwen2” is an ensemble result; it does not establish that PAQ beats ColQwen2. Running both also invalidates “same retriever budget” unless total compute/evidence consumption is matched.
+
+It becomes publishable only as “a hybrid system beats standalone ColQwen2,” with cost-matched ColQwen2 ensemble/self-consistency controls. Normalized logprobs across different pipelines also require calibration evidence. I would reject it as the headline mandate win absent explicit human acceptance of a wrapper.
+
+4. Read-resolution: kill Stream C; retain at most a tiny falsification check.
+No higher-DPI source means no new visual information. Interpolation can still alter VLM behavior, so a pre-frozen three-doc check is defensible as a 30-minute engineering sanity test, not evidence. No clear rescue → close permanently. Any rescue should be reframed as zoom/tiling and compared fairly on RF too.
+
+5. P0: worth one bounded run under the mandate.
+Scientifically, I would accept the scoped mmlongdoc result. Given the human’s refusal, P0 is the highest-value legitimate attempt because STRUCT/ITER could remain PAQ-native.
+
+However, selected miss-docs can kill ideas but cannot estimate population net gain. Add representative no-miss control docs, freeze exact arms, and require projected gain around ≥+0.02—not +0.015—unless variance reduction is demonstrated. If P0 lacks a large, broad signal, stop the longdocurl extension rather than laundering the requirement through C-ROUTE.

@@ -722,3 +722,26 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - IMPLICATION: no pure-selection method beats ColQwen2 on longdocurl. The only selection-side clearing lever = a ColQwen2-hybrid ROUTER (C-ROUTE) — the "method vs WRAPPER" mandate risk the handoff flagged = a HUMAN framing call. Reinforces the mmlongdoc-scoped-result fork as the solid path.
 - Recommended first probe (if pursuing longdocurl): P0 miss-anatomy (~2-3 GPU-hr, 27 docs) adjudicates recall-vs-conversion + gates C-ROUTE/STRUCT/ITER. Honest p(clears bar): best single lane borderline; only router+STRUCT/ITER stack reaches ~40-50%.
 - NEXT: off-meter Sol review of D (pressure-test the bar, the union-router claim, the Stream-C kill, and the C-ROUTE mandate framing); await mmlongdoc top-up verdict; bring the sharpened forks to the human. GPU busy (top-up); sealed pin UNTOUCHED.
+
+### 2026-07-17 · ORCHESTRATOR · Sol (off-meter) review of Stream D = REVISE/BLOCK; caught a real stat error (orch VERIFIED)
+- Sol (gpt-5.6-sol-xhigh, non-MAX, off Claude-meter). Archived research/reviews/paqc_streamD_2026-07-17/.
+- **Sol CAUGHT a genuine error in Fable's note; orchestrator INDEPENDENTLY VERIFIED on the 80-doc rows:** Fable ranked the
+  pure-selection CEILINGS as gain-over-paqkv (+0.021/+0.023/+0.024) and called them "below the +0.04 bar → dead". But the
+  bar is total delta-vs-RF. Running the frozen cluster_lb95 directly: **V0∨V1 scorer-union delta vs rf +0.0403, LB95
+  +0.0034 → it CLEARS** (knife-edge). So "all pure-selection dead" is FALSE as stated. Also Fable mixed samples (oracle
+  mean is 0.6092 at 80 docs, not the 30-doc 0.583).
+- **Corrected framing (substantive conclusion SURVIVES, sharpened):** the ONLY *comfortably*-clearing ceiling is the
+  paqkv∪ColQwen2 wrapper (+0.061). The only PAQ-NATIVE ceiling that clears is V0∨V1 at a knife-edge +0.040 (LB95 +0.003)
+  that needs an UNDEPLOYABLE per-query oracle chooser + 2× decode compute → no *deployable* pure-selection rule expected to
+  clear. V0 mean 0.5315, V1 0.5364, union 0.5527, rf 0.5124 (n=463/80 docs).
+- **Sol point 3 (the crux) — CONFIRMS the wrapper risk:** an agreement-gated paqkv∥ColQwen2 router is an ENSEMBLE result
+  ("PAQ+ColQwen2 beats ColQwen2" ≠ "PAQ beats ColQwen2"); Sol as a reviewer would REJECT it as the headline mandate win
+  absent explicit human acceptance of a wrapper, and it needs cost-matched ColQwen2 self-consistency controls + logprob
+  calibration. → the ColQwen2-router is NOT a clean mandate win. HUMAN framing call.
+- **Sol point 4:** KILL Stream C (read-resolution); retain at most a pre-frozen 3-doc/30-min falsification sanity check (no
+  higher-DPI source → no new visual info). Agrees with Fable + the orch's earlier read.
+- **Sol point 5:** scientifically ACCEPT the scoped mmlongdoc result. P0 miss-anatomy worth ONE bounded run IF pursuing
+  longdocurl, but MUST add representative no-miss CONTROL docs (miss-only can kill ideas, can't estimate population gain),
+  freeze arms, require projected gain ≥+0.02; if no large broad signal → STOP, do not launder through C-ROUTE.
+- NET: reinforces the mmlongdoc-scoped paper as the solid path; a legitimate mandate-satisfying longdocurl beat looks
+  unlikely (comfortable clear = wrapper; PAQ-native clear = knife-edge/undeployable). Decision = HUMAN's (scope/mandate).
