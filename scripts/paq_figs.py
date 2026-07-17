@@ -17,10 +17,19 @@ FIGURES (honest, PER-CELL — no averaging away heterogeneity):
   (e) fig_retrieval_reversal : @b=5% per cell — fresh (re-select) vs stale (commit-once) for BOTH scorers
       (PAQ attention + ColQwen2 retrieval) + CLIP. Shows the honest ColQwen2-fresh > PAQ loss AND that
       reversibility (fresh >> stale) holds for retrieval too.
-  (f) fig_paqt_ladder : PAQ-T zero-shot RECALL ladder (coarse mean-agg -> hi-res mean-agg -> expert-head
+  (f) fig_paqt_ladder : PAQ-T RECALL ladder (coarse mean-agg -> hi-res mean-agg -> expert-head
       held-out CV) vs ColQwen2 recall (in-harness), per cell. Reads research/paq_t_gate_verdict.json.
-  (g) fig_granularity_schematic : the page -> region -> token reversibility roadmap (qualitative; page level
-      executed/lost, region+token are ROADMAP at ~1-in-3 odds).
+  (g) fig_granularity_schematic : the page -> below-page -> region state map (qualitative; page level
+      executed = parity; below-page PAQ-KV executed at power = mmlongdoc BEAT / longdocurl HOLD; region parked).
+  (h) fig_paqkv_loop : PAQ-KV "prefill-once, ask-many" loop schematic (qualitative).
+  (i) fig_paqkv_mask : below-page 64-token blocks -> 4D restricted-attention mask -> masked decode mechanism.
+  (j) fig_reversibility : re-select vs commit-once schematic + the isolation-protocol forest
+      (paq vs paq_stale vs gold_frequency_static; clean KV-fix re-run; block-level paqkv vs stale).
+      Reads paq_verdict.json + paq_revcrop_verdict.json + paqc_mmlongdoc_audit_verdict.json.
+  (k) fig_paqkv_results : the CURRENT results panel — mmlongdoc BEAT (+0.079, LB95 +0.041) and longdocurl
+      HOLD (+0.019, LB95 -0.019) with CIs, plus the mmlongdoc mechanism-audit forest. Reads
+      paqc_mmlo_topup_verdict.json + paqc_topup_verdict.json + paqc_mmlongdoc_audit_verdict.json
+      (+ paqc_screen_verdict.json / paq_verdict.json for the longdocurl full/oracle reference rows).
 
 Palette: the dataviz skill's VALIDATED DEFAULT (palette.md: worst-adjacent CVD dE 24.2 light / 10.3 dark).
 Accessibility: legend present for >=2 series; EVERY series direct-labelled (relief rule — some default slots are
@@ -349,8 +358,9 @@ def fig_retrieval_reversal(v, p, out):
 
 
 def fig_paqt_ladder(vt, p, out):
-    """PAQ-T zero-shot page-RECALL ladder per cell (coarse mean-agg -> hi-res mean-agg -> expert-head held-out
-    CV) with ColQwen2's in-harness recall as the reference line. RECALL, not accuracy (read-eval pending)."""
+    """PAQ-T page-RECALL ladder per cell (coarse mean-agg -> hi-res mean-agg -> expert-head held-out
+    CV) with ColQwen2's in-harness recall as the reference line. RECALL, not accuracy (the accuracy
+    read-eval has since landed at PARITY — non-inferior, not a beat)."""
     if not vt:
         fig, ax = plt.subplots(figsize=(7.4, 3)); _theme(fig, p); _style_axes(ax, p)
         _pending(fig, ax, "pending PAQ-T gate (paq_t_gate.py)")
@@ -358,7 +368,8 @@ def fig_paqt_ladder(vt, p, out):
     cells = sorted(vt.get("cv", {}).get("per_cell", {}))
     fig, axes = plt.subplots(1, len(cells), figsize=(4.6 * len(cells), 3.8), sharey=True)
     axes = axes if hasattr(axes, "__len__") else [axes]
-    fig.suptitle("PAQ-T zero-shot page-selection RECALL@b=5% (not accuracy — read-eval pending)",
+    fig.suptitle("PAQ-T page-selection RECALL@b=5% (recall diagnostic — the accuracy read-eval "
+                 "landed at PARITY, not a beat)",
                  x=0.02, ha="left", fontweight="bold", color=p["ink"], fontsize=10)
     # sequential same-hue ladder (magnitude of the same entity): light -> dark blue
     steps = ["#a9c9ef", "#5f9be2", "#2a78d6"] if p is PALETTE["light"] else ["#274b76", "#3169a8", "#3987e5"]
@@ -391,33 +402,333 @@ def fig_paqt_ladder(vt, p, out):
 
 
 def fig_granularity_schematic(v, p, out):
-    """Qualitative roadmap: page -> region -> token reversibility. Page level = executed (lost to ColQwen2;
-    scooped by CAPS). Region (E1) + token (E2) = ROADMAP, ~1-in-3 odds. No data axes — a labelled schematic."""
-    fig, ax = plt.subplots(figsize=(9.2, 3.6)); _theme(fig, p)
+    """Qualitative state-of-program map: page -> below-page -> region. Page level executed (v1 lost;
+    PAQ-T parity; the page-level method is CAPS's). Below-page (PAQ-KV) EXECUTED at power: mmlongdoc
+    BEAT / longdocurl HOLD. Region level (E1) parked behind the human's scope fork."""
+    fig, ax = plt.subplots(figsize=(9.2, 3.9)); _theme(fig, p)
     ax.axis("off")
     boxes = [
         (0.02, "PAGE level", "PAQ / PAQ-T (executed)",
-         "reversibility ISOLATED (both\ncells) BUT loses to ColQwen2-\nfresh by ~10pt; method scooped\nby CAPS (ACL 2026). PAQ-T:\nzero-shot RECALL parity;\naccuracy read-eval PENDING.", "s_paq"),
-        (0.355, "REGION level", "E1 \"PAQ-Fovea\" (ROADMAP)",
-         "reader-attention region\nselection + foveated native-res\nre-read at matched TOKEN\nbudget. CAPS's own stated\nopen problem. Odds ~15-25%.", "s_static"),
-        (0.69, "TOKEN level", "E2 \"PAQ-KV\" (ROADMAP)",
-         "full-res prefill once; per-query\nreversible KV-block selection\n(no re-read). Accuracy target =\nfull-context (> ColQwen2 in our\ndata). Odds ~25-35%.", "s_fresh"),
+         "reversibility ISOLATED (both\ncells); v1 loses to ColQwen2-\nfresh by ~10pt; PAQ-T accuracy\nread-eval = PARITY (non-\ninferior, NOT a beat); page-\nlevel method scooped by\nCAPS (ACL 2026).", "s_static"),
+        (0.355, "BELOW-PAGE level", "PAQ-KV (EXECUTED at power)",
+         "64-token KV blocks + 4D mask\non the retained cache.\nmmlongdoc: BEATS ColQwen2\n+0.079 (LB95 +0.041, 80 docs),\nMATCHES the gold-page oracle.\nlongdocurl: HOLD +0.019\n(LB95 -0.019) - characterized.", "s_paq"),
+        (0.69, "REGION level", "E1 \"PAQ-Fovea\" (parked)",
+         "reader-attention region\nselection + foveated native-\nres re-read. CAPS's own\nnamed open problem. Parked\nbehind the human's 3-way\nscope fork on longdocurl.", "s_fresh"),
     ]
     for x0, lvl, name, txt, colkey in boxes:
-        ax.add_patch(plt.Rectangle((x0, 0.10), 0.29, 0.76, transform=ax.transAxes, fill=True,
+        ax.add_patch(plt.Rectangle((x0, 0.10), 0.29, 0.74, transform=ax.transAxes, fill=True,
                                    facecolor=p["midgray"], edgecolor=p[colkey], linewidth=2.0, zorder=2))
-        ax.text(x0 + 0.014, 0.80, lvl, transform=ax.transAxes, fontweight="bold", fontsize=10, color=p[colkey])
-        ax.text(x0 + 0.014, 0.72, name, transform=ax.transAxes, fontweight="bold", fontsize=8.6, color=p["ink"])
-        ax.text(x0 + 0.014, 0.64, txt, transform=ax.transAxes, fontsize=7.3, color=p["ink2"], va="top")
+        ax.text(x0 + 0.014, 0.775, lvl, transform=ax.transAxes, fontweight="bold", fontsize=10, color=p[colkey])
+        ax.text(x0 + 0.014, 0.705, name, transform=ax.transAxes, fontweight="bold", fontsize=8.6, color=p["ink"])
+        ax.text(x0 + 0.014, 0.645, txt, transform=ax.transAxes, fontsize=7.1, color=p["ink2"], va="top")
     for xa in (0.315, 0.648):
-        ax.annotate("", xy=(xa + 0.04, 0.49), xytext=(xa, 0.49), xycoords="axes fraction",
+        ax.annotate("", xy=(xa + 0.04, 0.47), xytext=(xa, 0.47), xycoords="axes fraction",
                     arrowprops=dict(arrowstyle="-|>", color=p["muted"], lw=1.6))
-    ax.text(0.02, 0.985, "The reversibility thesis pushed below page granularity — page QUANTIZATION, "
-            "not selection quality, is the binding constraint", transform=ax.transAxes,
+    ax.text(0.02, 0.985, "Reversibility pushed below page granularity — the below-page cell delivered "
+            "the program's first powered, audited beat (one cell of two)", transform=ax.transAxes,
             fontweight="bold", fontsize=10, color=p["ink"], va="top")
-    ax.text(0.02, 0.035, "Region/token levels are PROPOSED extensions (~1-in-3 odds each), NOT results.",
+    ax.text(0.02, 0.028, "DEV-pin results; the sealed 73/45 one-touch final has NOT run; the longdocurl "
+            "scope fork is HELD for the human.",
             transform=ax.transAxes, fontsize=8, color=p["muted"], style="italic")
     _save(fig, out, "fig_g_granularity_schematic")
+
+
+# ══════════════════════════════════════════════════════════════════════════════════════════════
+# PAQ-KV (below-page) figures — 2026-07-17 state: mmlongdoc BEAT / longdocurl HOLD.
+# Sources: paqc_mmlo_topup_verdict.json, paqc_topup_verdict.json, paqc_mmlongdoc_audit_verdict.json,
+# paq_verdict.json (isolation + longdocurl oracle ref), paq_revcrop_verdict.json (clean KV-fix check),
+# paqc_screen_verdict.json (longdocurl full-context ref). Schematics (h,i) are qualitative (no data).
+
+def _schembox(ax, p, x, y, w, h, edge, face=None, lw=2.0, ls="-"):
+    ax.add_patch(plt.Rectangle((x, y), w, h, transform=ax.transAxes, fill=True,
+                               facecolor=face if face is not None else p["midgray"],
+                               edgecolor=edge, linewidth=lw, linestyle=ls, zorder=2))
+
+
+def _schemarrow(ax, p, x0, y0, x1, y1, color=None, lw=1.8, style="-|>", rad=0.0):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0), xycoords="axes fraction",
+                arrowprops=dict(arrowstyle=style, color=color or p["muted"], lw=lw,
+                                connectionstyle=f"arc3,rad={rad}"), zorder=4)
+
+
+def fig_paqkv_loop(p, out):
+    """(h) The PAQ-KV 'prefill-once, ask-many' loop — qualitative schematic, no data axes."""
+    fig, ax = plt.subplots(figsize=(9.8, 4.0)); _theme(fig, p)
+    ax.axis("off")
+    fig._paq_stamp = "schematic · method=paqc (paqc_e2_paqkv_design_2026-07-16)"
+    ax.text(0.02, 0.985, "PAQ-KV — prefill ONCE, ask MANY: per-query reversible below-page KV selection "
+            "over one retained cache", transform=ax.transAxes, fontweight="bold", fontsize=10.5,
+            color=p["ink"], va="top")
+    # document -> (prefill once) -> retained cache
+    _schembox(ax, p, 0.02, 0.30, 0.12, 0.40, p["muted"])
+    ax.text(0.08, 0.585, "long visual\ndocument", transform=ax.transAxes, ha="center", va="center",
+            fontweight="bold", fontsize=8.8, color=p["ink"])
+    ax.text(0.08, 0.425, "page images\n$\\leq$64K tokens\n5.5–5.8 questions", transform=ax.transAxes,
+            ha="center", va="center", fontsize=7.2, color=p["ink2"])
+    _schemarrow(ax, p, 0.145, 0.50, 0.255, 0.50)
+    ax.text(0.20, 0.545, "prefill ONCE\nfrozen Qwen3-VL-8B", transform=ax.transAxes, ha="center",
+            va="bottom", fontsize=6.8, color=p["ink2"])
+    _schembox(ax, p, 0.26, 0.24, 0.20, 0.52, p["s_paq"], lw=2.6)
+    ax.text(0.36, 0.645, "retained FULL-CONTEXT\nKV cache", transform=ax.transAxes, ha="center",
+            va="center", fontweight="bold", fontsize=9.0, color=p["s_paq"])
+    ax.text(0.36, 0.40, "kept intact for the whole\nsession — never evicted,\nnever gathered", transform=ax.transAxes,
+            ha="center", va="center", fontsize=7.4, color=p["ink2"])
+    # per-query loop (three steps, stacked)
+    ax.text(0.735, 0.895, "per query  $q_1 \\ldots q_k$  (the ask-many loop)", transform=ax.transAxes,
+            ha="center", fontweight="bold", fontsize=8.8, color=p["ink"])
+    steps = [
+        (0.72, "1 · preview", "question forward over the cache;\nquestion$\\to$content attention scores\n64-token page-aligned KV blocks", "s_static"),
+        (0.46, "2 · re-select", "keep top blocks @ nominal 5%\ndecode-attention budget\n(below-page granularity)", "s_paq"),
+        (0.20, "3 · masked decode", "answer under a restricted-attention\n4D mask over the RETAINED cache\n(no re-read, no gathering)", "s_fresh"),
+    ]
+    for y0, name, txt, colkey in steps:
+        _schembox(ax, p, 0.545, y0 - 0.115, 0.38, 0.225, p[colkey], lw=1.8)
+        ax.text(0.558, y0 + 0.075, name, transform=ax.transAxes, fontweight="bold", fontsize=8.4,
+                color=p[colkey], va="center")
+        ax.text(0.558, y0 - 0.028, txt, transform=ax.transAxes, fontsize=7.2, color=p["ink2"], va="center")
+    _schemarrow(ax, p, 0.735, 0.605, 0.735, 0.575)
+    _schemarrow(ax, p, 0.735, 0.345, 0.735, 0.315)
+    _schemarrow(ax, p, 0.462, 0.60, 0.543, 0.72, rad=-0.15)              # cache -> preview
+    _schemarrow(ax, p, 0.543, 0.10, 0.42, 0.22, color=p["s_paq"], rad=-0.2)  # decode -> cache (loop back)
+    ax.text(0.735, 0.028, "cache untouched $\\Rightarrow$ the NEXT query re-selects (fully reversible)",
+            transform=ax.transAxes, fontsize=7.4, color=p["s_paq"], fontweight="bold", ha="center")
+    ax.text(0.02, 0.028, "one prefill amortized over all questions ·\nno second model · no index · no re-read",
+            transform=ax.transAxes, fontsize=7.6, color=p["muted"], style="italic", va="bottom")
+    _save(fig, out, "fig_h_paqkv_loop")
+
+
+def fig_paqkv_mask(p, out):
+    """(i) Mechanism: below-page 64-token blocks -> 4D additive mask -> restricted decode, no gathering."""
+    fig, ax = plt.subplots(figsize=(9.8, 4.4)); _theme(fig, p)
+    ax.axis("off")
+    fig._paq_stamp = "schematic · mask machinery validated by paqc_identity_audit.json (0 argmax changes)"
+    ax.text(0.02, 0.985, "The 4D restricted-attention mask: select below-page KV blocks in place — "
+            "nothing moves, nothing is evicted", transform=ax.transAxes, fontweight="bold",
+            fontsize=10.5, color=p["ink"], va="top")
+    # ── the retained cache as a position strip ──
+    y0, hh = 0.60, 0.16
+    ax.text(0.02, y0 + hh + 0.045, "retained KV cache (original positions — M-RoPE indices unchanged)",
+            transform=ax.transAxes, fontsize=8.2, color=p["ink2"], fontweight="bold")
+    segs = []                                            # (x, w, kind, label)
+    segs.append((0.02, 0.05, "keep", "scaffold"))
+    x = 0.075
+    sel_pattern = {("P1", 2), ("P3", 0), ("P3", 3), ("P4", 1)}   # illustrative selected blocks
+    for pi in range(1, 5):
+        pw = 0.17
+        for bi in range(4):
+            bw = pw / 4
+            kind = "sel" if (f"P{pi}", bi) in sel_pattern else "off"
+            segs.append((x + bi * bw, bw, kind, None))
+        ax.text(x + pw / 2, y0 - 0.055, f"page {pi}", transform=ax.transAxes, ha="center",
+                fontsize=7.4, color=p["muted"])
+        # page boundary tick
+        ax.plot([x, x], [y0 - 0.02, y0 + hh + 0.02], transform=ax.transAxes,
+                color=p["axis"], lw=0.8, zorder=3)
+        x += pw + 0.012
+    segs.append((x, 0.075, "keep", "question"))
+    segs.append((x + 0.087, 0.065, "gen", "generated"))
+    FACE = {"sel": p["s_paq"], "off": p["midgray"], "keep": p["s_static"], "gen": p["s_fresh"]}
+    for sx, sw, kind, lab in segs:
+        _schembox(ax, p, sx, y0, sw - 0.004, hh, edge=p["surface"] if kind != "gen" else p["s_fresh"],
+                  face=FACE[kind], lw=1.0, ls="-" if kind != "gen" else (0, (2, 1.4)))
+        if lab:
+            ax.text(sx + sw / 2 - 0.002, y0 - 0.055, lab, transform=ax.transAxes, ha="center",
+                    fontsize=7.4, color=p["muted"])
+    # 64-token annotation on one block
+    bx = 0.075 + 2 * (0.17 / 4)
+    ax.annotate("64-token block\n(page-aligned)", xy=(bx + 0.02, y0 + hh), xycoords="axes fraction",
+                xytext=(bx - 0.045, y0 + hh + 0.115), textcoords="axes fraction", fontsize=7.2,
+                color=p["ink2"], ha="center",
+                arrowprops=dict(arrowstyle="-", color=p["muted"], lw=1.0))
+    # ── decode row: attention arrows ──
+    gy = 0.24
+    gx = segs[-1][0] + segs[-1][1] / 2 - 0.002
+    ax.plot([gx], [gy], marker="o", ms=10, color=p["s_fresh"], mec=p["surface"], mew=1.2,
+            transform=ax.transAxes, zorder=5)
+    ax.text(gx + 0.012, gy, "next generated token", transform=ax.transAxes, fontsize=7.6,
+            color=p["ink2"], va="center", ha="left")
+    for sx, sw, kind, lab in segs:
+        if kind in ("sel", "keep", "gen"):
+            _schemarrow(ax, p, gx, gy + 0.03, sx + sw / 2 - 0.002, y0 - 0.005,
+                        color=p["s_paq"] if kind == "sel" else (p["s_static"] if kind == "keep" else p["s_fresh"]),
+                        lw=1.1, rad=0.12)
+    ax.text(0.02, gy - 0.10, "attends ONLY to: selected blocks (blue) + always-keep scaffold/question (amber) "
+            "+ its own generated tokens (green).\nGray blocks are MASKED for this query — but stay in the cache: "
+            "the next query may select them (reversible, not eviction).",
+            transform=ax.transAxes, fontsize=7.8, color=p["ink2"], va="top")
+    ax.text(0.02, 0.028, "4D additive mask (batch, head, query-row, key) over the retained cache — no gather op, "
+            "so M-RoPE positions are the model's own (get_rope_index untouched); an all-true mask reproduces the "
+            "native decode exactly (identity audit: 0 argmax changes).", transform=ax.transAxes,
+            fontsize=7.4, color=p["muted"], style="italic", va="bottom")
+    _save(fig, out, "fig_i_paqkv_mask")
+
+
+def fig_reversibility(v, vrev, audit, p, out):
+    """(j) Reversibility: re-select vs commit-once schematic (top) + the isolation protocol forest (bottom):
+    paq - paq_stale and paq - gold_frequency_static per cell (confirmatory), the clean KV-fix re-run, and
+    the block-level paqkv - commit-once contrast from the mmlongdoc audit."""
+    fig = plt.figure(figsize=(9.8, 7.2)); _theme(fig, p)
+    fig._paq_stamp = "paq_verdict.json · paq_revcrop_verdict.json · paqc_mmlongdoc_audit_verdict.json"
+    gs = fig.add_gridspec(2, 1, height_ratios=[0.72, 1.0], hspace=0.30)
+    # ── top: schematic ──
+    axs = fig.add_subplot(gs[0]); axs.axis("off")
+    axs.set_title("Reversibility — the axis this program tests", loc="left", color=p["ink"],
+                  fontsize=11, fontweight="bold")
+    marks = {"win": ("✓", p["pos"]), "loss": ("✗", p["neg"])}
+    for x0, title, colkey, subs, outs, note in (
+            (0.02, "commit-once (stale)", "s_stale", ["S"] * 3, ["win", "loss", "loss"],
+             "one subset, committed after the first\nqueries, reused for every later question"),
+            (0.53, "re-select per query (PAQ — reversible)", "s_paq", ["S1", "S2", "S3"],
+             ["win", "win", "win"],
+             "each question re-selects its own subset\nfrom the SAME retained prefill")):
+        axs.text(x0, 0.92, title, transform=axs.transAxes, fontweight="bold", fontsize=9.2,
+                 color=p[colkey])
+        _schembox(axs, p, x0, 0.42, 0.115, 0.38, p["muted"])
+        axs.text(x0 + 0.0575, 0.61, "doc\nprefill", transform=axs.transAxes, ha="center", va="center",
+                 fontsize=7.6, color=p["ink2"])
+        for i, (sub, res) in enumerate(zip(subs, outs)):
+            yq = 0.72 - 0.24 * i
+            single = len(set(subs)) == 1
+            if not single or i == 1:
+                _schembox(axs, p, x0 + 0.16, (0.47 if single else yq - 0.065), 0.075, 0.13, p[colkey], lw=1.6)
+                axs.text(x0 + 0.1975, (0.535 if single else yq), sub, transform=axs.transAxes,
+                         ha="center", va="center", fontsize=8, fontweight="bold", color=p[colkey])
+            if not single:
+                _schemarrow(axs, p, x0 + 0.118, 0.61, x0 + 0.157, yq, lw=1.2)
+            g, c = marks[res]
+            axs.text(x0 + 0.27, yq, f"$q_{i + 1}$", transform=axs.transAxes, fontsize=8.6,
+                     color=p["ink2"], va="center")
+            _schemarrow(axs, p, x0 + 0.238, (0.535 if single else yq), x0 + 0.263, yq, lw=1.2)
+            axs.text(x0 + 0.31, yq, g + ("  (stale)" if res == "loss" else ""), transform=axs.transAxes,
+                     fontsize=9, color=c, va="center", fontweight="bold")
+        if len(set(subs)) == 1:
+            _schemarrow(axs, p, x0 + 0.118, 0.61, x0 + 0.157, 0.535, lw=1.2)
+        axs.text(x0, 0.06, note, transform=axs.transAxes, fontsize=7.4, color=p["muted"], style="italic")
+    # ── bottom: the isolation-protocol forest ──
+    axf = fig.add_subplot(gs[1]); _style_axes(axf, p)
+    rows = []
+    for cell in v.get("cells", {}):
+        st, sta = _iso_pair(v["cells"][cell].get("isolation"))
+        cl = CELL_LABEL.get(cell, cell)
+        if st:
+            rows.append((f"page level · confirmatory 80 docs\n{cl}: paq − paq_stale", st))
+        if sta:
+            rows.append((f"page level · confirmatory 80 docs\n{cl}: paq − gold_freq_static", sta))
+    if vrev:
+        ci = vrev.get("reversibility_CLEAN_LB95(paq-paq_stale)")
+        if ci:
+            rows.append(("page level · CLEAN re-run after the KV-cache fix\n24 docs: paq − paq_stale", ci))
+    if audit:
+        ci = (audit.get("supporting") or {}).get("reversibility_paqkv_minus_stale")
+        if ci:
+            rows.append(("BELOW-PAGE level · MMLongBench-Doc 30-doc audit\npaqkv − commit-once (stale)", ci))
+    axf.axvline(0, color=p["axis"], lw=1.2, zorder=1)
+    for i, (lab, ci) in enumerate(rows):
+        y = len(rows) - 1 - i
+        d, lo, hi = ci["delta"], ci["lb95"], ci["ub95"]
+        col = p["pos"] if lo > 0 else p["muted"]
+        axf.plot([lo, hi], [y, y], color=col, lw=2.4, zorder=3, solid_capstyle="round")
+        axf.plot([d], [y], "o", color=col, ms=8, zorder=4, mec=p["surface"], mew=1.2)
+        axf.annotate(f"{d:+.3f}  [{lo:+.3f}, {hi:+.3f}]" + ("  LB95>0 ✓" if lo > 0 else ""),
+                     (hi, y), xytext=(8, 0), textcoords="offset points", va="center", fontsize=8.3,
+                     color=p["ink"], fontweight="bold" if lo > 0 else "normal")
+    axf.set_yticks(range(len(rows)))
+    axf.set_yticklabels([r[0] for r in reversed(rows)], fontsize=7.8, color=p["ink2"])
+    axf.set_xlabel("accuracy delta (doc-cluster paired bootstrap; two-sided 95% CI)")
+    axf.set_title("The isolation protocol: re-selection beats commit-once at page level AND block level",
+                  loc="left", color=p["ink"], fontsize=10, fontweight="bold")
+    axf.margins(x=0.22, y=0.12); axf.grid(axis="x")
+    fig.tight_layout()
+    _save(fig, out, "fig_j_reversibility")
+
+
+def fig_paqkv_results(vlong, vmmlo, audit, vscreen, vpage, p, out):
+    """(k) CURRENT results panel: per-cell paqkv@5% vs ColQwen2-fresh vs full/oracle references with the
+    doc-cluster CIs (mmlongdoc BEAT / longdocurl HOLD), + the mmlongdoc mechanism-audit forest."""
+    if not (vlong and vmmlo):
+        fig, ax = plt.subplots(figsize=(7.4, 3)); _theme(fig, p); _style_axes(ax, p)
+        _pending(fig, ax, "pending paqc top-up verdicts")
+        _save(fig, out, "fig_k_paqkv_results"); return
+    fig = plt.figure(figsize=(9.8, 7.0)); _theme(fig, p)
+    fig._paq_stamp = "paqc_mmlo_topup · paqc_topup · paqc_mmlongdoc_audit (+screen/confirmatory refs)"
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.85], hspace=0.52, wspace=0.10)
+    fig.suptitle("PAQ-KV @ nominal 5% budget vs ColQwen2-fresh — the mmlongdoc BEAT and the longdocurl HOLD "
+                 "(DEV pin, 80 docs/cell)", x=0.02, ha="left", fontweight="bold", color=p["ink"], fontsize=10.5)
+    # longdocurl full/oracle references (mixed provenance, disclosed in the caption/labels)
+    long_full = (vscreen or {}).get("by_cell", {}).get("longdocurl", {}).get("full")
+    long_oracle = None
+    if vpage:
+        long_oracle = _num(vpage.get("cells", {}).get("longdocurl", {}).get("per_b_means", {})
+                           .get("0.05", {}).get("oracle"))
+    panels = [
+        ("MMLongBench-Doc — BEAT", vmmlo.get("paqkv5_mean"), vmmlo.get("rf_mean"),
+         vmmlo.get("full_mean"), vmmlo.get("oracle_mean"), vmmlo.get("LB95_paqkv5_minus_rf"),
+         True, "444 q"),
+        ("LongDocURL — HOLD (does not clear)", vlong.get("paqkv5_mean"), vlong.get("rf_mean"),
+         long_full, long_oracle, vlong.get("LB95_paqkv5_minus_rf"), False, "463 q"),
+    ]
+    for j, (title, paqkv, rf, full, oracle, ci, beat, nlab) in enumerate(panels):
+        ax = fig.add_subplot(gs[0, j]); _style_axes(ax, p)
+        bars = [("PAQ-KV @5% (ours)", paqkv, "s_paq", None),
+                ("ColQwen2-fresh", rf, "s_fresh", None),
+                ("full-context (ref)", full, "muted", None),
+                ("gold-page oracle (ref;\nnot strict)", oracle, "muted", "//")]
+        ys = list(range(len(bars)))[::-1]
+        for y, (lab, val, colkey, hatch) in zip(ys, bars):
+            if _num(val) is None:
+                continue
+            hero = colkey == "s_paq"
+            ax.barh(y, val, color=p[colkey], height=0.58, zorder=3, hatch=hatch,
+                    edgecolor=p["surface"], linewidth=1.0)
+            ax.annotate(f"{val:.3f}", (val, y), xytext=(6, 0), textcoords="offset points",
+                        va="center", fontsize=8.5, color=p["ink"],
+                        fontweight="bold" if hero else "normal")
+        ax.set_yticks(ys); ax.set_yticklabels([b[0] for b in bars], fontsize=8, color=p["ink2"])
+        if j:
+            ax.set_yticklabels([])
+        sub = ""
+        if ci:
+            d, lo, hi = ci["delta"], ci["lb95"], ci["ub95"]
+            tag = "LB95>0 ✓" if lo > 0 else "LB95≤0"
+            sub = f"\n$\\Delta$ = {d:+.3f} [{lo:+.3f}, {hi:+.3f}]  {tag} · {nlab}"
+        ax.set_title(title + sub, loc="left", color=p["pos"] if beat else p["muted"], fontsize=8.8)
+        ax.set_xlabel("doc-VQA accuracy"); ax.grid(axis="x"); ax.set_xlim(0, 0.72)
+    # ── bottom: mechanism audit forest (mmlongdoc, 30-doc dev data) ──
+    axm = fig.add_subplot(gs[1, :]); _style_axes(axm, p)
+    rows = []
+    if audit:
+        c1 = audit.get("concern_1_query_dependence", {})
+        sup = audit.get("supporting", {})
+        c3 = audit.get("concern_3_oracle_definition", {})
+        for lab, ci in (("query-DEPENDENT:  paqkv − random blocks", c1.get("paqkv_minus_random")),
+                        ("query-SPECIFIC:  paqkv − wrong-question (leakage control)",
+                         c1.get("paqkv_minus_wrongq_answerable")),
+                        ("REVERSIBLE:  paqkv − commit-once (stale)",
+                         sup.get("reversibility_paqkv_minus_stale")),
+                        ("GRANULARITY:  below-page − page-level selection",
+                         sup.get("granularity_belowpage_minus_page")),
+                        ("vs gold-page oracle:  MATCHES (does not exceed)",
+                         c3.get("paqkv_minus_oracle"))):
+            if ci and _num(ci.get("delta")) is not None:
+                rows.append((lab, ci))
+    axm.axvline(0, color=p["axis"], lw=1.2, zorder=1)
+    for i, (lab, ci) in enumerate(rows):
+        y = len(rows) - 1 - i
+        d, lo, hi = ci["delta"], ci["lb95"], ci["ub95"]
+        col = p["pos"] if lo > 0 else p["muted"]
+        axm.plot([lo, hi], [y, y], color=col, lw=2.4, zorder=3, solid_capstyle="round")
+        axm.plot([d], [y], "o", color=col, ms=7.5, zorder=4, mec=p["surface"], mew=1.2)
+        axm.annotate(f"{d:+.3f}  [{lo:+.3f}, {hi:+.3f}]", (hi, y), xytext=(8, 0),
+                     textcoords="offset points", va="center", fontsize=8.2, color=p["ink"],
+                     fontweight="bold" if lo > 0 else "normal")
+    axm.set_yticks(range(len(rows)))
+    axm.set_yticklabels([r[0] for r in reversed(rows)], fontsize=8, color=p["ink2"])
+    axm.set_title("Mechanism audit of the mmlongdoc beat (30-doc dev re-analysis; doc-cluster 95% CIs)",
+                  loc="left", color=p["ink"], fontsize=10, fontweight="bold")
+    axm.set_xlabel("accuracy delta")
+    axm.margins(x=0.20, y=0.14); axm.grid(axis="x")
+    fig.tight_layout(rect=(0, 0, 1, 0.955))
+    _save(fig, out, "fig_k_paqkv_results")
 
 
 _STAMP = ""   # set per-run in build_all: which verdict/run these figures were rendered from (self-documenting)
@@ -425,8 +736,9 @@ _STAMP = ""   # set per-run in build_all: which verdict/run these figures were r
 
 def _save(fig, out, name):
     theme = getattr(fig, "_paq_theme", "light")
-    if _STAMP:
-        fig.text(0.995, 0.004, _STAMP, ha="right", va="bottom", fontsize=6.2,
+    stamp = getattr(fig, "_paq_stamp", _STAMP)   # per-figure source stamp overrides the run-level one
+    if stamp:
+        fig.text(0.995, 0.004, stamp, ha="right", va="bottom", fontsize=6.2,
                  color="#898781", family="monospace")
     path = os.path.join(out, f"{name}_{theme}.png")
     fig.savefig(path, dpi=150, bbox_inches="tight")
@@ -442,6 +754,16 @@ def build_all(verdict_path, results_path, out, paqt_path="research/paq_t_gate_ve
     else:
         v = json.load(open(verdict_path))
     vt = json.load(open(paqt_path)) if os.path.exists(paqt_path) else None
+
+    def _load(path):
+        return json.load(open(path)) if os.path.exists(path) else None
+
+    # PAQ-KV (below-page) sources — the 2026-07-17 state
+    vlong = _load("research/paqc_topup_verdict.json")            # longdocurl 80-doc top-up (HOLD)
+    vmmlo = _load("research/paqc_mmlo_topup_verdict.json")       # mmlongdoc 80-doc top-up (BEAT_HOLDS)
+    audit = _load("research/paqc_mmlongdoc_audit_verdict.json")  # adversarial mechanism audit (30-doc)
+    vscreen = _load("research/paqc_screen_verdict.json")         # 30-doc screen (full-context ref)
+    vrev = _load("research/paq_revcrop_verdict.json")            # clean KV-fix isolation re-run
     # tag which run this is (screen v2 vs 907-q confirmatory) from the pin path recorded in the verdict
     pin = v.get("pin", "?")
     n = v.get("n_rows", "?")
@@ -450,20 +772,26 @@ def build_all(verdict_path, results_path, out, paqt_path="research/paq_t_gate_ve
     print(f"[paq_figs] verdict pin={pin} n_rows={n} verdict={v.get('verdict')}")
     builders = [fig_budget_curves, fig_isolation_forest, fig_pressure_mechanism, fig_panel_table,
                 fig_retrieval_reversal, lambda vv, pp, oo: fig_paqt_ladder(vt, pp, oo),
-                fig_granularity_schematic]
+                fig_granularity_schematic,
+                lambda vv, pp, oo: fig_paqkv_loop(pp, oo),
+                lambda vv, pp, oo: fig_paqkv_mask(pp, oo),
+                lambda vv, pp, oo: fig_reversibility(vv, vrev, audit, pp, oo),
+                lambda vv, pp, oo: fig_paqkv_results(vlong, vmmlo, audit, vscreen, vv, pp, oo)]
     for theme in ("light", "dark"):
         p = PALETTE[theme]
         _theme(None, p)
         for b in builders:
             # each builder creates its own fig; tag the active theme so _save names the file
-            orig_subplots = plt.subplots
+            orig_subplots, orig_figure = plt.subplots, plt.figure
             def tagged(*a, **k):
                 fig, ax = orig_subplots(*a, **k); fig._paq_theme = theme; return fig, ax
-            plt.subplots = tagged
+            def tagged_fig(*a, **k):
+                fig = orig_figure(*a, **k); fig._paq_theme = theme; return fig
+            plt.subplots, plt.figure = tagged, tagged_fig
             try:
                 b(v, p, out)
             finally:
-                plt.subplots = orig_subplots
+                plt.subplots, plt.figure = orig_subplots, orig_figure
     print(f"[paq_figs] done -> {out}/  (light + dark). NUMBERS READ FROM {verdict_path}; re-run to refresh.")
 
 
