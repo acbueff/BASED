@@ -1,0 +1,23 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script does not touch it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:22,  9.04it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:05, 141.51it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:04, 166.57it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:03, 179.61it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 191.67it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 200.34it/s]Loading weights:  18%|█▊        | 137/750 [00:00<00:02, 206.16it/s]Loading weights:  21%|██        | 159/750 [00:00<00:02, 206.78it/s]Loading weights:  24%|██▍       | 181/750 [00:00<00:02, 206.54it/s]Loading weights:  27%|██▋       | 202/750 [00:01<00:02, 203.81it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 208.41it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 208.20it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 209.54it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 209.73it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 208.32it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:01, 210.34it/s]Loading weights:  48%|████▊     | 362/750 [00:01<00:01, 222.82it/s]Loading weights:  51%|█████▏    | 385/750 [00:01<00:01, 218.82it/s]Loading weights:  67%|██████▋   | 501/750 [00:02<00:00, 490.01it/s]Loading weights:  97%|█████████▋| 724/750 [00:02<00:00, 978.15it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 348.43it/s]
+[identity] docs (smallest-context first): [('mmlongdoc', '2303.05039v2', 9), ('longdocurl', '4031704', 25)]
+/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr.py:249: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return max(float(b.abs().max()) for b in self.B.values())
+  [identity] mmlongdoc/2303.05039v2   ctx=17339 PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS (50s)
+  [identity] longdocurl/4031704        ctx=47918 PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS (133s)
+====================================================================================================
+  CHECK 01 PASS (2/2)  adapter-OFF == frozen PAQ V0 (token-identical)
+  CHECK 02 PASS (2/2)  adapter-ON @ zero init == identity
+  CHECK 03 PASS (2/2)  100%-keep identity holds with adapter
+  CHECK 04 PASS (2/2)  crop restores document cache byte-exactly
+  CHECK 05 PASS (2/2)  optimizer step leaves doc K/V byte-identical
+  CHECK 06 PASS (2/2)  query output invariant to preceding-query order (+cache byte-stable)
+  CHECK 07 PASS (2/2)  same query re-run on same cache is bit-identical
+  CHECK 08 PASS (2/2)  no KV write at positions < ctx_end (byte-hash after every decode)
+  CHECK 09 PASS (2/2)  suffix M-RoPE invariant to query length/order except the extension
+  CHECK 10 PASS (2/2)  inference/eval mode, dropout off, no state carried between queries
+PAQ-ALR IDENTITY VERDICT: PASS   [written] research/paq_alr/paqc_alr_identity.json
+====================================================================================================
+IDENTITY_DONE exit=0 2026-07-17T15:41:58Z; lock released

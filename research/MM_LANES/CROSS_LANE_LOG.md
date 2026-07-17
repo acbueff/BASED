@@ -916,3 +916,15 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   training, gated on the mini passing +0.03. Mini cost ~2-6 GPU-hr, ~15-30 GiB peak.
 - Identity checks RUNNING (bg, all 10, 52K context; --target-tokens valve if OOM). GATE: all 10 PASS before any training.
   Sealed pin UNTOUCHED; GPU lock held by the identity run. Economizing (off-meter reviews).
+
+### 2026-07-17 · ORCHESTRATOR · PAQ-ALR IDENTITY CHECKS = ALL 10 PASS (architecture premise PROVEN) → build Phase-2 mini
+- research/paq_alr/paqc_alr_identity.json: **PASS on all 10** checks × 2 docs (mmlongdoc 17K ctx + longdocurl 48K ctx),
+  token-identical (logit maxabsdiff 0.0), cache byte-identical incl. AFTER an optimizer step (B_update_norm 1.8,
+  base_grads_clean, fail_closed 0), no prefix write, cross-query order/reset invariant, M-RoPE consistent, state-isolated.
+- **The suffix-only position-gated LoRA leaves the document cache BYTE-IDENTICAL and can't contaminate across queries** →
+  PAQ-ALR stays prefill-once/ask-many + an optimizer step never touches cached doc K/V. The v2 training precondition is met.
+- PROCEED to Phase-2 (authorized: the mini QLoRA screen). Data plan: ~550 FULLY-CLEAN MP-DocVQA-val docs (drop 101
+  provenance + 276 PAQ-B-ext-dev-overlap), NO DUDE (deferred to full training). Fable builds the mini-training + Stage-A
+  eval harness (CPU selftest); orch runs the GPU training + eval. GATE (frozen v2): conversion +0.03 AND fairness
+  differential (Δ_paq−Δ_col≥0.01 & LB95>0) AND mmlongdoc no-regression (≥−0.005 & LB95>−0.01) AND breadth AND V0-mask
+  transfer. Sealed pin UNTOUCHED; GPU idle, lock free.
