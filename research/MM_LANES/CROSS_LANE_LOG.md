@@ -928,3 +928,20 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   eval harness (CPU selftest); orch runs the GPU training + eval. GATE (frozen v2): conversion +0.03 AND fairness
   differential (Δ_paq−Δ_col≥0.01 & LB95>0) AND mmlongdoc no-regression (≥−0.005 & LB95>−0.01) AND breadth AND V0-mask
   transfer. Sealed pin UNTOUCHED; GPU idle, lock free.
+
+### 2026-07-17 · ORCHESTRATOR · build-data infinite-loop FIXED (4.6h→15s); corpus quality flag for human
+- Root cause (orch-diagnosed, Fable-confirmed): the regular-example sampler `while len(examples)<n_reg_target and tr_units`
+  was reject-sampling WITH replacement under a per-(unit,query) 3-variant cap + no termination guarantee → once high-page
+  units capped, ~every weighted draw hit `continue` → 100% CPU spin, 0 output (staging is after the loop). Killed after
+  4h37m. FIX: deterministic terminating construction (Efraimidis-Spirakis weighted sampling W/O replacement over the
+  (unit,query)×3 candidate pool; warn+proceed if capacity<target), progress logging, incremental/resumable staging, no
+  `while` loops remain. Verified: --build-data = ~15s (1.9s data-only), 2600 examples (2470 reg + 130 multi-hop), 2430
+  JPEGs/338 units, CPU selftest passes. alr_train_data.json written.
+- **CORPUS FLAG (human decision):** clean MP-DocVQA-val pool is small + BIMODAL in n_pages (132 train units @2pp, 63 @20pp
+  cap, sparse middle) — because DUDE is ABSENT (was meant to supply the bulk). MIN_PAGES_TRAIN=4 → only 1139 ex (below
+  2-3K target); Fable defaulted MIN_PAGES_TRAIN=2 → 2600 ex but ~46% are 2-page docs (LEAST longdocurl-like; gold_complete
+  masks on them ≈50% visibility, violating the 3-8% sparse-mask premise). CLI knob --min-pages-train N (4→1139, 3→~1400,
+  2→2600). Stage-A gates enforce longdocurl-relevance regardless (breadth/multipage, conversion-on-val, mmlongdoc-noreg).
+  → surfacing to human: fast clean screen (longer docs, DUDE deferred) vs fetch-DUDE-first vs full-2600-as-is.
+- Sealed pin UNTOUCHED; GPU idle, lock free. Trace=template (no teacher); ColQwen2-pages fairness arm needs offline
+  --colqwen-scores re-run (cached scores cover only the 160 benchmark docs).

@@ -112,8 +112,15 @@ VIS_LO, VIS_HI = 0.03, 0.08                            # realized-visibility sam
 STRATA_W = {"gold_complete": 0.25, "gold_fragmented": 0.35, "paq_noisy": 0.30, "hard_negative": 0.10}
 MH_SHARE = 0.05                                        # multi-hop share carved proportionally (F4)
 FRAG_LO, FRAG_HI = 0.40, 0.70                          # gold-fragmented: fraction of gold blocks kept
-MIN_PAGES_TRAIN, MAX_PAGES = 4, 20                     # unit size for TRAINING examples (F3); eval keeps 2..20
+MIN_PAGES_TRAIN, MAX_PAGES = 2, 20                     # unit size for TRAINING examples; eval keeps 2..20.
+                                                       # F3/F9: DUDE is absent, so the clean MP-DocVQA-val pool
+                                                       # alone is small and bimodal in n_pages (many 2-page,
+                                                       # a spike at the 20-page cap). MIN_PAGES_TRAIN=2 is what
+                                                       # reaches the protocol's 2-3K target at MAX_VARIANTS=3;
+                                                       # raise via --min-pages-train for a longer-doc-only
+                                                       # (fewer, more longdocurl-like) corpus. Overridable.
 MAX_Q_PER_UNIT = 6
+MAX_VARIANTS = 3                                        # ≤3 curriculum mask variants per (train unit, query)
 EVAL_R = 0.05                                          # frozen PAQ V0 budget at eval (matches the shipped screen)
 EVAL_MAX_NEW = 96
 NOT_ANSWERABLE = "not answerable"
@@ -474,7 +481,8 @@ def scan_units(clean_docs: set, min_pages: int = 2, max_pages: int = MAX_PAGES) 
     val parquet QA columns ONLY (no image bytes — fast CPU scan). Clean docs only; gold-valid rows only."""
     import pyarrow.parquet as pq
     units: Dict[str, Dict] = {}
-    for shard in sorted(glob.glob(MPDOCVQA_GLOB)):
+    shards = sorted(glob.glob(MPDOCVQA_GLOB))
+    for si, shard in enumerate(shards):
         t = pq.read_table(shard, columns=["questionId", "doc_id", "page_ids", "answer_page_idx",
                                           "question", "answers"])
         d = t.to_pydict()
@@ -502,11 +510,12 @@ def scan_units(clean_docs: set, min_pages: int = 2, max_pages: int = MAX_PAGES) 
                     q["question"] == str(d["question"][i]) for q in u["queries"]):
                 u["queries"].append({"qid": str(d["questionId"][i]), "question": str(d["question"][i]),
                                      "answers": ans, "gold": gold})
+        print(f"  [scan-units] shard {si + 1}/{len(shards)}: {len(units)} clean units so far", flush=True)
     return units
 
 
 def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool = True,
-               out_path: str = DATA_OUT) -> Dict:
+               min_pages_train: int = MIN_PAGES_TRAIN, out_path: str = DATA_OUT) -> Dict:
     """FULLY-CLEAN MP-DocVQA-val docs → curriculum training-example plan + Stage-A eval plan (+ staged page
     JPEGs). Deterministic given seed. NO DUDE (absent on host — deferred to full training)."""
     t0 = time.time()
@@ -520,38 +529,53 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
     def page_texts(u):
         return [(ocr.get(p) or {}).get("text", "") for p in u["page_ids"]]
 
-    # ── enrich queries: quote (trace) + hard-page rank + strata labels ──
-    for u in units.values():
+    # ── enrich queries: quote (trace) + hard-page rank + strata labels (progress-logged) ──
+    all_units = list(units.values())
+    for ui, u in enumerate(all_units):
         pts = page_texts(u)
         for q in u["queries"]:
             q["quote"] = find_quote(q["answers"][0], pts[q["gold"]] or "")
             q["hard_pages"] = hard_page_rank(q["question"], q["answers"], q["gold"], pts)
             q["table"] = is_table_layout(q["question"], q["answers"])
+        if (ui + 1) % 500 == 0:
+            print(f"  [build-data] enriched {ui + 1}/{len(all_units)} units ({time.time() - t0:.0f}s)", flush=True)
 
-    # ── TRAINING examples: doc-grouped, weighted toward longer units (F3) ──
-    tr_units = sorted((u for u in units.values()
-                       if u["doc"] in set(train_docs) and u["n_pages"] >= MIN_PAGES_TRAIN),
+    # ── TRAINING examples: DETERMINISTIC terminating construction (no reject-sampling). Every train
+    #    (unit,query) gets ≤ MAX_VARIANTS candidate slots; the page-weighting bias (F3, prefer longer units)
+    #    is realized by Efraimidis-Spirakis weighted sampling WITHOUT replacement (key = U^(1/n_pages), take
+    #    the top n_reg_target keys). Bounded by the candidate pool ⇒ always terminates. If reachable capacity
+    #    < target, LOG and proceed with what's available. ──
+    train_doc_set = set(train_docs)
+    tr_units = sorted((u for u in all_units
+                       if u["doc"] in train_doc_set and u["n_pages"] >= min_pages_train),
                       key=lambda u: (u["doc"], u["sig"]))
     n_mh_target = int(round(target_examples * MH_SHARE))
     n_reg_target = target_examples - n_mh_target
-    weights = [u["n_pages"] for u in tr_units]
+    candidates = []                                                  # (es_key, unit, query, variant_k)
+    for u in tr_units:
+        w = max(1, u["n_pages"])
+        for q in u["queries"]:
+            for k in range(MAX_VARIANTS):
+                es_key = rng.random() ** (1.0 / w)                   # higher n_pages -> key nearer 1 -> preferred
+                candidates.append((es_key, u, q, k))
+    candidates.sort(key=lambda c: -c[0])
+    if len(candidates) < n_reg_target:
+        print(f"  [build-data] WARNING: reachable train capacity {len(candidates)} < target {n_reg_target} "
+              f"(units={len(tr_units)}, MAX_VARIANTS={MAX_VARIANTS}); proceeding with all available.", flush=True)
+    chosen = candidates[:n_reg_target]
     examples: List[Dict] = []
-    qi_counter: Dict[str, int] = collections.defaultdict(int)
-    while len(examples) < n_reg_target and tr_units:
-        u = rng.choices(tr_units, weights=weights, k=1)[0]
-        q = rng.choice(u["queries"])
+    for _es, u, q, k in chosen:                                      # stratum drawn per example -> 25/35/30/10
         st = sample_stratum(rng)
         key = f"{u['doc']}|{u['sig']}|{q['qid']}"
-        k = qi_counter[key]
-        if k >= 3:                                                   # ≤3 mask variants per (unit,query)
-            continue
-        qi_counter[key] += 1
         ex = {"doc": u["doc"], "sig": u["sig"], "qid": q["qid"], "stratum": st,
               "v": round(sample_visibility(rng), 4),
               "gseed": _sha_int(f"g:{key}:{k}"), "dseed": _sha_int(f"d:{key}:{k}")}
         if st in ("gold_complete", "gold_fragmented"):
             ex["pair_dseed"] = _sha_int(f"p:{key}:{k}")              # L_cons: exactly-evidence-equivalent partner
         examples.append(ex)
+        if len(examples) % 500 == 0:
+            print(f"  [build-data] built {len(examples)}/{n_reg_target} regular examples", flush=True)
+    print(f"  [build-data] regular examples: {len(examples)} (from {len(candidates)} candidate slots)", flush=True)
     # multi-hop: two same-unit queries with DISTINCT gold pages (F4)
     mh_pool = []
     for u in tr_units:
@@ -560,11 +584,14 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
                 if qa["gold"] != qb["gold"]:
                     mh_pool.append((u, qa, qb))
     rng.shuffle(mh_pool)
+    n_mh = 0
     for u, qa, qb in mh_pool[:n_mh_target]:
         key = f"{u['doc']}|{u['sig']}|{qa['qid']}+{qb['qid']}"
         examples.append({"doc": u["doc"], "sig": u["sig"], "qid": qa["qid"], "qid2": qb["qid"],
                          "stratum": "multi_hop", "v": round(sample_visibility(rng), 4),
                          "gseed": _sha_int(f"g:{key}"), "dseed": _sha_int(f"d:{key}")})
+        n_mh += 1
+    print(f"  [build-data] multi-hop examples: {n_mh} (from {len(mh_pool)} distinct-gold pairs)", flush=True)
     rng.shuffle(examples)
 
     # ── EVAL plan: every clean-VAL unit, ≤4 queries; deterministic gold-restricted specs; strata ──
@@ -587,8 +614,9 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
 
     staged = 0
     if stage_images:
-        staged = _stage_images({f"{u['doc']}|{u['sig']}": u for u in units.values()
-                                if any(u is w for w in tr_units) or any(u is w for w in ev_units)})
+        needed_keys = {f"{u['doc']}|{u['sig']}" for u in tr_units} | {f"{u['doc']}|{u['sig']}" for u in ev_units}
+        needed = {k: units[k] for k in needed_keys}
+        staged = _stage_images(needed)
     vis_hist = collections.Counter(f"{ex['v']:.2f}" for ex in examples)
     out = {"meta": {"built": time.strftime("%Y-%m-%dT%H:%M:%S"), "seed": seed,
                     "protocol": "paqc_ALR_stageA_protocol_2026-07-17.md v2 (§Data/§Training masks/§ALR supervision)",
@@ -598,6 +626,8 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
                                    "n_paqb_pin_overlap_dropped": manifest["summary"]["n_kept_in_paqb_ext_dev_pin"],
                                    "n_clean": len(clean)},
                     "split_rule": manifest["suggested_split"]["rule"],
+                    "min_pages_train": min_pages_train, "max_variants": MAX_VARIANTS,
+                    "target_examples": target_examples,
                     "strata_weights": {**{k: v * (1 - MH_SHARE) for k, v in STRATA_W.items()},
                                        "multi_hop": MH_SHARE},
                     "visibility_band": [VIS_LO, VIS_HI], "flags": ["F1 template trace", "F3 visibility floor",
@@ -631,13 +661,19 @@ def _stage_images(needed_units: Dict[str, Dict]) -> int:
     K.IMAGE_ROOT/_alr_mpdocvqa/<doc>/<sig>/pK.jpg (ext-dev convention). Resumable (skips existing)."""
     import pyarrow.parquet as pq
     root = os.path.join(K.IMAGE_ROOT, STAGE_SUBDIR)
+    t0 = time.time()
     n_written = 0
     todo = {k for k, u in needed_units.items()
             if not all(os.path.exists(os.path.join(root, u["doc"], u["sig"], f"p{j}.jpg"))
                        for j in range(u["n_pages"]))}
+    n_todo0 = len(todo)
+    already = len(needed_units) - n_todo0
+    print(f"  [stage-images] {len(needed_units)} units needed; {already} already staged, {n_todo0} to write",
+          flush=True)
     if not todo:
         return 0
-    for shard in sorted(glob.glob(MPDOCVQA_GLOB)):
+    shards = sorted(glob.glob(MPDOCVQA_GLOB))
+    for si, shard in enumerate(shards):
         t = pq.read_table(shard, columns=["doc_id", "page_ids"] + IMG_COLS)
         d = t.to_pydict()
         for i in range(len(d["doc_id"])):
@@ -660,8 +696,12 @@ def _stage_images(needed_units: Dict[str, Dict]) -> int:
                 n_written += 1
             todo.discard(key)
         del t, d
+        print(f"  [stage-images] shard {si + 1}/{len(shards)}: {n_todo0 - len(todo)}/{n_todo0} units staged, "
+              f"{n_written} pages written ({time.time() - t0:.0f}s)", flush=True)
         if not todo:
             break
+    if todo:
+        print(f"  [stage-images] WARNING: {len(todo)} needed units not found in any shard (skipped)", flush=True)
     return n_written
 
 
@@ -1424,6 +1464,20 @@ def selftest():
     assert stage_a_gates(rows_go(), mrows(-0.05), n_boot=400)["gates"]["g6_mmld_no_regression"]["pass"] is False
     assert stage_a_gates(rows_go(), mrows(-0.05), n_boot=400)["verdict"] == "NO-GO"
 
+    # ── terminating example construction: bounded candidate pool, capacity-shortfall path ──
+    rng_t = random.Random(0)
+    tr_u = [{"doc": "d", "sig": "s", "n_pages": 5, "queries": [{"qid": "q0"}, {"qid": "q1"}]}]  # 2q × 3 slots = 6
+    cand = [(rng_t.random() ** (1.0 / max(1, u["n_pages"])), u, q, k)
+            for u in tr_u for q in u["queries"] for k in range(MAX_VARIANTS)]
+    assert len(cand) == 6                                            # bounded: never spins
+    cand.sort(key=lambda c: -c[0])
+    assert len(cand[:100]) == 6, "capacity < target must take ALL available, not loop"
+    # ES weighting biases toward higher n_pages (probabilistic; check the expected selection over trials)
+    hi, lo = {"n_pages": 20}, {"n_pages": 2}
+    wins = sum((random.Random(s).random() ** (1.0 / 20)) > (random.Random(s + 7).random() ** (1.0 / 2))
+               for s in range(400))
+    assert wins > 200, "higher-page units should be preferred more often than not"
+
     # ── deterministic eval specs + seeds ──
     s1, s2 = eval_gold_spec("d", "s", "q1"), eval_gold_spec("d", "s", "q1")
     assert s1 == s2 and VIS_LO <= s1["v"] <= VIS_HI
@@ -1459,6 +1513,8 @@ def main():
     ap.add_argument("--build-data", action="store_true", dest="build_data")
     ap.add_argument("--no-stage-images", action="store_true", dest="no_stage")
     ap.add_argument("--target-examples", type=int, default=2600, dest="target_examples")
+    ap.add_argument("--min-pages-train", type=int, default=MIN_PAGES_TRAIN, dest="min_pages_train",
+                    help="min n_pages for a TRAIN unit (=2 hits the 2-3K target; raise for a longer-doc-only corpus)")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--train", action="store_true")
     ap.add_argument("--variant", choices=("alr", "ansonly"), default="alr")
@@ -1479,7 +1535,8 @@ def main():
     if args.selftest:
         selftest(); return
     if args.build_data:
-        build_data(target_examples=args.target_examples, seed=args.seed, stage_images=not args.no_stage); return
+        build_data(target_examples=args.target_examples, seed=args.seed, stage_images=not args.no_stage,
+                   min_pages_train=args.min_pages_train); return
     if args.train:
         train(args.variant, args.lr, epochs=args.epochs, resume=not args.no_resume,
               target_tokens=args.target_tokens, limit_docs=args.limit_docs,
