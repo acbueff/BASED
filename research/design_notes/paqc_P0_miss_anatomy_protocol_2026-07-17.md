@@ -1,54 +1,66 @@
-# FROZEN PROTOCOL — P0 miss-anatomy probe (longdocurl recall-vs-conversion + gate C-STRUCT / C-ITER)
+# FROZEN PROTOCOL v2 — P0 miss-anatomy probe (longdocurl recall-vs-conversion + gate C-STRUCT / C-ITER)
 
-Frozen by the orchestrator 2026-07-17 BEFORE any GPU run (discipline). Diagnostic probe authorized by the human as
-"one bounded controlled P0 probe". Cross-family (Sol) sign-off REQUIRED before the full GPU run. Sealed pin
-`research/paqb_fresh_pin.json` UNTOUCHED. Significance instrument = `paq.cluster_lb95` (doc-cluster paired bootstrap).
+**v2 (2026-07-17): folds the Sol off-meter review (bl2dgfgx3, archived research/reviews/paqc_streamD_2026-07-17/
+sol_p0_verdict.txt). Supersedes v1.** Frozen BEFORE any GPU run. Diagnostic probe authorized by the human as "one
+bounded controlled P0 probe". Sealed pin `research/paqb_fresh_pin.json` UNTOUCHED. Instrument = a STRATIFIED
+doc-bootstrap over fractional scores (below) — NOT vanilla `cluster_lb95` fed decoded rows (Sol: that is wrong here).
 
 ## Objective
-Adjudicate the longdocurl wall and gate two candidate rescue levers in ONE run:
-1. **Recall vs conversion:** on the 48 (oracle=1, paqkv=0) misses, is the gold content actually SELECTED (→ conversion
-   wall, the reader can't read fragments) or NOT selected (→ selection wall)?
-2. **Rescue power** of **C-STRUCT** (structural completion) and **C-ITER** (iterative re-selection) on the misses,
-   net of **collateral damage** on currently-correct queries (measured on a population-representative doc set).
+Adjudicate the longdocurl wall and gate two rescue levers in ONE bounded kill-screen:
+1. **Recall vs conversion** on the 48 (oracle=1, paqkv=0) misses — is gold content SELECTED (→ conversion wall) or not?
+2. **Rescue power** of **C-STRUCT** and **C-ITER**, net of collateral, isolated from budget inflation and decode noise.
 
-## Doc sets (frozen; from `research/paqc_topup_results.jsonl`, longdocurl, binarize accuracy at 0.5)
-- **MISS docs (27)** — hold the 48 misses; 217 queries total (48 misses + 169 currently-decided-others):
+## Doc sets (frozen; longdocurl, from `research/paqc_topup_results.jsonl`, scores are FRACTIONAL, binarize only where noted)
+- **MISS docs (27, census)** — hold the 48 misses (round(oracle)=1 & round(paqkv@5%)=0), 217 queries total:
   4173940, 4063909, 4081036, 4190947, 4061601, 4160263, 4114758, 4151215, 4138347, 4027862, 4197991, 4055352,
   4057714, 4143372, 4146508, 4034235, 4188879, 4022936, 4077046, 4170122, 4040209, 4039789, 4093172, 4156327,
   4016274, 4140425, 4066338.
-- **CONTROL docs (15)** — a `random.Random(0)`-sampled 15 of the 53 no-miss longdocurl DEV docs (record the exact 15
-  in the verdict). Their currently-correct queries measure collateral damage on a NO-miss population (Sol's control:
-  miss-docs alone cannot estimate population net gain).
+- **CONTROL docs (15, kill-screen)** — FROZEN IDs (Sol-computed under source-file order + `random.Random(0).sample`):
+  4153823, 4048779, 4023221, 4192639, 4177235, 4169843, 4055861, 4183202, 4056089, 4035900, 4098399, 4088173,
+  4137832, 4127644, 4159151. (The remaining 38 no-miss docs are reserved for the graduation re-run, below.)
 
-## Arms (per query; one prefill per doc, amortized; fresh-process segments per `paqc_seg.py` to avoid frag-OOM)
-Baseline = **V0 diffuse scorer @ 5%** (byte-identical to the frozen screen paqkv arm; config_hash 8900dffe).
-- **RECALL log (misses only, ~free):** re-derive the V0@5% selection; LOG the selected block→page set; compute
-  **gold-page-block recall** = (selected 64-tok blocks whose page ∈ gold_page_indices) / (all blocks on gold pages).
-  Report the distribution over the 48 misses; classify each miss recall-bound (recall < 0.5) vs conversion-bound.
-- **(b) C-STRUCT** (post-process the V0@5% block set, then mask+decode): (1) promotion — if a page holds ≥τ of the
-  selected budget, unmask the whole page; (2) halo — unmask ±1 stripe-neighbor of each selected block; (3) header —
-  for tile selections, unmask the tile's row-band top rows. Freeze τ so **realized fraction ≤ 7.5%** (report realized
-  frac honestly). Run on: all 48 misses (rescue) + all currently-correct queries on the 27 miss-docs + all
-  currently-correct queries on the 15 control docs (collateral).
-- **(c) C-ITER** (reversibility depth-2): decode a draft from V0@5%; re-`preview_tok_scores` with
-  `question + " " + draft` as the query; re-select @5%; re-decode. Run on the SAME query set as (b).
-- **(d) budget-25% anchor** (misses only): V0 @ 25%, decode — an upper anchor on residual selection headroom.
+## Arms — decode on ALL queries of each sampled doc (misses + currently-correct + baseline-wrong), one prefill/doc
+Baseline = cached **V0 diffuse @5%** paqkv score from the topup rows (do NOT re-decode it as the baseline). Config
+8900dffe; new arms are ADDITIVE to the frozen harness. Fresh-process segments per `paqc_seg.py`.
+- **RECALL log (misses only):** re-derive the V0@5% selection; log the selected block→page set and the RICH recall
+  taxonomy (Sol #3): (i) fraction of gold pages hit; (ii) per-gold-page coverage incl. the MINIMUM; (iii)
+  token-weighted gold-page coverage; (iv) selected-budget precision on gold pages; (v) pre/post-ITER newly-hit gold
+  pages. **Do NOT classify a miss "conversion-bound" from coverage alone** — require CAUSAL evidence (STRUCT rescues
+  after same-page completion; ITER/budget-25 rescues after newly selecting a missed gold page).
+- **V0-REPLAY control (all decoded q):** byte-identical V0@5% re-decode (same mask). Measures decode
+  nondeterminism / rerun-flip rate. **A rescue must exceed the replay flip baseline** (Sol #4: winner's-curse guard).
+- **C-STRUCT (all decoded q):** post-process the V0@5% block set — promotion (page with ≥τ of selected budget →
+  unmask whole page), halo (±1 stripe-neighbor), header (tile row-band top rows). FREEZE: τ, operation order,
+  overflow/truncation, denominator, tile/header applicability (specify in the harness header). **Drop the ≤7.5%
+  realized cap — it is impossible (V0 already reaches 7.83% on 34/463 rows)** (Sol #5); instead REPORT realized
+  fraction honestly. **Add a MATCHED-BUDGET V0 control:** top-score V0 expanded to STRUCT's realized token count, so
+  any STRUCT gain is isolated from pure budget inflation.
+- **C-ITER (all decoded q):** decode a draft from V0@5% (FREEZE draft delimiter + max_new); re-`preview_tok_scores`
+  with query = `question + DELIM + draft`; re-select@5%; **re-decode with the ORIGINAL question, only the mask
+  changed** (Sol #5). Log selection Jaccard(V0, iter) + gold-page movement. The V0-replay is its same-mask control.
+- **budget-25 anchor (misses only):** V0 @25% decode — upper anchor on residual selection headroom.
 
-## Metrics & the FROZEN decision table
-For each rescue arm X ∈ {C-STRUCT, C-ITER}:
-- `rescue_rate` = flips miss→correct / 48. `damage_rate` = flips correct→wrong / (all decoded currently-correct q,
-  miss-docs ∪ control-docs). **Projected net Δ on the full 463-q longdocurl set** =
-  `rescue_rate · (48/463) − damage_rate · (234/463)` (uses the true population miss/correct counts; report a
-  doc-cluster bootstrap CI over the decoded docs).
-- **X GRADUATES** to a full 80-doc/463-q confirm run **iff** projected net Δ ≥ **+0.02** (Sol's bar; NOT +0.015)
-  **AND** the recall/conversion split is consistent with X's mechanism (STRUCT needs conversion-bound misses with
-  selected structure; ITER needs multi-hop/second-gold-page misses).
-- **If NEITHER arm reaches +0.02 broad signal → STOP the longdocurl extension.** Do NOT fall back to the ColQwen2
-  wrapper (C-ROUTE) as a mandate win. Report the recall/conversion verdict and close the selection-side lever.
+## Estimator (Sol #1 — stratified, fractional)
+Per sampled doc d let `S_d(X) = Σ_{q∈d}[score_X(q) − score_paqkv(q)]` (fractional). Full-set (463-q) delta estimate:
+`Δ̂(X) = [ Σ_{d∈MISS} S_d(X) + (53/n_ctrl)·Σ_{d∈CTRL} S_d(X) ] / 463`  (MISS = census of 27; CTRL = sample of the 53
+no-miss docs, scaled). **CI = stratified doc-bootstrap:** resample docs WITH replacement within each stratum
+(MISS: 27→27; CTRL: n_ctrl→n_ctrl), recompute Δ̂ with the 53/n_ctrl scaling each draw, take 2.5/97.5 pct. Report Δ̂,
+the stratified 95% CI, rescue counts, and the V0-replay flip baseline. (Implement this wrapper; do NOT feed rows to
+vanilla `cluster_lb95`.)
+
+## FROZEN decision table (Sol #2, #4)
+- The 15-control kill-screen Δ̂ is a ROUGH, wide-CI estimate. An arm X **PROCEEDS to the graduation re-run** iff:
+  (a) it shows a real rescue signal on the 48 misses ABOVE the V0-replay flip baseline, with CAUSAL mechanism
+  evidence consistent with X (recall taxonomy), AND (b) rough Δ̂(X) ≥ **+0.02** (trigger threshold, not graduation).
+- **GRADUATION re-run** (only for a proceeding arm): decode X on ALL 463 longdocurl q (i.e. expand CTRL to all 53
+  no-miss docs + keep the 27 miss-docs), recompute the stratified Δ̂ + CI + matched-budget-V0 control. **X GRADUATES
+  iff full-set fractional Δ̂ ≥ +0.03 AND the stratified 95% CI lower bound > 0 AND mechanism criterion holds.**
+- **If NO arm proceeds (no rescue-above-replay, or rough Δ̂ < +0.02) → STOP the longdocurl selection-side extension.**
+  Do NOT fall back to the ColQwen2 wrapper (C-ROUTE) as a mandate win.
 
 ## Discipline / honesty
-- Miss-conditioned rescue rates are **upper bounds** (conditioning on the outcome → regression to the mean). Any
-  graduating arm's number is NOT believed until re-run on all 463 q. Stated in the verdict.
-- Collateral must be measured on BOTH miss-docs and the no-miss control docs (population-representative).
-- No new ColQwen2 runs (rf/oracle/full from cache). Sealed pin never read. All GPU serialized on `.haste_gpu.lock`.
-- Estimated cost ~4–6 GPU-hr (≤42 docs, one prefill each, ~4 decode arms on ~300 queries).
+- Miss-conditioned rescue rates are UPPER BOUNDS (winner's curse / transfer optimism — literal RTM not guaranteed
+  under deterministic decoding, but the V0-replay + full-set re-run guard it). No number is believed until the
+  graduation re-run. rf/oracle/full from cache (no new ColQwen2). Sealed pin never read. GPU serialized on the lock.
+- Cost: kill-screen ≈ 42 docs × (prefill + ~5 decode-arms over all queries) — orchestrator prices from Fable's
+  per-doc decode-count estimate before launching; graduation re-run only if triggered (bring the trigger to the human).

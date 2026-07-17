@@ -1,0 +1,50 @@
+VERDICT: BLOCK AS-IS. Minimal revisions are required before GPU spend.
+
+1. Projected net Δ
+- The formula is valid only for a secondary binary-flip estimand that assumes zero benefit on the other 181 baseline-wrong queries.
+- It is not valid for the official fractional accuracy underlying 0.5315, 0.5124, and `cluster_lb95`.
+- Naively pooling damage is biased: sampled correct queries are 105 miss-doc + 35 control, weighted 75%/25%; population weights are 105/234=44.9% and 129/234=55.1%.
+- Correct binary projection:
+  `Δ = (48·rescue_rate − 105·damage_miss − 129·damage_nomiss)/463`.
+- Better: decode all queries in the 42 sampled docs and estimate fractional-score Δ as
+  `[Σmiss-doc Δscore + (53/15)·Σcontrol-doc Δscore]/463`.
+- Vanilla `cluster_lb95` cannot calculate that stratified/weighted estimand. Add a stratified doc-bootstrap wrapper; feeding it decoded rows directly is wrong.
+
+The control draw is not fully frozen because population ordering is unspecified. Under source-file order plus `random.sample`, the 15 are:
+`4153823, 4048779, 4023221, 4192639, 4177235, 4169843, 4055861, 4183202, 4056089, 4035900, 4098399, 4088173, 4137832, 4127644, 4159151`.
+Freeze IDs explicitly.
+
+2. Control precision
+15 docs contain only 35 baseline-correct queries. One observed damage changes projected Δ by approximately 0.008. Even zero damages gives an iid 97.5% upper rate near 10%, corresponding to 0.028 possible full-set damage; clustering worsens this.
+
+Use 15 controls for kill-only screening. Before graduation, expand to at least 42 no-miss docs—approximately 102 correct queries—or preferably all 53. Forty-two makes the zero-event upper damage contribution roughly 0.01.
+
+3. Recall metric
+“Gold-page-block recall” is actually within-gold-page coverage, not evidence recall. The 0.5 cutoff is arbitrary and fails when:
+- the answer occupies a tiny page region;
+- one of several gold pages is entirely missed;
+- many distractor blocks are selected.
+
+Report:
+- fraction of gold pages hit;
+- per-gold-page coverage, including the minimum;
+- token-weighted gold-page coverage;
+- selected-budget precision on gold pages;
+- pre/post-ITER changes and newly hit gold pages.
+
+Without answer-region annotations, do not classify misses as conversion-bound from coverage alone. Require causal evidence: STRUCT rescues after same-page completion, or ITER/25% rescues after newly selecting missing gold pages.
+
+4. Graduation bar
++0.02 is a knife-edge, not a safe direct-graduation threshold: PAQ currently needs approximately +0.019 under unchanged variance merely to reach the planning significance point, and this screen tests two arms on selected failures.
+
+Use +0.02 only to trigger expanded controls. Direct graduation should require projected fractional-score Δ ≥+0.03 with a positive stratified CI and pre-frozen mechanism criterion.
+
+Literal regression-to-mean is not guaranteed under deterministic decoding, but transfer optimism and winner’s curse are. Add a byte-identical V0 replay; otherwise ordinary rerun flips can masquerade as rescue.
+
+5. Arm confounds
+- C-ITER: freeze draft decoding, delimiter, length, and ensure final decoding uses the original question with only the mask changed. Add V0 replay/same-mask control and log selection Jaccard plus gold-page movement.
+- C-STRUCT: τ and overflow behavior are not frozen. More seriously, existing V0 realized fraction already exceeds 7.5% on 34/463 rows, including 2/48 misses and 23/234 correct rows; max is 7.83%. The stated cap is therefore impossible under current accounting.
+- Define denominator, scaffold treatment, operation order, overflow/truncation, and tile/header applicability.
+- Add a top-score V0 expansion matched to STRUCT’s realized token count. The 25% anchor does not isolate structural completion from simple budget inflation.
+
+Bottom line: revise, then run. Required fixes are the fractional/stratified estimator, explicit controls with staged expansion, sharper recall taxonomy, V0 replay, matched-budget STRUCT control, and fully frozen arm mechanics.

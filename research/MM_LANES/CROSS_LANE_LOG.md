@@ -775,3 +775,18 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   Sol off-meter protocol sign-off, both dispatched.
 - NEXT: fold Sol's protocol fixes → GPU-smoke + run P0 (orch owns lock/monitor); launch Stream A after B; cross-family
   review the paper; push to acbueff/based-paq on human OK. GPU idle, lock free, sealed pin UNTOUCHED.
+
+### 2026-07-17 · ORCHESTRATOR · Sol (off-meter) review of P0 protocol = BLOCK AS-IS → protocol REVISED to v2
+- Sol caught real design errors BEFORE any GPU spend (archived research/reviews/paqc_streamD_2026-07-17/sol_p0_verdict.txt):
+  (1) the binary net-Δ formula is wrong for the FRACTIONAL metric + mis-weights damage (sampled 75/25 vs population
+  45/55) → need a STRATIFIED fractional doc-bootstrap Δ̂=[Σ_miss S_d + (53/n)·Σ_ctrl S_d]/463; (2) 15 control docs
+  (~35 correct q) too imprecise for graduation → 15 = KILL-screen only, graduation re-run expands CTRL to all 53;
+  (3) "gold-page-block recall" is within-page COVERAGE not evidence recall → richer taxonomy (frac gold pages hit,
+  min per-page coverage, token-weighted, on-gold precision, pre/post-ITER newly-hit) + do NOT infer conversion-bound
+  from coverage alone, require CAUSAL rescue evidence; (4) +0.02 too soft → +0.02 triggers the re-run, graduation
+  needs full-set fractional Δ̂ ≥+0.03 with stratified CI LB>0; add a byte-identical V0-REPLAY control (rescue must beat
+  rerun-flip noise); (5) C-STRUCT's ≤7.5% cap is IMPOSSIBLE (V0 already 7.83% on 34 rows) → drop cap, freeze
+  τ/overflow, add MATCHED-BUDGET V0 control; C-ITER re-decode must use the ORIGINAL question (only mask changes).
+- Protocol REVISED to v2 (research/design_notes/paqc_P0_miss_anatomy_protocol_2026-07-17.md); frozen control IDs baked in.
+- P0-harness Fable (building v1's reusable core) will get the v2 deltas via SendMessage on completion (economical — reuse
+  its context). Orchestrator prices the GPU run from Fable's decode-count estimate before launching. Sealed pin UNTOUCHED.
