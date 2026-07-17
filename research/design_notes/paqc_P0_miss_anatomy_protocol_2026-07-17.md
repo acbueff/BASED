@@ -15,9 +15,11 @@ Adjudicate the longdocurl wall and gate two rescue levers in ONE bounded kill-sc
   4173940, 4063909, 4081036, 4190947, 4061601, 4160263, 4114758, 4151215, 4138347, 4027862, 4197991, 4055352,
   4057714, 4143372, 4146508, 4034235, 4188879, 4022936, 4077046, 4170122, 4040209, 4039789, 4093172, 4156327,
   4016274, 4140425, 4066338.
-- **CONTROL docs (15, kill-screen)** — FROZEN IDs (Sol-computed under source-file order + `random.Random(0).sample`):
-  4153823, 4048779, 4023221, 4192639, 4177235, 4169843, 4055861, 4183202, 4056089, 4035900, 4098399, 4088173,
-  4137832, 4127644, 4159151. (The remaining 38 no-miss docs are reserved for the graduation re-run, below.)
+- **CONTROL docs (15, kill-screen)** — FROZEN IDs via the reproducible rule `random.Random(0).sample(sorted(no_miss_doc_names), 15)`:
+  4090028, 4181043, 4091930, 4023221, 4060991, 4111897, 4106696, 4091457, 4064830, 4098399, 4086173, 4145761,
+  4055861, 4179257, 4033721. (4106696 and 4145761 hold zero currently-correct queries → no GPU work but stay in the
+  recorded set. The remaining 38 no-miss docs are reserved for the graduation re-run, below.) [v2.1: pinned to the
+  deterministic `sorted()` rule the harness reproduces, superseding the earlier source-file-order guess.]
 
 ## Arms — decode on ALL queries of each sampled doc (misses + currently-correct + baseline-wrong), one prefill/doc
 Baseline = cached **V0 diffuse @5%** paqkv score from the topup rows (do NOT re-decode it as the baseline). Config

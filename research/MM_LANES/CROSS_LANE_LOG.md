@@ -790,3 +790,16 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - Protocol REVISED to v2 (research/design_notes/paqc_P0_miss_anatomy_protocol_2026-07-17.md); frozen control IDs baked in.
 - P0-harness Fable (building v1's reusable core) will get the v2 deltas via SendMessage on completion (economical — reuse
   its context). Orchestrator prices the GPU run from Fable's decode-count estimate before launching. Sealed pin UNTOUCHED.
+
+### 2026-07-17 · ORCHESTRATOR · Stream B DONE (living doc) + Stream A launched + P0 harness built→v2 revision sent
+- Stream B (Fable) DONE: paq_living.tex rewritten to the 2026-07-17 confirmed state (mmlongdoc BEAT +0.079/LB95+0.041 +
+  reversibility core; longdocurl HOLD characterized; B-STOP/C-V1 negatives; matches-not-beats-oracle + Sol knife-edge
+  corrections folded) + 4 new JSON-derived figures (fig_h/i/j/k). Compiles clean (0 unresolved refs, 34pp). Committed
+  LOCAL: paper repo 7bceb95, BASED paq_figs.py fff5fa5. NOT pushed (human OK pending).
+- Stream A (Fable) LAUNCHED: distill the living doc → formal AAAI submission paq_aaai.tex (aaai2027 template, reuse
+  figures). Central claim = mmlongdoc beat + reversibility; longdocurl honest limitation; negatives as ablations.
+- P0 harness (Fable) built to v1 + CPU selftest PASS (scripts/paqc_p0_miss.py; 40 prefills/624 decodes/384 previews).
+  Sent v2 revision via SendMessage: stratified fractional estimator; matched-budget-V0 control; drop 7.5% cap; rich
+  recall taxonomy + causal classification; +0.02 kill-trigger / +0.03 graduation staging. Control-15 pinned to the
+  harness's deterministic sorted() list (protocol v2.1). Orch runs GPU after the revision lands + selftest passes.
+- Two metered Fable tasks in flight (A + P0-revise); all 5 reviews so far off-meter Sol. Sealed pin UNTOUCHED; GPU idle.
