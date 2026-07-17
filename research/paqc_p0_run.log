@@ -1,0 +1,588 @@
+=== seg 1 start 2026-07-17T12:54:05Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:27,  8.50it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 98.32it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 135.12it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 161.18it/s]Loading weights:  13%|█▎        | 98/750 [00:00<00:03, 190.27it/s]Loading weights:  16%|█▋        | 122/750 [00:00<00:03, 204.48it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:02, 210.97it/s]Loading weights:  23%|██▎       | 170/750 [00:01<00:02, 198.69it/s]Loading weights:  27%|██▋       | 199/750 [00:01<00:02, 222.78it/s]Loading weights:  30%|██▉       | 224/750 [00:01<00:02, 215.21it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 215.00it/s]Loading weights:  37%|███▋      | 274/750 [00:01<00:02, 224.85it/s]Loading weights:  40%|███▉      | 297/750 [00:01<00:02, 224.08it/s]Loading weights:  43%|████▎     | 320/750 [00:01<00:01, 225.53it/s]Loading weights:  46%|████▌     | 343/750 [00:01<00:01, 223.91it/s]Loading weights:  49%|████▉     | 366/750 [00:01<00:01, 221.91it/s]Loading weights:  52%|█████▏    | 389/750 [00:01<00:01, 210.27it/s]Loading weights:  72%|███████▏  | 538/750 [00:02<00:00, 567.16it/s]Loading weights:  98%|█████████▊| 733/750 [00:02<00:00, 958.64it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 339.50it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] 4022936 q0 bothwrong paqkv=0.3333333333333333 replay=0.3333333333333333 struct=0.3333333333333333 mbv0=0.3333333333333333 iter=0.3333333333333333 b25=None rl_frac=0.1349
+  [p0] 4022936 q1 miss      paqkv=0.3333333333333333 replay=0.3333333333333333 struct=0.3333333333333333 mbv0=0.3333333333333333 iter=0.0 b25=0.8571428571428571 rl_frac=0.0939
+  [p0] 4022936 q2 correct   paqkv=0.8 replay=0.8 struct=0.8 mbv0=0.8 iter=0.8 b25=None rl_frac=0.0903
+  [p0] 4022936 q3 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1109
+  [p0] 4022936 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1023
+  [p0] 4022936 done nq=5 ctx=59402 peak=34.5GiB 44s
+  [p0] 4027862 q0 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1007
+  [p0] 4027862 q1 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1061
+  [p0] 4027862 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1165
+  [p0] 4027862 q3 correct   paqkv=0.5 replay=0.5 struct=0.5 mbv0=0.5 iter=0.5 b25=None rl_frac=0.1063
+  [p0] 4027862 q4 miss      paqkv=0.28571428571428575 replay=0.28571428571428575 struct=0.28571428571428575 mbv0=0.28571428571428575 iter=0.28571428571428575 b25=0.28571428571428575 rl_frac=0.1165
+  [p0] 4027862 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0988
+  [p0] 4027862 q6 bothwrong paqkv=0.3333333333333333 replay=0.3333333333333333 struct=0.3333333333333333 mbv0=0.3333333333333333 iter=0.3333333333333333 b25=None rl_frac=0.1061
+  [p0] 4027862 q7 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1227
+  [p0] 4027862 q8 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.6666666666666666 iter=0.0 b25=None rl_frac=0.1165
+  [p0] 4027862 q9 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1192
+  [p0] 4027862 q10 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0984
+  [p0] 4027862 q11 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1221
+  [p0] 4027862 q12 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1109
+  [p0] 4027862 q13 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1188
+  [p0] 4027862 q14 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1106
+  [p0] 4027862 q15 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1218
+  [p0] 4027862 q16 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1046
+  [p0] 4027862 q17 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.141
+  [p0] 4027862 q18 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.122
+  [p0] 4027862 q19 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.117
+  [p0] 4027862 q20 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1167
+  [p0] 4027862 q21 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1175
+  [p0] 4027862 q22 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1153
+  [p0] 4027862 q23 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1167
+  [p0] 4027862 q24 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1194
+  [p0] 4027862 q25 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.122
+  [p0] 4027862 q26 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1138
+  [p0] 4027862 q27 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1134
+  [p0] 4027862 q28 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1079
+  [p0] 4027862 q29 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1135
+  [p0] 4027862 q30 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1301
+  [p0] 4027862 q31 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1191
+  [p0] 4027862 q32 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1249
+  [p0] 4027862 q33 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=1.0 iter=0.0 b25=None rl_frac=0.1196
+  [p0] 4027862 done nq=34 ctx=52496 peak=34.5GiB 249s
+  [p0] 4034235 q0 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0809
+  [p0] 4034235 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.0941
+  [p0] 4034235 q2 bothwrong paqkv=0.14492753623188406 replay=0.14492753623188406 struct=0.14492753623188406 mbv0=0.14492753623188406 iter=0.14492753623188406 b25=None rl_frac=0.0921
+  [p0] 4034235 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0966
+  [p0] 4034235 done nq=4 ctx=132393 peak=56.9GiB 103s
+  [p0] 4039789 q0 bothwrong paqkv=0.3333333333333333 replay=0.3333333333333333 struct=0.3333333333333333 mbv0=0.3333333333333333 iter=0.3333333333333333 b25=None rl_frac=0.1456
+  [p0] 4039789 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.5 iter=0.0 b25=0.25 rl_frac=0.1233
+  [p0] 4039789 q2 bothwrong paqkv=0.3333333333333333 replay=0.3333333333333333 struct=0.3333333333333333 mbv0=0.3333333333333333 iter=0.3333333333333333 b25=None rl_frac=0.1456
+  [p0] 4039789 q3 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.26666666666666666 iter=0.0 b25=None rl_frac=0.1233
+  [p0] 4039789 done nq=4 ctx=48532 peak=56.9GiB 31s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 56.9 GiB)
+=== seg 1 exit 0 decoded=51/256 ===
+=== seg 2 start 2026-07-17T13:01:23Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:52,  4.33it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:07, 100.70it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:05, 139.62it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 160.24it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 173.96it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 182.93it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 188.84it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:03, 193.66it/s]Loading weights:  25%|██▍       | 186/750 [00:01<00:02, 209.88it/s]Loading weights:  28%|██▊       | 208/750 [00:01<00:02, 203.89it/s]Loading weights:  31%|███       | 230/750 [00:01<00:02, 206.23it/s]Loading weights:  33%|███▎      | 251/750 [00:01<00:02, 201.46it/s]Loading weights:  36%|███▋      | 272/750 [00:01<00:02, 203.17it/s]Loading weights:  39%|███▉      | 293/750 [00:01<00:02, 203.38it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 199.68it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 199.69it/s]Loading weights:  48%|████▊     | 357/750 [00:01<00:01, 198.84it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 201.53it/s]Loading weights:  63%|██████▎   | 474/750 [00:02<00:00, 409.43it/s]Loading weights:  93%|█████████▎| 701/750 [00:02<00:00, 943.18it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 322.80it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] 4040209 q0 bothwrong paqkv=0.125 replay=0.125 struct=0.125 mbv0=0.125 iter=0.11764705882352941 b25=None rl_frac=0.1214
+  [p0] 4040209 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.121
+  [p0] 4040209 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1148
+  [p0] 4040209 done nq=3 ctx=88112 peak=43.3GiB 59s
+  [p0] 4055352 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.106
+  [p0] 4055352 q1 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0887
+  [p0] 4055352 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0821
+  [p0] 4055352 q3 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0914
+  [p0] 4055352 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0821
+  [p0] 4055352 q5 bothwrong paqkv=0.2 replay=0.2 struct=0.2 mbv0=0.2 iter=0.2 b25=None rl_frac=0.0957
+  [p0] 4055352 q6 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.114
+  [p0] 4055352 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1034
+  [p0] 4055352 q8 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0955
+  [p0] 4055352 done nq=9 ctx=122518 peak=53.9GiB 142s
+  [p0] 4057714 q0 bothwrong paqkv=0.14545454545454545 replay=0.14545454545454545 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1083
+  [p0] 4057714 q1 bothwrong paqkv=0.13333333333333333 replay=0.13333333333333333 struct=0.13333333333333333 mbv0=0.13333333333333333 iter=0.13333333333333333 b25=None rl_frac=0.1039
+  [p0] 4057714 q2 bothwrong paqkv=0.020833333333333332 replay=0.020833333333333332 struct=0.020833333333333332 mbv0=0.020833333333333332 iter=0.020833333333333332 b25=None rl_frac=0.0894
+  [p0] 4057714 q3 bothwrong paqkv=0.18181818181818182 replay=0.18181818181818182 struct=0.18181818181818182 mbv0=0.18181818181818182 iter=0.18181818181818182 b25=None rl_frac=0.1008
+  [p0] 4057714 q4 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.0836
+  [p0] 4057714 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0849
+  [p0] 4057714 done nq=6 ctx=90248 peak=53.9GiB 94s
+  [p0] 4061601 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0857
+  [p0] 4061601 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.0922
+  [p0] 4061601 q2 correct   paqkv=0.5 replay=0.5 struct=0.5 mbv0=0.5 iter=0.5 b25=None rl_frac=0.1018
+  [p0] 4061601 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0862
+  [p0] 4061601 q4 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1122
+  [p0] 4061601 q5 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0976
+  [p0] 4061601 q6 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1137
+  [p0] 4061601 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1065
+  [p0] 4061601 q8 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0903
+  [p0] 4061601 q9 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0973
+  [p0] 4061601 q10 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0843
+  [p0] 4061601 q11 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.0955
+  [p0] 4061601 q12 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0966
+  [p0] 4061601 q13 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0751
+  [p0] 4061601 q14 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1016
+  [p0] 4061601 q15 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0788
+  [p0] 4061601 q16 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0987
+  [p0] 4061601 done nq=17 ctx=116822 peak=53.9GiB 363s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 53.9 GiB)
+=== seg 2 exit 0 decoded=86/256 ===
+=== seg 3 start 2026-07-17T13:12:30Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:41, 17.85it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:04, 145.08it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:04, 169.86it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:03, 181.83it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 188.50it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 188.86it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 195.37it/s]Loading weights:  22%|██▏       | 163/750 [00:00<00:02, 211.29it/s]Loading weights:  25%|██▍       | 185/750 [00:01<00:03, 186.09it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 209.13it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 206.86it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 204.56it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 203.26it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 195.80it/s]Loading weights:  43%|████▎     | 325/750 [00:01<00:02, 199.53it/s]Loading weights:  46%|████▋     | 347/750 [00:01<00:02, 199.16it/s]Loading weights:  49%|████▉     | 369/750 [00:01<00:01, 199.55it/s]Loading weights:  52%|█████▏    | 391/750 [00:02<00:01, 199.36it/s]Loading weights:  80%|███████▉  | 599/750 [00:02<00:00, 720.20it/s]Loading weights:  99%|█████████▉| 745/750 [00:02<00:00, 925.90it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 336.29it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] 4063909 q0 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1139
+  [p0] 4063909 q1 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1237
+  [p0] 4063909 q2 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1149
+  [p0] 4063909 q3 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=0.0 iter=0.0 b25=1.0 rl_frac=0.1109
+  [p0] 4063909 q4 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1071
+  [p0] 4063909 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.119
+  [p0] 4063909 q6 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1107
+  [p0] 4063909 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1115
+  [p0] 4063909 q8 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1107
+  [p0] 4063909 q9 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1158
+  [p0] 4063909 q10 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=1.0 iter=0.0 b25=1.0 rl_frac=0.1108
+  [p0] 4063909 q11 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1166
+  [p0] 4063909 q12 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1163
+  [p0] 4063909 done nq=13 ctx=104743 peak=48.4GiB 202s
+  [p0] 4066338 q0 correct   paqkv=0.6666666666666666 replay=0.6666666666666666 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1316
+  [p0] 4066338 q1 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1177
+  [p0] 4066338 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.105
+  [p0] 4066338 done nq=3 ctx=67058 peak=48.4GiB 36s
+  [p0] 4077046 q0 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1074
+  [p0] 4077046 q1 correct   paqkv=0.6666666666666666 replay=0.6666666666666666 struct=0.6666666666666666 mbv0=0.6666666666666666 iter=0.6666666666666666 b25=None rl_frac=0.1074
+  [p0] 4077046 q2 correct   paqkv=0.8 replay=0.8 struct=1.0 mbv0=1.0 iter=0.8 b25=None rl_frac=0.1234
+  [p0] 4077046 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1084
+  [p0] 4077046 done nq=4 ctx=61316 peak=48.4GiB 40s
+  [p0] 4081036 q0 correct   paqkv=0.6666666666666666 replay=0.6666666666666666 struct=0.6666666666666666 mbv0=0.6666666666666666 iter=0.6666666666666666 b25=None rl_frac=0.1105
+  [p0] 4081036 q1 bothwrong paqkv=0.375 replay=0.375 struct=0.375 mbv0=0.375 iter=0.375 b25=None rl_frac=0.1131
+  [p0] 4081036 q2 bothwrong paqkv=0.33333333333333326 replay=0.33333333333333326 struct=0.33333333333333326 mbv0=0.33333333333333326 iter=0.33333333333333326 b25=None rl_frac=0.111
+  [p0] 4081036 q3 bothwrong paqkv=0.2727272727272727 replay=0.2727272727272727 struct=0.2727272727272727 mbv0=0.2727272727272727 iter=0.2727272727272727 b25=None rl_frac=0.1206
+  [p0] 4081036 q4 bothwrong paqkv=0.3 replay=0.3 struct=0.3 mbv0=0.3 iter=0.3 b25=None rl_frac=0.1116
+  [p0] 4081036 q5 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1301
+  [p0] 4081036 q6 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1023
+  [p0] 4081036 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1073
+  [p0] 4081036 q8 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1154
+  [p0] 4081036 q9 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1105
+  [p0] 4081036 q10 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1065
+  [p0] 4081036 q11 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1108
+  [p0] 4081036 q12 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1146
+  [p0] 4081036 q13 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1173
+  [p0] 4081036 q14 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1229
+  [p0] 4081036 q15 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1247
+  [p0] 4081036 q16 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1049
+  [p0] 4081036 q17 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1108
+  [p0] 4081036 q18 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.132
+  [p0] 4081036 q19 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1299
+  [p0] 4081036 done nq=20 ctx=76628 peak=48.4GiB 245s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 48.4 GiB)
+=== seg 3 exit 0 decoded=126/256 ===
+=== seg 4 start 2026-07-17T13:21:23Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:01, 12.07it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:05, 122.82it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:04, 154.24it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:03, 171.93it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 181.12it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 184.23it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 192.14it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:03, 195.33it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 197.42it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 199.56it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 200.76it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 202.44it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 201.27it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 201.44it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 201.63it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 200.96it/s]Loading weights:  48%|████▊     | 358/750 [00:01<00:01, 200.42it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 199.55it/s]Loading weights:  63%|██████▎   | 471/750 [00:02<00:00, 398.66it/s]Loading weights:  93%|█████████▎| 695/750 [00:02<00:00, 923.30it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 328.31it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] 4093172 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1052
+  [p0] 4093172 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0934
+  [p0] 4093172 q2 bothwrong paqkv=0.14814814814814814 replay=0.14814814814814814 struct=0.17777777777777778 mbv0=0.17777777777777778 iter=0.2857142857142857 b25=None rl_frac=0.1035
+  [p0] 4093172 q3 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=1.0 iter=1.0 b25=1.0 rl_frac=0.098
+  [p0] 4093172 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0997
+  [p0] 4093172 q5 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1048
+  [p0] 4093172 done nq=6 ctx=114908 peak=51.5GiB 132s
+  [p0] 4114758 q0 correct   paqkv=0.9090909090909091 replay=0.9090909090909091 struct=0.9090909090909091 mbv0=0.9090909090909091 iter=0.9090909090909091 b25=None rl_frac=0.1195
+  [p0] 4114758 q1 miss      paqkv=0.33333333333333337 replay=0.33333333333333337 struct=0.33333333333333337 mbv0=0.33333333333333337 iter=0.33333333333333337 b25=0.33333333333333337 rl_frac=0.1049
+  [p0] 4114758 q2 miss      paqkv=0.25 replay=0.25 struct=0.25 mbv0=0.25 iter=0.25 b25=0.0 rl_frac=0.0872
+  [p0] 4114758 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1036
+  [p0] 4114758 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1056
+  [p0] 4114758 q5 bothwrong paqkv=0.16 replay=0.16 struct=0.16 mbv0=0.16 iter=0.16 b25=None rl_frac=0.0988
+  [p0] 4114758 q6 bothwrong paqkv=0.4444444444444445 replay=0.4444444444444445 struct=0.4444444444444445 mbv0=0.4444444444444445 iter=0.4444444444444445 b25=None rl_frac=0.1124
+  [p0] 4114758 q7 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1075
+  [p0] 4114758 q8 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0922
+  [p0] 4114758 q9 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0993
+  [p0] 4114758 done nq=10 ctx=84014 peak=51.5GiB 161s
+  [p0] 4138347 q0 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1039
+  [p0] 4138347 q1 miss      paqkv=0.2666666666666667 replay=0.2666666666666667 struct=1.0 mbv0=1.0 iter=1.0 b25=1.0 rl_frac=0.1043
+  [p0] 4138347 q2 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1159
+  [p0] 4138347 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1187
+  [p0] 4138347 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1084
+  [p0] 4138347 q5 bothwrong paqkv=0.4444444444444445 replay=0.4444444444444445 struct=0.4444444444444445 mbv0=0.4444444444444445 iter=0.4444444444444445 b25=None rl_frac=0.126
+  [p0] 4138347 q6 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1103
+  [p0] 4138347 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1037
+  [p0] 4138347 q8 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1007
+  [p0] 4138347 done nq=9 ctx=82370 peak=51.5GiB 102s
+  [p0] 4140425 q0 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1149
+  [p0] 4140425 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1196
+  [p0] 4140425 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1168
+  [p0] 4140425 done nq=3 ctx=83548 peak=51.5GiB 43s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 51.5 GiB)
+=== seg 4 exit 0 decoded=154/256 ===
+=== seg 5 start 2026-07-17T13:28:51Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:11,  3.91it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 93.82it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 128.36it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 155.71it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 169.45it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 180.75it/s]Loading weights:  18%|█▊        | 137/750 [00:00<00:03, 191.53it/s]Loading weights:  21%|██        | 159/750 [00:01<00:03, 194.43it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:02, 196.16it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 200.45it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 200.39it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 201.11it/s]Loading weights:  36%|███▌      | 269/750 [00:01<00:02, 200.24it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 199.45it/s]Loading weights:  42%|████▏     | 313/750 [00:01<00:02, 199.65it/s]Loading weights:  45%|████▍     | 335/750 [00:01<00:02, 202.23it/s]Loading weights:  48%|████▊     | 357/750 [00:01<00:01, 203.68it/s]Loading weights:  51%|█████     | 379/750 [00:02<00:01, 202.39it/s]Loading weights:  59%|█████▉    | 441/750 [00:02<00:00, 320.39it/s]Loading weights:  90%|█████████ | 675/750 [00:02<00:00, 901.65it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 317.63it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] skip done 4093172 (6 q)
+  [p0] skip done 4114758 (10 q)
+  [p0] skip done 4138347 (9 q)
+  [p0] skip done 4140425 (3 q)
+  [p0] 4143372 q0 bothwrong paqkv=0.4666666666666667 replay=0.4666666666666667 struct=0.4666666666666667 mbv0=0.4666666666666667 iter=0.4666666666666667 b25=None rl_frac=0.1257
+  [p0] 4143372 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1207
+  [p0] 4143372 q2 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1176
+  [p0] 4143372 done nq=3 ctx=63268 peak=35.7GiB 39s
+  [p0] 4146508 q0 correct   paqkv=0.6666666666666666 replay=0.6666666666666666 struct=0.6666666666666666 mbv0=0.6666666666666666 iter=0.6666666666666666 b25=None rl_frac=0.0824
+  [p0] 4146508 q1 bothwrong paqkv=0.09411764705882354 replay=0.09411764705882354 struct=0.09411764705882354 mbv0=0.09411764705882354 iter=0.09411764705882354 b25=None rl_frac=0.1064
+  [p0] 4146508 q2 bothwrong paqkv=0.058823529411764705 replay=0.058823529411764705 struct=0.058823529411764705 mbv0=0.058823529411764705 iter=0.058823529411764705 b25=None rl_frac=0.1035
+  [p0] 4146508 q3 bothwrong paqkv=0.37499999999999994 replay=0.37499999999999994 struct=0.37499999999999994 mbv0=0.37499999999999994 iter=0.37499999999999994 b25=None rl_frac=0.1058
+  [p0] 4146508 q4 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.0998
+  [p0] 4146508 done nq=5 ctx=135962 peak=58.0GiB 225s
+  [p0] 4151215 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1338
+  [p0] 4151215 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1394
+  [p0] 4151215 q2 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1445
+  [p0] 4151215 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1477
+  [p0] 4151215 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1516
+  [p0] 4151215 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1731
+  [p0] 4151215 q6 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1347
+  [p0] 4151215 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1477
+  [p0] 4151215 q8 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1471
+  [p0] 4151215 done nq=9 ctx=98468 peak=58.0GiB 107s
+  [p0] 4156327 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.114
+  [p0] 4156327 q1 correct   paqkv=0.5 replay=0.5 struct=0.5 mbv0=0.5 iter=0.5 b25=None rl_frac=0.1001
+  [p0] 4156327 q2 bothwrong paqkv=0.25 replay=0.25 struct=0.25 mbv0=0.25 iter=0.25 b25=None rl_frac=0.0853
+  [p0] 4156327 q3 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1163
+  [p0] 4156327 done nq=4 ctx=94252 peak=58.0GiB 61s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 58.0 GiB)
+=== seg 5 exit 0 decoded=175/256 ===
+=== seg 6 start 2026-07-17T13:36:13Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:26,  8.64it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:07, 101.45it/s]Loading weights:   8%|▊         | 57/750 [00:00<00:04, 166.40it/s]Loading weights:  11%|█         | 81/750 [00:00<00:03, 184.92it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 198.46it/s]Loading weights:  18%|█▊        | 134/750 [00:00<00:02, 226.18it/s]Loading weights:  21%|██        | 159/750 [00:00<00:02, 226.40it/s]Loading weights:  25%|██▍       | 185/750 [00:00<00:02, 236.02it/s]Loading weights:  28%|██▊       | 210/750 [00:01<00:02, 237.00it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 228.58it/s]Loading weights:  35%|███▍      | 259/750 [00:01<00:02, 222.52it/s]Loading weights:  38%|███▊      | 285/750 [00:01<00:02, 227.36it/s]Loading weights:  41%|████      | 308/750 [00:01<00:01, 224.09it/s]Loading weights:  44%|████▍     | 331/750 [00:01<00:01, 224.58it/s]Loading weights:  47%|████▋     | 354/750 [00:01<00:01, 224.80it/s]Loading weights:  51%|█████     | 379/750 [00:01<00:01, 223.75it/s]Loading weights:  64%|██████▍   | 479/750 [00:01<00:00, 444.00it/s]Loading weights:  97%|█████████▋| 728/750 [00:02<00:00, 1034.75it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 361.99it/s] 
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] skip done 4093172 (6 q)
+  [p0] skip done 4114758 (10 q)
+  [p0] skip done 4138347 (9 q)
+  [p0] skip done 4140425 (3 q)
+  [p0] skip done 4143372 (3 q)
+  [p0] skip done 4146508 (5 q)
+  [p0] skip done 4151215 (9 q)
+  [p0] skip done 4156327 (4 q)
+  [p0] 4160263 q0 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=1.0 iter=0.0 b25=1.0 rl_frac=0.1054
+  [p0] 4160263 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.104
+  [p0] 4160263 q2 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0932
+  [p0] 4160263 done nq=3 ctx=55980 peak=33.4GiB 25s
+  [p0] 4170122 q0 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.0929
+  [p0] 4170122 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.0996
+  [p0] 4170122 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1097
+  [p0] 4170122 done nq=3 ctx=101510 peak=47.4GiB 60s
+  [p0] 4173940 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1199
+  [p0] 4173940 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1144
+  [p0] 4173940 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1235
+  [p0] 4173940 q3 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1144
+  [p0] 4173940 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1184
+  [p0] 4173940 q5 miss      paqkv=0.33333333333333337 replay=0.33333333333333337 struct=0.33333333333333337 mbv0=0.33333333333333337 iter=0.33333333333333337 b25=0.33333333333333337 rl_frac=0.1033
+  [p0] 4173940 q6 correct   paqkv=0.5 replay=0.5 struct=0.5 mbv0=0.5 iter=0.5 b25=None rl_frac=0.1248
+  [p0] 4173940 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0974
+  [p0] 4173940 q8 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1033
+  [p0] 4173940 q9 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1253
+  [p0] 4173940 q10 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0977
+  [p0] 4173940 q11 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1363
+  [p0] 4173940 q12 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=1.0 iter=0.0 b25=1.0 rl_frac=0.143
+  [p0] 4173940 q13 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1336
+  [p0] 4173940 done nq=14 ctx=97682 peak=47.4GiB 204s
+  [p0] 4188879 q0 correct   paqkv=0.75 replay=0.75 struct=0.75 mbv0=0.5 iter=0.75 b25=None rl_frac=0.0873
+  [p0] 4188879 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0852
+  [p0] 4188879 q2 bothwrong paqkv=0.4 replay=0.4 struct=0.4 mbv0=0.4 iter=0.4 b25=None rl_frac=0.0955
+  [p0] 4188879 q3 bothwrong paqkv=0.4 replay=0.4 struct=0.4 mbv0=0.4 iter=0.4 b25=None rl_frac=0.0915
+  [p0] 4188879 q4 bothwrong paqkv=0.2857142857142857 replay=0.2857142857142857 struct=0.2857142857142857 mbv0=0.2857142857142857 iter=0.2857142857142857 b25=None rl_frac=0.0816
+  [p0] 4188879 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0968
+  [p0] 4188879 q6 correct   paqkv=1.0 replay=1.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1081
+  [p0] 4188879 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1078
+  [p0] 4188879 q8 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1125
+  [p0] 4188879 done nq=9 ctx=116822 peak=52.1GiB 158s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 52.1 GiB)
+=== seg 6 exit 0 decoded=204/256 ===
+=== seg 7 start 2026-07-17T13:43:49Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:46,  4.50it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 96.22it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 138.97it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:04, 164.44it/s]Loading weights:  12%|█▏        | 92/750 [00:00<00:03, 181.13it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 191.01it/s]Loading weights:  18%|█▊        | 137/750 [00:00<00:03, 198.11it/s]Loading weights:  21%|██        | 159/750 [00:00<00:02, 204.39it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:02, 208.20it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 209.13it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 206.71it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 207.33it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 210.14it/s]Loading weights:  39%|███▉      | 295/750 [00:01<00:02, 221.47it/s]Loading weights:  42%|████▏     | 318/750 [00:01<00:01, 219.89it/s]Loading weights:  45%|████▌     | 341/750 [00:01<00:01, 222.04it/s]Loading weights:  49%|████▊     | 364/750 [00:01<00:01, 221.57it/s]Loading weights:  52%|█████▏    | 387/750 [00:01<00:01, 220.60it/s]Loading weights:  70%|███████   | 525/750 [00:02<00:00, 557.02it/s]Loading weights:  97%|█████████▋| 731/750 [00:02<00:00, 995.86it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 337.91it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] skip done 4093172 (6 q)
+  [p0] skip done 4114758 (10 q)
+  [p0] skip done 4138347 (9 q)
+  [p0] skip done 4140425 (3 q)
+  [p0] skip done 4143372 (3 q)
+  [p0] skip done 4146508 (5 q)
+  [p0] skip done 4151215 (9 q)
+  [p0] skip done 4156327 (4 q)
+  [p0] skip done 4160263 (3 q)
+  [p0] skip done 4170122 (3 q)
+  [p0] skip done 4173940 (14 q)
+  [p0] skip done 4188879 (9 q)
+  [p0] 4190947 q0 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1339
+  [p0] 4190947 q1 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1293
+  [p0] 4190947 q2 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1257
+  [p0] 4190947 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1157
+  [p0] 4190947 q4 miss      paqkv=0.0 replay=0.0 struct=1.0 mbv0=1.0 iter=0.0 b25=1.0 rl_frac=0.129
+  [p0] 4190947 done nq=5 ctx=82370 peak=41.6GiB 67s
+  [p0] 4197991 q0 miss      paqkv=0.25 replay=0.25 struct=0.25 mbv0=0.5 iter=0.5 b25=0.25 rl_frac=0.1198
+  [p0] 4197991 q1 correct   paqkv=1.0 replay=1.0 struct=0.8 mbv0=0.8 iter=1.0 b25=None rl_frac=0.1298
+  [p0] 4197991 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1266
+  [p0] 4197991 q3 bothwrong paqkv=0.19607843137254902 replay=0.19607843137254902 struct=0.1568627450980392 mbv0=0.14035087719298242 iter=0.1568627450980392 b25=None rl_frac=0.1304
+  [p0] 4197991 q4 bothwrong paqkv=0.125 replay=0.125 struct=0.04 mbv0=0.19047619047619044 iter=0.26666666666666666 b25=None rl_frac=0.1133
+  [p0] 4197991 q5 bothwrong paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=None rl_frac=0.1099
+  [p0] 4197991 q6 miss      paqkv=0.0 replay=0.0 struct=0.0 mbv0=0.0 iter=0.0 b25=0.0 rl_frac=0.1248
+  [p0] 4197991 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1149
+  [p0] 4197991 done nq=8 ctx=72800 peak=41.6GiB 140s
+  [p0] 4023221 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1079
+  [p0] 4023221 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0902
+  [p0] 4023221 done nq=2 ctx=107252 peak=49.2GiB 43s
+  [p0] 4033721 q0 correct   paqkv=0.5714285714285715 replay=0.5714285714285715 struct=0.5714285714285715 mbv0=0.5714285714285715 iter=0.5714285714285715 b25=None rl_frac=0.0977
+  [p0] 4033721 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0955
+  [p0] 4033721 q6 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1071
+  [p0] 4033721 done nq=3 ctx=88112 peak=49.2GiB 60s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 49.2 GiB)
+=== seg 7 exit 0 decoded=222/256 ===
+=== seg 8 start 2026-07-17T13:49:09Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   2%|▏         | 16/750 [00:00<00:04, 151.34it/s]Loading weights:   5%|▌         | 38/750 [00:00<00:03, 189.48it/s]Loading weights:   8%|▊         | 60/750 [00:00<00:03, 194.10it/s]Loading weights:  11%|█         | 82/750 [00:00<00:03, 197.12it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 203.48it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:03, 203.13it/s]Loading weights:  20%|█▉        | 148/750 [00:00<00:02, 202.76it/s]Loading weights:  23%|██▎       | 170/750 [00:00<00:02, 203.51it/s]Loading weights:  26%|██▌       | 192/750 [00:00<00:02, 202.38it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 203.34it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 202.58it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 201.43it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 206.13it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 204.06it/s]Loading weights:  43%|████▎     | 324/750 [00:01<00:02, 202.86it/s]Loading weights:  46%|████▌     | 346/750 [00:01<00:02, 201.93it/s]Loading weights:  49%|████▉     | 368/750 [00:01<00:01, 201.22it/s]Loading weights:  52%|█████▏    | 390/750 [00:01<00:01, 192.71it/s]Loading weights:  79%|███████▉  | 596/750 [00:02<00:00, 702.62it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 936.89it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 347.49it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] skip done 4093172 (6 q)
+  [p0] skip done 4114758 (10 q)
+  [p0] skip done 4138347 (9 q)
+  [p0] skip done 4140425 (3 q)
+  [p0] skip done 4143372 (3 q)
+  [p0] skip done 4146508 (5 q)
+  [p0] skip done 4151215 (9 q)
+  [p0] skip done 4156327 (4 q)
+  [p0] skip done 4160263 (3 q)
+  [p0] skip done 4170122 (3 q)
+  [p0] skip done 4173940 (14 q)
+  [p0] skip done 4188879 (9 q)
+  [p0] skip done 4190947 (5 q)
+  [p0] skip done 4197991 (8 q)
+  [p0] skip done 4023221 (2 q)
+  [p0] skip done 4033721 (3 q)
+  [p0] 4055861 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1094
+  [p0] 4055861 done nq=1 ctx=57488 peak=33.9GiB 16s
+  [p0] 4060991 q0 correct   paqkv=0.888888888888889 replay=0.888888888888889 struct=0.888888888888889 mbv0=0.888888888888889 iter=0.888888888888889 b25=None rl_frac=0.0752
+  [p0] 4060991 done nq=1 ctx=116593 peak=52.0GiB 37s
+  [p0] 4064830 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1022
+  [p0] 4064830 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1115
+  [p0] 4064830 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1107
+  [p0] 4064830 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1048
+  [p0] 4064830 q4 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1124
+  [p0] 4064830 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.103
+  [p0] 4064830 q6 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0878
+  [p0] 4064830 q7 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1039
+  [p0] 4064830 done nq=8 ctx=75500 peak=52.0GiB 79s
+  [p0] 4086173 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.116
+  [p0] 4086173 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0976
+  [p0] 4086173 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1049
+  [p0] 4086173 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.0976
+  [p0] 4086173 done nq=4 ctx=97682 peak=52.0GiB 59s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 52.0 GiB)
+=== seg 8 exit 0 decoded=236/256 ===
+=== seg 9 start 2026-07-17T13:52:29Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   1%|          | 4/750 [00:00<00:19, 39.14it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:04, 144.83it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:04, 174.60it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:03, 188.77it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 192.05it/s]Loading weights:  16%|█▌        | 119/750 [00:00<00:02, 210.62it/s]Loading weights:  19%|█▉        | 141/750 [00:00<00:02, 212.85it/s]Loading weights:  22%|██▏       | 164/750 [00:00<00:02, 217.08it/s]Loading weights:  25%|██▌       | 188/750 [00:00<00:02, 223.10it/s]Loading weights:  28%|██▊       | 211/750 [00:01<00:02, 220.47it/s]Loading weights:  31%|███       | 234/750 [00:01<00:02, 219.62it/s]Loading weights:  34%|███▍      | 256/750 [00:01<00:02, 213.88it/s]Loading weights:  37%|███▋      | 278/750 [00:01<00:02, 213.54it/s]Loading weights:  40%|████      | 300/750 [00:01<00:02, 211.12it/s]Loading weights:  43%|████▎     | 322/750 [00:01<00:02, 199.56it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 202.94it/s]Loading weights:  49%|████▉     | 367/750 [00:01<00:01, 202.65it/s]Loading weights:  52%|█████▏    | 390/750 [00:01<00:01, 208.06it/s]Loading weights:  76%|███████▋  | 573/750 [00:02<00:00, 666.98it/s]Loading weights:  99%|█████████▉| 745/750 [00:02<00:00, 966.83it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 353.60it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] skip done 4093172 (6 q)
+  [p0] skip done 4114758 (10 q)
+  [p0] skip done 4138347 (9 q)
+  [p0] skip done 4140425 (3 q)
+  [p0] skip done 4143372 (3 q)
+  [p0] skip done 4146508 (5 q)
+  [p0] skip done 4151215 (9 q)
+  [p0] skip done 4156327 (4 q)
+  [p0] skip done 4160263 (3 q)
+  [p0] skip done 4170122 (3 q)
+  [p0] skip done 4173940 (14 q)
+  [p0] skip done 4188879 (9 q)
+  [p0] skip done 4190947 (5 q)
+  [p0] skip done 4197991 (8 q)
+  [p0] skip done 4023221 (2 q)
+  [p0] skip done 4033721 (3 q)
+  [p0] skip done 4055861 (1 q)
+  [p0] skip done 4060991 (1 q)
+  [p0] skip done 4064830 (8 q)
+  [p0] skip done 4086173 (4 q)
+  [p0] 4090028 q0 correct   paqkv=0.6666666666666666 replay=0.6666666666666666 struct=0.6666666666666666 mbv0=0.6666666666666666 iter=0.6666666666666666 b25=None rl_frac=0.0977
+  [p0] 4090028 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1149
+  [p0] 4090028 q2 correct   paqkv=0.5 replay=0.5 struct=0.5 mbv0=0.5 iter=0.5 b25=None rl_frac=0.1009
+  [p0] 4090028 done nq=3 ctx=61654 peak=35.2GiB 30s
+  [p0] 4091457 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1512
+  [p0] 4091457 q2 correct   paqkv=0.5 replay=0.5 struct=0.5 mbv0=0.5 iter=0.5 b25=None rl_frac=0.1291
+  [p0] 4091457 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1334
+  [p0] 4091457 done nq=3 ctx=47918 peak=35.2GiB 20s
+  [p0] 4091930 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1237
+  [p0] 4091930 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1202
+  [p0] 4091930 q2 correct   paqkv=0.8 replay=0.8 struct=0.8 mbv0=0.8 iter=0.8 b25=None rl_frac=0.1095
+  [p0] 4091930 q3 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1167
+  [p0] 4091930 q5 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1386
+  [p0] 4091930 q9 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1428
+  [p0] 4091930 done nq=6 ctx=51746 peak=35.2GiB 40s
+  [p0] 4098399 q0 correct   paqkv=0.6666666666666665 replay=0.6666666666666665 struct=0.6666666666666665 mbv0=0.6666666666666665 iter=0.6666666666666665 b25=None rl_frac=0.135
+  [p0] 4098399 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1125
+  [p0] 4098399 done nq=2 ctx=51746 peak=35.2GiB 17s
+[p0] --max-docs 4 reached — exiting for a fresh process
+[p0] segment done (4 docs this process; peak 35.2 GiB)
+=== seg 9 exit 0 decoded=250/256 ===
+=== seg 10 start 2026-07-17T13:54:25Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:20,  9.24it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 103.19it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:04, 140.90it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 168.44it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 178.71it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 190.00it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 196.18it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:02, 199.75it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 203.67it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 206.21it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 204.56it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 203.67it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 205.67it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 203.33it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 201.43it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 202.30it/s]Loading weights:  48%|████▊     | 358/750 [00:01<00:01, 201.51it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 201.81it/s]Loading weights:  63%|██████▎   | 475/750 [00:02<00:00, 412.26it/s]Loading weights:  93%|█████████▎| 700/750 [00:02<00:00, 939.66it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 326.57it/s]
+  [p0] skip done 4016274 (4 q)
+  [p0] skip done 4022936 (5 q)
+  [p0] skip done 4027862 (34 q)
+  [p0] skip done 4034235 (4 q)
+  [p0] skip done 4039789 (4 q)
+  [p0] skip done 4040209 (3 q)
+  [p0] skip done 4055352 (9 q)
+  [p0] skip done 4057714 (6 q)
+  [p0] skip done 4061601 (17 q)
+  [p0] skip done 4063909 (13 q)
+  [p0] skip done 4066338 (3 q)
+  [p0] skip done 4077046 (4 q)
+  [p0] skip done 4081036 (20 q)
+  [p0] skip done 4093172 (6 q)
+  [p0] skip done 4114758 (10 q)
+  [p0] skip done 4138347 (9 q)
+  [p0] skip done 4140425 (3 q)
+  [p0] skip done 4143372 (3 q)
+  [p0] skip done 4146508 (5 q)
+  [p0] skip done 4151215 (9 q)
+  [p0] skip done 4156327 (4 q)
+  [p0] skip done 4160263 (3 q)
+  [p0] skip done 4170122 (3 q)
+  [p0] skip done 4173940 (14 q)
+  [p0] skip done 4188879 (9 q)
+  [p0] skip done 4190947 (5 q)
+  [p0] skip done 4197991 (8 q)
+  [p0] skip done 4023221 (2 q)
+  [p0] skip done 4033721 (3 q)
+  [p0] skip done 4055861 (1 q)
+  [p0] skip done 4060991 (1 q)
+  [p0] skip done 4064830 (8 q)
+  [p0] skip done 4086173 (4 q)
+  [p0] skip done 4090028 (3 q)
+  [p0] skip done 4091457 (3 q)
+  [p0] skip done 4091930 (6 q)
+  [p0] skip done 4098399 (2 q)
+  [p0] 4111897 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1167
+  [p0] 4111897 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1275
+  [p0] 4111897 q2 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1022
+  [p0] 4111897 done nq=3 ctx=53572 peak=32.7GiB 24s
+  [p0] 4179257 q0 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1102
+  [p0] 4179257 q1 correct   paqkv=1.0 replay=1.0 struct=1.0 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1137
+  [p0] 4179257 done nq=2 ctx=57343 peak=33.9GiB 20s
+  [p0] 4181043 q0 correct   paqkv=1.0 replay=1.0 struct=0.5 mbv0=1.0 iter=1.0 b25=None rl_frac=0.1383
+  [p0] 4181043 done nq=1 ctx=85118 peak=42.4GiB 22s
+[p0] segment done (3 docs this process; peak 42.4 GiB)
+=== seg 10 exit 0 decoded=256/256 ===
+{
+ "calls": {
+  "C-STRUCT": "STOP",
+  "C-ITER": "STOP"
+ },
+ "overall": "STOP_LONGDOCURL_EXTENSION",
+ "delta_hat": {
+  "C-STRUCT": 0.0109,
+  "C-ITER": 0.0023,
+  "MATCHED-BUDGET-V0": 0.0153,
+  "structure_specific": -0.0044,
+  "replay(~0)": 0.0
+ },
+ "CI95": {
+  "C-STRUCT": {
+   "lb": -0.0041,
+   "ub": 0.026
+  },
+  "C-ITER": {
+   "lb": -0.0051,
+   "ub": 0.01
+  }
+ },
+ "rescue_on_48": {
+  "C-STRUCT": 8,
+  "C-ITER": 3,
+  "BUDGET-25": 8,
+  "V0-REPLAY_flip": 0
+ },
+ "rescue_above_replay": {
+  "C-STRUCT": true,
+  "C-ITER": true
+ },
+ "mechanism_consistent": {
+  "C-STRUCT": false,
+  "C-ITER": false
+ },
+ "recall_frac_gold_pages_hit": {
+  "n": 48,
+  "min": 0.0,
+  "median": 1.0,
+  "mean": 0.9065,
+  "max": 1.0
+ }
+}
+[verdict] wrote research/paqc_p0_verdict.json
+P0_COMPLETE
+=== P0 loop finished 2026-07-17T13:55:39Z; lock released ===

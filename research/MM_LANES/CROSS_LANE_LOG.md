@@ -845,3 +845,27 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   * Stat threats named: adaptive reuse of the DEV pin; non-significance≠equivalence.
 - ACTION: cheap correctness/honesty fixes folded via Stream A (context reuse, one Fable turn); big asks + sealed-test +
   PAQ-ALR authorization batched to the human with the P0 verdict. P0 kill-screen RUNNING (bg). Sealed pin UNTOUCHED.
+
+### 2026-07-17 · ORCHESTRATOR · P0 kill-screen VERDICT = STOP longdocurl selection-side (wall is CONVERSION, empirically)
+- P0 miss-anatomy ran clean (256/256 decoded, 0 skips, fresh-process loop, lock released). Verdict research/paqc_p0_verdict.json;
+  harness scripts/paqc_p0_miss.py; run log research/paqc_p0_run.log.
+- **DECISION: STOP_LONGDOCURL_EXTENSION** — neither selection-side arm proceeds (bar: rescue-above-replay AND mechanism-
+  consistent AND rough Δ̂≥+0.02):
+  * C-STRUCT: Δ̂ +0.0109 [CI −0.004,+0.026], 8/48 rescued, but **structure_specific = Δ(STRUCT)−Δ(matched-budget-V0) =
+    −0.0044** → the gain is BUDGET not structure → STOP.
+  * C-ITER: Δ̂ +0.0023 [CI −0.005,+0.010], 3/48 rescued → STOP.
+  * MATCHED-BUDGET-V0: Δ̂ +0.0153 [CI +0.003,+0.028] (highest, CI clears 0) but "just read more top-score blocks", below
+    the +0.02 bar and not a method (moves toward full-context, known 0.5456>paqkv). BUDGET-25: 8/48. V0-REPLAY: 0 flips
+    (deterministic decode → rescues are real, not noise).
+- **RECALL TAXONOMY (the adjudication):** page-recall mean **0.906** (39/48 misses hit ALL gold pages; only 1 hits none) —
+  so misses are NOT page-recall-bound — BUT within-gold-page block coverage median **0.20** and on-gold precision mean
+  **0.20**. → gold PAGE found, block coverage partial, reader cannot CONVERT → **CONVERSION wall, empirically confirmed**
+  (matches both frontier docs).
+- IMPLICATION: the cheap selection-side longdocurl levers are DEAD. The ONLY credible path to a longdocurl beat is
+  **PAQ-ALR** (train the reader UNDER the mask to convert partial/fragmented evidence) — p≈0.35-0.50 per both frontier
+  docs. ALR design signal from P0: train on partial-coverage masks (page hit, ~20-30% block cov); a mild budget bump
+  helps (~+0.015).
+- NEXT: consolidated HUMAN decision — authorize the PAQ-ALR training lane (the both-cell push) + investment allocation
+  (shared baselines/systems prereqs; spend the one-shot SEALED test LAST on the strongest config). Paper (one-cell) is
+  honest+committed but ~20-25% (Sol) → needs the sealed test + baselines + systems to be competitive. GPU idle, lock free,
+  sealed pin UNTOUCHED. Economizing per human directive (ultracode flag notwithstanding).
