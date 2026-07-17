@@ -689,3 +689,24 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   (C) read-resolution longdocurl lever — cheap gold-page hi-res-vs-0.583-oracle diagnostic FIRST; (D) Fable
   ideation — architecture/algorithmic extensions to beat ColQwen2 on longdocurl. Fable=heavy; Sol/codex=review.
 - Sealed pin UNTOUCHED. This session ending; new Opus-4.8 orchestrator takes over from the handoff file.
+
+### 2026-07-17 · ORCHESTRATOR (new session) · mmlongdoc BEAT adversarial audit = SURVIVES (existing data, free, no GPU)
+- New orchestrator onboarded from HANDOFF_PROMPT_2026-07-17_PAQ.md. Ran the §2/retro-§4 priority FIRST: adversarially
+  audit the mmlongdoc beat (the entire scoped-paper basis) that had NONE of the scrutiny longdocurl got.
+- METHOD: re-analysis of the EXISTING 30-doc DEV screen (paqc_screen_results.jsonl) with the FROZEN cluster_lb95
+  (paq.py a32291ff), applied PER CELL. Script scripts/paqc_mmlongdoc_audit.py; verdict paqc_mmlongdoc_audit_verdict.json.
+- RESULT — mmlongdoc (30 docs/157q) PASSES every mechanistic check:
+  * BEAT paqkv−rf(ColQwen2): +0.108, LB95 **+0.0455** (CLEARS, conservative doc-cluster instrument).
+  * query-DEPENDENT: paqkv−random +0.329, LB95 +0.238 (CLEARS).
+  * query-SPECIFIC: paqkv−wrongq(disjoint-gold) +0.698, LB95 +0.603 (CLEARS, n=66) — rules out leakage/query-invariance.
+  * reversibility paqkv−stale +0.379, LB95 +0.273 (CLEARS); below-page−page +0.054, LB95 +0.011 (CLEARS).
+- CORRECTION (kills the "anomaly" worry): paqkv does NOT beat the gold-page oracle — +0.014, LB95 straddles 0 (14 win/
+  126 tie/17 lose). It MATCHES the oracle at 5% budget. Oracle is defined IDENTICALLY to longdocurl (paq.py:754,
+  read gold pages) and was pre-registered as not-a-strict-ceiling (paq.py:36). Paper must say "matches at 5% budget".
+- SOLE unresolved risk = SAMPLE SIZE (30 docs/157q; re-analysis not replication). NB: paq_confirm_pin.json has 80
+  mmlongdoc DEV docs/444q — **50 docs/287q are UNSCORED** and available for a cheap DEV top-up (fresh-process segments)
+  to settle power WITHOUT touching the sealed 73/45 set.
+- NEXT (held for human — present/engaged; framing + Claude-budget are the human's call): (i) authorize the cheap
+  mmlongdoc DEV top-up 30→80 docs [orchestrator owns GPU; low-regret]; (ii) dispatch Streams A/B/D (Fable = org spend)
+  under the corrected framing (beats ColQwen2 on mmlongdoc, MATCHES gold-page oracle at 5% budget, MATCHES ColQwen2 on
+  longdocurl). Sealed pin UNTOUCHED. GPU idle, lock free.

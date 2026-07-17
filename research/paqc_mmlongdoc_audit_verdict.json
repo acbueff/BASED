@@ -1,0 +1,33 @@
+{
+  "what": "Adversarial audit of the mmlongdoc BEAT (the basis of the scoped paper), per RETRO_2026-07-17 §4 / HANDOFF §2.",
+  "method": "Re-analysis of EXISTING 30-doc DEV screen data (research/paqc_screen_results.jsonl) with the FROZEN doc-cluster paired bootstrap cluster_lb95 (paq.py a32291ff), applied PER CELL. No GPU, no new runs, sealed pin untouched.",
+  "data": {"cell": "mmlongdoc", "n_docs": 30, "n_q": 157},
+  "concern_1_query_dependence": {
+    "paqkv_minus_random":  {"delta": 0.3289, "lb95": 0.2384, "ub95": 0.4182, "n_q": 157, "clears": true},
+    "paqkv_minus_wrongq_answerable": {"delta": 0.6975, "lb95": 0.6030, "ub95": 0.7842, "n_q": 66, "clears": true,
+      "note": "wrong-question = a DIFFERENT disjoint-gold query's blocks, decode true q. Collapse rules out leakage/query-invariance ON mmlongdoc specifically."},
+    "verdict": "PASS - paqkv is decisively query-dependent AND query-specific on mmlongdoc (not just pooled)."
+  },
+  "concern_2_beat_robustness": {
+    "paqkv_minus_rf": {"delta": 0.1079, "lb95": 0.0455, "ub95": 0.1708, "n_q": 157, "clears": true},
+    "verdict": "PASS - beat of ColQwen2 clears with the conservative frozen doc-cluster instrument on mmlongdoc alone.",
+    "unresolved": "n=30 docs / 157 q on DEV data (re-analysis, not replication). Only a larger sample settles generalization. 50 more mmlongdoc DEV docs (->80 docs/444 q) are UNSCORED in paq_confirm_pin.json and available for a cheap top-up WITHOUT touching the sealed 73/45 set."
+  },
+  "concern_3_oracle_definition": {
+    "definition": "oracle = read(gold_page_indices), IDENTICAL for both cells (paq.py:754); pre-registered as NOT a strict ceiling (paq.py:36).",
+    "paqkv_minus_oracle": {"delta": 0.0143, "lb95": -0.0422, "ub95": 0.0748, "n_q": 157, "clears": false},
+    "per_q_vs_oracle": {"paqkv_gt_oracle": 14, "equal": 126, "paqkv_lt_oracle": 17},
+    "verdict": "CORRECTION - paqkv does NOT significantly beat the gold-page oracle on mmlongdoc; it MATCHES it (delta +0.014, LB95 straddles 0) at 5% budget. The point estimate 0.402>0.388 is within noise. The paper must say 'matches the gold-page oracle at 5% budget', NOT 'exceeds it'. This DEFUSES the anomaly - it is parity-at-a-fraction-of-budget, not a beat of a possibly-misdefined oracle."
+  },
+  "supporting": {
+    "reversibility_paqkv_minus_stale": {"delta": 0.3789, "lb95": 0.2728, "ub95": 0.4797, "n_q": 127, "clears": true},
+    "granularity_belowpage_minus_page": {"delta": 0.0536, "lb95": 0.0112, "ub95": 0.1024, "n_q": 157, "clears": true},
+    "paqkv_minus_full": {"delta": 0.0581, "lb95": -0.0033, "ub95": 0.1163, "n_q": 157, "clears": false}
+  },
+  "longdocurl_contrast_same_run": {
+    "paqkv_minus_rf": {"delta": 0.0215, "lb95": -0.0466, "clears": false, "note": "the known HOLD"},
+    "paqkv_minus_oracle": {"delta": -0.0658, "lb95": -0.0062, "clears": false, "note": "paqkv is BELOW oracle here (selection headroom exists, our selector doesnt reach it)"},
+    "query_dependence_and_reversibility": "clear on longdocurl too (mechanism is real on BOTH cells)"
+  },
+  "BOTTOM_LINE": "The mmlongdoc beat SURVIVES every mechanistic adversarial check available on existing data: it is a significant beat of ColQwen2 (LB95 +0.0455), decisively query-dependent AND query-specific (rules out leakage), reversible, and below-page beats page-level. ONE over-claim corrected: paqkv MATCHES (does not beat) the gold-page oracle at 5% budget. The sole unresolved risk is sample size (30 docs), addressable by a cheap DEV top-up to 80 docs that never touches the sealed set."
+}
