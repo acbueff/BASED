@@ -680,3 +680,12 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   benchmark/cell, or attack the reader-conversion ceiling (larger project). Orchestrator rec: (1) is the in-hand result
   (framing = human's call); if pushing for both-cell, run (2)'s cheap diagnostic before a bigger spend; avoid (3)'s
   power-chasing. Retro: retro/RETRO_2026-07-16.md. Overnight loop stood down cleanly.
+
+### 2026-07-17 · ORCHESTRATOR · HANDOFF to a NEW orchestration agent (session change)
+- Handoff prompt written: `research/HANDOFF_PROMPT_2026-07-17_PAQ.md` (self-contained; operating model, mandate,
+  current state, the mmlongdoc-audit CAVEAT, 4 work streams, context map, infra cheat-sheet).
+- 4 streams for the new orch to dispatch: (A) formal AAAI scoped paper @ BASED-PAQ-paper [gate on the mmlongdoc
+  audit]; (B) update paq_living.tex — deeper methods + visuals + visual reversibility/isolation-protocol section;
+  (C) read-resolution longdocurl lever — cheap gold-page hi-res-vs-0.583-oracle diagnostic FIRST; (D) Fable
+  ideation — architecture/algorithmic extensions to beat ColQwen2 on longdocurl. Fable=heavy; Sol/codex=review.
+- Sealed pin UNTOUCHED. This session ending; new Opus-4.8 orchestrator takes over from the handoff file.
