@@ -758,3 +758,20 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   win is now powered + audited + mechanistically clean. This is the paper's central claim. Sealed pin UNTOUCHED.
 - NEXT: launch Stream B (living doc, final numbers, rework-free); bring the human the CONFIRMED result + the sharpened
   longdocurl forks (accept-scoped / bounded controlled P0 / ColQwen2-wrapper) = the human's scope/mandate call.
+
+### 2026-07-17 · ORCHESTRATOR · HUMAN DECISION + dispatch (scoped paper + bounded P0 + external research handoff)
+- HUMAN (present) chose: (1) ACCEPT the confirmed mmlongdoc-scoped one-cell beat and FINALIZE the paper; (2) ALSO run
+  ONE bounded controlled P0 probe; (3) compose a research-prompt HANDOFF for an external agent to explore PAQ variants
+  that beat ColQwen2 on longdocurl via TRAINING/ARCHITECTURE/MATHS/PARAMS/ALGORITHMS (wikis+internet); (4) KEEP
+  ECONOMIZING Claude/Fable spend (ultracode flag notwithstanding) — off-meter Sol/codex for review.
+- Stream C (read-resolution) KILLED on the D+Sol evidence (structurally dead). ColQwen2-wrapper (C-ROUTE) NOT pursued as
+  the headline (mandate-fail).
+- DISPATCHED: (a) research handoff `research/PROMPT_PAQ_longdocurl_extensions_2026-07-17.md` (committed) — encodes the
+  dead-ends + the conversion-wall framing + the +0.04 bar so the external agent explores training/architecture, not
+  selection tweaks. (b) Stream B (Fable) RUNNING = update paq_living.tex + figs to the confirmed state. (c) P0 probe:
+  FROZEN protocol `research/design_notes/paqc_P0_miss_anatomy_protocol_2026-07-17.md` (27 miss-docs [48 misses] + 15
+  random no-miss control docs; arms RECALL/C-STRUCT/C-ITER/budget-25; graduate iff projected net Δ≥+0.02 AND recall/
+  conversion-consistent, else STOP; sealed pin untouched) → Fable implements harness + CPU selftest (orch runs GPU) +
+  Sol off-meter protocol sign-off, both dispatched.
+- NEXT: fold Sol's protocol fixes → GPU-smoke + run P0 (orch owns lock/monitor); launch Stream A after B; cross-family
+  review the paper; push to acbueff/based-paq on human OK. GPU idle, lock free, sealed pin UNTOUCHED.
