@@ -1,0 +1,27 @@
+REJECT-as-is — estimated AAAI accept odds: 20–25%.
+
+Blocking issues:
+1. The decisive MMLongBench result is development-only; the repeatedly reused pin is called “confirmatory” despite the sealed evaluation being explicitly unrun. No PAQ-KV result on the 50 new documents alone is reported. A formal submission cannot leave its publication-grade confirmation pending.
+2. The systems motivation is unevaluated. PAQ-KV retains the full cache, performs a full-context preview per query, and uses eager attention with a dense 4D mask. The nominal 5% is an evidence/decode-attention fraction—actually 5.9–6.0%—not demonstrated compute, latency, or memory savings. “Matched budget” against ColQwen2 is therefore asymmetric.
+3. Evidence breadth is too narrow: one reader, two filtered/custom pins, and only ColQwen2 as a serious retrieval opponent. ColQwen2 is an appropriate anchor, but direct CAPS, OCR/BM25/text retrieval, a newer region-level retriever, and a second VLM are conspicuously absent.
+
+Honesty/overclaim:
+- The headline is correctly scoped to MMLongBench; the paper does not imply a two-cell win. LongDocURL is prominent, not buried. No active oracle-beat claim remains.
+- However, CI overlap with zero does not establish “matches.” The oracle contrast \(-0.026[-0.059,+0.008]\) permits material inferiority. Use “not statistically distinguishable” or define a non-inferiority margin. Also clarify that PAQ-KV—not necessarily the exact-gold oracle—is at 5% budget.
+- The LongDocURL explanation overclaims. Failure under both PAQ-KV and gold pages does not prove “no selection method of any kind can rescue” a query; the paper itself says the oracle is not a ceiling and reports 2.2% PAQ-right/oracle-wrong. “Only 10% capturable,” “cell resists all selection methods,” and the two-regime law should be hypotheses, not conclusions from two datasets.
+- The wrong-question control supports query specificity; it does not “rule out leakage” generally.
+
+Factual/internal problems:
+- Main Table 3 reports LongDocURL full context as 0.514 from 30 documents, contradicting the appendix’s 0.546 and the confirmed 0.5456. This visually implies PAQ-KV 0.5315 exceeds full context, whereas full context is higher. Replace the mixed-cohort row and state this limitation explicitly.
+- Report 0.5315/0.5124 consistently; 0.531 is questionable rounding. Reconcile 440 versus 444 MMLongBench queries and ColQwen2 0.328 versus 0.325.
+- Six argmax audits do not justify “provably” or “bit-consistently.” The 122K audit also conflicts with the stated \(\le64\)K setting.
+- Reversibility lower bounds \(+0.184/+0.126\), clean isolation \(+0.264\), LB95 \(+0.187\), and the C-V1 NO-GO are correctly represented. B was a logistic head-mixture gate, not an executed LoRA adapter; label it as the gate that stopped the LoRA lane.
+
+This is a genuine method paper: retained-cache reversible views plus below-page masked decoding are concrete, and one-cell scope is not intrinsically fatal. But “fresh beats deliberately stale” is conceptually unsurprising; the contribution should be the architecture enabling inexpensive re-selection—not the raw stale-baseline delta. Reframe around that mechanism and treat the conversion-bound taxonomy as a limitation, not a second headline.
+
+Top reviewer demands:
+1. Run the sealed test and report PAQ-KV on the untouched 50-document extension; rerun central bug-affected evidence cleanly.
+2. Add direct CAPS/current retrieval/OCR baselines and a second reader.
+3. Provide latency/VRAM/throughput plus block-size, aggregation, always-keep, and budget ablations; release exact prompts/configuration/code.
+
+The document-cluster paired bootstrap is the correct resampling unit. The larger statistical threats are adaptive reuse of the development pin and treating non-significance as equivalence.

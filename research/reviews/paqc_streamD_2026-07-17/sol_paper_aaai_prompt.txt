@@ -1,0 +1,16 @@
+You are Sol, an independent cross-family (GPT) reviewer acting as a tough AAAI meta-reviewer. Review the formal submission `BASED-PAQ-paper/paq_aaai.tex` (cwd = repo root; the compiled `paq_aaai.pdf` is alongside). Be adversarial and specific; lead with a verdict (ACCEPT / MINOR / MAJOR / REJECT-as-is) and the blocking issues.
+
+CONTEXT (the mandate + the facts — check the paper against these): the method is PAQ-KV (training-free, query-conditioned, below-page REVERSIBLE KV-selection for multi-query long-document visual QA with a frozen Qwen3-VL-8B reader; reversibility = per-query re-select beats commit-once). Confirmed facts (must match the paper, all doc-cluster paired bootstrap `cluster_lb95`):
+- mmlongdoc: paqkv 0.404 vs ColQwen2 0.325, +0.079, LB95 +0.041, 80 docs/444 q (powered, audited: query-specific wrong-question control, reversible, below-page>page). MATCHES the gold-page oracle at 5% budget (−0.026, straddles 0) — must NOT say "beats/exceeds oracle".
+- longdocurl: paqkv 0.5315 vs ColQwen2 0.5124, +0.019, LB95 −0.019 (does NOT clear). full-context 0.5456 (> paqkv), oracle 0.609. Characterized as a conversion-bound / low-selection-leverage regime.
+- Negatives: B (LoRA head-mixture) STOP; C-V1 (sharp head scorer) NO-GO.
+- Reversibility confirmatory: paq−paq_stale +0.184/+0.126; isolation (KV-fix) +0.264 LB95 +0.187.
+
+Assess:
+1. **Honesty/overclaim:** does any claim exceed the evidence? Is the mmlongdoc beat stated as the headline WITHOUT implying a both-cell win? Is "matches (not beats) the oracle" correct everywhere? Is longdocurl presented as an honest limitation (not buried)? Flag any spin.
+2. **Is this a METHOD paper, not a boundary/parity paper?** The mandate refuses a boundary paper. Does the contribution (reversibility mechanism + a real beat of a SOTA retriever on one regime) stand as a method contribution? Is the one-cell scope a fatal weakness for AAAI, or acceptable given the mechanism + characterization? Give your honest accept-odds read.
+3. **Missing pieces a reviewer will demand:** baselines (is ColQwen2 the right/only retrieval baseline? CAPS page-level? BM25/text?), ablations, statistical rigor (doc-cluster bootstrap defensible?), the DEV-pin-vs-sealed-set story, reproducibility. What are the top 3 things a reviewer flags?
+4. **Framing:** is reversibility a strong enough central contribution, or does the paper lean too hard on the one-cell beat? Any reframing that strengthens it?
+5. Any factual/number inconsistencies vs the context above, or internal contradictions.
+
+Concise, specific, blocking-issues-first. Your output goes to the orchestrator, not the human. No preamble.

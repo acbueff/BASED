@@ -827,3 +827,21 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   lane = a human scope/spend authorization (beyond the authorized bounded P0).**
 - NEXT: finish paper + run P0; bring the human the converged PAQ-ALR recommendation + spend authorization + the P0-ordering/
   F0-mask-tax call. Sealed pin UNTOUCHED.
+
+### 2026-07-17 · ORCHESTRATOR · Stream A paper DONE + Sol review = REJECT-as-is (20-25%); cheap fixes folding, big asks → human
+- Stream A DONE: formal AAAI paq_aaai.tex (7pp body + refs + appendix, compiles clean, honest scoping) committed LOCAL
+  paper repo 4903321 (NOT pushed).
+- Sol off-meter meta-review (archived research/reviews/paqc_streamD_2026-07-17/sol_paper_aaai_verdict.txt): REJECT-as-is,
+  ~20-25% accept. It IS a genuine method paper + one-cell scope not intrinsically fatal, BUT:
+  * FACTUAL BUG (must-fix): main table uses longdocurl full=0.514 (30-doc screen) vs the verified 80-doc 0.5456 →
+    falsely implies paqkv>full; at power paqkv (0.5315) is BELOW full (0.5456). + number consistency (0.5315/0.5124,
+    440-vs-444, 0.325-vs-0.328), 122K-vs-≤64K, relabel B as the head-mixture GATE (not an executed LoRA).
+  * HONESTY softenings: "matches oracle"→"not statistically distinguishable"; longdocurl "no selection can rescue /
+    10% capturable / two-regime law" → HYPOTHESES; "rules out leakage"→"supports query-specificity"; "provably"→"in N
+    audited cases". FRAMING: lean on the ARCHITECTURE enabling cheap re-selection, not the (unsurprising) fresh>stale
+    delta; conversion taxonomy = limitation not 2nd headline.
+  * BIG experimental asks (HUMAN call — overlap with the PAQ-ALR needs): run the SEALED test; add CAPS/BM25/OCR + a
+    2nd-reader baseline; latency/VRAM/systems eval + ablations (block-size/aggregation/always-keep/budget).
+  * Stat threats named: adaptive reuse of the DEV pin; non-significance≠equivalence.
+- ACTION: cheap correctness/honesty fixes folded via Stream A (context reuse, one Fable turn); big asks + sealed-test +
+  PAQ-ALR authorization batched to the human with the P0 verdict. P0 kill-screen RUNNING (bg). Sealed pin UNTOUCHED.
