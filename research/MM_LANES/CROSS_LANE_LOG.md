@@ -945,3 +945,20 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   → surfacing to human: fast clean screen (longer docs, DUDE deferred) vs fetch-DUDE-first vs full-2600-as-is.
 - Sealed pin UNTOUCHED; GPU idle, lock free. Trace=template (no teacher); ColQwen2-pages fairness arm needs offline
   --colqwen-scores re-run (cached scores cover only the 160 benchmark docs).
+
+### 2026-07-18 · ORCHESTRATOR · RETRO + OVERNIGHT AUTONOMY CONTRACT (human away, "carry on through the night, automated")
+- Retro: retro/RETRO_2026-07-18.md (accomplishments + RETRO_FRAME answers + the overnight autonomy contract).
+- AUTONOMY CONTRACT (§5 of the retro): each pipeline step = a tracked bg job → completion re-invokes me → I advance +
+  document. GPU work is LOCAL python (NOT Claude-metered) in relaunch-loops w/ timeouts + terminal markers + milestone
+  commits → survives Claude spend/session limits. AUTONOMOUS: download/decontaminate/rebuild/smoke/train/eval/verdict,
+  freeze bars, off-meter reviews, bug fixes, route research forks to Fable. HOLD for human: sealed one-touch, commit to
+  full training after a GO, paper framing/scope/mandate, remote push, the deadline/runway call.
+- CHAIN: (1) DUDE source [Fable running] → no-auth: bulk download (monitored); auth-gated: run INTERIM fast-clean
+  screen (MIN_PAGES_TRAIN=4, ~1139 ex, no DUDE) + FLAG the blocker (proper DUDE screen supersedes on unblock). (2)
+  re-decontaminate + rebuild @MIN_PAGES_TRAIN=4. (3) GPU smoke. (4) full mini (colqwen-scores→train{1e-4,3e-4}→ansonly→
+  stage-a-eval→verdict), conversion gate FIRST (cheapest NO-GO). (5) verdict: GO→off-meter review→HOLD full-train for
+  human; NO-GO-thin→recommend DUDE re-screen; NO-GO-proper→HOLD framing; PARTIAL→Fable.
+- **BIGGEST FLAG TO HUMAN (retro §4): the deadline/runway is unknown and should govern risk allocation — the safe
+  one-cell paper's REQUIRED work (sealed test + CAPS/BM25/2nd-reader baselines + systems eval) is unstarted and could
+  run IN PARALLEL with the ALR gamble overnight. Asked the human to state the deadline + whether to parallelize.**
+- HEAD 46f329e; GPU idle; lock free; sealed pin UNTOUCHED.
