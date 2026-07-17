@@ -869,3 +869,17 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   (shared baselines/systems prereqs; spend the one-shot SEALED test LAST on the strongest config). Paper (one-cell) is
   honest+committed but ~20-25% (Sol) → needs the sealed test + baselines + systems to be competitive. GPU idle, lock free,
   sealed pin UNTOUCHED. Economizing per human directive (ultracode flag notwithstanding).
+
+### 2026-07-17 · ORCHESTRATOR · HUMAN authorized PAQ-ALR (mini screen) + hold sealed for strongest config
+- HUMAN: (1) AUTHORIZE PAQ-ALR now — mini QLoRA screen, gated +0.03 restricted-mask + fairness differential BEFORE any
+  full training; (2) HOLD the one-shot sealed test for the strongest config (not the current one-cell paper).
+- FROZEN Stage-A protocol: research/design_notes/paqc_ALR_stageA_protocol_2026-07-17.md. Suffix-only rank-16 q/o LoRA
+  active only for positions ≥ ctx_end (doc K/V + vision FROZEN → one-prefill cache byte-identical & reusable); 5
+  IDENTITY/INVARIANCE checks MUST pass before training (cheapest falsification); off-benchmark MP-DocVQA/DUDE (MoLoRAG
+  BANNED), provenance-hashed (doc-id + OCR-MinHash) vs LongDocURL+MMLongBench; curriculum masks (gold-complete/fragmented/
+  PAQ-noisy/hard-neg/multi-hop, 3-8% realized); ALR trace + L_gen/L_loc/L_struct/L_cons; page anchors. **Stage-A GATE:**
+  +0.03 restricted-mask AND full/gold drop ≤0.01 AND table+multihop both improve AND ≥50% gain survives V0 masks AND
+  FAIRNESS DIFFERENTIAL (helps masked-PAQ MORE than ColQwen2 pages — anti-wrapper) AND mmlongdoc NO-REGRESSION.
+- STAGED: Phase-1 (architecture + identity checks + data/provenance — cheap, no training) then Phase-2 (mini train +
+  Stage-A eval) gated on Phase-1 pass + codex protocol review. DISPATCHED: codex off-meter protocol review + Fable
+  Phase-1 build (CPU selftest; orch runs the GPU identity checks). Sealed pin UNTOUCHED; GPU idle.
