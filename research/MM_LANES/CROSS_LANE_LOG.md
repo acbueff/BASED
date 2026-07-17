@@ -745,3 +745,16 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   freeze arms, require projected gain ≥+0.02; if no large broad signal → STOP, do not launder through C-ROUTE.
 - NET: reinforces the mmlongdoc-scoped paper as the solid path; a legitimate mandate-satisfying longdocurl beat looks
   unlikely (comfortable clear = wrapper; PAQ-native clear = knife-edge/undeployable). Decision = HUMAN's (scope/mandate).
+
+### 2026-07-17 · ORCHESTRATOR · mmlongdoc BEAT CONFIRMED AT POWER (80 docs/444q) — beat HOLDS, oracle-correction vindicated
+- mmlongdoc DEV top-up 30→80 docs COMPLETE (research/paqc_mmlo_topup_verdict.json; runner scripts/paqc_mmlo_topup.py).
+  Single clean fresh process, 0 crashes, 0 skip-rows, incl. 199K-token docs (peak 77.3 GiB / 96). Lock released.
+- **paqkv@5% 0.4042 vs ColQwen2(rf) 0.3254 → delta +0.0788, doc-cluster LB95 +0.0413 (CLEARS), n=444 q / 80 docs**
+  (above the 250-q power floor). 30-doc audit was +0.108/LB95+0.0455 → regressed to a still-comfortably-significant
+  +0.079 at power. **BEAT HOLDS.**
+- vs gold-page oracle (0.6092 @80): paqkv −0.026, LB95 (−0.059,+0.008) STRADDLES → paqkv is marginally BELOW oracle at
+  power → the "MATCHES (does NOT beat) the gold-page oracle at 5% budget" correction is VINDICATED. vs full: +0.009 n.s.
+- Together with the 30-doc mechanistic audit (query-specific, reversible, below-page>page — all cleared) the mmlongdoc
+  win is now powered + audited + mechanistically clean. This is the paper's central claim. Sealed pin UNTOUCHED.
+- NEXT: launch Stream B (living doc, final numbers, rework-free); bring the human the CONFIRMED result + the sharpened
+  longdocurl forks (accept-scoped / bounded controlled P0 / ColQwen2-wrapper) = the human's scope/mandate call.
