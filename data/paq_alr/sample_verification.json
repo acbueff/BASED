@@ -1,0 +1,205 @@
+{
+ "built": "2026-07-18T00:09:53",
+ "checks": {
+  "dude_qa_readable": {
+   "pass": true,
+   "detail": "3 splits read; train n=23592"
+  },
+  "mpdocvqa_qa_readable": {
+   "pass": true,
+   "detail": "3 splits read; train n=36230"
+  },
+  "dude_corpus_pages_zero_based": {
+   "pass": true,
+   "detail": "min page_number == 0 for all 242 shard-0 docs"
+  },
+  "dude_corpus_pages_contiguous": {
+   "pass": true,
+   "detail": "page_number == 0..n-1 (interior docs)"
+  },
+  "dude_corpus_images_decode": {
+   "pass": true,
+   "detail": "3 images decoded, sizes [[1700, 2200], [1700, 2200], [1700, 2200]]"
+  },
+  "mpdocvqa_corpus_pages_zero_based": {
+   "pass": true,
+   "detail": "min page_number == 0 for all 141 shard-0 docs"
+  },
+  "mpdocvqa_corpus_pages_contiguous": {
+   "pass": true,
+   "detail": "page_number == 0..n-1 (interior docs)"
+  },
+  "mpdocvqa_corpus_images_decode": {
+   "pass": true,
+   "detail": "3 images decoded, sizes [[1692, 2245], [1692, 2245], [1692, 2245]]"
+  },
+  "mpdocvqa_qa_matches_local_lmms_val": {
+   "pass": true,
+   "detail": "joined 179 qids from lmms val shard 0: doc/question 179, evidence-page 179, answers 179"
+  },
+  "dude_corpus_joins_qa": {
+   "pass": true,
+   "detail": "113/242 shard-0 corpus docs have train QA"
+  }
+ },
+ "counts": {
+  "dude_train": {
+   "n_qa": 23592,
+   "n_docs": 2972,
+   "qa_with_evidence_pages": 21254,
+   "qa_with_answer_variants": 21254,
+   "docs_ge4_pages": 1358,
+   "pages_total": 16894,
+   "pages_p50_p90_max": [
+    3,
+    16,
+    50
+   ]
+  },
+  "dude_val": {
+   "n_qa": 6298,
+   "n_docs": 743,
+   "qa_with_evidence_pages": 5467,
+   "qa_with_answer_variants": 5467,
+   "docs_ge4_pages": 308,
+   "pages_total": 4082,
+   "pages_p50_p90_max": [
+    3,
+    15,
+    50
+   ]
+  },
+  "dude_test": {
+   "n_qa": 11402,
+   "n_docs": 1299,
+   "qa_with_evidence_pages": 0,
+   "qa_with_answer_variants": 0,
+   "docs_ge4_pages": 572,
+   "pages_total": 6978,
+   "pages_p50_p90_max": [
+    3,
+    15,
+    50
+   ]
+  },
+  "mpdocvqa_train": {
+   "n_qa": 36230,
+   "n_docs": 5131,
+   "qa_with_evidence_pages": 36230,
+   "qa_with_answer_variants": 36230,
+   "docs_ge4_pages": 2453,
+   "pages_total": 55611,
+   "pages_p50_p90_max": [
+    3,
+    22,
+    793
+   ]
+  },
+  "mpdocvqa_val": {
+   "n_qa": 5187,
+   "n_docs": 927,
+   "qa_with_evidence_pages": 5187,
+   "qa_with_answer_variants": 5187,
+   "docs_ge4_pages": 647,
+   "pages_total": 19938,
+   "pages_p50_p90_max": [
+    7,
+    57,
+    613
+   ]
+  },
+  "mpdocvqa_test": {
+   "n_qa": 5019,
+   "n_docs": 959,
+   "qa_with_evidence_pages": 0,
+   "qa_with_answer_variants": 0,
+   "docs_ge4_pages": 684,
+   "pages_total": 20978,
+   "pages_p50_p90_max": [
+    8,
+    54,
+    793
+   ]
+  },
+  "dude_corpus_shard0": {
+   "n_pages": 1216,
+   "n_docs": 242,
+   "sample_image_sizes": [
+    [
+     1700,
+     2200
+    ],
+    [
+     1700,
+     2200
+    ],
+    [
+     1700,
+     2200
+    ]
+   ]
+  },
+  "mpdocvqa_corpus_shard0": {
+   "n_pages": 1282,
+   "n_docs": 141,
+   "sample_image_sizes": [
+    [
+     1692,
+     2245
+    ],
+    [
+     1692,
+     2245
+    ],
+    [
+     1692,
+     2245
+    ]
+   ]
+  },
+  "mpdocvqa_val_join_vs_lmms_shard0": {
+   "n_joined": 179,
+   "doc+question_match": 179,
+   "evidence_page_match": 179,
+   "answer_overlap": 179
+  },
+  "dude_shard0_docs_in_train_qa": {
+   "corpus_docs": 242,
+   "in_train_qa": 113
+  }
+ },
+ "schema": {
+  "dude_qa": [
+   "id",
+   "question",
+   "document",
+   "evidence",
+   "answer",
+   "tags"
+  ],
+  "mpdocvqa_qa": [
+   "id",
+   "question",
+   "document",
+   "evidence",
+   "answer",
+   "tags"
+  ],
+  "dude_corpus": [
+   "document_id",
+   "page_number",
+   "image"
+  ],
+  "mpdocvqa_corpus": [
+   "document_id",
+   "page_number",
+   "image"
+  ]
+ },
+ "full_download": {
+  "total_gb": 34.21,
+  "already_gb": 0.94,
+  "remaining_gb": 33.27
+ },
+ "verdict": "PASS"
+}

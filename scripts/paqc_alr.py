@@ -46,8 +46,10 @@ USAGE (cwd is forced to the repo root):
                       OOM guard. Writes research/paq_alr/paqc_alr_identity.json + a PASS/FAIL/OOM summary.
   --provenance        CPU. Build research/paq_alr/provenance_manifest.json: doc-id + pHash (reuses the frozen
                       research/paqb_bench_phash.json reference) + OCR-MinHash (tesseract; datasketch MinHash,
-                      128 perms, word-4-shingles) for every local MP-DocVQA val doc vs ALL 531 eval docs.
-                      [--workers N] [--skip-longdocurl-ocr] [--limit-docs N]. Resumable (page-level caches).
+                      128 perms, word-4-shingles) for every training-side doc (local MP-DocVQA val + the
+                      FETCHED DUDE / MP-DocVQA-train corpora under data/paq_alr when complete) vs ALL 531
+                      eval docs. [--workers N] [--skip-longdocurl-ocr] [--limit-docs N]
+                      [--include-partial-fetched]. Resumable (page-level caches).
   --data-scan         CPU. Report local availability of MP-DocVQA / DUDE / eval assets + blockers.
 """
 from __future__ import annotations
@@ -100,6 +102,25 @@ MMLD_TEXT_GLOB = "data/mmlongbench/mmlb_data/documentQA/text_mmlongdoc_K*.jsonl"
 LONGDOCURL_IMG_ROOT = "data/mmlongbench/mmlb_image/longdocurl"
 BENCH_PHASH = "research/paqb_bench_phash.json"               # frozen pHash/dHash reference (531 docs, 40442 pages)
 PAQB_EXT_DEV_PIN = "research/paqb_ext_dev_pin.json"          # 400 MP-DocVQA docs already used as PAQ-B selection dev
+
+# ── FETCHED long-doc corpora (scripts/paqc_alr_fetch.py → data/paq_alr; AHS-uni no-auth HF mirrors) ──
+# Corpus schema {document_id, page_number, image}; page_number == the ORIGINAL 0-based doc page number (== the
+# lmms _pN suffix; verified in data/paq_alr/sample_verification.json). QA schema: {id, question{id,text,..},
+# document{id,count_pages,..}, evidence{pages,tags,..}, answer{type,variants,..}}; evidence.pages are original
+# doc page numbers; a DUDE evidence tag (name=inferred, target='pages') marks "no official evidence pages —
+# all doc pages substituted" (9,527/21,254 answerable train rows) → those queries carry NO real gold page.
+ALR_FETCH_ROOT = "data/paq_alr"
+FETCHED_SOURCES = {
+    "dude": {"corpus_glob": f"{ALR_FETCH_ROOT}/dude_corpus/data/train-*.parquet",
+             "qa": {"train": f"{ALR_FETCH_ROOT}/dude_qa/data/train-00000-of-00001.parquet",
+                    "val": f"{ALR_FETCH_ROOT}/dude_qa/data/val-00000-of-00001.parquet"},
+             "ocr_cache": "dude_pages.jsonl"},
+    # mpdocvqa-qa val == the 927 local lmms val docs (already covered by the base provenance pass) → train only
+    "mpdocvqa_train": {"corpus_glob": f"{ALR_FETCH_ROOT}/mpdocvqa_corpus/data/train-*.parquet",
+                       "qa": {"train": f"{ALR_FETCH_ROOT}/mpdocvqa_qa/data/train-00000-of-00001.parquet"},
+                       "ocr_cache": "mpdocvqa_train_pages.jsonl"},
+}
+DUDE_LINEAGE_CSV = f"{ALR_FETCH_ROOT}/dude_meta/licenses_metadata_datalineage.csv"
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1000,6 +1021,89 @@ def _iter_mpdocvqa_pages(limit_docs: Optional[int] = None):
         del t, d
 
 
+def fetched_available(source: str) -> bool:
+    """True iff BOTH the QA parquet(s) and at least one corpus shard of a fetched source are on disk."""
+    src = FETCHED_SOURCES[source]
+    return (all(os.path.exists(p) for p in src["qa"].values())
+            and bool(glob.glob(src["corpus_glob"])))
+
+
+def fetched_corpus_complete(source: str) -> Tuple[int, int]:
+    """(n_local, n_pinned) corpus shards for a fetched source, per the fetch pin (0, 0 if unpinned)."""
+    pin_path = f"{ALR_FETCH_ROOT}/fetch_pin.json"
+    if not os.path.exists(pin_path):
+        return 0, 0
+    name = {"dude": "dude_corpus", "mpdocvqa_train": "mpdocvqa_corpus"}[source]
+    s = json.load(open(pin_path))["sources"].get(name)
+    if not s:
+        return 0, 0
+    have = sum(1 for rf, size in s["files"].items()
+               if os.path.exists(os.path.join(ALR_FETCH_ROOT, name, rf))
+               and os.path.getsize(os.path.join(ALR_FETCH_ROOT, name, rf)) == size)
+    return have, len(s["files"])
+
+
+def load_fetched_qa(source: str) -> Dict[str, Dict]:
+    """Answerable QA rows of a fetched source, grouped per doc:
+    doc_id -> {"count_pages": int, "queries": [{qid, question, answers, gold_pages (ORIGINAL 0-based doc page
+    numbers; [] when DUDE evidence was inferred-all-pages, i.e. NO real gold), evidence_inferred, split}]}."""
+    import pyarrow.parquet as pq
+    src = FETCHED_SOURCES[source]
+    out: Dict[str, Dict] = {}
+    for split, path in sorted(src["qa"].items()):
+        t = pq.read_table(path, columns=["question", "document", "evidence", "answer"]).to_pydict()
+        for q, doc, ev, ans in zip(t["question"], t["document"], t["evidence"], t["answer"]):
+            if ans["type"] != 0:                             # answerable only (test splits: all withheld)
+                continue
+            variants = [str(v) for v in (ans["variants"] or []) if str(v).strip()]
+            if not variants:
+                continue
+            inferred = any(tg["name"] == 2 and tg["target"] == "pages" for tg in (ev["tags"] or []))
+            gold_pages = [] if inferred else sorted(int(p) for p in (ev["pages"] or []))
+            d = out.setdefault(str(doc["id"]), {"count_pages": int(doc["count_pages"]), "queries": []})
+            d["queries"].append({"qid": str(q["id"]), "question": str(q["text"]), "answers": variants,
+                                 "gold_pages": gold_pages, "evidence_inferred": inferred, "split": split})
+    return out
+
+
+def _iter_fetched_pages(source: str, wanted_docs: set, limit_docs: Optional[int] = None):
+    """Yield (page_id, doc_id, jpeg_bytes) for every page of the wanted docs from a fetched corpus.
+    page_id = f"{doc}_p{page_number}" — page_number is the ORIGINAL doc page number, so the id convention
+    matches the lmms _pN suffix and _page_no(). Streams row batches (single large image column)."""
+    import pyarrow.parquet as pq
+    seen_docs: set = set()
+    for f in sorted(glob.glob(FETCHED_SOURCES[source]["corpus_glob"])):
+        pf = pq.ParquetFile(f)
+        for batch in pf.iter_batches(batch_size=64, columns=["document_id", "page_number", "image"]):
+            d = batch.to_pydict()
+            for doc, pno, img in zip(d["document_id"], d["page_number"], d["image"]):
+                doc = str(doc)
+                if doc not in wanted_docs:
+                    continue
+                if limit_docs is not None and doc not in seen_docs and len(seen_docs) >= limit_docs:
+                    continue
+                if img is None or img.get("bytes") is None:
+                    continue
+                seen_docs.add(doc)
+                yield (f"{doc}_p{int(pno)}", doc, img["bytes"])
+
+
+def dude_url_titles() -> Dict[str, str]:
+    """doc_id (url_md5) -> normalized source-URL slug text from the DUDE datalineage CSV — the channel-5
+    title metadata DUDE ships (MP-DocVQA UCSF ids carry none). Empty dict when the CSV isn't fetched."""
+    if not os.path.exists(DUDE_LINEAGE_CSV):
+        return {}
+    import csv
+    out = {}
+    with open(DUDE_LINEAGE_CSV, newline="") as f:
+        for row in csv.DictReader(f):
+            doc = (row.get("url_md5 (filename)") or "").strip()
+            slug = (row.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
+            if doc and slug:
+                out[doc] = _norm_text(re.sub(r"[-_+]", " ", slug))
+    return out
+
+
 def load_mmlongdoc_page_texts() -> Dict[str, Dict[str, str]]:
     """PER-PAGE OCR text for the mmlongdoc eval cell from the LOCAL text_mmlongdoc_K*.jsonl files
     (page_text_list aligned to page_list; union over all K files; pages deduped by relpath)."""
@@ -1025,9 +1129,10 @@ def _page_no(pid: str) -> int:
 
 
 def provenance(workers: int = 12, skip_longdocurl_ocr: bool = False,
-               limit_docs: Optional[int] = None, out_path: str = OUT_PROV) -> Dict:
-    """Build the protocol-required provenance manifest for every LOCAL MP-DocVQA val doc vs ALL eval docs
-    (LongDocURL + MMLongBench-Doc), three channels — drop on ANY hit:
+               limit_docs: Optional[int] = None, out_path: str = OUT_PROV,
+               include_partial_fetched: bool = False) -> Dict:
+    """Build the protocol-required provenance manifest for every TRAINING-side doc vs ALL eval docs
+    (LongDocURL + MMLongBench-Doc), five channels — drop on ANY hit:
       1. source-id  : paqb_prep._source_id_match (normalized substring, min len 6) vs the 531 bench doc ids.
       2. pHash      : min page Hamming vs the FROZEN research/paqb_bench_phash.json (40,442 pages); hit <= 6.
       3. OCR-MinHash: PER-PAGE datasketch MinHash (128 perms, word-4-shingles) — train page (tesseract) vs
@@ -1035,7 +1140,12 @@ def provenance(workers: int = 12, skip_longdocurl_ocr: bool = False,
                       the local page JPGs unless --skip-longdocurl-ocr). Hit: any page pair est-J >= 0.5;
                       [0.3, 0.5) reported only. Pages with < MIN_PAGE_WORDS normalized words are excluded on
                       BOTH sides (blank/image-only pages have degenerate sigs that spuriously match).
-    DUDE is ABSENT on this host (see --data-scan) — manifest covers the MP-DocVQA side only until it lands."""
+      4. shingle-containment (exact, asymmetric)  5. title metadata (DUDE: source-URL slug from the
+                      datalineage CSV; MP-DocVQA UCSF ids carry no title text).
+    TRAINING sides: the local lmms MP-DocVQA val parquet (always) + each FETCHED source under data/paq_alr
+    (scripts/paqc_alr_fetch.py: DUDE train+val QA docs, MP-DocVQA train QA docs) whose corpus shards are ALL
+    local (a partially-fetched corpus would silently weaken the OCR channels; --include-partial-fetched
+    overrides for smoke tests). Report rows carry "source" ∈ {mpdocvqa_val, mpdocvqa_train, dude}."""
     import numpy as np
     import paqb_prep as PB
     t_start = time.time()
@@ -1094,15 +1204,123 @@ def provenance(workers: int = 12, skip_longdocurl_ocr: bool = False,
     by_doc: Dict[str, List[Dict]] = collections.defaultdict(list)
     for r in pages.values():
         by_doc[r["doc"]].append(r)
+    # ── FETCHED training-side sources (DUDE + MP-DocVQA train) — same worker, per-source resumable cache ──
+    pools: List[Tuple[str, Dict[str, List[Dict]]]] = [("mpdocvqa_val", by_doc)]
+    fetched_status = {}
+    val_docs_local = set(by_doc)
+    for src in FETCHED_SOURCES:
+        if not fetched_available(src):
+            fetched_status[src] = "ABSENT (run scripts/paqc_alr_fetch.py)"
+            continue
+        have, want = fetched_corpus_complete(src)
+        if have < want and not include_partial_fetched:
+            fetched_status[src] = f"SKIPPED — corpus {have}/{want} shards local (finish --full fetch first)"
+            print(f"[provenance] {fetched_status[src]}", flush=True)
+            continue
+        qa = load_fetched_qa(src)
+        wanted = set(qa) - (val_docs_local if src == "mpdocvqa_train" else set())
+        tasks = list(_iter_fetched_pages(src, wanted, limit_docs))
+        pgs = _run_pool(tasks, _w_train_page, f"{CACHE_DIR}/{FETCHED_SOURCES[src]['ocr_cache']}",
+                        workers, f"{src}-ocr")
+        bd: Dict[str, List[Dict]] = collections.defaultdict(list)
+        for r in pgs.values():
+            bd[r["doc"]].append(r)
+        pools.append((src, bd))
+        fetched_status[src] = f"{len(bd)} docs / {len(pgs)} pages (corpus {have}/{want} shards)"
+    dude_titles = dude_url_titles()                          # channel 5 train-side title text (DUDE only)
     ext_pin_docs = set()
     if os.path.exists(PAQB_EXT_DEV_PIN):
         ext_pin_docs = {d["doc_name"] for d in json.load(open(PAQB_EXT_DEV_PIN)).get("docs", [])}
     # ── per-doc channels ──
     report = []
+    for source, src_by_doc in pools:
+        report.extend(_provenance_rows(source, src_by_doc, bench_ids, bench_u64, bench_pages,
+                                       all_eval_titles, dude_titles, ev_keys, ev_mat, eval_shingle_hashes,
+                                       ext_pin_docs, _page_sig))
+    dropped = [r for r in report if r["dropped"]]
+    kept = [r for r in report if not r["dropped"]]
+    # deterministic doc-grouped 85/15 split SUGGESTION over kept docs (protocol: fresh held-out, never tuned on)
+    import hashlib
+    val_docs = sorted(r["doc_id"] for r in kept
+                      if int(hashlib.sha1(("alrsplit:" + r["doc_id"]).encode()).hexdigest(), 16) % 100 < 15)
+    out = {"meta": {"built": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                    "protocol": "research/design_notes/paqc_ALR_stageA_protocol_2026-07-17.md §Data (v2 multi-channel)",
+                    "channels": {
+                        "1_source_id": f"paqb_prep._source_id_match, min_len={PB.ID_MATCH_MIN_LEN} vs 531 bench ids",
+                        "2_phash_NON_OCR": f"frozen {BENCH_PHASH}, min page Hamming<={PB.PHASH_HAMMING_THRESH} "
+                                           f"(the perceptual NON-OCR channel)",
+                        "3_ocr_minhash": {"unit": "PAGE-vs-PAGE est-Jaccard (doc-level Jaccard miscalibrated for "
+                                                  "short-train-vs-long-eval)", "perms": MINHASH_PERMS,
+                                          "shingle_w": SHINGLE_W, "drop_at": MINHASH_DROP_T,
+                                          "review_at": MINHASH_REVIEW_T, "min_page_words": MIN_PAGE_WORDS,
+                                          "longdocurl_text_source": ld_channel,
+                                          "mmlongdoc_text_source": f"local text_mmlongdoc_K*.jsonl "
+                                                                   f"({len(mm_pages)} docs, per-page)"},
+                        "4_ocr_shingle_containment": {"unit": "EXACT 4-shingle-hash containment of a train doc in "
+                                                              "the eval corpus (asymmetric; catches short-doc "
+                                                              "embedding)", "drop_at": SHINGLE_DROP_T,
+                                                      "review_at": SHINGLE_REVIEW_T,
+                                                      "n_eval_shingle_hashes": len(eval_shingle_hashes)},
+                        "5_source_metadata_title": {"unit": "train doc-id + DUDE source-URL slug (datalineage "
+                                                            "CSV) vs eval doc-name/title metadata",
+                                                    "n_dude_slugs": len(dude_titles),
+                                                    "n_eval_titles": len(all_eval_titles)},
+                        "6_vision_embedding_NN": "FLAGGED GPU FOLLOW-UP (Phase 2): SigLIP/CLIP page-embedding "
+                                                 "cosine-NN train-vs-eval as a second non-OCR channel; needs GPU "
+                                                 "+ a vision encoder, so deferred (pHash already covers non-OCR now)"},
+                    "train_source": "lmms-lab/MP-DocVQA VAL parquet + fetched data/paq_alr sources "
+                                    "(scripts/paqc_alr_fetch.py: AHS-uni dude-*/mpdocvqa-* pinned mirrors)",
+                    "fetched_sources": fetched_status,
+                    "n_eval_page_sigs": len(ev_keys), "n_eval_pages_blank": n_ev_blank,
+                    "seconds": round(time.time() - t_start, 1)},
+           "summary": {"n_train_docs": len(report), "n_dropped": len(dropped), "n_kept": len(kept),
+                       "by_source": {s: {"n": sum(1 for r in report if r["source"] == s),
+                                         "kept": sum(1 for r in kept if r["source"] == s)}
+                                     for s in {r["source"] for r in report}},
+                       "dropped_by_channel": {
+                           "source_id": sum(1 for r in dropped if "source_id" in r["reasons"]),
+                           "phash": sum(1 for r in dropped if any(x.startswith("phash") for x in r["reasons"])),
+                           "ocr_minhash": sum(1 for r in dropped if any(x.startswith("minhash") for x in r["reasons"])),
+                           "ocr_shingle": sum(1 for r in dropped if any(x.startswith("shingle") for x in r["reasons"])),
+                           "title_meta": sum(1 for r in dropped if "title_meta" in r["reasons"])},
+                       "n_minhash_review_band": sum(1 for r in report if r["minhash_review_band"]),
+                       "n_shingle_review_band": sum(1 for r in report if r["shingle_review_band"]),
+                       "n_train_pages_no_text": sum(r["n_pages_no_text"] for r in report),
+                       "n_kept_in_paqb_ext_dev_pin": sum(1 for r in kept if r["in_paqb_ext_dev_pin"])},
+           "suggested_split": {"rule": "sha1('alrsplit:'+doc_id) % 100 < 15 -> val (doc-grouped, deterministic)",
+                               "n_train": len(kept) - len(val_docs), "n_val": len(val_docs),
+                               "val_docs": val_docs},
+           "report": report}
+    os.makedirs(ALR_DIR, exist_ok=True)
+    json.dump(out, open(out_path, "w"), indent=1)
+    s = out["summary"]
+    print("=" * 100)
+    dc = s["dropped_by_channel"]
+    print(f"PROVENANCE: {s['n_kept']}/{s['n_train_docs']} training docs KEPT "
+          f"({s['n_dropped']} dropped: id={dc['source_id']} phash={dc['phash']} minhash={dc['ocr_minhash']} "
+          f"shingle={dc['ocr_shingle']} title={dc['title_meta']}; review: minhash={s['n_minhash_review_band']} "
+          f"shingle={s['n_shingle_review_band']}, blank-train-pages={s['n_train_pages_no_text']})")
+    print(f"  by source: {s['by_source']}")
+    print(f"  longdocurl OCR channel: {ld_channel} | fetched: {fetched_status}")
+    print(f"  [written] {out_path}")
+    print("=" * 100)
+    return out
+
+
+def _provenance_rows(source: str, by_doc: Dict[str, List[Dict]], bench_ids, bench_u64, bench_pages,
+                     all_eval_titles, dude_titles, ev_keys, ev_mat, eval_shingle_hashes,
+                     ext_pin_docs, _page_sig) -> List[Dict]:
+    """Per-doc 5-channel rows for ONE training-side pool (the original single-pool provenance loop body,
+    factored out verbatim + a 'source' field + the DUDE source-URL-slug title channel)."""
+    import numpy as np
+    import paqb_prep as PB
+    rows = []
     for doc in sorted(by_doc):
         pgs = sorted(by_doc[doc], key=lambda r: _page_no(r["page"]))
         id_hit = PB._source_id_match(doc, bench_ids)
         title_hit = _source_id_match_titles(doc, all_eval_titles)     # channel 5: doc-id vs eval title metadata
+        if not title_hit and source == "dude" and doc in dude_titles:
+            title_hit = _source_id_match_titles(dude_titles[doc], all_eval_titles)
         min_h, nearest = 65, None
         n_blank = 0
         best_j, best_pair = 0.0, None
@@ -1132,78 +1350,16 @@ def provenance(workers: int = 12, skip_longdocurl_ocr: bool = False,
                    + (["minhash>=%.2f" % MINHASH_DROP_T] if mh_hit else [])
                    + (["shingle>=%.2f" % SHINGLE_DROP_T] if sh_hit else [])
                    + (["title_meta"] if title_hit else []))
-        report.append({"doc_id": doc, "n_pages": len(pgs), "n_pages_no_text": n_blank,
-                       "source_id_match": id_hit, "title_meta_match": title_hit,
-                       "phash_min_hamming": min_h, "nearest_benchmark_page": nearest,
-                       "minhash_best_page_est_jaccard": round(best_j, 4), "minhash_best_pair": best_pair,
-                       "minhash_review_band": MINHASH_REVIEW_T <= best_j < MINHASH_DROP_T,
-                       "shingle_containment": round(containment, 4),
-                       "shingle_review_band": SHINGLE_REVIEW_T <= containment < SHINGLE_DROP_T,
-                       "in_paqb_ext_dev_pin": doc in ext_pin_docs,
-                       "dropped": bool(reasons), "reasons": reasons})
-    dropped = [r for r in report if r["dropped"]]
-    kept = [r for r in report if not r["dropped"]]
-    # deterministic doc-grouped 85/15 split SUGGESTION over kept docs (protocol: fresh held-out, never tuned on)
-    import hashlib
-    val_docs = sorted(r["doc_id"] for r in kept
-                      if int(hashlib.sha1(("alrsplit:" + r["doc_id"]).encode()).hexdigest(), 16) % 100 < 15)
-    out = {"meta": {"built": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                    "protocol": "research/design_notes/paqc_ALR_stageA_protocol_2026-07-17.md §Data (v2 multi-channel)",
-                    "channels": {
-                        "1_source_id": f"paqb_prep._source_id_match, min_len={PB.ID_MATCH_MIN_LEN} vs 531 bench ids",
-                        "2_phash_NON_OCR": f"frozen {BENCH_PHASH}, min page Hamming<={PB.PHASH_HAMMING_THRESH} "
-                                           f"(the perceptual NON-OCR channel)",
-                        "3_ocr_minhash": {"unit": "PAGE-vs-PAGE est-Jaccard (doc-level Jaccard miscalibrated for "
-                                                  "short-train-vs-long-eval)", "perms": MINHASH_PERMS,
-                                          "shingle_w": SHINGLE_W, "drop_at": MINHASH_DROP_T,
-                                          "review_at": MINHASH_REVIEW_T, "min_page_words": MIN_PAGE_WORDS,
-                                          "longdocurl_text_source": ld_channel,
-                                          "mmlongdoc_text_source": f"local text_mmlongdoc_K*.jsonl "
-                                                                   f"({len(mm_pages)} docs, per-page)"},
-                        "4_ocr_shingle_containment": {"unit": "EXACT 4-shingle-hash containment of a train doc in "
-                                                              "the eval corpus (asymmetric; catches short-doc "
-                                                              "embedding)", "drop_at": SHINGLE_DROP_T,
-                                                      "review_at": SHINGLE_REVIEW_T,
-                                                      "n_eval_shingle_hashes": len(eval_shingle_hashes)},
-                        "5_source_metadata_title": {"unit": "train doc-id vs eval doc-name/title metadata",
-                                                    "status": "mostly INACTIVE for MP-DocVQA (UCSF ids carry no "
-                                                              "title text); activates when DUDE titles/URLs land",
-                                                    "n_eval_titles": len(all_eval_titles)},
-                        "6_vision_embedding_NN": "FLAGGED GPU FOLLOW-UP (Phase 2): SigLIP/CLIP page-embedding "
-                                                 "cosine-NN train-vs-eval as a second non-OCR channel; needs GPU "
-                                                 "+ a vision encoder, so deferred (pHash already covers non-OCR now)"},
-                    "train_source": "lmms-lab/MP-DocVQA VAL parquet (only local split; train/test ABSENT)",
-                    "dude": "ABSENT on host — manifest covers MP-DocVQA only",
-                    "n_eval_page_sigs": len(ev_keys), "n_eval_pages_blank": n_ev_blank,
-                    "seconds": round(time.time() - t_start, 1)},
-           "summary": {"n_train_docs": len(report), "n_dropped": len(dropped), "n_kept": len(kept),
-                       "dropped_by_channel": {
-                           "source_id": sum(1 for r in dropped if "source_id" in r["reasons"]),
-                           "phash": sum(1 for r in dropped if any(x.startswith("phash") for x in r["reasons"])),
-                           "ocr_minhash": sum(1 for r in dropped if any(x.startswith("minhash") for x in r["reasons"])),
-                           "ocr_shingle": sum(1 for r in dropped if any(x.startswith("shingle") for x in r["reasons"])),
-                           "title_meta": sum(1 for r in dropped if "title_meta" in r["reasons"])},
-                       "n_minhash_review_band": sum(1 for r in report if r["minhash_review_band"]),
-                       "n_shingle_review_band": sum(1 for r in report if r["shingle_review_band"]),
-                       "n_train_pages_no_text": sum(r["n_pages_no_text"] for r in report),
-                       "n_kept_in_paqb_ext_dev_pin": sum(1 for r in kept if r["in_paqb_ext_dev_pin"])},
-           "suggested_split": {"rule": "sha1('alrsplit:'+doc_id) % 100 < 15 -> val (doc-grouped, deterministic)",
-                               "n_train": len(kept) - len(val_docs), "n_val": len(val_docs),
-                               "val_docs": val_docs},
-           "report": report}
-    os.makedirs(ALR_DIR, exist_ok=True)
-    json.dump(out, open(out_path, "w"), indent=1)
-    s = out["summary"]
-    print("=" * 100)
-    dc = s["dropped_by_channel"]
-    print(f"PROVENANCE: {s['n_kept']}/{s['n_train_docs']} MP-DocVQA val docs KEPT "
-          f"({s['n_dropped']} dropped: id={dc['source_id']} phash={dc['phash']} minhash={dc['ocr_minhash']} "
-          f"shingle={dc['ocr_shingle']} title={dc['title_meta']}; review: minhash={s['n_minhash_review_band']} "
-          f"shingle={s['n_shingle_review_band']}, blank-train-pages={s['n_train_pages_no_text']})")
-    print(f"  longdocurl OCR channel: {ld_channel}")
-    print(f"  [written] {out_path}")
-    print("=" * 100)
-    return out
+        rows.append({"doc_id": doc, "source": source, "n_pages": len(pgs), "n_pages_no_text": n_blank,
+                     "source_id_match": id_hit, "title_meta_match": title_hit,
+                     "phash_min_hamming": min_h, "nearest_benchmark_page": nearest,
+                     "minhash_best_page_est_jaccard": round(best_j, 4), "minhash_best_pair": best_pair,
+                     "minhash_review_band": MINHASH_REVIEW_T <= best_j < MINHASH_DROP_T,
+                     "shingle_containment": round(containment, 4),
+                     "shingle_review_band": SHINGLE_REVIEW_T <= containment < SHINGLE_DROP_T,
+                     "in_paqb_ext_dev_pin": doc in ext_pin_docs,
+                     "dropped": bool(reasons), "reasons": reasons})
+    return rows
 
 
 def data_scan():
@@ -1221,13 +1377,16 @@ def data_scan():
             f"{len(shards)} shards, {n} QA rows @ {os.path.dirname(shards[0])}")
     else:
         add("MP-DocVQA val (lmms-lab parquet)", False, "expected under ~/.cache/huggingface/hub")
-    add("MP-DocVQA train/test splits", False,
-        "NOT local. lmms-lab mirror ships val only locally; official train set is via rrc.cvc.uab.es "
-        "(registration; images tens of GB) or a HF mirror — needs an ONLINE check (IPv4 forced) before Phase 2.")
-    add("DUDE", False,
-        "NOT anywhere on this host (searched repo, ~, HF cache). Candidates: official RRC DUDE portal or HF "
-        "(e.g. jordyvl/DUDE_loader); ~5K docs / ~41K pages, expect 10-30 GB. BLOCKER for the protocol's "
-        "'MP-DocVQA + DUDE' core mix until downloaded (network needs IPv4).")
+    mp_h, mp_w = fetched_corpus_complete("mpdocvqa_train")
+    add("MP-DocVQA train (fetched AHS-uni mirror)", fetched_available("mpdocvqa_train"),
+        f"{ALR_FETCH_ROOT}/mpdocvqa_qa+mpdocvqa_corpus — corpus {mp_h}/{mp_w} shards; 36,230 train QA / "
+        f"5,131 docs; fetch via scripts/paqc_alr_fetch.py (no-auth HF; lmms-lab ships NO train split; "
+        f"official rrc.cvc.uab.es needs registration)")
+    du_h, du_w = fetched_corpus_complete("dude")
+    add("DUDE (fetched AHS-uni mirror)", fetched_available("dude"),
+        f"{ALR_FETCH_ROOT}/dude_qa+dude_corpus — corpus {du_h}/{du_w} shards; 23,592/6,298 train/val QA over "
+        f"2,972/743 docs (answerable w/ variants: 21,254/5,467; CAVEAT 9,527 train evidence-page sets are "
+        f"INFERRED=all-pages, no real gold); fetch via scripts/paqc_alr_fetch.py")
     ext = "data/mmlongbench/mmlb_image/_ext_mpdocvqa"
     add("MP-DocVQA staged ext images", os.path.isdir(ext),
         f"{ext} (281 docs; PAQ-B selection-dev renders — parquet is the authoritative full-res source)")
@@ -1270,13 +1429,17 @@ def main():
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--skip-longdocurl-ocr", action="store_true", dest="skip_ld")
     ap.add_argument("--limit-docs", type=int, default=None, dest="limit_docs")
+    ap.add_argument("--include-partial-fetched", action="store_true", dest="include_partial",
+                    help="provenance: include a fetched source even if its corpus shards are incomplete "
+                         "(smoke tests only — partial pages weaken the OCR channels)")
     args = ap.parse_args()
     if args.selftest:
         selftest(); return
     if args.data_scan:
         data_scan(); return
     if args.provenance:
-        provenance(workers=args.workers, skip_longdocurl_ocr=args.skip_ld, limit_docs=args.limit_docs); return
+        provenance(workers=args.workers, skip_longdocurl_ocr=args.skip_ld, limit_docs=args.limit_docs,
+                   include_partial_fetched=args.include_partial); return
     if args.identity_checks:
         identity_checks(docs_per_cell=args.docs_per_cell, max_new=args.max_new, r=args.r,
                         limit_docs=args.limit_docs, target_tokens=args.target_tokens); return

@@ -1,0 +1,124 @@
+{
+ "sources": {
+  "dude_qa": {
+   "repo": "AHS-uni/dude-qa",
+   "sha": "ab6b22d605d0fbb40d73ed8d486681b29fe0129e",
+   "files": {
+    "data/test-00000-of-00001.parquet": 2192195,
+    "data/train-00000-of-00001.parquet": 5422290,
+    "data/val-00000-of-00001.parquet": 1328515
+   },
+   "corpus": false
+  },
+  "dude_corpus": {
+   "repo": "AHS-uni/dude-corpus",
+   "sha": "736195e24b6001e227b6b52da5a2432233cd6707",
+   "files": {
+    "data/train-00000-of-00023.parquet": 453956003,
+    "data/train-00001-of-00023.parquet": 401983460,
+    "data/train-00002-of-00023.parquet": 470793212,
+    "data/train-00003-of-00023.parquet": 405851228,
+    "data/train-00004-of-00023.parquet": 415013702,
+    "data/train-00005-of-00023.parquet": 395430393,
+    "data/train-00006-of-00023.parquet": 422960887,
+    "data/train-00007-of-00023.parquet": 444857658,
+    "data/train-00008-of-00023.parquet": 426553806,
+    "data/train-00009-of-00023.parquet": 437839327,
+    "data/train-00010-of-00023.parquet": 400998807,
+    "data/train-00011-of-00023.parquet": 427090979,
+    "data/train-00012-of-00023.parquet": 431826358,
+    "data/train-00013-of-00023.parquet": 450692454,
+    "data/train-00014-of-00023.parquet": 455392169,
+    "data/train-00015-of-00023.parquet": 431266392,
+    "data/train-00016-of-00023.parquet": 404725371,
+    "data/train-00017-of-00023.parquet": 437101901,
+    "data/train-00018-of-00023.parquet": 438182127,
+    "data/train-00019-of-00023.parquet": 435786905,
+    "data/train-00020-of-00023.parquet": 425037077,
+    "data/train-00021-of-00023.parquet": 462929127,
+    "data/train-00022-of-00023.parquet": 430911506
+   },
+   "corpus": true
+  },
+  "mpdocvqa_qa": {
+   "repo": "AHS-uni/mpdocvqa-qa",
+   "sha": "8d2bc8492866082401857a0639da0d09ba1211ff",
+   "files": {
+    "data/test-00000-of-00001.parquet": 256157,
+    "data/train-00000-of-00001.parquet": 2174291,
+    "data/val-00000-of-00001.parquet": 376412
+   },
+   "corpus": false
+  },
+  "mpdocvqa_corpus": {
+   "repo": "AHS-uni/mpdocvqa-corpus",
+   "sha": "33ada50ffeee4c67f6cbe39c6ef3f7afdd5e547b",
+   "files": {
+    "data/train-00000-of-00050.parquet": 471091650,
+    "data/train-00001-of-00050.parquet": 578139834,
+    "data/train-00002-of-00050.parquet": 435229291,
+    "data/train-00003-of-00050.parquet": 484039663,
+    "data/train-00004-of-00050.parquet": 551879555,
+    "data/train-00005-of-00050.parquet": 436889519,
+    "data/train-00006-of-00050.parquet": 418582554,
+    "data/train-00007-of-00050.parquet": 529444915,
+    "data/train-00008-of-00050.parquet": 440558098,
+    "data/train-00009-of-00050.parquet": 494207121,
+    "data/train-00010-of-00050.parquet": 470633423,
+    "data/train-00011-of-00050.parquet": 566656990,
+    "data/train-00012-of-00050.parquet": 465221603,
+    "data/train-00013-of-00050.parquet": 427002383,
+    "data/train-00014-of-00050.parquet": 479027390,
+    "data/train-00015-of-00050.parquet": 479995891,
+    "data/train-00016-of-00050.parquet": 541165800,
+    "data/train-00017-of-00050.parquet": 413709244,
+    "data/train-00018-of-00050.parquet": 487099566,
+    "data/train-00019-of-00050.parquet": 537745491,
+    "data/train-00020-of-00050.parquet": 488711348,
+    "data/train-00021-of-00050.parquet": 459806670,
+    "data/train-00022-of-00050.parquet": 473252302,
+    "data/train-00023-of-00050.parquet": 468754310,
+    "data/train-00024-of-00050.parquet": 490376421,
+    "data/train-00025-of-00050.parquet": 522936976,
+    "data/train-00026-of-00050.parquet": 520409660,
+    "data/train-00027-of-00050.parquet": 467714037,
+    "data/train-00028-of-00050.parquet": 508433908,
+    "data/train-00029-of-00050.parquet": 558484650,
+    "data/train-00030-of-00050.parquet": 555065752,
+    "data/train-00031-of-00050.parquet": 534624089,
+    "data/train-00032-of-00050.parquet": 502622404,
+    "data/train-00033-of-00050.parquet": 431014775,
+    "data/train-00034-of-00050.parquet": 519313416,
+    "data/train-00035-of-00050.parquet": 504355397,
+    "data/train-00036-of-00050.parquet": 442529087,
+    "data/train-00037-of-00050.parquet": 432249127,
+    "data/train-00038-of-00050.parquet": 473883565,
+    "data/train-00039-of-00050.parquet": 537114609,
+    "data/train-00040-of-00050.parquet": 462156080,
+    "data/train-00041-of-00050.parquet": 404583071,
+    "data/train-00042-of-00050.parquet": 509929204,
+    "data/train-00043-of-00050.parquet": 434239971,
+    "data/train-00044-of-00050.parquet": 436256347,
+    "data/train-00045-of-00050.parquet": 522965092,
+    "data/train-00046-of-00050.parquet": 431373283,
+    "data/train-00047-of-00050.parquet": 529017520,
+    "data/train-00048-of-00050.parquet": 414164348,
+    "data/train-00049-of-00050.parquet": 545484527
+   },
+   "corpus": true
+  },
+  "dude_meta": {
+   "repo": "jordyvl/DUDE_loader",
+   "sha": "b3662175d3b2482d711f18559b7acc2a5bccc600",
+   "files": {
+    "data/DUDE_dataset-sample_gt.json": 682,
+    "licenses_metadata_datalineage.csv": 634566
+   },
+   "corpus": false
+  }
+ },
+ "meta": {
+  "pinned": "2026-07-18T00:08:51",
+  "note": "public no-auth HF mirrors; revisions frozen at first contact"
+ }
+}

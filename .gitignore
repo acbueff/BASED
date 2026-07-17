@@ -44,3 +44,4 @@ dist/
 build/
 research/paq_alr/cache/
 mmlb_image/_alr_mpdocvqa/
+data/paq_alr/

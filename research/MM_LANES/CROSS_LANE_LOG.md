@@ -962,3 +962,18 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   one-cell paper's REQUIRED work (sealed test + CAPS/BM25/2nd-reader baselines + systems eval) is unstarted and could
   run IN PARALLEL with the ALR gamble overnight. Asked the human to state the deadline + whether to parallelize.**
 - HEAD 46f329e; GPU idle; lock free; sealed pin UNTOUCHED.
+
+### 2026-07-18 · ORCHESTRATOR · DUDE/MP-DocVQA-train sources located (NO AUTH) → corpus-prep chain LAUNCHED (autonomous)
+- Fable: public revision-pinned mirrors, NO auth blocker (RRC registration NOT needed). AHS-uni/{dude-qa,dude-corpus,
+  mpdocvqa-qa,mpdocvqa-corpus} + jordyvl/DUDE_loader metadata. Fidelity verified: AHS-uni mpdocvqa-val == local lmms val
+  179/179 exact (doc+q+evidence+answers). Fetch script scripts/paqc_alr_fetch.py (IPv4 socket-patch + HF_HUB_DISABLE_XET=1,
+  resumable, sha-pinned). Full = 33.3 GB, ~20-35 min; 178 GB free. Provenance + build-data wired multi-source,
+  MIN_PAGES_TRAIN=4; DUDE all-pages-evidence caveat handled (OCR-locate or drop); test splits excluded. Capacity ~48K
+  official-gold QAs @≥4pp → huge headroom for the 2-3K mini.
+- LAUNCHED corpus-prep chain (bg b4744m741, per the overnight contract; CPU/network, no GPU lock): fetch --full →
+  provenance --workers 12 (~1-2h OCR, resumable) → build-data (MIN_PAGES_TRAIN=4). Resumable; 4h backstop timeout;
+  terminal marker CORPUS_PREP_COMPLETE. On completion → GPU pipeline (smoke → colqwen-scores → train{1e-4,3e-4} →
+  ansonly → stage-a-eval → verdict), conversion gate first.
+- NOTE (Fable flag): AHS-uni are 3rd-party June-2025 repackagings (fidelity-verified, sha-pinned) not the official RRC
+  distribution; DUDE per-doc licenses in the fetched datalineage CSV if a licensing review is wanted (human, non-urgent).
+- Sealed pin UNTOUCHED; GPU idle.

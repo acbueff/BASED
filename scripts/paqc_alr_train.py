@@ -46,9 +46,11 @@ F8 ANSWER-ONLY CONTROL is trained with L_gen only (no trace → no struct/loc/co
 
 USAGE (cwd forced to repo root; ml env):
   --selftest                      CPU: masks, objective math, trace round-trip, verdict math. MUST pass.
-  --build-data [--no-stage-images] [--target-examples 2600] [--seed 0]
-                                  CPU: provenance-clean pool → curriculum example plan + eval plan
-                                  (research/paq_alr/alr_train_data.json) + staged page JPEGs.
+  --build-data [--no-stage-images] [--target-examples 2600] [--seed 0] [--min-pages-train 4]
+                                  CPU: provenance-clean pool (MP-DocVQA-val + the FETCHED DUDE/MP-DocVQA-train
+                                  corpora once paqc_alr_fetch.py --full and a --provenance rerun are done) →
+                                  curriculum example plan + eval plan (research/paq_alr/alr_train_data.json)
+                                  + staged page JPEGs. MIN_PAGES_TRAIN now 4 (long-doc regime).
   --train --variant {alr,ansonly} --lr {1e-4,3e-4} [--epochs 2] [--resume] [--limit-docs N]
                                   GPU (ORCHESTRATOR): one (variant, lr) run; checkpointed + resumable at doc
                                   granularity (fresh-process-segment friendly).
@@ -112,13 +114,14 @@ VIS_LO, VIS_HI = 0.03, 0.08                            # realized-visibility sam
 STRATA_W = {"gold_complete": 0.25, "gold_fragmented": 0.35, "paq_noisy": 0.30, "hard_negative": 0.10}
 MH_SHARE = 0.05                                        # multi-hop share carved proportionally (F4)
 FRAG_LO, FRAG_HI = 0.40, 0.70                          # gold-fragmented: fraction of gold blocks kept
-MIN_PAGES_TRAIN, MAX_PAGES = 2, 20                     # unit size for TRAINING examples; eval keeps 2..20.
-                                                       # F3/F9: DUDE is absent, so the clean MP-DocVQA-val pool
-                                                       # alone is small and bimodal in n_pages (many 2-page,
-                                                       # a spike at the 20-page cap). MIN_PAGES_TRAIN=2 is what
-                                                       # reaches the protocol's 2-3K target at MAX_VARIANTS=3;
-                                                       # raise via --min-pages-train for a longer-doc-only
-                                                       # (fewer, more longdocurl-like) corpus. Overridable.
+MIN_PAGES_TRAIN, MAX_PAGES = 4, 20                     # unit size for TRAINING examples; eval keeps 2..20.
+                                                       # MIN_PAGES_TRAIN=4 = the PROPER long-doc regime, now
+                                                       # reachable: the FETCHED DUDE + MP-DocVQA-train pool
+                                                       # (scripts/paqc_alr_fetch.py --full, then a
+                                                       # --provenance rerun) adds thousands of clean >=4-page
+                                                       # docs (DUDE train+val: 1,666 such docs pre-provenance;
+                                                       # MP-DocVQA train: 2,453). With only the val pool the
+                                                       # old mini behavior needs --min-pages-train 2.
 MAX_Q_PER_UNIT = 6
 MAX_VARIANTS = 3                                        # ≤3 curriculum mask variants per (train unit, query)
 EVAL_R = 0.05                                          # frozen PAQ V0 budget at eval (matches the shipped screen)
@@ -476,6 +479,81 @@ def _answers(v) -> List[str]:
         return [str(v)] if str(v).strip() else []
 
 
+def load_ocr_caches() -> Dict[str, Dict]:
+    """Merged page-OCR caches: the phase-1 val cache + each fetched source's provenance cache (all keyed by
+    the '{doc}_p{orig_page_no}' page-id convention, so one dict serves every unit)."""
+    ocr = A._load_cache(OCR_CACHE)
+    for src in A.FETCHED_SOURCES.values():
+        p = f"{A.CACHE_DIR}/{src['ocr_cache']}"
+        if os.path.exists(p):
+            ocr.update(A._load_cache(p))
+    return ocr
+
+
+def scan_units_fetched(source_by_doc: Dict[str, str], ocr: Dict[str, Dict],
+                       min_pages: int = 2, max_pages: int = MAX_PAGES) -> Tuple[Dict[str, Dict], Dict]:
+    """Units from the FETCHED corpora (DUDE + MP-DocVQA train; scripts/paqc_alr_fetch.py), provenance-clean
+    docs only (source_by_doc = manifest-kept doc -> source). A unit = one deterministic DISJOINT max_pages
+    block of a doc (block w = original doc pages [w*max_pages, (w+1)*max_pages) ∩ [0, count_pages)); each
+    query lands in the block containing its gold page, so queries share units (ONE prefill per unit at train
+    time, as with the val windows). page_ids follow '{doc}_p{orig_page_no}' (== OCR cache keys == corpus
+    page_number). DUDE queries whose evidence was inferred-all-pages (NO real gold; 9,527/21,254 answerable
+    train rows) get gold OCR-LOCATED via find_quote over the doc's pages — unlocatable ⇒ DROPPED (counted;
+    they would otherwise poison the gold-supervised strata)."""
+    stats = {"docs_seen": 0, "q_total": 0, "q_gold_official": 0, "q_gold_ocr_located": 0,
+             "q_dropped_no_gold": 0, "q_dropped_window": 0, "by_source": {}}
+    units: Dict[str, Dict] = {}
+    for src in A.FETCHED_SOURCES:
+        if not A.fetched_available(src):
+            continue
+        qa = A.load_fetched_qa(src)
+        n0 = len(units)
+        for doc in sorted(qa):
+            if source_by_doc.get(doc) != src:
+                continue                                             # provenance-dropped / pin-overlap / val-pool
+            rec = qa[doc]
+            stats["docs_seen"] += 1
+            n_total = rec["count_pages"]
+            for q in rec["queries"]:
+                stats["q_total"] += 1
+                if q["gold_pages"]:
+                    gold_abs = q["gold_pages"][0]
+                    if not (0 <= gold_abs < n_total):
+                        stats["q_dropped_window"] += 1
+                        continue
+                    stats["q_gold_official"] += 1
+                else:                                                # DUDE inferred-all-pages → OCR-locate
+                    gold_abs = None
+                    for p in range(n_total):
+                        t = (ocr.get(f"{doc}_p{p}") or {}).get("text", "")
+                        if t and find_quote(q["answers"][0], t) is not None:
+                            gold_abs = p
+                            break
+                    if gold_abs is None:
+                        stats["q_dropped_no_gold"] += 1
+                        continue
+                    stats["q_gold_ocr_located"] += 1
+                start = (gold_abs // max_pages) * max_pages
+                pids = [f"{doc}_p{n}" for n in range(start, min(start + max_pages, n_total))]
+                if len(pids) < min_pages:
+                    stats["q_dropped_window"] += 1
+                    continue
+                sig = _unit_sig(doc, pids)
+                key = f"{doc}|{sig}"
+                u = units.setdefault(key, {"doc": doc, "sig": sig, "page_ids": pids, "n_pages": len(pids),
+                                           "queries": [], "source": src, "page_start": start})
+                if len(u["queries"]) < MAX_Q_PER_UNIT and not any(
+                        x["question"] == q["question"] for x in u["queries"]):
+                    u["queries"].append({"qid": q["qid"], "question": q["question"], "answers": q["answers"],
+                                         "gold": gold_abs - start,
+                                         "gold_pages_all": [p - start for p in q["gold_pages"]
+                                                            if start <= p < start + max_pages],
+                                         "evidence_inferred": q["evidence_inferred"]})
+        stats["by_source"][src] = {"docs": sum(1 for d, s2 in source_by_doc.items() if s2 == src and d in qa),
+                                   "units": len(units) - n0}
+    return units, stats
+
+
 def scan_units(clean_docs: set, min_pages: int = 2, max_pages: int = MAX_PAGES) -> Dict[str, Dict]:
     """(doc,sig) → unit {doc, sig, page_ids, n_pages, queries:[{qid,question,answers,gold(0-based)}]} from the
     val parquet QA columns ONLY (no image bytes — fast CPU scan). Clean docs only; gold-valid rows only."""
@@ -516,14 +594,27 @@ def scan_units(clean_docs: set, min_pages: int = 2, max_pages: int = MAX_PAGES) 
 
 def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool = True,
                min_pages_train: int = MIN_PAGES_TRAIN, out_path: str = DATA_OUT) -> Dict:
-    """FULLY-CLEAN MP-DocVQA-val docs → curriculum training-example plan + Stage-A eval plan (+ staged page
-    JPEGs). Deterministic given seed. NO DUDE (absent on host — deferred to full training)."""
+    """FULLY-CLEAN training docs → curriculum training-example plan + Stage-A eval plan (+ staged page
+    JPEGs). Deterministic given seed. Pool = MP-DocVQA-val (local lmms parquet) + every FETCHED source
+    (DUDE, MP-DocVQA train) that has provenance-manifest rows — i.e. after scripts/paqc_alr_fetch.py --full
+    AND a scripts/paqc_alr.py --provenance rerun."""
     t0 = time.time()
     manifest = json.load(open(A.OUT_PROV))
     train_docs, val_docs = clean_doc_pool(manifest)
     clean = set(train_docs) | set(val_docs)
-    ocr = A._load_cache(OCR_CACHE)                                   # page_id → {text, phash}
-    units = scan_units(clean)
+    src_of = {r["doc_id"]: r.get("source", "mpdocvqa_val") for r in manifest["report"]
+              if not r["dropped"] and not r["in_paqb_ext_dev_pin"]}
+    for _src in A.FETCHED_SOURCES:
+        if A.fetched_available(_src) and not any(v == _src for v in src_of.values()):
+            print(f"  [build-data] WARNING: {_src} is fetched but the provenance manifest has NO {_src} rows "
+                  f"— rerun scripts/paqc_alr.py --provenance to admit it into the clean pool.", flush=True)
+    ocr = load_ocr_caches()                                          # page_id → {text, phash}, all sources
+    units = scan_units({d for d in clean if src_of.get(d) == "mpdocvqa_val"})
+    f_units, f_stats = scan_units_fetched(src_of, ocr)
+    units.update(f_units)
+    print(f"  [build-data] fetched units: {len(f_units)} ({f_stats['by_source']}; gold official="
+          f"{f_stats['q_gold_official']} ocr-located={f_stats['q_gold_ocr_located']} dropped: "
+          f"no-gold={f_stats['q_dropped_no_gold']} window={f_stats['q_dropped_window']})", flush=True)
     rng = random.Random(seed)
 
     def page_texts(u):
@@ -601,6 +692,7 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
     for u in ev_units:
         qs = u["queries"][:4]
         eval_plan.append({"doc": u["doc"], "sig": u["sig"], "n_pages": u["n_pages"],
+                          "source": u.get("source", "mpdocvqa_val"),
                           "queries": [{**q, "gold_spec": eval_gold_spec(u["doc"], u["sig"], q["qid"]),
                                        "multipage": u["n_pages"] >= 6} for q in qs]})
     mh_eval = []
@@ -616,11 +708,14 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
     if stage_images:
         needed_keys = {f"{u['doc']}|{u['sig']}" for u in tr_units} | {f"{u['doc']}|{u['sig']}" for u in ev_units}
         needed = {k: units[k] for k in needed_keys}
-        staged = _stage_images(needed)
+        staged = _stage_images({k: u for k, u in needed.items() if "source" not in u})
+        staged += _stage_images_fetched({k: u for k, u in needed.items() if "source" in u})
     vis_hist = collections.Counter(f"{ex['v']:.2f}" for ex in examples)
     out = {"meta": {"built": time.strftime("%Y-%m-%dT%H:%M:%S"), "seed": seed,
                     "protocol": "paqc_ALR_stageA_protocol_2026-07-17.md v2 (§Data/§Training masks/§ALR supervision)",
-                    "source": "lmms-lab/MP-DocVQA val parquet; DUDE ABSENT (deferred)",
+                    "source": "lmms-lab/MP-DocVQA val parquet + fetched data/paq_alr corpora "
+                              "(AHS-uni dude-*/mpdocvqa-*; scripts/paqc_alr_fetch.py)",
+                    "fetched_scan": f_stats,
                     "provenance": {"n_manifest_docs": manifest["summary"]["n_train_docs"],
                                    "n_provenance_dropped": manifest["summary"]["n_dropped"],
                                    "n_paqb_pin_overlap_dropped": manifest["summary"]["n_kept_in_paqb_ext_dev_pin"],
@@ -634,11 +729,16 @@ def build_data(target_examples: int = 2600, seed: int = SEED, stage_images: bool
                                                                    "F4 composed multi-hop"],
                     "n_staged_pages": staged, "seconds": round(time.time() - t0, 1)},
            "split": {"train_docs": train_docs, "val_docs": val_docs},
-           "units": {f"{u['doc']}|{u['sig']}": {k: u[k] for k in ("doc", "sig", "page_ids", "n_pages", "queries")}
+           "units": {f"{u['doc']}|{u['sig']}": {k: u[k] for k in ("doc", "sig", "page_ids", "n_pages", "queries",
+                                                                  "source", "page_start") if k in u}
                      for u in units.values()},
            "examples": examples, "eval_plan": eval_plan, "mh_eval": mh_eval,
            "counts": {"n_clean_docs": len(clean), "n_train_docs": len(train_docs), "n_val_docs": len(val_docs),
                       "n_units": len(units), "n_train_units": len(tr_units), "n_eval_units": len(ev_units),
+                      "units_by_source": dict(collections.Counter(u.get("source", "mpdocvqa_val")
+                                                                  for u in units.values())),
+                      "train_units_by_source": dict(collections.Counter(u.get("source", "mpdocvqa_val")
+                                                                        for u in tr_units)),
                       "n_examples": len(examples),
                       "by_stratum": dict(collections.Counter(e["stratum"] for e in examples)),
                       "n_eval_queries": sum(len(u["queries"]) for u in eval_plan), "n_mh_eval": len(mh_eval),
@@ -702,6 +802,51 @@ def _stage_images(needed_units: Dict[str, Dict]) -> int:
             break
     if todo:
         print(f"  [stage-images] WARNING: {len(todo)} needed units not found in any shard (skipped)", flush=True)
+    return n_written
+
+
+def _stage_images_fetched(needed_units: Dict[str, Dict]) -> int:
+    """Extract fetched-corpus page JPEGs for the needed units to the SAME staging convention
+    (K.IMAGE_ROOT/_alr_mpdocvqa/<doc>/<sig>/pK.jpg, K = window-relative page index — unit_item-compatible).
+    Streams the data/paq_alr corpus parquets in row batches; resumable (skips already-complete units)."""
+    import pyarrow.parquet as pq
+    root = os.path.join(K.IMAGE_ROOT, STAGE_SUBDIR)
+    t0 = time.time()
+    n_written = 0
+    per_src: Dict[str, Dict[str, List[Tuple[str, int, int]]]] = {}   # source → doc → [(sig, start, n_pages)]
+    n_todo = 0
+    for u in needed_units.values():
+        if all(os.path.exists(os.path.join(root, u["doc"], u["sig"], f"p{j}.jpg"))
+               for j in range(u["n_pages"])):
+            continue
+        per_src.setdefault(u["source"], {}).setdefault(u["doc"], []).append(
+            (u["sig"], u["page_start"], u["n_pages"]))
+        n_todo += 1
+    print(f"  [stage-fetched] {len(needed_units)} fetched units needed; {len(needed_units) - n_todo} already "
+          f"staged, {n_todo} to write", flush=True)
+    if not per_src:
+        return 0
+    for src, by_doc in per_src.items():
+        shards = sorted(glob.glob(A.FETCHED_SOURCES[src]["corpus_glob"]))
+        for si, f in enumerate(shards):
+            pf = pq.ParquetFile(f)
+            for batch in pf.iter_batches(batch_size=64, columns=["document_id", "page_number", "image"]):
+                d = batch.to_pydict()
+                for doc, pno, img in zip(d["document_id"], d["page_number"], d["image"]):
+                    wins = by_doc.get(str(doc))
+                    if not wins or img is None or img.get("bytes") is None:
+                        continue
+                    pno = int(pno)
+                    for sig, start, n in wins:
+                        if start <= pno < start + n:
+                            p = os.path.join(root, str(doc), sig, f"p{pno - start}.jpg")
+                            if not os.path.exists(p):
+                                os.makedirs(os.path.dirname(p), exist_ok=True)
+                                with open(p, "wb") as fh:
+                                    fh.write(img["bytes"])
+                                n_written += 1
+            print(f"  [stage-fetched] {src} shard {si + 1}/{len(shards)}: {n_written} pages written "
+                  f"({time.time() - t0:.0f}s)", flush=True)
     return n_written
 
 
@@ -1514,7 +1659,8 @@ def main():
     ap.add_argument("--no-stage-images", action="store_true", dest="no_stage")
     ap.add_argument("--target-examples", type=int, default=2600, dest="target_examples")
     ap.add_argument("--min-pages-train", type=int, default=MIN_PAGES_TRAIN, dest="min_pages_train",
-                    help="min n_pages for a TRAIN unit (=2 hits the 2-3K target; raise for a longer-doc-only corpus)")
+                    help="min n_pages for a TRAIN unit (default 4 = long-doc regime over the fetched "
+                         "DUDE+MP-DocVQA-train pool; use 2 to reproduce the old val-only mini corpus)")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--train", action="store_true")
     ap.add_argument("--variant", choices=("alr", "ansonly"), default="alr")
