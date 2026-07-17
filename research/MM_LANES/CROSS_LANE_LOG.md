@@ -900,3 +900,19 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - Fable Phase-1 (architecture + identity checks + data/provenance) still building against v1 → will get the Phase-1
   deltas (5 extra identity checks + multi-channel provenance) via SendMessage on completion. Gate/objective/mmlongdoc
   fixes apply to Phase-2. Sealed pin UNTOUCHED; GPU idle; economizing (off-meter review).
+
+### 2026-07-17 · ORCHESTRATOR · PAQ-ALR Phase-1 delivered (architecture + 10 identity checks + provenance); identity checks RUNNING
+- Fable Phase-1 done (scripts/paqc_alr.py, additive; paqc_spike.py md5 unchanged; CPU selftest PASS). MANUAL position-gated
+  rank-16 suffix-only LoRA (72 q/o targets, 9.44M params, vision+K/V frozen; forward pre-hook gates the delta to index≥
+  ctx_end so the doc prefill CANNOT activate it; B zero-init → adapter-on=identity; post-hook fails-closed). 10 OOM-safe
+  identity checks (CPU byte-hash fingerprints replaced the 2×-GPU-clone that OOM'd; per-check OOM guard; --target-tokens
+  valve). OOM fix + checks 6-10 (cross-query order/reset/no-prefix-write/M-RoPE/state-isolation) folded per codex v2.
+- PROVENANCE (CPU job DONE): 5-channel manifest research/paq_alr/provenance_manifest.json — 826/927 MP-DocVQA-val docs
+  KEPT, 101 dropped (pHash 98, MinHash 8 [3 NEW beyond pHash], shingle 0, source/title 0). Multi-channel earns its keep.
+- **DATA BLOCKERS (Phase-2):** MP-DocVQA only VAL local (5187 QA/927 docs); MP-DocVQA train + **DUDE ABSENT** (needs IPv4
+  fetch). **CONTAMINATION FLAG:** 276/826 kept docs overlap the PAQ-B ext-dev pin (a DEV pin, NOT our eval sets).
+- ORCH PLAN (if identity checks pass): run the MINI screen on ~550 FULLY-CLEAN MP-DocVQA-val docs (drop 101 provenance +
+  276 PAQ-B-overlap → ~3K QA, enough for 2-3K-ex mini) WITHOUT DUDE; defer DUDE + MP-DocVQA-train fetch to the FULL
+  training, gated on the mini passing +0.03. Mini cost ~2-6 GPU-hr, ~15-30 GiB peak.
+- Identity checks RUNNING (bg, all 10, 52K context; --target-tokens valve if OOM). GATE: all 10 PASS before any training.
+  Sealed pin UNTOUCHED; GPU lock held by the identity run. Economizing (off-meter reviews).
