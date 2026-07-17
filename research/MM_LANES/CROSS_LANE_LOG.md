@@ -710,3 +710,15 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   mmlongdoc DEV top-up 30→80 docs [orchestrator owns GPU; low-regret]; (ii) dispatch Streams A/B/D (Fable = org spend)
   under the corrected framing (beats ColQwen2 on mmlongdoc, MATCHES gold-page oracle at 5% budget, MATCHES ColQwen2 on
   longdocurl). Sealed pin UNTOUCHED. GPU idle, lock free.
+
+### 2026-07-17 · ORCHESTRATOR · Stream D (Fable) ideation = longdocurl wall CHARACTERIZED; only ColQwen2-hybrid clears
+- Design note research/design_notes/paqc_longdocurl_extensions_2026-07-17.md; analysis scripts/paqc_longdocurl_extensions_analysis.py.
+- NEW CPU evidence (orchestrator INDEPENDENTLY VERIFIED the two crux numbers on the 80-doc topup rows):
+  * **Real significance bar = +0.039**, not +0.02: bootstrap SE at 80 docs ≈ 0.0200 → need delta ≥ +0.0392 (≥+0.040 at sealed 73). Clearing by docs alone needs ~320 docs (4×) for a discounted +0.02.
+  * **Failure taxonomy (463 q):** only **10.4%** selection-capturable (oracle=1,paqkv=0); **39.1% dead to any selector** (fail at native-res gold pages = reader-conversion wall); large-doc half is a low-leverage dead zone.
+  * **Every PURE-selection ceiling is BELOW the bar:** V0∨V1 ensemble +0.021, budget-gate +0.023, tile∨stripe geometry +0.024 → 3 seed ideas KILLED with zero GPU.
+  * **ONLY ceiling that clears: paqkv∪ColQwen2 router — VERIFIED LB95(union−rf) +0.0610** (≈ the oracle ceiling +0.0605; they err on different q: paqkv-only-right 13.6%, rf-only-right 11.4%). A router needs ~2/3 capture to hit +0.04.
+  * **Resolution lever (handoff Stream C) predicted DEAD** (CPU image audit: 79/80 DEV docs native-res already ≥ prefill cap; JPG corpus, no higher-DPI source) → recommend DOWNGRADE Stream C to a 3-doc sanity check, do NOT spend the full GPU diagnostic.
+- IMPLICATION: no pure-selection method beats ColQwen2 on longdocurl. The only selection-side clearing lever = a ColQwen2-hybrid ROUTER (C-ROUTE) — the "method vs WRAPPER" mandate risk the handoff flagged = a HUMAN framing call. Reinforces the mmlongdoc-scoped-result fork as the solid path.
+- Recommended first probe (if pursuing longdocurl): P0 miss-anatomy (~2-3 GPU-hr, 27 docs) adjudicates recall-vs-conversion + gates C-ROUTE/STRUCT/ITER. Honest p(clears bar): best single lane borderline; only router+STRUCT/ITER stack reaches ~40-50%.
+- NEXT: off-meter Sol review of D (pressure-test the bar, the union-router claim, the Stream-C kill, and the C-ROUTE mandate framing); await mmlongdoc top-up verdict; bring the sharpened forks to the human. GPU busy (top-up); sealed pin UNTOUCHED.
