@@ -1,0 +1,52 @@
+**VERDICT: BLOCK**
+
+**Blocking issues before any Stage-A GPU spend**
+- **Unproven cache/query isolation:** the 5 checks in `research/design_notes/paqc_ALR_stageA_protocol_2026-07-17.md` miss order-invariance and cross-query contamination checks (critical with in-place `DynamicCache` behavior).
+- **Fairness gate is under-specified:** “positive differential” is too weak to enforce “PAQ method, not reader-tuning/wrapper effect.”
+- **Stage-A +0.03 gate is not transfer-calibrated:** off-benchmark (MP-DocVQA/DUDE) can overstate or understate LongDocURL conversion lift; as a single threshold it is not decision-safe.
+- **mmlongdoc guardrail is qualitative:** “must not regress” without a hard non-inferiority bound can pass harmful drift.
+- **Provenance decontam is incomplete:** doc-id + OCR-MinHash alone misses near-duplicate leakage modes.
+
+1) **Identity/invariance sufficiency**
+- **Not sufficient.**
+- Missing mandatory checks:
+  - **Cross-query order invariance:** same query set, different order, identical outputs + identical doc-cache hash.
+  - **Per-query reset integrity:** repeated query on same prefetched cache is bit-identical across repetitions.
+  - **No prefix write check:** after decode/crop, verify all KV entries `< ctx_end` unchanged by byte hash (not only “restored cache” endpoint).
+  - **Position consistency check:** suffix token positions/M-RoPE indices are invariant to query length/order except intended suffix extension.
+  - **Adapter state isolation:** eval in strict inference mode (dropout off), no hidden adapter/session state carried between queries.
+
+2) **Stage-A gate calibration**
+- **Current +0.03 alone is miscalibrated** for off->LongDocURL transfer.
+- For this mandate, require **both**:
+  - strong conversion lift, and
+  - PAQ-specific differential vs ColQ pages.
+- Replace fairness rule with quantified gate:
+  - `Δ_paq = acc(adapter, PAQmask) - acc(base, PAQmask)`
+  - `Δ_col = acc(adapter, ColQpages) - acc(base, ColQpages)`
+  - require `Δ_paq - Δ_col >= 0.01` **and** one-sided LB95 > 0 (doc-clustered).
+
+3) **Provenance cleanliness**
+- **Insufficient as written.**
+- Add at least one non-OCR channel:
+  - image perceptual hash / embedding-nearest-neighbor dedupe,
+  - OCR-shingle similarity (not just MinHash),
+  - source metadata/URL/title collision checks.
+- Leakage risk in MP-DocVQA/DUDE is primarily **near-duplicate templates/scans** that evade doc-id and OCR-MinHash.
+
+4) **Objective risks (`L_gen + 0.4L_loc + 0.2L_struct + 0.1L_cons`)**
+- Main risk is **format-learning masquerading as conversion** via ALR trace tokens.
+- `L_loc` at 0.4 is high given known failure mode (“retrieval-looking attention != accuracy”); can over-regularize attention cosmetics.
+- Safer: stage/anneal auxiliaries (start lower), and evaluate answer-only head as primary pass signal.
+- `L_cons` is useful but can enforce false invariance when masks are only approximately equivalent.
+
+5) **mmlongdoc no-regression**
+- **Current check is not sufficient.**
+- Add hard bound:
+  - non-inferiority margin (e.g., `adapter - frozen >= -0.005`) on mmlongdoc DEV,
+  - plus doc-cluster LB95 floor (e.g., `LB95 > -0.01`),
+  - fail Stage-A if violated.
+
+6) **Biggest risk of misleading GO/NO-GO + one de-risking change**
+- **Biggest risk:** false GO from a generic reader-tuning gain that also lifts ColQ pages, then fails PAQ-specific claim on LongDocURL.
+- **Single highest-value change:** make fairness differential **quantitative with CI** (`Δ_paq - Δ_col` margin + LB95>0), and tie Stage-A GO to that criterion, not “positive differential.”

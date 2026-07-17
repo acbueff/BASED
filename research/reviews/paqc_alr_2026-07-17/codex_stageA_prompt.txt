@@ -1,0 +1,15 @@
+You are codex, an independent cross-family (GPT) reviewer for the BASED-MM PAQ program. Adversarially review a FROZEN training protocol BEFORE any GPU/training spend. cwd = repo root. Lead with a verdict (SOUND-TO-BUILD / REVISE / BLOCK) + blocking issues.
+
+READ: research/design_notes/paqc_ALR_stageA_protocol_2026-07-17.md (the frozen Stage-A protocol). Grounding: research/paqc_p0_verdict.json (P0 PROVED longdocurl is conversion-bound: page-recall 0.91 but within-page block-coverage 0.20; selection-side STOP), and the source design research/design_notes/paq_longdocurl_training_architecture_extensions_2026-07-17.md (Sol). MANDATE: a METHOD that BEATS ColQwen2 (doc-cluster cluster_lb95 LB95>0 in scripts/paq.py), NO wrapper, NO boundary paper.
+
+PAQ-ALR = a suffix-only cache-preserving LoRA on a frozen Qwen3-VL-8B, trained UNDER PAQ's restricted-attention 4D mask to fix the conversion wall, keeping the one-prefill document cache byte-identical so it stays a standalone PAQ method. This is the mini SCREEN (Stage A), gated at +0.03 restricted-mask + a fairness differential before any full training.
+
+Assess adversarially:
+1. Are the 5 identity/invariance checks SUFFICIENT to prove the suffix-only adapter leaves the document cache byte-identical and the method stays prefill-once/ask-many? Any MISSING check — e.g. cross-query KV contamination (transformers 5.x mutates DynamicCache in place; a prior bug required past.crop(ctx_end) per query), position/M-RoPE consistency for suffix tokens, adapter state leaking across queries?
+2. Is the Stage-A GATE calibrated right? PAQ needs ~+0.021 more on longdocurl; the mini is OFF-benchmark (MP-DocVQA/DUDE, shorter than LongDocURL). Is +0.03 restricted-mask the right screen threshold given the off→long transfer discount, or too lax/strict? Is the FAIRNESS-DIFFERENTIAL gate (adapter must help masked-PAQ MORE than ColQwen2-selected pages) specified strongly enough to kill a reader-tuning-win masquerading as a PAQ win — should it require a QUANTIFIED differential (e.g. PAQ-gain − ColQwen2-gain ≥ some margin), not merely "positive"?
+3. Provenance: is doc-id + OCR-MinHash hashing vs LongDocURL+MMLongBench sufficient to guarantee off-benchmark cleanliness? Leakage risks in MP-DocVQA/DUDE?
+4. Objective L = L_gen + 0.4 L_loc + 0.2 L_struct + 0.1 L_cons (+ optional self-distill): any term that teaches FORMAT not CONVERSION, or destabilizes training? Are the weights sane? Is L_loc (attention→gold KL) risky given the L21.H18 lesson (retrieval-looking attention ≠ accuracy)?
+5. mmlongdoc NO-REGRESSION: is checking the adapter on the mmlongdoc DEV cell sufficient to protect the confirmed +0.079/LB95+0.041 beat, or does the gate need a hard non-inferiority bound?
+6. The single biggest risk that the mini screen returns a MISLEADING GO or NO-GO, and the one change that most de-risks it.
+
+Concise, specific, blocking-first. Output goes to the orchestrator, not the human. No preamble.

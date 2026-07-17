@@ -883,3 +883,20 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - STAGED: Phase-1 (architecture + identity checks + data/provenance — cheap, no training) then Phase-2 (mini train +
   Stage-A eval) gated on Phase-1 pass + codex protocol review. DISPATCHED: codex off-meter protocol review + Fable
   Phase-1 build (CPU selftest; orch runs the GPU identity checks). Sealed pin UNTOUCHED; GPU idle.
+
+### 2026-07-17 · ORCHESTRATOR · codex (off-meter) review of PAQ-ALR Stage-A = BLOCK → protocol v2 (fixes folded pre-training)
+- codex (gpt-5.3-codex-high, off-meter, independent of Sol who authored the source design). Archived
+  research/reviews/paqc_alr_2026-07-17/codex_stageA_verdict.txt. Verdict BLOCK-as-is; all fixes folded into the protocol v2:
+  * IDENTITY checks 5→10: added cross-query ORDER invariance, per-query RESET bit-identity, NO-prefix-write byte-hash
+    (< ctx_end unchanged), position/M-RoPE consistency, adapter-state isolation (the DynamicCache in-place-mutation
+    failure mode — the same class as the earlier past.crop pollution bug).
+  * FAIRNESS gate → QUANTITATIVE (codex's #1 fix): Δ_paq − Δ_col ≥ 0.01 AND doc-clustered one-sided LB95(Δ_paq−Δ_col)>0;
+    Stage-A GO needs BOTH conversion-lift(+0.03) AND this differential ("+0.03 alone is not transfer-safe").
+  * mmlongdoc NO-REGRESSION → HARD bound: acc(adapter)−acc(frozen) ≥ −0.005 AND LB95 > −0.01, else fail.
+  * PROVENANCE → multi-channel: doc-id + OCR-MinHash + OCR-shingle + a NON-OCR channel (image pHash / vision-embedding
+    NN) + source metadata/URL/title (near-dup templates evade doc-id+MinHash).
+  * OBJECTIVE: ANNEAL L_loc (0.1→≤0.4; 0.4 over-regularizes attention cosmetics), ANSWER-ONLY head = PRIMARY pass signal,
+    L_cons only on exactly-equivalent masks.
+- Fable Phase-1 (architecture + identity checks + data/provenance) still building against v1 → will get the Phase-1
+  deltas (5 extra identity checks + multi-channel provenance) via SendMessage on completion. Gate/objective/mmlongdoc
+  fixes apply to Phase-2. Sealed pin UNTOUCHED; GPU idle; economizing (off-meter review).
