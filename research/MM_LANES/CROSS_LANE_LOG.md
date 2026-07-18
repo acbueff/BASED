@@ -984,3 +984,10 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   alr_train_data}.json. **Eval must be CAPPED (--limit-docs, both colqwen-scores + stage-a-eval support it) — 740 units
   is ~20K decodes uncapped.** Launching GPU smoke (train --limit-docs 5 + colqwen --limit-docs 3 + stage-a-eval
   --limit-docs 3) to prove the full path on the new corpus before the long run. GPU idle, lock free.
+
+### 2026-07-18 00:50Z · ORCHESTRATOR · GPU smoke = 3 issues caught (smoke worked); fixes in flight
+- TRAIN OOM 94GiB: L_loc eager-attention capture over 32K ctx w/ graph retained (paqc_alr_train.py:933). Fable fixing:
+  disable L_loc for the mini (answer-only=primary per codex; L_loc=memory-bomb + risky), lower train render 32K→~12-16K,
+  grad-checkpoint + empty_cache. colqwen-scores needs IPv4-ONLINE (orch env fix, not code). stage-a-eval = downstream of
+  the OOM (no ckpt). Full mini eval will be CAPPED (--limit-docs ~120-150; eval_plan 740u uncapped = ~20K decodes).
+- Overnight contract holding: autonomous chain, milestone commits, off-meter reviews. GPU idle, lock free (smoke released).
