@@ -1,0 +1,46 @@
+{
+  "name": "2nd-reader generality of the paqkv@5% selection \u2014 mmlongdoc cell (scoped-paper prereq item 3)",
+  "created": "2026-07-18T19:35:53",
+  "pin": "research/paq_confirm_pin.json",
+  "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+  "cell": "mmlongdoc",
+  "budget": 0.05,
+  "sealed_set_UNTOUCHED": "research/paqb_fresh_pin.json NOT read/used",
+  "selection": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "scorer": "v0 (mean question->context attention, ALL heads+layers)",
+    "block": 64,
+    "r": 0.05,
+    "config_hash": "1d66b86b1d556467",
+    "consistency": "recomputed selections must reproduce the cached top-up rows' vis_sel_5 token counts (mismatches counted + reported; GPU nondeterminism can flip near-ties \u2014 a mismatch rate > 5% of queries blocks the decode phase)"
+  },
+  "reader2_default": "Qwen/Qwen3-VL-32B-Instruct",
+  "reader2_rationale": "same-family capacity/generality control (32B vs the 8B the selection was built on); harness parameterized by --reader for a later non-Qwen swap (the mask path requires the Qwen3-VL M-RoPE API; a non-Qwen reader is a follow-up build)",
+  "arms": {
+    "paqkv_sel_r2": "8B-derived per-query stripe@5% selection, restricted-attention decode on reader-2's own full prefill (mapping exact/proportional recorded)",
+    "colqwen_r2": "cached ColQwen2 page scores -> matched 5% page budget -> fresh generate read (paq_retrieval_arms accounting under reader 2)",
+    "full_r2": "keep=100% restricted decode (same-backend ceiling)",
+    "random_r2": "OPTIONAL seed-0 random stripe@5%, one draw per doc"
+  },
+  "prefill": {
+    "mode": "page-aligned chunked (~8192 tok) by default for the 32B memory envelope",
+    "identity_gate": "--identity-check MUST pass (chunked == single-shot token-exact on >=2 docs) on the decode reader before believing any arm; validate on the 8B first (no download needed)"
+  },
+  "PRIMARY_BAR": "doc-cluster LB95(paqkv_sel_r2 - colqwen_r2) > 0 on mmlongdoc (paq.cluster_lb95, seed 0, n_boot 10000) -> READER2_TRANSFERS: the selection signal helps a reader it was never tuned on (the headline comparison replicated under reader 2).",
+  "SECONDARY_reported_not_gated": [
+    "paqkv_sel_r2 vs full_r2 (report LB95; non-inferiority margin -0.03 descriptive only)",
+    "paqkv_sel_r2 vs random_r2 if --with-random (mechanism under reader 2)",
+    "cross-reader: full_r2 vs cached full_8b (capacity), paqkv_sel_r2 vs cached paqkv_8b",
+    "mapping-mode counts (exact vs proportional) + realized token fractions"
+  ],
+  "POWER_FLOORS": {
+    "Q_FLOOR": 300,
+    "D_FLOOR": 60,
+    "expected": {
+      "n_q": 444,
+      "n_docs": 80
+    }
+  },
+  "MISSINGNESS": "OOM-skipped docs/queries recorded as explicit rows; complete-case primary + adversarial worst-case (missing -> method 0 / comparator 1) reported; verdict FRAGILE if it flips.",
+  "STOP_rule": "LB95(paqkv_sel_r2 - colqwen_r2) <= 0 -> READER2_NO_TRANSFER: scope the paper claim to the 8B reader; escalate to orchestrator + off-meter Sol review before any wording change."
+}

@@ -1,0 +1,35 @@
+{
+  "name": "BM25 lexical page-selection baseline @5% \u2014 mmlongdoc cell (scoped-paper prereq item 4)",
+  "created": "2026-07-18T19:30:24",
+  "pin": "research/paq_confirm_pin.json",
+  "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+  "cell": "mmlongdoc",
+  "budget": 0.05,
+  "sealed_set_UNTOUCHED": "research/paqb_fresh_pin.json NOT read/used",
+  "design": {
+    "ranking": "Okapi BM25 (rank_bm25) over HYBRID per-page text (see paq_bm25_pagetext.json meta), query = the item's question, tokenizer \\w+ lower",
+    "selection": "Q.select_budget(bm25_scores, [1]*n_pages, 0.05) \u2014 IDENTICAL page-budget accounting to retrieval_fresh (paq_retrieval_arms.phase_b)",
+    "read": "IDENTICAL read path to every arm: kg1_screen.load_reader (Qwen3-VL-8B sdpa) + render_context(item, keep) + mmlb_scoring.score_item; target_tokens from the pin",
+    "comparators_cached": {
+      "paqkv@5%": "research/paqc_mmlo_topup_results.jsonl",
+      "retrieval_fresh/full/oracle": "research/paq_results.jsonl"
+    }
+  },
+  "PRIMARY_BAR": "doc-cluster LB95(paqkv@5% - bm25@5%) > 0 on mmlongdoc (paq.cluster_lb95, seed 0, n_boot 10000, LB95 = 2.5th pct) -> PAQKV_BEATS_BM25: the paper keeps its honest lexical lower-anchor AND the method beats it at matched budget.",
+  "EXPECTATION": "bm25 mean WELL BELOW retrieval_fresh 0.3254 (28% of pages have no text channel at all; the cell is visual) \u2014 bm25 is an honest lower-anchor, NOT a competitor bar. Point prediction: bm25 in [0.15, 0.30].",
+  "SECONDARY_reported_not_gated": [
+    "LB95(retrieval_fresh - bm25) (how much the visual retriever adds over lexical)",
+    "bm25 gold-page recall (Q.needle_cov) vs the cell's known selector recalls",
+    "bm25 accuracy on the upstream-text-rich vs OCR-only doc strata (exploratory)"
+  ],
+  "POWER_FLOORS": {
+    "Q_FLOOR": 400,
+    "D_FLOOR": 70,
+    "expected": {
+      "n_q": 444,
+      "n_docs": 80
+    }
+  },
+  "MISSINGNESS": "complete-case pairing; per-arm n reported; bm25 rows are expected complete (small reads); any OOM/skip recorded as bm25=None and reported",
+  "STOP_rule": "LB95(paqkv - bm25) <= 0 -> BM25_MATCHES_METHOD_STOP: a text-only ranker matches the method on the confirmed cell -> escalate to orchestrator + off-meter Sol review before any paper claim."
+}
