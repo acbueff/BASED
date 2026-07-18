@@ -1015,3 +1015,12 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   guard→skip. 4th memory issue, all in the ALR-train path w/ the new corpus; each caught by smoking, not the long run.
 - Next: re-smoke --max-units 30 → confirm flat + no oversize OOM → full segmented run → colqwen → eval → verdict.
 - GPU idle, lock free. Sealed pin UNTOUCHED. Overnight autonomy holding.
+
+### 2026-07-18 01:36Z · ORCHESTRATOR · re-smoke: ctx=36129 for a 9-page doc → per-page resize not hitting token budget
+- Leak fixed + page-window applied, but unit 1 = pages=9→win9 ctx=36129 (~4000 tok/PAGE, 2.5× over 14K target) → unit 2
+  OOM (~90GiB prefill). Root cause = the known Qwen3-VL quirk: processor IGNORES max_pixels; must PHYSICALLY resize PIL
+  pages. build_alr_inputs isn't; paqc_spike.build_full_inputs (used in identity/screen/topup, bounded ctx) IS. Fable
+  fixing: reuse build_full_inputs physical-resize so TOTAL ctx ≤ target_tokens (~900 tok/page × ≤16 pages ≈ ≤14K) +
+  assert ctx≤1.2×target + keep prefill guard. SUCCESS = every unit ctx≤~15K, flat mem, 30/30. (5th memory issue in the
+  ALR-train render path; mechanism proven, data-scale rendering being hardened; each caught by smoking not the long run.)
+- GPU idle, lock free. Sealed pin UNTOUCHED.
