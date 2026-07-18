@@ -1,0 +1,99 @@
+{
+  "name": "PAQ-KV systems/efficiency harness \u2014 frozen measurement protocol + honest expectation",
+  "created": "2026-07-19T01:52:07",
+  "replaces": "scripts/paq_efficiency.py timings (WRONG object: it timed the OLD page-router select->fresh-reread, not the submitted PAQ-KV restricted-attention method \u2014 Sol catch)",
+  "method_under_test": "PAQ-KV (scripts/paqc_spike.py FROZEN path, reused verbatim): full-doc prefill ONCE (build_full_inputs -> full_positions -> prefill_context, retained KV) -> per query: eager stripe-block V0 preview (preview_tok_scores -> block_scores_from_tokens -> select_blocks @ r=0.05) -> restricted-attention greedy decode over the RETAINED KV (restricted_decode with allowed_from_blocks). NOT page selection + fresh reread.",
+  "comparators": {
+    "ColQwen2-fresh": "CORRECTED loader colqwen_loader_fix.load_colqwen_fixed (custom_text_proj LoRA patched; raw from_pretrained silently drops it). Per doc: embed pages once (process_images batches of 8, stored fp32-cpu multi-vector index). Per query: process_queries + embed + score_multi_vector -> top-5% pages (select_budget) -> fresh read via the shared kg1_screen reader.",
+    "full-context": "read ALL pages per query via the same shared reader (no precompute).",
+    "shared_reader": "kg1_screen.load_reader (Qwen3-VL-8B sdpa) \u2014 same checkpoint the PAQ-KV path decodes with, so reader cost is method-neutral."
+  },
+  "population": {
+    "pin": "research/paq_confirm_pin.json",
+    "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+    "cell": "mmlongdoc",
+    "docs": [
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95",
+      "05-03-18-political-release",
+      "AMAZON_2017_10K",
+      "PI_2017.10.04_Automation_FINAL",
+      "q1-2023-bilibili-inc-investor-presentation",
+      "Bergen-Brochure-en-2022-23",
+      "12-15-15-ISIS-and-terrorism-release-final",
+      "2310.07609v1",
+      "2303.05039v2",
+      "SAO-StudentSupport_Guidebook-Content"
+    ],
+    "n_pages": [
+      25,
+      17,
+      47,
+      48,
+      27,
+      46,
+      27,
+      10,
+      9,
+      44
+    ],
+    "queries_per_doc": [
+      8,
+      5,
+      10,
+      4,
+      6,
+      4,
+      3,
+      6,
+      6,
+      5
+    ],
+    "note": "first 10 mmlongdoc confirm-pin docs, frozen order; --run uses the first --ndocs of THIS list with queries capped at --qmax (default 4) per doc. mmlongdoc ONLY."
+  },
+  "regimes": {
+    "1_online_latency_warm_per_query": "PAQ-KV = preview+select + restricted decode (over retained KV); ColQwen2 = query-embed + score + top-5% fresh read; full = read-all. Timed with torch.cuda.synchronize + perf_counter.",
+    "2_cold_start_per_doc": "PAQ-KV = one full-doc prefill end-to-end (image preprocessing + positions + prefill forward); ColQwen2 = page-embedding index build/store; full = 0.",
+    "3_throughput_vs_queries_per_doc": "amortized s/query at N in [1, 2, 4, 8, 16]: total(N) = cold/doc / N + warm/q, derived from the MEASURED components (arithmetic amortization, not 31 separate GPU reruns) + grid/analytic crossover N where PAQ-KV overtakes each comparator."
+  },
+  "also_reported": [
+    "peak VRAM per method (reset_peak_memory_stats per phase; phase order: PAQ-KV with the 8B alone -> unload -> reader alone (full-context) -> reader+ColQwen2 co-resident (the honest ColQwen2 deployment memory picture))",
+    "KV bytes RETAINED per doc (PAQ-KV; measured from the DynamicCache tensors, analytic config-derived fallback flagged if the layout changes)",
+    "stored index bytes per doc (ColQwen2 multi-vector, as stored fp32-cpu by the frozen comparator path; a deployment could halve it at bf16 \u2014 reported as measured)",
+    "extra trained params (PAQ-KV 0 \u2014 rides the reader; ColQwen2 = whole separate ~2.2B checkpoint counted by parameter sum)",
+    "mean generated tokens per query (decode length is EOS-dependent; reported so latency differences can be normalized)"
+  ],
+  "exclusions_and_artifacts": {
+    "per_query_input_rebuild": "the frozen paqc_spike path rebuilds full inputs per query (re-preprocesses ALL page images) only to obtain the question-suffix ids/positions; a deployment tokenizes the suffix directly. Measured, reported as harness_excluded_per_q_s, EXCLUDED from the online-latency headline.",
+    "no_flop_sparsity": "restricted_decode applies an additive MASK over the full retained KV (frozen mechanism = mask, NOT gather) -> the 5% budget buys NO decode FLOP/wall-clock sparsity. This harness does NOT claim decode-speed wins for PAQ-KV.",
+    "no_accuracy_claim": "this harness times; accuracy claims live in the frozen screen/topup verdicts."
+  },
+  "honest_expectation_frozen_before_GPU": {
+    "latency": "PAQ-KV per-query online latency is expected NOT faster than ColQwen2-fresh (eager preview over ~17-92K retained KV + masked full-KV decode vs one query embed + a ~5%-page fresh read); expected faster than full-context read-all per query.",
+    "vram_state": "PAQ-KV peak VRAM and per-doc retained state expected HIGHER than ColQwen2-fresh (full-doc KV is GiB-scale; the multi-vector page index is MB-scale).",
+    "cold_start": "PAQ-KV full-doc prefill expected same order or slower than ColQwen2 page embedding; both are once-per-doc.",
+    "genuine_claims": "the defensible systems wins are: (1) ZERO separately-trained retriever checkpoint (~2.2B avoided) \u2014 selection rides the reader's own attention; (2) NO stored embedding index artifact; (3) reversible query-time re-selection over the same retained KV at zero re-embedding cost; (4) cold-start amortization vs full-context re-reading as queries/doc grows.",
+    "do_not_inflate": "measurements are reported as-is in BOTH directions; the paper claim is the checkpoint/index/reversibility trade, not raw speed."
+  },
+  "protocol": {
+    "budget_r": 0.05,
+    "scorer": "v0",
+    "block": 64,
+    "max_new": 128,
+    "n_grid": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "ndocs_default": 8,
+    "qmax_default": 4,
+    "timing": "torch.cuda.synchronize() + time.perf_counter() around each component",
+    "oom_policy": "an OOM doc/query is recorded as a skip row and excluded from means (visible, not silent)"
+  },
+  "discipline": {
+    "sealed_pin_UNTOUCHED": "research/paqb_fresh_pin.json is NOT read/used by this harness",
+    "gpu_lock": "owned by the orchestrator; this script never creates/removes .haste_gpu.lock",
+    "no_git": "harness writes only research/paq_systems_*.json"
+  }
+}

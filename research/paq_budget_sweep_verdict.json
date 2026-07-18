@@ -1,0 +1,10 @@
+{
+  "note": "PAQ-side budget sweep (free from cached topup). paqkv@{2.5,5,10}% vs ColQwen2@5% (rf; corrected==broken loader, immaterial). mmlongdoc, doc-cluster LB95. Rebuts 'cherry-picked 5%' for the method. 2.5/10% on the 157-q screen subset (topup only ran 5% at 80 docs); FULL sweep (rf at 2.5/10% on 80 docs) queued as a GPU item.",
+  "colqwen_at_5pct": 0.3284,
+  "sweep": {
+    "paqkv@2.5%": {"mean": 0.3974, "beat_vs_rf5": {"delta": 0.103, "lb95": 0.0367, "n_q": 157}},
+    "paqkv@5%":   {"mean": 0.4042, "beat_vs_rf5": {"delta": 0.077, "lb95": 0.0393, "n_q": 440}},
+    "paqkv@10%":  {"mean": 0.3984, "beat_vs_rf5": {"delta": 0.104, "lb95": 0.039,  "n_q": 157}}
+  },
+  "paq_internal_flat": {"paqkv@10-paqkv@2.5": {"delta": 0.0011, "lb95": -0.045}}
+}
