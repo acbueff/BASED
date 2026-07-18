@@ -1087,3 +1087,14 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - STANDS = training-free PAQ: mmlongdoc BEAT +0.079/LB95+0.041, longdocurl parity. One-cell scoped paper (paq_aaai.tex,
   Sol-reviewed) is the honest deliverable. → HUMAN framing call (accept scoped / new idea / re-target). Sealed pin
   UNTOUCHED; GPU idle. Overnight autonomy delivered the decisive mandate answer.
+
+### 2026-07-18 · ORCHESTRATOR · SESSION HANDOFF (context near max) → new orchestration agent
+- Retro: retro/RETRO_2026-07-18_ALR.md (ALR arc → NO-BEAT → new-idea pivot; frame answers).
+- Handoff: research/HANDOFF_PROMPT_2026-07-18_PAQ_extensions.md (self-contained: orchestration rules, mandate, state,
+  the FOUR exhausted attacks, all file/doc/script paths, the standing rec = 32B capacity diagnostic FIRST + get the
+  deadline, in-flight ideation to check/re-commission).
+- STATE: PAQ-ALR longdocurl NO-BEAT (decisive; ldu_verdict.json); both-cell mandate has no remaining credible path via
+  the four attacks; one-cell training-free result STANDS (mmlongdoc beat +0.079/LB95+0.041, paper written+Sol-reviewed).
+  Human chose "one more genuinely-new idea" → Fable ideation was running (output → design_notes/paqc_longdocurl_newattack_
+  2026-07-18.md; new session can't message it → check/re-commission). GPU idle, lock free, sealed pin UNTOUCHED, all
+  committed unpushed. New Opus-4.8 orchestrator takes over from the handoff file.
