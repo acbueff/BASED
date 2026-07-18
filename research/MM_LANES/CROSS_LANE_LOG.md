@@ -1006,3 +1006,12 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   leak (suspects per-example inputs/pixel_values, past/out refs) + add --max-units N + ckpt every ≤5u for fresh-process
   segments. Orch will run SEGMENTED (fresh process resets residual leak) + re-smoke @--limit-docs 30 to confirm flat mem.
 - GPU idle, lock free (mini released on fail). Sealed pin UNTOUCHED. Overnight autonomy holding; documenting each catch.
+
+### 2026-07-18 01:23Z · ORCHESTRATOR · leak FIXED (unit1 flat 6GiB); NEW OOM = oversize DUDE doc render → gold-window cap
+- Mem-smoke: leak fix CONFIRMED (unit 1 mem live=6.06 GiB peak=31.92 GiB, flat). But unit 2+ OOM in
+  past_key_values.update/torch.cat — a single doc's PREFILL KV ≈90 GiB → context >>14K target. Cause: DUDE corpus
+  (MIN_PAGES_TRAIN=4) has 100+ page docs; render passes ALL pages, no hard TOTAL-token cap. Fable fixing: hard
+  ≤~16K total cap via gold-centered ≤15-20 page window (remap gold/mask indices) + per-unit ctx_end log + prefill OOM
+  guard→skip. 4th memory issue, all in the ALR-train path w/ the new corpus; each caught by smoking, not the long run.
+- Next: re-smoke --max-units 30 → confirm flat + no oversize OOM → full segmented run → colqwen → eval → verdict.
+- GPU idle, lock free. Sealed pin UNTOUCHED. Overnight autonomy holding.
