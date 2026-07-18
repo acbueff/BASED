@@ -1,0 +1,52 @@
+{
+  "verdict": "PAQKV_BEATS_BM25",
+  "cell": "mmlongdoc",
+  "b": 0.05,
+  "n_bm25_rows": 444,
+  "n_paired_paqkv": 444,
+  "n_docs": 80,
+  "n_bm25_missing": 0,
+  "n_all_zero_scores": 0,
+  "means": {
+    "bm25": 0.2109,
+    "paqkv": 0.4042,
+    "rf": 0.3284,
+    "full": 0.3965,
+    "oracle": 0.4314,
+    "bm25_gold_recall": 0.3476
+  },
+  "PRIMARY_LB95_paqkv_minus_bm25": {
+    "delta": 0.19326060810510823,
+    "lb95": 0.15227865008230787,
+    "ub95": 0.23724663730731702,
+    "n_docs": 80,
+    "n_q": 444
+  },
+  "SECONDARY_LB95_rf_minus_bm25": {
+    "delta": 0.11858253633029849,
+    "lb95": 0.0877349669620619,
+    "ub95": 0.1518498977873978,
+    "n_docs": 80,
+    "n_q": 440
+  },
+  "SECONDARY_LB95_full_minus_bm25": {
+    "delta": 0.18670105943129608,
+    "lb95": 0.14341821165433136,
+    "ub95": 0.23139843861552872,
+    "n_docs": 80,
+    "n_q": 440
+  },
+  "frozen_bar": "doc-cluster LB95(paqkv@5% - bm25@5%) > 0 on mmlongdoc (paq.cluster_lb95, seed 0, n_boot 10000, LB95 = 2.5th pct) -> PAQKV_BEATS_BM25: the paper keeps its honest lexical lower-anchor AND the method beats it at matched budget.",
+  "provenance": {
+    "pin": "research/paq_confirm_pin.json",
+    "pagetext": "research/paq_bm25_pagetext.json",
+    "paqkv_rows": "research/paqc_mmlo_topup_results.jsonl",
+    "cached_results": "research/paq_results.jsonl",
+    "meta": "research/paq_bm25_frozen_meta.json",
+    "pagetext_sources": {
+      "upstream": 2098,
+      "ocr": 788,
+      "none": 33
+    }
+  }
+}
