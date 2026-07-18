@@ -999,3 +999,10 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   (v2): conversion +0.03 AND fairness Δ_paq−Δ_col≥0.01 & LB95>0 AND mmlongdoc no-reg ≥−0.005 & LB95>−0.01 AND breadth
   AND V0-transfer. On completion: off-meter review → GO (HOLD full-train for human) / NO-GO-1e-4 (autonomously try 3e-4
   before concluding) / PARTIAL (Fable). Sealed pin UNTOUCHED.
+
+### 2026-07-18 01:09Z · ORCHESTRATOR · mini train = PER-UNIT MEMORY LEAK (3rd OOM-class catch) → Fable fix + segmenting
+- Full --train OOM (SDPA): live-allocated grows ~4-5 GiB/UNIT (93 GiB allocated, not fragmentation), OOM ~unit 10-12.
+  smoke@5-units missed it; relaunch-loop no-progress (ckpt every 25u, dies @12). Fable: instrument per-unit mem + fix
+  leak (suspects per-example inputs/pixel_values, past/out refs) + add --max-units N + ckpt every ≤5u for fresh-process
+  segments. Orch will run SEGMENTED (fresh process resets residual leak) + re-smoke @--limit-docs 30 to confirm flat mem.
+- GPU idle, lock free (mini released on fail). Sealed pin UNTOUCHED. Overnight autonomy holding; documenting each catch.
