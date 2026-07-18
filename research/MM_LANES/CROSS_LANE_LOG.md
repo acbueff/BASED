@@ -1044,3 +1044,16 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   commits the verdict. ETA ~8-12h. On FULL_DONE: off-meter review → GO(HOLD)/NO-GO-1e-4(try 3e-4)/PARTIAL(Fable).
 - Sealed pin UNTOUCHED. GPU busy (lock PID 145614). Verdict gate v2: conversion+0.03 & fairness Δ_paq−Δ_col≥0.01/LB95>0
   & mmlongdoc no-reg & breadth & V0-transfer.
+
+### 2026-07-18 11:46Z · ORCHESTRATOR · PAQ-ALR mini (1e-4) Stage-A = GO (all 6 gates) — heavily caveated; Sol review running
+- Verdict fc23dee (research/paq_alr/stage_a_verdict.json): GO. g1 conv +0.363/LB95+0.316; g5 FAIRNESS Δ_paq−Δ_col
+  +0.113/LB95+0.065; g6 mmld no-reg +0.081/LB95+0.030 (anchor_only +0.147); g2/g3/g4 pass. Train done 08:30Z, eval done
+  11:46Z; the whole overnight pipeline ran clean after the 6 harness fixes.
+- CAVEATS (critical, don't over-read): frozen baseline ~0.14 → +0.36 conversion is largely ANSWER-FORMAT learning not
+  evidence-conversion; anchor_only(+0.147)>adapter(+0.081) on mmld → page-anchors may drive the mmld gain; this is
+  OFF-BENCHMARK val + mmlongdoc, NOT the longdocurl mandate test; answer-only control DEFERRED (needed to attribute
+  format-vs-conversion). Trustworthy signal = fairness differential +0.113 (shared format gains cancel).
+- Off-meter Sol review of the GO LAUNCHED (scrutinize format-inflation / anchor-vs-adapter / fairness-robustness /
+  longdocurl-transfer-credibility / answer-only-blocker). Per overnight contract: on GO → review → HOLD proceed for
+  human. Recommended next (for human): longdocurl DEV screen (the actual mandate transfer) + answer-only control
+  (disentangle format) + 3e-4 sweep. Sealed pin UNTOUCHED; GPU idle, lock free.
