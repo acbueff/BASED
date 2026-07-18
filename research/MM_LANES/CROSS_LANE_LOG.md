@@ -1035,3 +1035,12 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   Phase-2 harness has needed 6 rounds of scale/correctness hardening vs the real corpus (mechanism/arch proven; the
   train harness was CPU-selftest-only + brittle at GPU scale). Each caught by smoking, none wasted a long run.
 - GPU idle, lock free. Sealed pin UNTOUCHED.
+
+### 2026-07-18 01:58Z · ORCHESTRATOR · FULL ALR MINI (1e-4) RUNNING (6 fixes in; re-smoke 30/30 clean)
+- Re-smoke4 CLEAN: 30/30 units, ctx 11.5-14.8K, mem live 6.06/peak≤26 GiB, 0 graph-err/OOM/skip, loss 2.97→1.65.
+- 6th fix was MY bash bug (--resume unrecognized; CLI uses --no-resume, resume=default). Relaunched (be983wk36):
+  resumed unit 30→1424 ×2 ep, colqwen --limit-docs 120, eval --limit-docs 120 arms,mmld, verdict. Segmented (300u/proc,
+  ckpt/5u), progress-guard, milestone commit, FULL_DONE marker. Local python (not Claude-metered) → survives limits;
+  commits the verdict. ETA ~8-12h. On FULL_DONE: off-meter review → GO(HOLD)/NO-GO-1e-4(try 3e-4)/PARTIAL(Fable).
+- Sealed pin UNTOUCHED. GPU busy (lock PID 145614). Verdict gate v2: conversion+0.03 & fairness Δ_paq−Δ_col≥0.01/LB95>0
+  & mmlongdoc no-reg & breadth & V0-transfer.
