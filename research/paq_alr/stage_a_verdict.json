@@ -1,0 +1,80 @@
+{
+ "verdict": "GO",
+ "gates": {
+  "g1_conversion": {
+   "pass": true,
+   "delta": 0.36259667420050157,
+   "lb95": 0.31606206531914344,
+   "bar": 0.03
+  },
+  "g2_no_collateral": {
+   "pass": true,
+   "delta": 0.14585708304621292,
+   "bar": -0.01
+  },
+  "g3_breadth": {
+   "pass": true,
+   "strata": {
+    "table": {
+     "n": 193,
+     "delta_gold": 0.360033432313225
+    },
+    "multipage": {
+     "n": 141,
+     "delta_gold": 0.28603718785430887
+    }
+   }
+  },
+  "g4_v0_transfer": {
+   "pass": true,
+   "delta_v0": 0.4152208936444778,
+   "delta_gold": 0.36259667420050157,
+   "frac": 1.1451315557706332,
+   "bar": 0.5
+  },
+  "g5_fairness": {
+   "pass": true,
+   "diff": 0.11274380413014978,
+   "lb95": 0.06502726935118536,
+   "bar": 0.01,
+   "d_paq": 0.4152208936444778,
+   "d_col": 0.3024770895143279
+  },
+  "g6_mmld_no_regression": {
+   "pass": true,
+   "delta": 0.08101145097324763,
+   "lb95": 0.030410325112241295,
+   "bars": [
+    -0.005,
+    -0.01
+   ],
+   "anchor_only_effect": {
+    "delta": 0.14688551207308242,
+    "lb95": 0.1060335694653129,
+    "ub95": 0.1904991565468628,
+    "n_docs": 80,
+    "n_q": 440
+   }
+  }
+ },
+ "n_arms_rows": 452,
+ "n_mmld_rows": 440,
+ "meta": {
+  "eval": "research/paq_alr/stage_a_eval.json",
+  "eval_meta": {
+   "ckpt": "research/paq_alr/ckpt/alr_lr0.0001",
+   "ckpt_state": {
+    "variant": "alr",
+    "lr": 0.0001,
+    "epoch": 2,
+    "global_ex": 5200
+   },
+   "control_ckpt": null,
+   "r": 0.05,
+   "target_tokens": 14336,
+   "built": "2026-07-18T10:31:42"
+  },
+  "n_boot": 10000,
+  "built": "2026-07-18T13:46:33"
+ }
+}
