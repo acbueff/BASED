@@ -57,7 +57,18 @@ USAGE (cwd forced to repo root; ml env):
   --colqwen-scores                GPU (ORCHESTRATOR): ColQwen2 page scores for the eval-plan docs (offline).
   --stage-a-eval --ckpt PATH [--control-ckpt PATH] [--parts arms,mmld] [--limit-docs N]
                                   GPU (ORCHESTRATOR): all Stage-A arms → research/paq_alr/stage_a_eval.json.
+  --stage-a-eval --ckpt PATH --parts ldu [--limit-docs N] [--ldu-skip-bare]
+                                  GPU (ORCHESTRATOR): the longdocurl DEV MANDATE screen (80 pin docs, 463 q)
+                                  at the PIN's target_tokens. Arms: adapter-ON V0@5% / anchored adapter-OFF
+                                  V0@5% / bare-frozen paqkv@5% (S.build_full_inputs — the topup path, cross-
+                                  checks the cached 0.5315); ColQwen2 = the CACHED retrieval_fresh per-query
+                                  accuracy (0.5124; never re-run). RAW decodes retained per arm per query →
+                                  research/paq_alr/ldu_screen_raw.jsonl (append/resumable; stage_a_eval.json
+                                  is NOT touched when parts==ldu).
   --stage-a-verdict               CPU: the 6 frozen gates via paq.cluster_lb95 → GO/NO-GO.
+  --ldu-verdict                   CPU: longdocurl mandate verdict — doc-cluster LB95 for adapter-on − rf
+                                  (strict AND format-insensitive), − anchored-off, − bare-frozen; per-arm
+                                  means; bare-vs-cached-topup cross-check → research/paq_alr/ldu_verdict.json.
 """
 from __future__ import annotations
 
@@ -92,6 +103,9 @@ DATA_OUT = f"{ALR_DIR}/alr_train_data.json"
 COLQ_SCORES = f"{ALR_DIR}/alr_colqwen_scores.json"
 EVAL_OUT = f"{ALR_DIR}/stage_a_eval.json"
 VERDICT_OUT = f"{ALR_DIR}/stage_a_verdict.json"
+LDU_RAW = f"{ALR_DIR}/ldu_screen_raw.jsonl"            # longdocurl DEV screen: RAW decodes + scores (Sol's ask)
+LDU_META = f"{ALR_DIR}/ldu_screen_meta.json"
+LDU_VERDICT_OUT = f"{ALR_DIR}/ldu_verdict.json"
 CKPT_ROOT = f"{ALR_DIR}/ckpt"
 STAGE_SUBDIR = "_alr_mpdocvqa"                         # staged under K.IMAGE_ROOT/_alr_mpdocvqa/<doc>/<sig>/pK.jpg
 OCR_CACHE = f"{A.CACHE_DIR}/mpdocvqa_val_pages.jsonl"  # phase-1 tesseract text per val page (927 docs)
@@ -103,7 +117,14 @@ ALLOWED_LRS = (1e-4, 3e-4)                             # FROZEN LR sweep: ≤2 v
 SEED = 0                                               # ONE seed for the kill-screen
 EPOCHS = 2
 ACCUM = 8                                              # grad-accumulation examples per optimizer step
-TRAIN_TARGET_TOKENS = 32768                            # render budget for training docs (OOM valve via --target-tokens)
+CKPT_EVERY = 5                                          # checkpoint frequency (units) — fresh-process relaunch safe
+TRAIN_TARGET_TOKENS = 14336                            # render budget for training docs. MP-DocVQA/DUDE docs are
+                                                       # short (2-20p); 32K was overkill AND memory-heavy. 14K keeps
+                                                       # full-page fidelity for these docs; OOM valve --target-tokens.
+LOC_WEIGHT_DEFAULT = 0.0                                # λ_loc OFF for the mini (codex: answer-only is the PRIMARY
+                                                       # signal; L_loc over-regularizes AND its eager full-attention
+                                                       # capture over the train context was the 94 GiB OOM). >0 only
+                                                       # for FULL training with a memory-efficient L_loc reimpl.
 W_ANS = 2.0                                            # L_gen answer-token upweight ("answer upweighted")
 LAM_STRUCT = 0.2                                       # protocol v2 annealed targets
 LAM_CONS = 0.1
@@ -122,6 +143,13 @@ MIN_PAGES_TRAIN, MAX_PAGES = 4, 20                     # unit size for TRAINING 
                                                        # docs (DUDE train+val: 1,666 such docs pre-provenance;
                                                        # MP-DocVQA train: 2,453). With only the val pool the
                                                        # old mini behavior needs --min-pages-train 2.
+MAX_WINDOW_PAGES = 16                                  # HARD page-count cap per render window. DUDE docs run to
+                                                       # 100+ pages; rendering ALL pages blows the total-token
+                                                       # budget (a single prefill KV → ~90 GiB OOM). A gold-
+                                                       # centered window of ≤16 pages + the per-page pixel cap in
+                                                       # build_alr_inputs bounds total context to ≈0.8*
+                                                       # target_tokens (~11-13K @ 14336) — the same hard-cap
+                                                       # discipline the ≤52K confirm-pin docs used in identity.
 MAX_Q_PER_UNIT = 6
 MAX_VARIANTS = 3                                        # ≤3 curriculum mask variants per (train unit, query)
 EVAL_R = 0.05                                          # frozen PAQ V0 budget at eval (matches the shipped screen)
@@ -266,6 +294,40 @@ def score_multihop(pred_text: str, answers1: List[str], answers2: List[str]) -> 
     return float(hit1 and hit2)
 
 
+def ldu_containment(answer, answer_format, pred: str) -> float:
+    """Normalized-containment credit: 1.0 iff the normalized gold string occurs verbatim inside the normalized
+    prediction (mmlb normalize_answer: lowercase, no punctuation/articles, collapsed whitespace). List format →
+    mean over elements. PURE / CPU-selftested."""
+    fmt = answer_format or "String"
+    if fmt == "List":
+        try:
+            gt_list = json.loads(answer)
+        except (ValueError, TypeError):
+            gt_list = [answer]
+        if not gt_list:
+            return 0.0
+        return sum(ldu_containment(str(g), "String", pred) for g in gt_list) / len(gt_list)
+    g = mmlb_scoring.normalize_answer(str(answer))
+    p = mmlb_scoring.normalize_answer(pred)
+    return float(bool(g) and g in p)
+
+
+def score_ldu(item: Dict, raw_text: str, parse_trace: bool) -> Tuple[float, float]:
+    """(strict, relaxed) for one longdocurl decode. STRICT = the frozen mmlb docqa scorer under each arm's
+    SHIPPED convention (adapter trace decodes go through parse_final_answer first — exactly the mmld cell;
+    frozen plain-answer decodes pass through raw — exactly the topup dec()). RELAXED (Sol: separate
+    format-vs-content) = strict FLOORED by normalized-containment on a trace-AND-'Answer:'-tolerant parse of
+    the same text; numeric formats are already extraction-based in the strict scorer, so relaxed − strict
+    isolates pure FORMAT loss (verbosity / scaffold echo), never content. relaxed ≥ strict ALWAYS."""
+    strict = float(mmlb_scoring.score_item(
+        "docqa", parse_final_answer(raw_text) if parse_trace else raw_text, item))
+    pred = parse_final_answer(raw_text)                              # trace-tolerant (no-op on plain answers)
+    pp = mmlb_scoring.parse_output(pred)                             # 'Answer:'-prefix-tolerant
+    pred = pp if pp is not None else pred
+    relaxed = max(strict, ldu_containment(item["answer"], item.get("answer_format"), pred))
+    return strict, relaxed
+
+
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 # 2. PURE — curriculum mask construction over the frozen block partition (CPU-selftested)
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -338,6 +400,36 @@ def eval_gold_spec(doc: str, sig: str, qid: str) -> Dict:
     """Deterministic GOLD-restricted eval mask (gate 1): the gold-fragmented recipe, seeds from the query id."""
     return {"stratum": "gold_fragmented", "v": VIS_LO + (_sha_int(f"v:{doc}:{sig}:{qid}") % 1000) / 1000.0
             * (VIS_HI - VIS_LO), "gseed": _sha_int(f"g:{doc}:{sig}:{qid}"), "dseed": _sha_int(f"d:{doc}:{sig}:{qid}")}
+
+
+def page_window(n_pages: int, must_include: Sequence[int], cap: int = MAX_WINDOW_PAGES,
+                seed: int = 0) -> List[int]:
+    """Deterministic GOLD-centered page window (≤ cap pages) into a doc's full page list. ALWAYS includes every
+    must-include (gold) page that fits; fills the rest with the closest neighbors (context around the evidence),
+    seeded tie-break for the far tail. Returns SORTED original page indices. No-op (all pages) when n_pages ≤
+    cap. This is the HARD page-count cap that bounds a 100+ page DUDE doc's render (the ~90 GiB prefill OOM).
+    Pure / CPU-selftested."""
+    must = sorted({p for p in must_include if 0 <= p < n_pages})
+    if n_pages <= cap:
+        return list(range(n_pages))
+    sel = list(must[:cap])                                       # guard: gold set alone must never exceed cap
+    sel_set = set(sel)
+    rng = random.Random(seed)
+    ref = must or [n_pages // 2]                                 # no gold (shouldn't happen in train) → center
+    cand = [p for p in range(n_pages) if p not in sel_set]
+    cand.sort(key=lambda p: (min(abs(p - g) for g in ref), rng.random()))   # nearest-to-gold first; seeded ties
+    for p in cand:
+        if len(sel) >= cap:
+            break
+        sel.append(p)
+    return sorted(sel)
+
+
+def remap_pages(pages: Sequence[int], window: Sequence[int]) -> List[int]:
+    """Remap ORIGINAL page indices to positions within the (sorted) render window; drop any not in the window.
+    runs/blocks are indexed by RENDER order = sorted(window), so mask gold_pages/hard_pages must use these."""
+    pos = {p: j for j, p in enumerate(window)}
+    return sorted(pos[p] for p in pages if p in pos)
 
 
 def colqwen_pages_for_budget(page_scores: List[float], page_ntok: List[int], min_tokens: int) -> List[int]:
@@ -457,6 +549,71 @@ def stage_a_gates(arms_rows: List[Dict], mmld_rows: List[Dict], n_boot: int = 10
                                        "anchor_only_effect": anchor_attr}}
     return {"verdict": "GO" if all(g["pass"] for g in gates.values()) else "NO-GO", "gates": gates,
             "n_arms_rows": len(arms_rows), "n_mmld_rows": len(mmld_rows)}
+
+
+def ldu_gates(rows: List[Dict], n_boot: int = 10000) -> Dict:
+    """PURE verdict math for the longdocurl DEV MANDATE screen. rows: per-query dicts {cell, doc_name, qi,
+    adapter_on[, adapter_on_rx], anchored_off[, anchored_off_rx], bare[, bare_rx], rf, full, oracle
+    [, paqkv_cached]}; None/absent = not decoded. Instrument = paq.cluster_lb95 (doc-cluster paired bootstrap;
+    lb95 = 2.5th pct — one-sided 97.5% bound). BEAT ⇔ mandate delta > 0 AND lb95 > 0.
+
+    MANDATE (adapter_on − rf): ADVERSARIAL coverage — every row with a cached rf counts; a missing adapter
+    decode scores 0 (the frozen screen's 'missing method row → method 0' rule). All other contrasts are
+    complete-case. mandate_relaxed CAVEAT: cached ColQwen2 raw text does NOT exist, so the relaxed rescore
+    applies to the ADAPTER side only — a format-headroom DIAGNOSTIC (upper bound), NEVER a mandate pass."""
+    import paq as P
+
+    def _cc(keys):
+        return [r for r in rows if all(r.get(k) is not None for k in keys)]
+
+    def _cmp(sub, a, b, **extra):
+        return ({**P.cluster_lb95(sub, a, b, n_boot=n_boot), **extra}) if sub else None
+
+    mrows = [{**r, "adapter_on": r["adapter_on"] if r.get("adapter_on") is not None else 0.0,
+              "adapter_on_rx": r["adapter_on_rx"] if r.get("adapter_on_rx") is not None else 0.0}
+             for r in rows if r.get("rf") is not None]
+    n_imputed = sum(1 for r in rows if r.get("rf") is not None and r.get("adapter_on") is None)
+    comparisons = {
+        "mandate_strict": _cmp(mrows, "adapter_on", "rf",
+                               note="THE mandate test: adapter-on V0@5% − cached ColQwen2 retrieval_fresh"),
+        "mandate_relaxed": _cmp(mrows, "adapter_on_rx", "rf",
+                                note="DIAGNOSTIC ONLY: relaxed applies to the adapter side; cached rf stays "
+                                     "strict (no raw text) — format headroom, not a mandate pass"),
+        "beyond_anchors_strict": _cmp(_cc(("adapter_on", "anchored_off")), "adapter_on", "anchored_off",
+                                      note="adapter value beyond the page anchors (Sol), same render+mask"),
+        "beyond_anchors_relaxed": _cmp(_cc(("adapter_on_rx", "anchored_off_rx")), "adapter_on_rx",
+                                       "anchored_off_rx", note="fair: relaxed on BOTH sides"),
+        "vs_bare_strict": _cmp(_cc(("adapter_on", "bare")), "adapter_on", "bare",
+                               note="vs fresh bare-frozen paqkv@5% (no adapter, no anchors; topup render)"),
+        "vs_bare_relaxed": _cmp(_cc(("adapter_on_rx", "bare_rx")), "adapter_on_rx", "bare_rx",
+                                note="fair: relaxed on BOTH sides"),
+        "vs_bare_cached": _cmp(_cc(("adapter_on", "paqkv_cached")), "adapter_on", "paqkv_cached",
+                               note="vs the CACHED topup paqkv@5% per-query accuracy (always available)"),
+        "anchors_only": _cmp(_cc(("anchored_off", "bare")), "anchored_off", "bare",
+                             note="anchor(+render-cap) effect alone: frozen model, anchored vs topup render"),
+    }
+
+    def _mean(k):
+        v = [r[k] for r in rows if r.get(k) is not None]
+        return {"n": len(v), "mean": sum(v) / len(v)} if v else None
+
+    means = {k: _mean(k) for k in ("adapter_on", "adapter_on_rx", "anchored_off", "anchored_off_rx",
+                                   "bare", "bare_rx", "paqkv_cached", "rf", "full", "oracle")}
+    cc = _cc(("bare", "paqkv_cached"))
+    crosscheck = None
+    if cc:
+        d = [r["bare"] - r["paqkv_cached"] for r in cc]
+        crosscheck = {"n": len(cc), "mean_fresh": sum(r["bare"] for r in cc) / len(cc),
+                      "mean_cached": sum(r["paqkv_cached"] for r in cc) / len(cc),
+                      "mean_abs_diff": sum(abs(x) for x in d) / len(cc),
+                      "exact_agree_frac": sum(1 for x in d if abs(x) < 1e-9) / len(cc),
+                      "note": "fresh bare-frozen decode vs the cached topup paqkv_0.05 (expected ≈0.5315)"}
+    m = comparisons["mandate_strict"]
+    beat = m is not None and m["delta"] > 0 and m["lb95"] > 0
+    return {"verdict": "BEAT" if beat else "NO-BEAT",
+            "n_rows": len(rows), "n_docs": len({r["doc_name"] for r in rows}),
+            "n_mandate_rows": len(mrows), "n_adapter_imputed_zero": n_imputed,
+            "comparisons": comparisons, "means": means, "crosscheck_bare_vs_cached_topup": crosscheck}
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -872,17 +1029,60 @@ def render_alr_context(item: Dict, keep_idx: Sequence[int]) -> Tuple[str, List[s
     return tpl["user"].format(context=ctx, question=q), imgs, q, tpl["system"]
 
 
-def build_alr_inputs(proc, model, item, keep_pages, target_tokens):
-    """S.build_full_inputs with the anchored renderer (same pixel-cap math — reproducible token stream)."""
-    txt, imgs, q, sysp = render_alr_context(item, keep_pages)
-    n_img = max(1, len(imgs))
-    per_img_tokens = max(64, int(0.8 * target_tokens) // n_img)
-    content = S._split_interleave(txt, imgs, per_img_tokens * 28 * 28)
-    messages = [{"role": "user", "content": content},
-                {"role": "assistant", "content": [{"type": "text", "text": sysp}]}]
-    inputs = proc.apply_chat_template(messages, tokenize=True, add_generation_prompt=False,
-                                      continue_final_message=True, return_dict=True,
-                                      return_tensors="pt").to(model.device)
+def coarse_pil(path: str, page_tokens: int):
+    """PHYSICALLY downscale a page image to ≈ page_tokens visual tokens (Qwen3VLProcessor IGNORES per-content
+    max_pixels — the PROVEN c1_selector.coarse_image path). Qwen3-VL: tokens ≈ (H/28)·(W/28)/4 (2×2 spatial
+    merge), so a square page at longest-side S px → S²/(28²·4) tokens; solve S = √(page_tokens·4)·28 and resize
+    the longest side to S (DOWNSCALE only). Portrait pages land BELOW page_tokens (upper bound). CPU-testable."""
+    from PIL import Image
+    side = max(28, int((max(1, page_tokens) * 4) ** 0.5) * 28)
+    im = Image.open(path).convert("RGB") if isinstance(path, str) else path.convert("RGB")
+    w, h = im.size
+    scale = side / max(w, h)
+    if scale < 1.0:
+        im = im.resize((max(28, int(w * scale)), max(28, int(h * scale))), Image.LANCZOS)
+    return im
+
+
+def _split_interleave_pil(text: str, pil_images: List) -> List[Dict]:
+    """Like S._split_interleave but embeds already-resized PIL objects (NOT paths+max_pixels), so the physical
+    downscale — not the ignored max_pixels — is what bounds the token count."""
+    parts = re.split(r"(<image>)", text)
+    content, k = [], 0
+    for c in parts:
+        if c == "<image>":
+            content.append({"type": "image", "image": pil_images[k]}); k += 1
+        elif c:
+            content.append({"type": "text", "text": c})
+    assert k == len(pil_images), f"image count mismatch {k} vs {len(pil_images)}"
+    return content
+
+
+def build_alr_inputs(proc, model, item, keep_pages, target_tokens, headroom: float = 0.8,
+                     max_ctx_mult: float = 1.05):
+    """Anchored render with a HARD total-token cap enforced by PHYSICAL per-page downscaling (the processor
+    ignores max_pixels — the ~4K-tokens/page / 36K-ctx / 90 GiB-OOM bug). Per-page budget ≈
+    headroom*target/len(keep_pages); an adaptive loop shrinks the resolution further if the realized ctx_end
+    still exceeds max_ctx_mult*target (pathological aspect ratios) — guaranteeing ctx_end ≤ ~1.05*target."""
+    txt, img_paths, q, sysp = render_alr_context(item, keep_pages)
+    n_img = max(1, len(img_paths))
+    img_tok = model.config.image_token_id
+    page_tokens = max(64, int(headroom * target_tokens) // n_img)
+    inputs = None
+    for _attempt in range(4):
+        pils = [coarse_pil(p, page_tokens) for p in img_paths]
+        content = _split_interleave_pil(txt, pils)
+        messages = [{"role": "user", "content": content},
+                    {"role": "assistant", "content": [{"type": "text", "text": sysp}]}]
+        inputs = proc.apply_chat_template(messages, tokenize=True, add_generation_prompt=False,
+                                          continue_final_message=True, return_dict=True,
+                                          return_tensors="pt").to(model.device)
+        ids = inputs["input_ids"][0].tolist()
+        runs = C1.image_token_runs(ids, img_tok)
+        ctx_end = runs[-1][1] if runs else len(ids)
+        if ctx_end <= int(max_ctx_mult * target_tokens) or page_tokens <= 64:
+            break
+        page_tokens = max(64, int(page_tokens * (max_ctx_mult * target_tokens) / ctx_end * 0.95))  # shrink + retry
     return inputs, sysp
 
 
@@ -913,6 +1113,29 @@ def tf_mask(allowed_ctx: List[bool], ctx_end: int, N: int, dtype, dev):
     ctxblk = allowed_t.view(1, 1, 1, ctx_end).expand(1, 1, N, ctx_end)
     causal = torch.tril(torch.ones(N, N, dtype=torch.bool, device=dev)).view(1, 1, N, N)
     return S._add_mask(torch.cat([ctxblk, causal], dim=-1), dtype, dev)
+
+
+def detach_doc_cache(past):
+    """Sever the retained doc KV cache from any autograd graph (in-place reassign to DETACHED tensors).
+
+    THE SHARED-CACHE GRAPH BUG: a GRAD teacher-forced forward makes `layer.keys = cat(doc_kv, suffix_kv)` where
+    suffix_kv requires grad (LoRA-adapted q feeds k/v inputs) → the cat carries a grad_fn. `past.crop(ctx_end)`
+    then leaves `layer.keys` a *view into that forward's graph*. The single `past` is REUSED across a unit's
+    examples, so example 2's forward cats onto example 1's grad-view → the two loss graphs become linked;
+    example 2's `.backward()` then walks into example 1's ALREADY-FREED graph → "backward a second time /
+    saved tensors freed". Detaching after every crop makes the doc KV a constant leaf (no grad_fn) → each
+    example's forward+backward graph is INDEPENDENT. `.detach()` shares storage (no clone) so memory stays flat
+    while keeping the cat storage alive via the cache's own reference (never double-freed)."""
+    if hasattr(past, "layers"):
+        for l in past.layers:
+            if getattr(l, "keys", None) is not None:
+                l.keys = l.keys.detach()
+            if getattr(l, "values", None) is not None:
+                l.values = l.values.detach()
+    else:
+        if getattr(past, "key_cache", None) is not None:
+            past.key_cache = [k.detach() if k is not None else k for k in past.key_cache]
+            past.value_cache = [v.detach() if v is not None else v for v in past.value_cache]
 
 
 def tf_teacher_logits(model, inputs, past, full_pos, ctx_end, allowed_ctx, teacher_ids,
@@ -946,13 +1169,15 @@ def tf_teacher_logits(model, inputs, past, full_pos, ctx_end, allowed_ctx, teach
         with ctxmgr:
             out = model(input_ids=tf_ids, position_ids=tf_pos, attention_mask=mask,
                         past_key_values=past, use_cache=True)
-            logits = out.logits[0, Ssz - 1: Ssz + G - 1].float()
+            logits = out.logits[0, Ssz - 1: Ssz + G - 1].float()      # fp32 copy → own storage, detached from out
+            del out                                                   # drop the CausalLMOutput (full logits + past ref)
     finally:
         for h in handles:
             h.remove()
         if capture_attn_layers:
             model.set_attn_implementation("sdpa")
         past.crop(ctx_end)
+        detach_doc_cache(past)               # sever the grad-view so the NEXT example's graph is independent
     return logits, cap, Ssz
 
 
@@ -986,9 +1211,12 @@ def load_model_qlora4():
     return model, proc
 
 
-def _teacher_ids(proc, variant: str, q: Dict, unit_pids: List[str], mh: Optional[Dict] = None,
-                 mask_info: Optional[Dict] = None):
-    """(teacher_ids, weights, struct_mask). Trace targets per F1/F4; ansonly = answer tokens only (F8)."""
+def _teacher_ids(proc, variant: str, q: Dict, mh: Optional[Dict] = None,
+                 visible_gold_orig: Optional[set] = None):
+    """(teacher_ids, weights, struct_mask). Trace targets per F1/F4; ansonly = answer tokens only (F8).
+    Trace `<page_id>N</page_id>` anchors use ORIGINAL 1-based page numbers (matching render_alr_context's
+    anchors, which are original-page-based even under windowing). `visible_gold_orig` = set of ORIGINAL page
+    indices whose gold is actually visible under the realized mask (drives the multi-hop absent-hop target)."""
     tok = proc.tokenizer
     eos = tok.eos_token_id
     answer = q["answers"][0]
@@ -997,7 +1225,7 @@ def _teacher_ids(proc, variant: str, q: Dict, unit_pids: List[str], mh: Optional
         ids = ids_a + [eos]
         return ids, torch.ones(len(ids)), torch.zeros(len(ids), dtype=torch.bool)
     if mh is not None:
-        vis = set((mask_info or {}).get("visible_gold_pages", []))
+        vis = set(visible_gold_orig or ())
         g1, g2 = q["gold"], mh["gold"]
         both = g1 in vis and g2 in vis
         if both:
@@ -1048,9 +1276,15 @@ def _load_ckpt(path: str, lora, opt) -> Optional[Dict]:
 def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
           target_tokens: int = TRAIN_TARGET_TOKENS, accum: int = ACCUM,
           limit_docs: Optional[int] = None, max_examples: Optional[int] = None,
-          loc_layers: Sequence[int] = LOC_LAYERS):
+          loc_layers: Sequence[int] = LOC_LAYERS, loc_weight: float = LOC_WEIGHT_DEFAULT,
+          max_units: Optional[int] = None):
     """Doc-major mini training: ONE frozen no-grad prefill per doc-unit reused across its masked variants;
-    suffix-only teacher-forced steps; cache cropped after every forward. Checkpointed at doc granularity."""
+    suffix-only teacher-forced steps; cache cropped after every forward. Checkpointed at doc granularity.
+
+    L_gen (answer, upweighted) + L_struct + L_cons on SDPA. L_loc is OFF by default (loc_weight=0): its eager
+    full-attention capture over the train context retains a per-layer (H,N,kv) score tensor in the backward
+    graph across all decoder layers (LoRA-q feeds every layer's attention) — the 94 GiB OOM. Enable it (>0)
+    only for FULL training after a memory-efficient reimplementation (no eager full-attention capture)."""
     assert variant in ("alr", "ansonly"), variant
     assert any(abs(lr - a) < 1e-12 for a in ALLOWED_LRS), f"lr {lr} not in the FROZEN sweep {ALLOWED_LRS}"
     if not os.path.exists(".haste_gpu.lock"):
@@ -1080,6 +1314,7 @@ def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
           f"{total_examples // max(1, epochs)} resume@epoch={state['epoch']} unit_ptr={state['unit_ptr']}",
           flush=True)
 
+    units_this_seg = 0                                              # units processed THIS process invocation
     for epoch in range(state["epoch"], epochs):
         order = list(unit_keys)
         random.Random(1000 + epoch).shuffle(order)
@@ -1089,17 +1324,41 @@ def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
             exs = list(by_unit[key])
             random.Random(_sha_int(f"exorder:{key}:{epoch}")).shuffle(exs)
             t_doc = time.time()
+            if torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats()
+            # ── HARD page-count cap: a gold-centered window covering EVERY example's gold page(s) for this
+            #    unit (≤ MAX_WINDOW_PAGES). Bounds a 100+ page DUDE doc's render (the ~90 GiB prefill OOM). ──
+            unit_gold = set()
+            for e in exs:
+                unit_gold.add(next(qq for qq in u["queries"] if qq["qid"] == e["qid"])["gold"])
+                if e.get("qid2"):
+                    unit_gold.add(next(qq for qq in u["queries"] if qq["qid"] == e["qid2"])["gold"])
+            window = page_window(u["n_pages"], unit_gold, MAX_WINDOW_PAGES, seed=_sha_int(f"win:{key}"))
             # ── ONE prefill per unit (frozen no-grad forward; adapter structurally inactive on prefill) ──
             q0 = u["queries"][0]
             item0 = unit_item(u, q0["question"], q0["answers"][0])
-            inputs0, _ = build_alr_inputs(proc, model, item0, list(range(u["n_pages"])), target_tokens)
-            ids0 = inputs0["input_ids"][0].tolist()
-            runs = C1.image_token_runs(ids0, img_tok)
-            ctx_end = runs[-1][1]
-            blocks = S.stripe_blocks(runs, S.BLOCK)
-            fp0 = S.full_positions(model, inputs0, img_tok)
-            lora.enabled = False
-            past = S.prefill_context(model, inputs0, fp0, ctx_end)
+            inputs0 = past = None
+            try:
+                inputs0, _ = build_alr_inputs(proc, model, item0, window, target_tokens)
+                ids0 = inputs0["input_ids"][0].tolist()
+                runs = C1.image_token_runs(ids0, img_tok)
+                ctx_end = runs[-1][1]
+                blocks = S.stripe_blocks(runs, S.BLOCK)
+                fp0 = S.full_positions(model, inputs0, img_tok)
+                lora.enabled = False
+                past = S.prefill_context(model, inputs0, fp0, ctx_end)
+                detach_doc_cache(past)                               # belt: doc KV is a CONSTANT leaf for all examples
+            except Exception as e:                                   # noqa: BLE001 — one bad/oversize doc must
+                del inputs0, item0, past                             # not kill a long unattended run
+                torch.cuda.empty_cache()
+                print(f"  [train] SKIP oversize doc {key} pages={u['n_pages']} window={len(window)} "
+                      f"({'OOM' if A._is_oom(e) else 'ERR'}: {str(e)[:80]})", flush=True)
+                state.update({"epoch": epoch, "unit_ptr": ui + 1}); units_this_seg += 1
+                if max_units and units_this_seg >= max_units:
+                    _save_ckpt(ckpt_dir, lora, opt, state); return
+                continue
+            del inputs0, item0                                       # LEAK FIX: free the doc pixel_values + ids
+            torch.cuda.empty_cache()                                 # right after prefill (KV is in `past` now)
             n_step = 0
             for ex in exs:
                 curriculum_t = state["global_ex"] / max(1, total_examples)
@@ -1108,29 +1367,39 @@ def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
                       if ex.get("qid2") else None)
                 if mh is not None:
                     question = f"Answer both parts. (1) {q['question']} (2) {mh['question']}"
-                    gold_pages = [q["gold"], mh["gold"]]
+                    gold_orig = [q["gold"], mh["gold"]]
                     if random.Random(ex["gseed"] + int(curriculum_t * 1e6)).random() < 0.5 * curriculum_t:
-                        gold_pages = [q["gold"]]                      # second hop ABSENT (F4 anneal 1.0→0.5)
+                        gold_orig = [q["gold"]]                       # second hop ABSENT (F4 anneal 1.0→0.5)
                 else:
                     question = q["question"]
-                    gold_pages = [q["gold"]]
+                    gold_orig = [q["gold"]]
+                gold_win = remap_pages(gold_orig, window)             # ORIGINAL page idx → render-order (mask) idx
+                hard_win = remap_pages(q.get("hard_pages", []), window)
                 item = unit_item(u, question, q["answers"][0])
-                inputs, _ = build_alr_inputs(proc, model, item, list(range(u["n_pages"])), target_tokens)
+                inputs, _ = build_alr_inputs(proc, model, item, window, target_tokens)
                 if inputs["input_ids"][0].tolist()[:ctx_end] != ids0[:ctx_end]:
                     print(f"  [train] {key} q{ex['qid']}: ctx prefix NOT query-stable — SKIP", flush=True)
-                    continue
+                    del inputs; continue
                 fp = S.full_positions(model, inputs, img_tok)
+                # LEAK FIX: the suffix-only teacher-forced forward reads ONLY inputs['input_ids'][ctx_end:] +
+                # the retained `past` (doc images already prefilled). The per-example render's doc pixel_values
+                # are never used again → drop the big GPU tensor now (leaves input_ids/grid_thw for indexing).
+                if "pixel_values" in inputs:
+                    del inputs["pixel_values"]
                 tok_scores = None
                 if ex["stratum"] == "paq_noisy":
                     lora.enabled = False                              # frozen-V0 mask: base attention, no adapter
                     tok_scores = S.preview_tok_scores(model, proc, past, ctx_end, fp, question, scorer="v0")
-                allowed, info = build_mask(ctx_end, runs, blocks, gold_pages, ex, tok_scores=tok_scores,
-                                           hard_pages=q.get("hard_pages"), curriculum_t=curriculum_t)
+                allowed, info = build_mask(ctx_end, runs, blocks, gold_win, ex, tok_scores=tok_scores,
+                                           hard_pages=hard_win, curriculum_t=curriculum_t)
                 state["vis_hist"][f"{info['realized_v']:.2f}"] = \
                     state["vis_hist"].get(f"{info['realized_v']:.2f}", 0) + 1
-                teacher_ids, w, struct_m = _teacher_ids(proc, variant, q, u["page_ids"], mh=mh, mask_info=info)
-                lam_loc = anneal_loc(curriculum_t) if variant == "alr" else 0.0
-                cap_layers = loc_layers if (variant == "alr" and lam_loc > 0) else None
+                visible_gold_orig = {window[j] for j in info["visible_gold_pages"]}   # render idx → ORIGINAL page
+                teacher_ids, w, struct_m = _teacher_ids(proc, variant, q, mh=mh,
+                                                        visible_gold_orig=visible_gold_orig)
+                lam_loc = (anneal_loc(curriculum_t, min(LOC_START, loc_weight), loc_weight)
+                           if (variant == "alr" and loc_weight > 0) else 0.0)
+                cap_layers = loc_layers if lam_loc > 0 else None      # None => SDPA, no eager capture (mini default)
                 lora.enabled = True; lora.ctx_end = ctx_end; lora.train()
                 logits, cap, Ssz = tf_teacher_logits(model, inputs, past, fp, ctx_end, allowed, teacher_ids,
                                                      capture_attn_layers=cap_layers, grad=True)
@@ -1142,7 +1411,7 @@ def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
                     if ls is not None:
                         loss = loss + LAM_STRUCT * ls; terms["struct"] = float(ls)
                     if cap:
-                        vis_gold = [p for p in gold_pages if p in set(info["visible_gold_pages"])]
+                        vis_gold = [p for p in gold_win if p in set(info["visible_gold_pages"])]
                         gv, cv = gold_visible_vector(ctx_end, runs, vis_gold, allowed, logits.device)
                         # attention rows that PREDICT teacher tokens = positions [Ssz-1, Ssz+G-1) (same slice
                         # as the CE logits); restrict to ANSWER rows (~struct_m). Auxiliary term (annealed;
@@ -1157,35 +1426,49 @@ def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
                         else:
                             state["n_loc_skipped"] += 1
                     if ex.get("pair_dseed") is not None:
-                        allowed_b, info_b = build_mask(ctx_end, runs, blocks, gold_pages,
+                        allowed_b, info_b = build_mask(ctx_end, runs, blocks, gold_win,
                                                        {**ex, "dseed": ex["pair_dseed"]},
-                                                       hard_pages=q.get("hard_pages"), curriculum_t=curriculum_t)
+                                                       hard_pages=hard_win, curriculum_t=curriculum_t)
                         assert info_b["visible_gold_pages"] == info["visible_gold_pages"]  # EXACT equivalence
                         logits_b, _, _ = tf_teacher_logits(model, inputs, past, fp, ctx_end, allowed_b,
                                                            teacher_ids, grad=True)
                         am = ~struct_m
                         lc = sym_kl(logits[am], logits_b[am])
                         loss = loss + LAM_CONS * lc; terms["cons"] = float(lc)
-                (loss / accum).backward()
+                        del logits_b
+                (loss / accum).backward()                              # frees THIS example's graph
                 n_step += 1
                 state["global_ex"] += 1
                 state["losses"].append({"e": epoch, "t": round(curriculum_t, 4), **{k: round(v, 4)
                                                                                    for k, v in terms.items()}})
                 if n_step % accum == 0:
                     opt.step(); opt.zero_grad(set_to_none=True)
-                del logits, loss
+                del logits, loss, cap, inputs, fp                     # drop ALL per-example GPU tensors
+                torch.cuda.empty_cache()                              # between examples: no graph retained here
             if n_step % accum:
                 opt.step(); opt.zero_grad(set_to_none=True)
             lora.eval(); lora.enabled = False
-            del past, inputs0
+            del past, fp0                                            # inputs0/item0 already freed after prefill
             torch.cuda.empty_cache()
             state.update({"epoch": epoch, "unit_ptr": ui + 1})
-            if (ui + 1) % 25 == 0 or ui + 1 == len(order):
+            units_this_seg += 1
+            alloc = pk = 0.0
+            if torch.cuda.is_available():
+                alloc = torch.cuda.memory_allocated() / 2 ** 30       # LIVE after cleanup — must be FLAT across units
+                pk = torch.cuda.max_memory_allocated() / 2 ** 30      # per-unit peak (reset at unit start)
+            # checkpoint every ≤5 units so a fresh-process relaunch always makes progress (belt-and-suspenders)
+            if (ui + 1) % CKPT_EVERY == 0 or ui + 1 == len(order):
                 _save_ckpt(ckpt_dir, lora, opt, state)
-            if (ui + 1) % 5 == 0:
-                recent = state["losses"][-64:]
-                print(f"  [train e{epoch}] {ui + 1}/{len(order)} units | gen={sum(x['gen'] for x in recent) / len(recent):.3f} "
-                      f"({time.time() - t_doc:.0f}s/unit)", flush=True)
+            recent = state["losses"][-64:] or [{"gen": 0.0}]
+            print(f"  [train e{epoch}] unit {ui + 1}/{len(order)} (seg {units_this_seg}) "
+                  f"pages={u['n_pages']}→win{len(window)} ctx={ctx_end} | "
+                  f"gen={sum(x['gen'] for x in recent) / len(recent):.3f} | "
+                  f"mem live={alloc:.2f} GiB peak={pk:.2f} GiB ({time.time() - t_doc:.0f}s/unit)", flush=True)
+            if max_units and units_this_seg >= max_units:
+                _save_ckpt(ckpt_dir, lora, opt, state)
+                print(f"[train] --max-units {max_units} reached (unit_ptr={ui + 1}); checkpointed + EXIT for a "
+                      f"fresh-process relaunch (resume continues from here).", flush=True)
+                return
         state.update({"epoch": epoch + 1, "unit_ptr": 0})
         _save_ckpt(ckpt_dir, lora, opt, state)
     _save_ckpt(ckpt_dir, lora, opt, state)
@@ -1198,9 +1481,12 @@ def train(variant: str, lr: float, epochs: int = EPOCHS, resume: bool = True,
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
 def colqwen_scores(limit_docs: Optional[int] = None, out_path: str = COLQ_SCORES):
-    """ColQwen2 (local HF cache) page scores for every eval-plan (doc,query): pages embedded once per unit.
-    Mirrors paq_retrieval_arms Phase A. Writes {unit_key: {qid: [score per page]}}."""
-    S._ipv4(); os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    """ColQwen2 page scores for every eval-plan (doc,query): pages embedded once per unit. Mirrors
+    paq_retrieval_arms Phase A. Writes {unit_key: {qid: [score per page]}}.
+
+    NOTE: forces IPv4 but does NOT force HF offline — ColQwen2 weights may not be fully cached, so this step
+    needs IPv4-ONLINE (the orchestrator unsets HF_HUB_OFFLINE for it). No internal offline pin here."""
+    S._ipv4()
     from colpali_engine.models import ColQwen2, ColQwen2Processor
     from PIL import Image
     data = json.load(open(DATA_OUT))
@@ -1252,13 +1538,15 @@ def _decode(model, proc, inputs, past, fp, ctx_end, allowed, eset, lora, on: boo
 
 def stage_a_eval(ckpt: str, control_ckpt: Optional[str] = None, parts: Sequence[str] = ("arms", "mmld"),
                  limit_docs: Optional[int] = None, target_tokens: int = TRAIN_TARGET_TOKENS,
-                 r: float = EVAL_R, out_path: str = EVAL_OUT):
+                 r: float = EVAL_R, out_path: str = EVAL_OUT, ldu_run_bare: bool = True):
     """All Stage-A arms on the bf16 base (frozen loader — the identity-check configuration, F6).
 
     arms (off-benchmark doc-grouped val): per query, ONE anchored prefill; decodes ON+OFF under
       gold-restricted / frozen-V0 / ColQwen2-pages(budget-matched) / full masks (+ control-adapter gold/v0).
     mmld (gate 6): confirm-pin mmlongdoc docs; adapter-ON under frozen V0 @ r; acc(frozen) = the CACHED
-      shipped per-query baseline (F5) + an anchored adapter-OFF decode for anchor-effect attribution."""
+      shipped per-query baseline (F5) + an anchored adapter-OFF decode for anchor-effect attribution.
+    ldu (THE MANDATE screen): confirm-pin longdocurl DEV docs (all 80) at the PIN's target_tokens; raw
+      decodes retained → LDU_RAW; stage_a_eval.json is written ONLY when arms/mmld also ran."""
     if not os.path.exists(".haste_gpu.lock"):
         print("[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.")
     data = json.load(open(DATA_OUT))
@@ -1288,32 +1576,49 @@ def stage_a_eval(ckpt: str, control_ckpt: Optional[str] = None, parts: Sequence[
             key = f"{u['doc']}|{u['sig']}"
             uu = data["units"][key]
             t0 = time.time()
+            # HARD page cap: gold-centered window covering every eval query's gold page (same as train)
+            unit_gold = {q["gold"] for q in u["queries"]}
+            window = page_window(u["n_pages"], unit_gold, MAX_WINDOW_PAGES, seed=_sha_int(f"win:{key}"))
             q0 = u["queries"][0]
             item0 = unit_item(uu, q0["question"], q0["answers"][0])
-            inputs0, _ = build_alr_inputs(proc, model, item0, list(range(u["n_pages"])), target_tokens)
-            ids0 = inputs0["input_ids"][0].tolist()
-            runs = C1.image_token_runs(ids0, img_tok)
-            ctx_end = runs[-1][1]
-            blocks = S.stripe_blocks(runs, S.BLOCK)
-            fp0 = S.full_positions(model, inputs0, img_tok)
-            lora.enabled = False
-            past = S.prefill_context(model, inputs0, fp0, ctx_end)
+            inputs0 = past = None
+            try:
+                inputs0, _ = build_alr_inputs(proc, model, item0, window, target_tokens)
+                ids0 = inputs0["input_ids"][0].tolist()
+                runs = C1.image_token_runs(ids0, img_tok)
+                ctx_end = runs[-1][1]
+                blocks = S.stripe_blocks(runs, S.BLOCK)
+                fp0 = S.full_positions(model, inputs0, img_tok)
+                lora.enabled = False
+                past = S.prefill_context(model, inputs0, fp0, ctx_end)
+            except Exception as e:                                   # noqa: BLE001 — skip a bad/oversize doc
+                del inputs0, item0, past
+                torch.cuda.empty_cache()
+                print(f"  [arms] SKIP {key} pages={u['n_pages']} window={len(window)} "
+                      f"({'OOM' if A._is_oom(e) else 'ERR'})", flush=True)
+                continue
             page_ntok = [e - s for s, e in runs]
+            del inputs0, item0                                       # LEAK FIX (same as train): free doc pixels
+            torch.cuda.empty_cache()
             for q in u["queries"]:
                 item = unit_item(uu, q["question"], q["answers"][0])
-                inputs, _ = build_alr_inputs(proc, model, item, list(range(u["n_pages"])), target_tokens)
+                inputs, _ = build_alr_inputs(proc, model, item, window, target_tokens)
                 if inputs["input_ids"][0].tolist()[:ctx_end] != ids0[:ctx_end]:
-                    continue
+                    del inputs; continue
                 fp = S.full_positions(model, inputs, img_tok)
+                if "pixel_values" in inputs:                          # decode uses only input_ids[ctx_end:] + past
+                    del inputs["pixel_values"]
+                gold_win = remap_pages([q["gold"]], window)           # ORIGINAL page idx → render-order (mask) idx
                 # gold-restricted (gate 1) — deterministic spec
-                g_allowed, g_info = build_mask(ctx_end, runs, blocks, [q["gold"]], q["gold_spec"])
+                g_allowed, g_info = build_mask(ctx_end, runs, blocks, gold_win, q["gold_spec"])
                 # frozen V0 (gates 4+5) — base attention preview, adapter OFF
                 toks = S.preview_tok_scores(model, proc, past, ctx_end, fp, q["question"], scorer="v0")
                 sel = S.select_blocks(S.block_scores_from_tokens(toks, blocks), blocks, r)
                 v_allowed = S.allowed_from_blocks(ctx_end, runs, blocks, sel)
                 v_ntok = sum(blocks[i]["ntok"] for i in sel)
-                # ColQwen2 pages at ≥ the V0 realized budget (gate 5)
-                cscores = colq.get(key, {}).get(q["qid"])
+                # ColQwen2 pages at ≥ the V0 realized budget (gate 5); map full-page scores → window render order
+                cscores_full = colq.get(key, {}).get(q["qid"])
+                cscores = [cscores_full[p] for p in window] if cscores_full else None
                 c_pages = colqwen_pages_for_budget(cscores, page_ntok, v_ntok) if cscores else []
                 c_allowed = S.allowed_from_pages(ctx_end, runs, c_pages) if c_pages else v_allowed
                 f_allowed = [True] * ctx_end
@@ -1336,7 +1641,9 @@ def stage_a_eval(ckpt: str, control_ckpt: Optional[str] = None, parts: Sequence[
                                                       eset, lora, True), q["answers"])
                     _swap_to(main_ck)
                 out["arms_rows"].append(row)
-            del past
+                del inputs, fp
+                torch.cuda.empty_cache()
+            del past, fp0
             torch.cuda.empty_cache()
             print(f"  [arms] {key} q={len(u['queries'])} ({time.time() - t0:.0f}s)", flush=True)
             json.dump(out, open(out_path, "w"))                       # resumable-ish: partial results persisted
@@ -1349,17 +1656,29 @@ def stage_a_eval(ckpt: str, control_ckpt: Optional[str] = None, parts: Sequence[
             docs = docs[:limit_docs]
         for doc in docs:
             t0 = time.time()
+            # NO windowing here: the mmld NO-REGRESSION gate compares against the CACHED frozen `paq` baseline,
+            # which was rendered over ALL pages at the pin's target_tokens (the shipped config; ran in identity).
             q0 = doc["queries"][0]
             item0 = S._item_for_query(doc, q0)
-            inputs0, _ = build_alr_inputs(proc, model, item0, list(range(doc["n_pages"])),
-                                          doc["target_tokens"])
-            ids0 = inputs0["input_ids"][0].tolist()
-            runs = C1.image_token_runs(ids0, img_tok)
-            ctx_end = runs[-1][1]
-            blocks = S.stripe_blocks(runs, S.BLOCK)
-            fp0 = S.full_positions(model, inputs0, img_tok)
-            lora.enabled = False
-            past = S.prefill_context(model, inputs0, fp0, ctx_end)
+            inputs0 = past = None
+            try:
+                inputs0, _ = build_alr_inputs(proc, model, item0, list(range(doc["n_pages"])),
+                                              doc["target_tokens"])
+                ids0 = inputs0["input_ids"][0].tolist()
+                runs = C1.image_token_runs(ids0, img_tok)
+                ctx_end = runs[-1][1]
+                blocks = S.stripe_blocks(runs, S.BLOCK)
+                fp0 = S.full_positions(model, inputs0, img_tok)
+                lora.enabled = False
+                past = S.prefill_context(model, inputs0, fp0, ctx_end)
+            except Exception as e:                                   # noqa: BLE001 — defensive; frozen render fits
+                del inputs0, item0, past
+                torch.cuda.empty_cache()
+                print(f"  [mmld] SKIP {doc['doc_name'][:16]} n_pages={doc['n_pages']} "
+                      f"({'OOM' if A._is_oom(e) else 'ERR'})", flush=True)
+                continue
+            del inputs0, item0                                       # LEAK FIX (same as train): free doc pixels
+            torch.cuda.empty_cache()
             for qi, q in enumerate(doc["queries"]):
                 fro = cached.get((doc["doc_name"], str(qi)))
                 if fro is None:
@@ -1368,8 +1687,10 @@ def stage_a_eval(ckpt: str, control_ckpt: Optional[str] = None, parts: Sequence[
                 inputs, _ = build_alr_inputs(proc, model, item, list(range(doc["n_pages"])),
                                              doc["target_tokens"])
                 if inputs["input_ids"][0].tolist()[:ctx_end] != ids0[:ctx_end]:
-                    continue
+                    del inputs; continue
                 fp = S.full_positions(model, inputs, img_tok)
+                if "pixel_values" in inputs:                          # decode uses only input_ids[ctx_end:] + past
+                    del inputs["pixel_values"]
                 toks = S.preview_tok_scores(model, proc, past, ctx_end, fp, q["question"], scorer="v0")
                 sel = S.select_blocks(S.block_scores_from_tokens(toks, blocks), blocks, r)
                 allowed = S.allowed_from_blocks(ctx_end, runs, blocks, sel)
@@ -1382,13 +1703,21 @@ def stage_a_eval(ckpt: str, control_ckpt: Optional[str] = None, parts: Sequence[
                      "adapter_on": mmlb_scoring.score_item("docqa", parse_final_answer(on_txt), item),
                      "anchored_off": mmlb_scoring.score_item("docqa", off_txt, item),
                      "frozen_cached": fro})
-            del past
+                del inputs, fp
+                torch.cuda.empty_cache()
+            del past, fp0
             torch.cuda.empty_cache()
             print(f"  [mmld] {doc['doc_name'][:16]} q={len(doc['queries'])} ({time.time() - t0:.0f}s)",
                   flush=True)
             json.dump(out, open(out_path, "w"))
-    json.dump(out, open(out_path, "w"), indent=1)
-    print(f"[stage-a-eval] arms_rows={len(out['arms_rows'])} mmld_rows={len(out['mmld_rows'])} → {out_path}")
+
+    if "ldu" in parts:
+        ldu_screen(model, proc, lora, eset, img_tok, r=r, limit_docs=limit_docs, run_bare=ldu_run_bare,
+                   ckpt_state=out["meta"]["ckpt_state"])
+
+    if "arms" in parts or "mmld" in parts:                            # NEVER clobber the Stage-A results
+        json.dump(out, open(out_path, "w"), indent=1)                 # from a parts=ldu-only run
+        print(f"[stage-a-eval] arms_rows={len(out['arms_rows'])} mmld_rows={len(out['mmld_rows'])} → {out_path}")
     return out
 
 
@@ -1404,6 +1733,262 @@ def _cached_frozen_mmld(budget: str = "0.05") -> Dict[Tuple[str, str], float]:
             if "paq" in acc:
                 out[(r["doc_name"], str(r["qi"]))] = float(acc["paq"])
     return out
+
+
+def _cached_ldu_baselines(budget: str = "0.05") -> Dict[Tuple[str, int], Dict]:
+    """Per-query CACHED longdocurl DEV baselines. (doc_name, qi) → {rf, full, oracle[, paqkv_cached]}.
+    rf = ColQwen2-pages retrieval_fresh @5% from research/paq_results.jsonl (THE mandate baseline, mean
+    ≈0.5124; NEVER re-run — only its per-page scores, not its raw decodes, are cached); full/oracle = the
+    cached refs; paqkv_cached = the 80-doc topup's bare frozen paqkv@5% (research/paqc_topup_results.jsonl,
+    mean ≈0.5315). Read-only."""
+    out: Dict[Tuple[str, int], Dict] = {}
+    with open(CACHED_RESULTS) as f:
+        for line in f:
+            r = json.loads(line)
+            if r.get("cell") != "longdocurl":
+                continue
+            acc = r.get("by_b", {}).get(budget, {}).get("acc", {})
+            out[(r["doc_name"], int(r["qi"]))] = {
+                "rf": float(acc["retrieval_fresh"]) if "retrieval_fresh" in acc else None,
+                "full": r.get("single", {}).get("full"), "oracle": r.get("single", {}).get("oracle")}
+    if os.path.exists(S.TOPUP_OUT):
+        with open(S.TOPUP_OUT) as f:
+            for line in f:
+                r = json.loads(line)
+                if r.get("cell") != "longdocurl":
+                    continue
+                out.setdefault((r["doc"], int(r["qi"])), {})["paqkv_cached"] = r.get("paqkv_0.05")
+    return out
+
+
+def _ldu_row(doc: Dict, qi: int, q: Dict, cached: Dict, r: float, skip: Optional[str] = None) -> Dict:
+    cb = cached.get((doc["doc_name"], qi), {})
+    row = {"cell": "longdocurl", "doc_name": doc["doc_name"], "qi": qi, "qid": q.get("id"),
+           "question": q["question"], "answer": q["answer"], "answer_format": q.get("answer_format"),
+           "n_pages": doc["n_pages"], "target_tokens": doc["target_tokens"], "r": r, "scorer": "v0",
+           "rf": cb.get("rf"), "full": cb.get("full"), "oracle": cb.get("oracle"),
+           "paqkv_cached": cb.get("paqkv_cached")}
+    if skip:
+        row["skip"] = skip
+    return row
+
+
+def ldu_screen(model, proc, lora, eset, img_tok, r: float = EVAL_R, limit_docs: Optional[int] = None,
+               run_bare: bool = True, out_raw: str = LDU_RAW, ckpt_state: Optional[Dict] = None):
+    """The longdocurl DEV MANDATE screen. Per pin doc (NO windowing — all pages, the PIN's own target_tokens,
+    NOT the 14K training render, so scores are comparable to the cached ColQwen2/paqkv baselines):
+
+    phase A — ANCHORED render (build_alr_inputs; hard-capped ≈1.05×target): ONE prefill; per query the frozen
+      V0 below-page selection @ r, then adapter-ON (the deployable PAQ-ALR) and adapter-OFF (the honest
+      anchors-only control — Sol: the adapter's value must be measured BEYOND the anchors) decodes.
+    phase B — BARE FROZEN render (S.build_full_inputs — byte-identical to the topup path, ctx may exceed
+      target since the processor ignores max_pixels): ONE prefill; per query V0 @ r + one frozen decode
+      (no adapter, no anchors) — the fresh cross-check against the cached topup paqkv@5% (≈0.5315).
+
+    RENDER NOTE (conservative for the mandate): phase-A pages are physically downscaled to the target cap
+    while the cached rf/paqkv baselines and phase B render LARGER (median ctx 81K vs ≤69K) — resolution
+    asymmetry can only DISADVANTAGE the adapter arms. Raw decoded text is RETAINED per arm per query →
+    out_raw (append; resume skips fully-written docs). stage_a_eval.json is never written here."""
+    cached = _cached_ldu_baselines()
+    pin = json.load(open(S.CONFIRM_PIN))
+    docs = [d for d in pin["docs"] if d["cell"] == "longdocurl"]
+    if limit_docs:
+        docs = docs[:limit_docs]
+    done = set()
+    if os.path.exists(out_raw):
+        for line in open(out_raw):
+            try:
+                rr = json.loads(line)
+                done.add((rr["doc_name"], int(rr["qi"])))
+            except (ValueError, KeyError):
+                pass
+    json.dump({"ckpt_state": ckpt_state, "r": r, "run_bare": run_bare, "n_docs": len(docs),
+               "n_done_rows": len(done), "built": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "baselines": "rf/full/oracle cached (paq_results.jsonl); paqkv_cached (paqc_topup_results.jsonl)"},
+              open(LDU_META, "w"), indent=1)
+    raw_f = open(out_raw, "a")
+    for doc in docs:
+        dn = doc["doc_name"]
+        todo = [qi for qi in range(len(doc["queries"])) if (dn, qi) not in done]
+        if not todo:
+            print(f"  [ldu] skip done {dn[:16]}", flush=True)
+            continue
+        t0 = time.time()
+        rows: Dict[int, Dict] = {}
+        q0 = doc["queries"][0]
+        # ── phase A: ANCHORED prefill + adapter-ON / anchored-OFF decodes ──
+        item0 = inputs0 = past = None
+        try:
+            item0 = S._item_for_query(doc, q0)
+            inputs0, _ = build_alr_inputs(proc, model, item0, list(range(doc["n_pages"])),
+                                          doc["target_tokens"])
+            ids0 = inputs0["input_ids"][0].tolist()
+            runs = C1.image_token_runs(ids0, img_tok)
+            ctx_end = runs[-1][1]
+            blocks = S.stripe_blocks(runs, S.BLOCK)
+            fp0 = S.full_positions(model, inputs0, img_tok)
+            lora.enabled = False
+            past = S.prefill_context(model, inputs0, fp0, ctx_end)
+        except Exception as e:                                       # noqa: BLE001 — RECORDED, never silent
+            del inputs0, item0, past
+            torch.cuda.empty_cache()
+            print(f"  [ldu] ANCH-SKIP {dn[:16]} n_pages={doc['n_pages']} "
+                  f"({'OOM' if A._is_oom(e) else 'ERR'})", flush=True)
+            for qi in todo:                                          # skip rows keep the doc COUNTED (mandate
+                rows[qi] = _ldu_row(doc, qi, doc["queries"][qi], cached, r,  # imputes adapter_on = 0)
+                                    skip="anchored-prefill")
+            for qi in sorted(rows):
+                raw_f.write(json.dumps(rows[qi]) + "\n")
+            raw_f.flush()
+            continue
+        del inputs0, item0                                           # LEAK FIX (as mmld): free doc pixels
+        torch.cuda.empty_cache()
+        for qi in todo:
+            q = doc["queries"][qi]
+            row = _ldu_row(doc, qi, q, cached, r)
+            item = S._item_for_query(doc, q)
+            inputs, _ = build_alr_inputs(proc, model, item, list(range(doc["n_pages"])),
+                                         doc["target_tokens"])
+            if inputs["input_ids"][0].tolist()[:ctx_end] != ids0[:ctx_end]:
+                del inputs
+                row["skip"] = "anchored-prefix-mismatch"
+                rows[qi] = row
+                continue
+            fp = S.full_positions(model, inputs, img_tok)
+            if "pixel_values" in inputs:                              # decode uses only input_ids[ctx_end:] + past
+                del inputs["pixel_values"]
+            try:
+                toks = S.preview_tok_scores(model, proc, past, ctx_end, fp, q["question"], scorer="v0")
+                sel = S.select_blocks(S.block_scores_from_tokens(toks, blocks), blocks, r)
+                allowed = S.allowed_from_blocks(ctx_end, runs, blocks, sel)
+                on_txt = _decode(model, proc, inputs, past, fp, ctx_end, allowed, eset, lora, True,
+                                 max_new=S.GEN_MAX_NEW)
+                off_txt = _decode(model, proc, inputs, past, fp, ctx_end, allowed, eset, lora, False,
+                                  max_new=S.GEN_MAX_NEW)
+            except torch.cuda.OutOfMemoryError:                       # RECORDED per-query skip, run survives
+                torch.cuda.empty_cache()
+                print(f"  [ldu] DECODE-OOM {dn[:14]} q{qi} (anchored)", flush=True)
+                row["skip"] = "anchored-decode-oom"
+                rows[qi] = row
+                del inputs, fp
+                continue
+            row.update({"anch_ctx_end": ctx_end, "anch_vis_sel": sum(blocks[i]["ntok"] for i in sel),
+                        "raw_adapter_on": on_txt, "raw_anchored_off": off_txt})
+            row["adapter_on"], row["adapter_on_rx"] = score_ldu(item, on_txt, parse_trace=True)
+            row["anchored_off"], row["anchored_off_rx"] = score_ldu(item, off_txt, parse_trace=False)
+            rows[qi] = row
+            del inputs, fp
+            torch.cuda.empty_cache()
+        del past, fp0
+        torch.cuda.empty_cache()
+        # ── phase B: BARE FROZEN prefill (the topup render) + one frozen decode per query ──
+        if run_bare:
+            item0 = inputs0 = past = None
+            try:
+                item0 = S._item_for_query(doc, q0)
+                inputs0, _ = S.build_full_inputs(proc, model, item0, list(range(doc["n_pages"])),
+                                                 doc["target_tokens"])
+                ids0f = inputs0["input_ids"][0].tolist()
+                runsf = C1.image_token_runs(ids0f, img_tok)
+                ctxf = runsf[-1][1]
+                blocksf = S.stripe_blocks(runsf, S.BLOCK)
+                fp0 = S.full_positions(model, inputs0, img_tok)
+                lora.enabled = False
+                past = S.prefill_context(model, inputs0, fp0, ctxf)
+            except Exception as e:                                   # noqa: BLE001 — bare arm lost, RECORDED
+                del inputs0, item0, past
+                past = None
+                torch.cuda.empty_cache()
+                print(f"  [ldu] BARE-SKIP {dn[:16]} n_pages={doc['n_pages']} "
+                      f"({'OOM' if A._is_oom(e) else 'ERR'})", flush=True)
+                for qi in todo:
+                    rows.setdefault(qi, _ldu_row(doc, qi, doc["queries"][qi], cached, r))
+                    rows[qi]["skip_bare"] = "bare-prefill"
+            if past is not None:
+                del inputs0, item0
+                torch.cuda.empty_cache()
+                for qi in todo:
+                    q = doc["queries"][qi]
+                    row = rows.setdefault(qi, _ldu_row(doc, qi, q, cached, r))
+                    item = S._item_for_query(doc, q)
+                    inputs, _ = S.build_full_inputs(proc, model, item, list(range(doc["n_pages"])),
+                                                    doc["target_tokens"])
+                    if inputs["input_ids"][0].tolist()[:ctxf] != ids0f[:ctxf]:
+                        del inputs
+                        row["skip_bare"] = "bare-prefix-mismatch"
+                        continue
+                    fp = S.full_positions(model, inputs, img_tok)
+                    if "pixel_values" in inputs:
+                        del inputs["pixel_values"]
+                    try:
+                        toks = S.preview_tok_scores(model, proc, past, ctxf, fp, q["question"], scorer="v0")
+                        self_sel = S.select_blocks(S.block_scores_from_tokens(toks, blocksf), blocksf, r)
+                        allowed = S.allowed_from_blocks(ctxf, runsf, blocksf, self_sel)
+                        bare_txt = _decode(model, proc, inputs, past, fp, ctxf, allowed, eset, lora, False,
+                                           max_new=S.GEN_MAX_NEW)
+                    except torch.cuda.OutOfMemoryError:               # RECORDED per-query skip, run survives
+                        torch.cuda.empty_cache()
+                        print(f"  [ldu] DECODE-OOM {dn[:14]} q{qi} (bare)", flush=True)
+                        row["skip_bare"] = "bare-decode-oom"
+                        del inputs, fp
+                        continue
+                    row.update({"bare_ctx_end": ctxf,
+                                "bare_vis_sel": sum(blocksf[i]["ntok"] for i in self_sel),
+                                "raw_bare": bare_txt})
+                    row["bare"], row["bare_rx"] = score_ldu(item, bare_txt, parse_trace=False)
+                    del inputs, fp
+                    torch.cuda.empty_cache()
+                del past, fp0
+                torch.cuda.empty_cache()
+        for qi in sorted(rows):
+            raw_f.write(json.dumps(rows[qi]) + "\n")
+        raw_f.flush()
+        print(f"  [ldu] {dn[:16]:16s} q={len(todo)} ({time.time() - t0:.0f}s)", flush=True)
+    raw_f.close()
+    print(f"[ldu] raw decodes + scores → {out_raw}")
+
+
+def ldu_verdict(raw_path: str = LDU_RAW, out_path: str = LDU_VERDICT_OUT, n_boot: int = 10000) -> Dict:
+    """CPU: the longdocurl mandate verdict over the retained raw rows (dedup last-wins per (doc, qi))."""
+    assert os.path.exists(raw_path), f"run --stage-a-eval --parts ldu first ({raw_path} missing)"
+    dedup: Dict[Tuple[str, int], Dict] = {}
+    with open(raw_path) as f:
+        for line in f:
+            try:
+                r = json.loads(line)
+                dedup[(r["doc_name"], int(r["qi"]))] = r
+            except (ValueError, KeyError):
+                continue
+    rows = [dedup[k] for k in sorted(dedup)]
+    res = ldu_gates(rows, n_boot=n_boot)
+    total = len(_cached_ldu_baselines())
+    res["coverage"] = {"n_rows": len(rows), "n_cell_queries": total, "complete": len(rows) >= total}
+    res["meta"] = {"raw": raw_path, "n_boot": n_boot, "built": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   "render_note": "adapter arms render at the PIN target cap (≤~1.05×65536); cached rf/paqkv "
+                                  "and the fresh bare arm render LARGER (topup ctx median 81K) — the "
+                                  "asymmetry is conservative AGAINST the adapter",
+                   "relaxed_note": "mandate_relaxed is adapter-side-only (no cached rf raw text) — "
+                                   "format-headroom diagnostic, never a mandate pass"}
+    json.dump(res, open(out_path, "w"), indent=1)
+    print("=" * 100)
+    for name, c in res["comparisons"].items():
+        if c is None:
+            print(f"  LDU {name:24s} —— (no complete-case rows)")
+        else:
+            print(f"  LDU {name:24s} delta={c['delta']:+.4f} lb95={c['lb95']:+.4f} ub95={c['ub95']:+.4f} "
+                  f"n_docs={c['n_docs']} n_q={c['n_q']}")
+    if res["crosscheck_bare_vs_cached_topup"]:
+        print(f"  CROSSCHECK bare-vs-cached-topup {res['crosscheck_bare_vs_cached_topup']}")
+    print(f"  MEANS { {k: (None if v is None else round(v['mean'], 4)) for k, v in res['means'].items()} }")
+    if not res["coverage"]["complete"]:
+        print(f"  WARNING: PARTIAL coverage {res['coverage']['n_rows']}/{res['coverage']['n_cell_queries']} "
+              f"queries — the mandate verdict below is NOT final")
+    m = res["comparisons"]["mandate_strict"]
+    print(f"LDU MANDATE (adapter-on − ColQwen2 rf, strict): "
+          f"{'delta=%+.4f lb95=%+.4f' % (m['delta'], m['lb95']) if m else 'NO ROWS'}"
+          f" → {res['verdict']}{'' if res['coverage']['complete'] else ' [PARTIAL]'}   [written] {out_path}")
+    print("=" * 100)
+    return res
 
 
 def stage_a_verdict(eval_path: str = EVAL_OUT, out_path: str = VERDICT_OUT, n_boot: int = 10000) -> Dict:
@@ -1527,6 +2112,44 @@ def selftest():
     assert colqwen_pages_for_budget([0.1, 0.9, 0.5], [16, 16, 16], 20) == [1, 2]
     assert colqwen_pages_for_budget([0.9, 0.1, 0.1], [16, 16, 16], 1) == [0]
 
+    # ── HARD page-count cap: page_window (the ~90 GiB DUDE-prefill OOM fix) ──
+    assert page_window(10, [3], cap=16) == list(range(10))          # n_pages ≤ cap → no-op (all pages)
+    w120 = page_window(120, [50, 100], cap=16, seed=7)              # 120-page doc → ≤16 pages, gold RETAINED
+    assert len(w120) == 16 and 50 in w120 and 100 in w120
+    assert sorted(w120) == w120                                     # sorted original indices
+    assert page_window(120, [50, 100], cap=16, seed=7) == w120      # deterministic (seeded)
+    assert all(abs(50 - p) <= 16 or abs(100 - p) <= 16 for p in w120)  # gold-CENTERED (neighbors, not scattered)
+    wbig = page_window(400, list(range(20)), cap=16, seed=0)        # gold set > cap → truncate to cap, still ≤cap
+    assert len(wbig) == 16 and set(wbig) <= set(range(20))
+    w0 = page_window(300, [], cap=16, seed=1)                      # no gold (degenerate) → still bounded ≤ cap
+    assert len(w0) == 16
+    # remap_pages: ORIGINAL page idx → render-order (sorted-window) index; drops out-of-window pages
+    win = [2, 5, 9, 40]
+    assert remap_pages([5, 40], win) == [1, 3] and remap_pages([9], win) == [2]
+    assert remap_pages([7, 5], win) == [1]                          # 7 not in window → dropped; 5 → pos 1
+    assert remap_pages([], win) == []
+    # a windowed render keeps the gold page's render-order index consistent for the mask
+    win2 = page_window(120, [50, 100], cap=16, seed=7)
+    assert remap_pages([50], win2) == [win2.index(50)]
+
+    # ── PHYSICAL per-page downscale to the token budget (the processor ignores max_pixels → 36K-ctx OOM) ──
+    from PIL import Image
+    pt = 900
+    side = int((pt * 4) ** 0.5) * 28
+    big = coarse_pil(Image.new("RGB", (3000, 4000)), pt)            # oversize scan → downscaled
+    bw, bh = big.size
+    assert max(bw, bh) <= side                                      # longest side capped
+    assert (bh // 28) * (bw // 28) / 4 <= pt * 1.02                 # implied Qwen3-VL tokens ≤ budget
+    assert coarse_pil(Image.new("RGB", (400, 500)), pt).size == (400, 500)   # small image NOT upscaled
+    # a 9-page doc @ 14336 lands ≈ headroom*target (not 4000 tok/page); per-page budget shrinks with page count
+    for n_pages, tgt in ((9, 14336), (16, 14336)):
+        ptok = max(64, int(0.8 * tgt) // n_pages)
+        s = int((ptok * 4) ** 0.5) * 28
+        assert (s // 28) ** 2 / 4 * n_pages <= 1.05 * tgt           # total ≤ ~target (was 36K for 9 pages)
+    # PIL interleave: one image entry per <image>, order preserved
+    c = _split_interleave_pil("x <image> y <image> z", [big, big])
+    assert sum(1 for e in c if e["type"] == "image") == 2 and c[0]["type"] == "text"
+
     # ── objective math on toy tensors ──
     G, V = 6, 11
     logits = torch.randn(G, V)
@@ -1564,6 +2187,45 @@ def selftest():
     assert sym_kl(la, la).item() < 1e-6
     s_ab, s_ba = sym_kl(la, lb).item(), sym_kl(lb, la).item()
     assert s_ab > 0 and abs(s_ab - s_ba) < 1e-5
+
+    # ── SHARED-CACHE GRAPH INDEPENDENCE (the multi-example double-backward bug), CPU repro on a real
+    #    DynamicCache: ≥3 examples reuse ONE prefilled cache, each a grad forward+backward, accum=2. ──
+    from transformers.cache_utils import DynamicCache
+
+    def _keys(c):
+        return c.layers[0].keys if hasattr(c, "layers") else c.key_cache[0]
+
+    def _run_unit(detach_after_crop: bool):
+        torch.manual_seed(0)
+        Wp = torch.nn.Parameter(torch.randn(4, 4))                  # stand-in for the ONLY trainable (LoRA A/B)
+        opt_t = torch.optim.SGD([Wp], lr=0.1)
+        cache = DynamicCache()
+        with torch.no_grad():                                       # prefill: doc KV as no-grad leaves
+            cache.update(torch.randn(1, 1, 6, 4), torch.randn(1, 1, 6, 4), 0)
+        detach_doc_cache(cache)
+        n_steps, grads = 0, []
+        for step in range(3):                                       # 3 examples share the ONE cache
+            newk = torch.randn(1, 1, 2, 4) @ Wp                     # suffix KV depends on the trainable
+            cache.update(newk, newk, 0)                             # cat(doc, suffix) → keys carries grad_fn
+            (( _keys(cache) ** 2).sum() / 2).backward()             # per-example backward, NO retain_graph
+            grads.append(Wp.grad is not None and float(Wp.grad.abs().sum()) > 0)
+            n_steps += 1
+            if n_steps % 2 == 0:                                    # accum=2 optimizer step
+                opt_t.step(); opt_t.zero_grad(set_to_none=True)
+            cache.crop(6)
+            if detach_after_crop:
+                detach_doc_cache(cache)                             # THE FIX
+        return grads
+
+    # WITH the fix → each example's graph is independent; grads accumulate across all 3 examples
+    assert all(_run_unit(detach_after_crop=True)), "detach_doc_cache must keep per-example graphs independent"
+    # WITHOUT the fix → example 2 walks into example 1's freed graph → the reported RuntimeError
+    _raised = False
+    try:
+        _run_unit(detach_after_crop=False)
+    except RuntimeError:
+        _raised = True
+    assert _raised, "shared-cache reuse WITHOUT detach must raise the double-backward RuntimeError"
 
     # ── Stage-A verdict math on synthetic rows (small n_boot; degenerate-variance-safe) ──
     def rows_go():
@@ -1623,6 +2285,66 @@ def selftest():
                for s in range(400))
     assert wins > 200, "higher-page units should be preferred more often than not"
 
+    # ── LDU screen: format-insensitive rescore (relaxed ≥ strict; content errors NEVER rescued) ──
+    it_s = {"task": "docqa", "answer": "North America", "answer_format": "String"}
+    tr_raw = 'evidence: <page_id>2</page_id> "digital sales"\nanswer: The region was North America'
+    st_s, rx_s = score_ldu(it_s, tr_raw, parse_trace=True)
+    assert 0.0 < st_s < 1.0 and rx_s == 1.0                          # verbose String: F1 < 1, containment = 1
+    assert score_ldu(it_s, "Answer: North America", parse_trace=False) == (1.0, 1.0)   # clean: relaxed == strict
+    assert score_ldu(it_s, "Answer: Europe", parse_trace=False) == (0.0, 0.0)          # wrong content: no rescue
+    it_i = {"task": "docqa", "answer": "42", "answer_format": "Integer"}
+    assert score_ldu(it_i, "answer: roughly 42 million units", parse_trace=True) == (1.0, 1.0)  # extraction-based
+    assert score_ldu(it_i, "answer: roughly 41", parse_trace=True) == (0.0, 0.0)
+    it_l = {"task": "docqa", "answer": json.dumps(["alpha beta", "9"]), "answer_format": "List"}
+    assert score_ldu(it_l, "answer: we saw alpha beta and also 9 cases", parse_trace=True)[1] == 1.0
+    assert ldu_containment("North America", "String", "The North America region.") == 1.0  # case/punct/articles
+    assert ldu_containment("North America", "String", "america north") == 0.0
+    for raw_ in (tr_raw, "Answer: North America", "Answer: Europe", "answer: 42", ""):
+        a_, b_ = score_ldu(it_s, raw_, parse_trace=True)
+        assert b_ >= a_, "relaxed must NEVER fall below strict"
+
+    # ── LDU cached baselines: the 80-doc / 463-query longdocurl DEV cell, the frozen mandate numbers ──
+    cb = _cached_ldu_baselines()
+    assert len(cb) == 463 and len({dn for dn, _ in cb}) == 80
+    assert all(v.get("rf") is not None and v.get("full") is not None and v.get("oracle") is not None
+               and v.get("paqkv_cached") is not None for v in cb.values())
+    assert abs(sum(v["rf"] for v in cb.values()) / len(cb) - 0.5124) < 5e-4          # ColQwen2 rf (mandate)
+    assert abs(sum(v["paqkv_cached"] for v in cb.values()) / len(cb) - 0.5315) < 5e-4  # topup paqkv@5%
+
+    # ── LDU verdict math on synthetic rows (BEAT flip, adversarial imputation, complete-case, crosscheck) ──
+    def lrows(d_rf=0.10, d_anch=0.05, d_bare=0.08):
+        rr = []
+        for di in range(24):
+            base = 0.3 if di % 2 else 0.5
+            for qi in range(2):
+                rr.append({"cell": "longdocurl", "doc_name": f"L{di}", "qi": qi,
+                           "adapter_on": base + d_rf, "adapter_on_rx": base + d_rf + 0.02,
+                           "anchored_off": base + d_rf - d_anch, "anchored_off_rx": base + d_rf - d_anch,
+                           "bare": base + d_rf - d_bare, "bare_rx": base + d_rf - d_bare,
+                           "paqkv_cached": base + d_rf - d_bare, "rf": base,
+                           "full": base + 0.03, "oracle": base + 0.1})
+        return rr
+
+    gl = ldu_gates(lrows(), n_boot=400)
+    assert gl["verdict"] == "BEAT" and gl["comparisons"]["mandate_strict"]["lb95"] > 0
+    assert abs(gl["comparisons"]["mandate_strict"]["delta"] - 0.10) < 1e-9
+    assert abs(gl["comparisons"]["mandate_relaxed"]["delta"] - 0.12) < 1e-9          # adapter-side headroom
+    assert abs(gl["comparisons"]["beyond_anchors_strict"]["delta"] - 0.05) < 1e-9
+    assert abs(gl["comparisons"]["vs_bare_strict"]["delta"] - 0.08) < 1e-9
+    assert abs(gl["comparisons"]["vs_bare_cached"]["delta"] - 0.08) < 1e-9
+    assert abs(gl["comparisons"]["anchors_only"]["delta"] - 0.03) < 1e-9
+    assert gl["crosscheck_bare_vs_cached_topup"]["exact_agree_frac"] == 1.0
+    assert gl["means"]["rf"]["n"] == 48 and abs(gl["means"]["oracle"]["mean"] - 0.5) < 1e-9
+    assert ldu_gates(lrows(d_rf=-0.05), n_boot=400)["verdict"] == "NO-BEAT"
+    ri = lrows()
+    ri[0] = {k: (None if k in ("adapter_on", "adapter_on_rx", "anchored_off", "anchored_off_rx",
+                               "bare", "bare_rx") else v) for k, v in ri[0].items()}
+    gi = ldu_gates(ri, n_boot=400)
+    assert gi["n_adapter_imputed_zero"] == 1
+    assert gi["comparisons"]["mandate_strict"]["n_q"] == len(ri)                     # imputed 0, still COUNTED
+    assert gi["comparisons"]["beyond_anchors_strict"]["n_q"] == len(ri) - 1          # complete-case drops it
+    assert gi["comparisons"]["mandate_strict"]["delta"] < gl["comparisons"]["mandate_strict"]["delta"]
+
     # ── deterministic eval specs + seeds ──
     s1, s2 = eval_gold_spec("d", "s", "q1"), eval_gold_spec("d", "s", "q1")
     assert s1 == s2 and VIS_LO <= s1["v"] <= VIS_HI
@@ -1643,8 +2365,13 @@ def selftest():
 
     print("paqc_alr_train selftest: OK (split/clean-pool vs manifest; trace round-trip + struct boundary + "
           "multi-hop/absent-hop; quote/hard-neg/table heuristics; all 5 curriculum masks + evidence-equivalent "
-          "pairs + gold-insert anneal + visibility floor; ColQwen2 budget match; weighted-CE/span-CE/loc-KL/"
-          "sym-KL + anneal; all 6 Stage-A gates GO/NO-GO flips; deterministic specs; anchored renderer)")
+          "pairs + gold-insert anneal + visibility floor; HARD page-window cap [120p→≤16, gold-centered, "
+          "deterministic] + remap_pages; PHYSICAL per-page downscale to token budget + PIL interleave; "
+          "ColQwen2 budget match; weighted-CE/span-CE/loc-KL/sym-KL + anneal; shared-cache graph independence "
+          "[3-example unit, accum=2; raises WITHOUT detach]; all 6 Stage-A gates GO/NO-GO flips; LDU relaxed "
+          "rescore [containment floor, never below strict, no content rescue] + cached 80-doc baselines "
+          "[rf≈0.5124, paqkv≈0.5315] + ldu_gates BEAT/NO-BEAT + adversarial imputation + crosscheck; "
+          "deterministic specs; anchored renderer)")
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1668,14 +2395,26 @@ def main():
     ap.add_argument("--epochs", type=int, default=EPOCHS)
     ap.add_argument("--no-resume", action="store_true", dest="no_resume")
     ap.add_argument("--target-tokens", type=int, default=TRAIN_TARGET_TOKENS, dest="target_tokens")
+    ap.add_argument("--loc-weight", type=float, default=LOC_WEIGHT_DEFAULT, dest="loc_weight",
+                    help="λ_loc anneal ceiling; 0 (default) = L_loc OFF for the mini (SDPA, no eager capture). "
+                         ">0 needs a memory-efficient L_loc reimpl (FULL training only).")
     ap.add_argument("--max-examples", type=int, default=None, dest="max_examples")
+    ap.add_argument("--max-units", type=int, default=None, dest="max_units",
+                    help="checkpoint + EXIT after N units THIS process (fresh-process-segment safeguard); "
+                         "--resume continues from the last unit")
     ap.add_argument("--limit-docs", type=int, default=None, dest="limit_docs")
     ap.add_argument("--colqwen-scores", action="store_true", dest="colqwen")
     ap.add_argument("--stage-a-eval", action="store_true", dest="stage_a_eval")
     ap.add_argument("--ckpt", type=str, default=_ckpt_path("alr", ALLOWED_LRS[0]))
     ap.add_argument("--control-ckpt", type=str, default=None, dest="control_ckpt")
-    ap.add_argument("--parts", type=str, default="arms,mmld")
+    ap.add_argument("--parts", type=str, default="arms,mmld",
+                    help="stage-a-eval parts: arms,mmld,ldu (ldu = the longdocurl DEV mandate screen; "
+                         "writes ONLY research/paq_alr/ldu_screen_raw.jsonl, never stage_a_eval.json)")
+    ap.add_argument("--ldu-skip-bare", action="store_true", dest="ldu_skip_bare",
+                    help="ldu: skip the fresh bare-frozen phase-B decodes (halves prefills; the verdict then "
+                         "uses ONLY the cached topup paqkv per-query accuracy for the bare comparison)")
     ap.add_argument("--stage-a-verdict", action="store_true", dest="stage_a_verdict")
+    ap.add_argument("--ldu-verdict", action="store_true", dest="ldu_verdict")
     ap.add_argument("--n-boot", type=int, default=10000, dest="n_boot")
     args = ap.parse_args()
     if args.selftest:
@@ -1686,15 +2425,20 @@ def main():
     if args.train:
         train(args.variant, args.lr, epochs=args.epochs, resume=not args.no_resume,
               target_tokens=args.target_tokens, limit_docs=args.limit_docs,
-              max_examples=args.max_examples); return
+              max_examples=args.max_examples, loc_weight=args.loc_weight,
+              max_units=args.max_units); return
     if args.colqwen:
         colqwen_scores(limit_docs=args.limit_docs); return
     if args.stage_a_eval:
         stage_a_eval(args.ckpt, control_ckpt=args.control_ckpt, parts=tuple(args.parts.split(",")),
-                     limit_docs=args.limit_docs, target_tokens=args.target_tokens); return
+                     limit_docs=args.limit_docs, target_tokens=args.target_tokens,
+                     ldu_run_bare=not args.ldu_skip_bare); return
     if args.stage_a_verdict:
         stage_a_verdict(n_boot=args.n_boot); return
-    ap.error("pass --selftest | --build-data | --train | --colqwen-scores | --stage-a-eval | --stage-a-verdict")
+    if args.ldu_verdict:
+        ldu_verdict(n_boot=args.n_boot); return
+    ap.error("pass --selftest | --build-data | --train | --colqwen-scores | --stage-a-eval | "
+             "--stage-a-verdict | --ldu-verdict")
 
 
 if __name__ == "__main__":
