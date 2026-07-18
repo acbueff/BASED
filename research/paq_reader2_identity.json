@@ -1,0 +1,25 @@
+{
+  "reader": "Qwen/Qwen3-VL-8B-Instruct",
+  "chunk_target": 8192,
+  "verdict": "PASS",
+  "rows": [
+    {
+      "doc": "2303.05039v2",
+      "n_pages": 9,
+      "ctx_end": 17339,
+      "chunked_eq_single": true,
+      "single_eq_vanilla": true,
+      "van_text": " Not answerable",
+      "chunk_text": " Not answerable"
+    },
+    {
+      "doc": "2310.07609v1",
+      "n_pages": 10,
+      "ctx_end": 19868,
+      "chunked_eq_single": true,
+      "single_eq_vanilla": true,
+      "van_text": " Not answerable.",
+      "chunk_text": " Not answerable."
+    }
+  ]
+}
