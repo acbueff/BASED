@@ -79,15 +79,28 @@ evidence — gates the "gather-and-reread" family) and **per-INSTANCE qTTT** (te
 off-benchmark data → structurally avoids the transfer failure that killed PAQ-ALR). **Get the deadline/runway from the
 human — it governs whether to keep chasing longdocurl or finalize the one-cell paper.**
 
-## 3. IN-FLIGHT WHEN THIS SESSION ENDED
-- **Fable ideation agent** (was running; a new session CANNOT message it). Its intended output:
-  `research/design_notes/paqc_longdocurl_newattack_2026-07-18.md` — a ranked shortlist of genuinely-NEW attacks
-  (forbidden the dead-four; built on the 3 prior frontier docs; flagged candidates: gather-and-reread + F0 mask-tax,
-  per-instance qTTT/EASE, soft-mask λ-family (F1), selection-diversified best-of-N (F7), the 32B capacity diagnostic
-  (F5)), each with a cheap go/no-go gate + honest p(clears +0.039) + p(a real lever exists). **FIRST: check whether that
-  file exists / is complete. If not, RE-COMMISSION the ideation** (prompt template = the message history / the 3 prior
-  docs below). Then **off-meter red-team it (Sol/codex)** and bring the human the shortlist + the cheapest-decisive
-  probe (likely the 32B capacity diagnostic).
+## 3. THE GENUINELY-NEW IDEATION — COMPLETE (read it; don't re-commission)
+**`research/design_notes/paqc_longdocurl_newattack_2026-07-18.md`** (Fable, done 2026-07-18; committed `64d4a57`).
+Ranked N0–N7 (forbidden the dead-four; built on the 3 prior frontier docs). Key new evidence: the oracle−paqkv
+headroom is a **multi-gold-page** phenomenon (46.4% of queries, ≈+0.039 pooled = the bar; ColQwen2 collapses there
+too); union(paqkv,full)=0.5654 vs rf +0.053/**LB95 +0.0196** (thin self-consistency ceiling); fresh-contiguous read of
+self-selected pages is ALREADY ~PAQ-T parity (0.518).
+- **CHEAPEST-DECISIVE FIRST PROBE (rec): X0 + CAP-D in one GPU session (~5–7 GPU-hr).** X0 = read-mode + nomination
+  decomposition (extends the F0 mask-tax; includes one deployable gather-and-reread point). CAP-D = the 32B/8B-Thinking
+  **capacity diagnostic** on the 181 oracle-miss queries (directly answers capacity-vs-method). Ladder rows 1–4
+  (~8–11 GPU-hr) are decision-complete for every family.
+- **Lead methods:** N1 PAQ-GR gather-and-reread w/ masked backstop (p≈0.12–0.18), N2 F1 soft-mask λ-family (0.12–0.18),
+  N6 F4 dual-channel structured-text prefill (strongest external evidence, +14.6@7B on longdocurl; p 0.15–0.25;
+  **parser-as-preprocessing framing needs HUMAN ratification** before its G2). N7 per-instance qTTT p≤0.08 (its only
+  non-circular signal ⊂ N4 — the "avoids ALR's transfer failure" hope is tempered). Dead: ALR, STRUCT-3, R2,
+  scorer-math, GRPO.
+- **HONEST p (Fable): genuinely-new method clears 80-doc DEV ≈ 0.25–0.30; full mandate (sealed + mmld no-regression)
+  ≈ 0.15–0.20; MODAL outcome = the scoped one-cell paper (~40–50%).** Pre-declared STOP: X0 tax <+0.01 &
+  nomination-recall@8 <0.80 & CAP-D rescue <25% & F4-G1 <+0.02 → p≤0.05–0.08 → accept the scoped paper.
+- **FIRST MOVES:** (a) off-meter red-team this note (Sol/codex); (b) bring the human the shortlist + **recommend X0+CAP-D
+  first** + **GET THE DEADLINE/RUNWAY** (governs chase-vs-finalize); (c) on authorization, freeze the X0+CAP-D bars,
+  GPU-smoke, run segmented+monitored, off-meter-review any positive. Note N6 needs human framing-ratification; the
+  32B/Thinking readers must be pullable (IPv4-online; check the local HF cache first).
 
 ## 4. FILE / DOC / SCRIPT PATHS (all under `/home/andbu/Documents/autoresearch/BASED/` unless noted)
 
