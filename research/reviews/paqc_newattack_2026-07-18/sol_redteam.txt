@@ -1,0 +1,41 @@
+REVISE-BEFORE-SPEND
+
+1. The multi-gold conclusion is false. Recomputing the 463 rows:
+   - Single-gold contributes +0.03884 of oracle−paqkv.
+   - Multi-gold contributes +0.03893.
+   - Multi-vs-single headroom interaction is only +0.0113, doc-cluster CI95 ≈ [−0.062, +0.082].
+   
+   Thus headroom is split almost exactly 50/50, not “almost entirely” multi-gold. A winner could clear by improving only single-gold by +0.0374, well inside its +0.0725 oracle headroom. Remove “any winner must win multi-gold”; label the slice exploratory and confirm any interaction on sealed data.
+
+2. The “181 oracle-miss queries” are misdefined. In the JSONL:
+   - `paqkv == 0 ∧ oracle == 0`: 91, not 181.
+   - `oracle == 0`: 104.
+   - `paqkv < .5 ∧ oracle < .5`: 181.
+   - `oracle < .5`: 191.
+   
+   The 181 are joint binary failures under P0’s 0.5 threshold. Rename the pool and define “rescue” explicitly. CAP-D/N5 must report paired fractional-score lift; crossing 0.5 on 25% of queries does not imply enough aggregate accuracy gain.
+
+3. The union ceiling is handled mostly honestly. `max(paqkv, full)=0.5654`, Δ vs rf = +0.0530, and LB95 ≈ +0.0196 reproduce; the previous error of ranking only against paqkv is not repeated. But call it a “gold-score oracle union” everywhere: it chooses the higher fractional score using answers. The 18/6 disagreement counts are separately thresholded at 0.5, so they should not be presented as the arithmetic underlying the fractional union.
+
+4. X0 does not kill N2 and does not cleanly isolate N1. `oracle − mask-gold` measures fresh-contiguous versus cached/original-position reading of complete gold pages. Soft masking attacks omitted within-page evidence, which lies inside `mask-gold − paqkv`, not that tax. Likewise GR-V0@8 changes page completeness, token budget, and read mode simultaneously. Add:
+   - cached complete-V0@8 + 2.5% backstop;
+   - fresh-appended V0@8 + identical backstop;
+   - two direct soft-V0 λ arms.
+   
+   Also decode all control queries and freeze the stratified estimator. Do not kill on a `<+.01` point estimate; require an upper confidence bound below the kill threshold.
+
+5. The highest-risk assumption is N1’s recall substitution. P0’s 0.906 is mean gold-page fraction touched by diffuse blocks on 48 selected misses—not top-8 page recall, probability all required pages are present, or performance over 463 queries. Yet N1’s arithmetic treats `r` as a Bernoulli success probability and needs `r≈0.85`.
+   
+   Cheapest falsifier: before GPU, compute top-K nomination over all 463 from existing V0 scores, reporting macro page recall, all-gold-query recall, and single/multi-gold strata. Kill N1 if all-gold recall@8 is below 0.85; materially downgrade it if its LB is below 0.80.
+
+6. CAP-D should not run before the corrected X0. Failure by one 32B checkpoint and one Thinking checkpoint does not prove annotation/metric limitation and cannot kill soft masks, structured text, enumeration, or self-verification. Those interventions can fix shared visual/OCR/procedural failures that both checkpoints retain. Run the CPU nomination gate first, corrected X0 as the first GPU probe, then direct mechanism gates. CAP-D can begin with 40–60 paired failures and expand only if informative. The 8–11 GPU-hour battery is affordable, but it is not “decision-complete.”
+
+7. Mandate collisions need stronger controls:
+   - N1: eight pages are roughly 9% of an 89-page document, plus a 2.5% backstop—over twice the nominal 5% evidence budget. Include ColQwen2-fresh@matched pages/tokens and cached PAQ at matched total visibility.
+   - N4: not a wrapper, but it is generic test-time scaling. Require matched full-context and hard-PAQ temperature-BoN controls; N4 must capture at least 59% of the perfect union’s +0.0339 gain merely to reach the point bar.
+   - N6: MinerU/Docling is a learned external parsing pipeline. Deterministic output does not make it equivalent to rendering. Human ratification is required before G1, not merely before G2. If allowed, only a win over rf+the same parser, token cap, and evidence budget supports a PAQ-specific claim.
+
+8. The probabilities remain optimistic and uncalibrated. The overlap caveat does not derive the 0.25–0.30 aggregate. The bottom line also uses N6 up to 0.25 although its honest matched-baseline range ends at 0.20. The STOP conjunction is invalid because X0 does not kill N2 and CAP-D does not kill N4/N5. Replace additive prose with a gate-conditioned scenario tree. Until the CPU/X0/F4 gates return, treat 0.25–0.30 as an optimistic upper planning bound; budget against roughly ≤0.10–0.15 for the full mandate.
+
+9. Any DEV LB is exploratory now. The 80 documents generated these mechanisms and the 30-doc screen is reused inside the 80-doc evaluation. Doc clustering fixes pseudoreplication, not adaptive hypothesis/configuration search. The sealed 73-doc run must be the sole confirmatory LB95; do not describe a selected method’s 80-doc LB as independent evidence.
+SOL_DONE exit=0

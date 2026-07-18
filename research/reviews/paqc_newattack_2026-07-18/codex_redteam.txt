@@ -1,0 +1,51 @@
+**BLOCKING-DEFECT**
+
+1. **[BLOCKER] N1 append-read is not implementable in the current cached decode path as written.**  
+   In `scripts/paqc_spike.py`, `restricted_decode()` only forwards `input_ids` + `position_ids` + mask + `past_key_values`; it does **not** pass `pixel_values`/`image_grid_thw`. If your suffix contains appended page images, this path cannot materialize visual embeddings correctly.  
+   - **Code-level fix:** add an explicit `append_prefill(...)` step (with `pixel_values` + `image_grid_thw`) to append K fresh pages into `past`, then run text-only restricted decode.  
+   - **Smoke test:** `K=0` append path must be token-identical to baseline `paqkv`; `K>0` then `past.crop(ctx_end)` must restore the exact pre-append cache hash.
+
+2. **[BLOCKER] Your `GR-gold-append ~= oracle` interpretation is invalid as a plumbing check.**  
+   A gap can come from **positional/attention confounds** (gold content shifted to far-late positions after long prefix), not just broken append plumbing. So “if not ~= oracle, plumbing broken” is not logically sound.  
+   - **Fix:** split controls into (a) plumbing correctness and (b) positional penalty: add a “tail-position oracle” control with matched placement but no old-cache confound.  
+   - **Smoke test:** if matched-placement oracle also drops similarly, blame is positional/read geometry, not append code.
+
+3. **[MAJOR] N0 arms 1–5 do not cleanly isolate read-mode tax vs coverage tax yet.**  
+   `mask-gold` (in-place sparse masked read) vs oracle (fresh contiguous read) differs in multiple factors at once: visibility pattern, placement, and context composition.  
+   - **Fix:** run a 2x2 decomposition: in-place vs appended, sparse vs full visibility, with gold pages fixed.  
+   - **Smoke test:** require decomposition consistency (interaction term small) before using “read-mode tax” for go/no-go.
+
+4. **[MAJOR] N2 soft-mask λ is not implemented in the harness primitives today.**  
+   `allowed_from_blocks()` is boolean; `_add_mask()` applies 0 / `-inf`; `restricted_decode()` expects binary gating. No per-token `-λ` additive bias path exists yet.  
+   - **Fix:** add per-context float bias vector support in `restricted_decode()` (selected/scaffold=0, unselected=`-λ` or `-λ*(1-s̃)`).  
+   - **Smoke test:** enforce endpoint identities: `λ=0` == full-mask path; very large λ approximates hard paqkv mask.
+
+5. **[MAJOR] N4 “one teacher-forced forward per draft is cheap/~free” is cost-understated.**  
+   In practice this adds N extra large forwards (`scripts/paqc_spike.py` has `_teacher_forced_logits`), plus N draft decodes. It is not free in latency or memory.  
+   - **Fix:** report explicit cost multipliers vs baseline paqkv (tokens/sec, peak memory, per-query latency).  
+   - **Smoke test:** profile N={2,4,8}; if >~2x latency at N=6–8, remove “cheap/free” language.
+
+6. **[MAJOR] N4 verification is circular unless you pre-register a disagreement-capture criterion.**  
+   “Self-verification under full mask” is same-model reranking; it can help, but it is bounded by what that model can score and may just relabel errors.  
+   - **Fix:** hard gate on disagreement census (full-only-right vs paq-only-right) and net gain capture rate, not aggregate hope.  
+   - **Smoke test:** before large run, replay on known disagreement set and require strong capture of full-only-right with low damage to paq-only-right.
+
+7. **[MAJOR] N5 “per-page micro-decodes are ~free” is incorrect.**  
+   Each page micro-read is an extra decode; with `P≈6` this is multiplicative decode cost. Reversibility helps reuse prefill, but decode is still paid each pass.  
+   - **Fix:** budget N5 as `P * L_micro + L_compose` decode tokens/query and include wall-time targets.  
+   - **Smoke test:** measure median latency multiplier vs paqkv on a 10-doc slice; publish it with accuracy.
+
+8. **[MAJOR] Cost honesty wording is inconsistent with actual compute in several spots.**  
+   Misleading labels:  
+   - N0 nomination curve “free/CPU” (requires GPU preview pass to get scores),  
+   - N4 family “genuinely free/cheap currency,”  
+   - N5 “~free.”  
+   - **Fix:** replace with “no extra coarse prefill” where true, and separately account for added forwards/decodes.
+
+9. **[MINOR but real] CAP-D memory claim (“32B bf16 fits 96GB on gold-pages-only”) is unproven and should be gated.**  
+   Could be true for many queries, but this must be empirically validated on worst-case gold-page contexts before committing the run.  
+   - **Fix:** add a `smoke-largest-gold` memory gate for 32B first.  
+   - **Smoke test:** abort CAP-D if any OOM or if peak memory exceeds safety margin.
+
+If you want, I can turn this into a strict pre-GPU checklist with pass/fail assertions mapped directly to `scripts/paqc_spike.py` function additions.
+CODEX_DONE exit=0

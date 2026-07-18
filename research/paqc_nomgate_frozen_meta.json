@@ -1,0 +1,32 @@
+{
+  "name": "N1 gather-and-reread NOMINATION FALSIFIER (pre-frozen bar)",
+  "date": "2026-07-18",
+  "author": "orchestrator (Opus-4.8), post red-team of paqc_longdocurl_newattack_2026-07-18.md",
+  "motivation": "Sol red-team catch #5 (independently the highest-risk assumption in the note): N1's arithmetic treats P0's 0.906 as a top-K all-gold Bernoulli success probability, but 0.906 is the MEAN gold-page fraction touched by diffuse blocks on 48 SELECTED-miss docs, NOT top-K all-gold page recall over the 463 DEV queries. This gate measures the real deployable nomination recall BEFORE any decode/append_prefill spend, killing or downgrading the #1 method for the cheapest possible cost (inference-only preview pass, NO decode).",
+  "corpus": "longdocurl 80-doc DEV (paq_confirm_pin.json), ALL 463 queries. Sealed 73/45 held-out set NOT touched.",
+  "scorer": "V0 (frozen diffuse all-head mean-agg readout), IDENTICAL to the deployed paqkv scorer: preview_tok_scores(scorer='v0') -> page_scores_from_tokens(ts, runs). Fixed-K page ranking (top-K by page score), NOT the token-budget select_pages cutoff.",
+  "metrics": {
+    "macro_recall@K": "mean over queries of |topK_pages ∩ gold| / |gold|",
+    "allgold_recall@K": "fraction of queries with gold ⊆ topK_pages (== N1's Bernoulli success r) — the load-bearing quantity",
+    "K_grid": [2, 4, 6, 8, 12],
+    "strata": "reported split by n_gold in {1, 2, >=3}",
+    "LB": "one-sample DOC-CLUSTER bootstrap (resample docs w/ replacement, seed=0, n_boot=10000) 2.5th-pct lower bound of allgold_recall@8"
+  },
+  "primary_K": 8,
+  "PRE_FROZEN_GATES": {
+    "KILL_N1": "allgold_recall@8 (point estimate) < 0.85 -> N1 gather-and-reread is DEAD (its central-value case cannot be met; do NOT build append_prefill).",
+    "DOWNGRADE_N1": "allgold_recall@8 >= 0.85 BUT doc-cluster LB95 < 0.80 -> N1 materially downgraded (proceed only with explicit caveat + matched-budget controls).",
+    "PASS_N1": "allgold_recall@8 >= 0.85 AND LB95 >= 0.80 -> N1 stays alive; proceed to the corrected 2x2 X0 read-mode probe.",
+    "context_note": "N1's premise also needs recall to rise well ABOVE PAQ-T's measured 0.68 page-ranking recall (the 'concentrated-vs-diffuse opening'); report the full K-curve so this is visible."
+  },
+  "honesty_flags": [
+    "This gate uses gold_page_indices ONLY as an evaluation label (never in a deployable path) — same standing as the oracle arm.",
+    "Inference-only: prefill + preview per query, NO decode. Cheaper than the topup (which decoded).",
+    "The 80-doc DEV set is EXPLORATORY (it generated the ideas, per Sol #9); this gate is a design falsifier, not a confirmatory result."
+  ],
+  "cluster_lb95_instrument": "paged copy of scripts/paq.py:cluster_lb95 design (doc-cluster, seed=0, n_boot=10000, LB95=2.5th pct); one-sample variant for a single proportion.",
+  "outputs": {
+    "rows": "research/paqc_nomgate_rows.jsonl",
+    "verdict": "research/paqc_nomgate_verdict.json"
+  }
+}

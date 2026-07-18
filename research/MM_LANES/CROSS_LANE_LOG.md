@@ -1115,3 +1115,19 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   rescue<25% & F4-G1<+0.02 → p≤0.05-0.08, accept scoped paper.
 - NEXT AGENT (per handoff): read this note → off-meter red-team → recommend X0+CAP-D first + GET THE DEADLINE. Sealed
   pin UNTOUCHED; GPU idle; all committed.
+
+### 2026-07-18 · ORCHESTRATOR (Opus-4.8 [1M], NEW session) · onboarded → red-teamed newattack note → CORRECTED ladder + two-track hedge AUTHORIZED
+- COORDINATION: prior orchestrator finished CLEANLY (committed 64d4a57 + the design note + this bus). New session took over on clean linear history; GPU idle, lock free, sealed pin UNTOUCHED. No double-write (held first repo write until review in hand).
+- DEADLINE/RUNWAY (the governing unknown — now ANSWERED by human): **WEEKS+, room to chase** — but honest mandate p is low → cheapest-decisive-first + hedge.
+- RED-TEAM of design_notes/paqc_longdocurl_newattack_2026-07-18.md: off-meter Sol(gpt-5.6)=REVISE-BEFORE-SPEND + codex(gpt-5.3)=BLOCKING-DEFECT (archived research/reviews/paqc_newattack_2026-07-18/) + my independent recompute of §1.2 from paqc_topup_results.jsonl via frozen cluster_lb95. Note is HONEST & mostly reproduces (anchors exact; union ceiling 0.5654/+0.053/LB95+0.0196 reproduces & honestly framed — prior rank-over-paqkv error NOT repeated; census 18/6/211 & n_gold strata exact). SIX convergent catches:
+  1. [Me+Sol] "headroom almost entirely multi-gold" = FALSE: oracle−paqkv splits 50/50 (single +0.0389 / multi +0.0389); interaction +0.011, CI straddles 0. Concentrated in multi-gold ONLY vs rf (65%). Drop "any winner must win multi-gold" → exploratory.
+  2. [Sol+codex] X0 as written CONFOUNDED: mask-gold vs oracle mix visibility×placement×composition; "GR-append≈oracle else plumbing-broken" unsound (positional confound). FIX = 2×2 (in-place vs appended)×(sparse vs full) + tail-position-oracle + matched-backstop + direct soft-λ arms; KILL on CI bound not point est. X0 does NOT kill N2.
+  3. [Sol+codex] N1 (top method) rests on a MISUSED number + MISSING plumbing: P0's 0.906 = mean gold-page frac on 48 selected misses, NOT top-8 all-gold recall over 463 (N1 needs r≈0.85 as success prob); restricted_decode has NO pixel_values path → can't append page images → needs new append_prefill.
+  4. [Sol+codex] cost-honesty off: N1 real budget ≈9% pages+2.5% backstop = ~2× nominal 5% → matched-budget controls MANDATORY (else "just read more" = P0 trap); N4/N5 "free" hides N forwards/decodes.
+  5. [Me+Sol] "181 oracle-miss (paqkv=0∧oracle=0)" MISDEFINED — that set is 91; 181 = joint-<0.5 fractional-failure set. Fixes CAP-D pool + "rescue" gate.
+  6. [Sol] p's optimistic: honest FULL-MANDATE ≤0.10-0.15 (not 0.15-0.20); 80-doc DEV now EXPLORATORY (generated the ideas) → ONLY the sealed 73-doc run confirms.
+- DECISIONS (human, 2026-07-18):
+  (A) NEXT PROBE = **Sol-corrected ladder**: (1) N1-nomination falsifier FIRST (top-K page-recall over all 463 from V0 preview scores; inference-only, no decode → cheap GPU; kill N1 if all-gold recall@8<0.85, downgrade if LB<0.80) → (2) corrected 2×2 X0 (CI-gated) as first real GPU probe → (3) mechanism gates. **CAP-D DEMOTED** (not decision-complete — a 32B+Thinking failure can't kill soft-mask/structured-text/enum/self-verify) → small 40-60 paired-failure probe later. Freeze bar + GPU-smoke before each.
+  (B) **TWO-TRACK HEDGE**: start the scoped one-cell mmlongdoc paper's UNSTARTED prereqs (sealed-test harness + CAPS/BM25/2nd-reader baselines + systems eval) IN PARALLEL — needed for the deliverable regardless (modal outcome ~40-50%).
+- HELD for human: N6 parser-as-preprocessing ratification (before N6-G1, per Sol); sealed one-touch (untouched, confirmatory-only); full-train; paper push.
+- NEXT: build+freeze the nomination-falsifier bar → GPU-smoke → run → off-meter-review; in parallel scope+dispatch the scoped-paper baseline harness. GPU idle, lock free at this entry.
