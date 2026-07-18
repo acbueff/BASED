@@ -1,0 +1,17 @@
+=== [train seg 1] 2026-07-18T01:57:30Z ===
+usage: paqc_alr_train.py [-h] [--selftest] [--build-data] [--no-stage-images]
+                         [--target-examples TARGET_EXAMPLES]
+                         [--min-pages-train MIN_PAGES_TRAIN] [--seed SEED]
+                         [--train] [--variant {alr,ansonly}] [--lr LR]
+                         [--epochs EPOCHS] [--no-resume]
+                         [--target-tokens TARGET_TOKENS]
+                         [--loc-weight LOC_WEIGHT]
+                         [--max-examples MAX_EXAMPLES] [--max-units MAX_UNITS]
+                         [--limit-docs LIMIT_DOCS] [--colqwen-scores]
+                         [--stage-a-eval] [--ckpt CKPT]
+                         [--control-ckpt CONTROL_CKPT] [--parts PARTS]
+                         [--stage-a-verdict] [--n-boot N_BOOT]
+paqc_alr_train.py: error: unrecognized arguments: --resume
+=== [train seg 1] exit 2  progress(epoch*1e5+unit_ptr): 30 -> 30 ===
+NO-PROGRESS seg 1 — bailing
+FULL_FAIL train_incomplete
