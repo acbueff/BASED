@@ -1076,3 +1076,14 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - ORCH: per the overnight contract (GO → review → HOLD proceed for human), and given the mmld-HARM inflection, STOP
   autonomous escalation here. Present the human the caveated GO + the mmld-harm + Sol's recommended longdocurl-screen
   plan; HOLD the longdocurl-screen/full-train authorization for them. Sealed pin UNTOUCHED; GPU idle, lock free.
+
+### 2026-07-18 14:49Z · ORCHESTRATOR · PAQ-ALR longdocurl screen = NO-BEAT (decisive) → both-cell mandate has no path
+- ldu_verdict.json: adapter-on 0.4504 vs ColQwen2 0.5124 = −0.062/LB95 −0.105 (mandate LOSES); vs bare paqkv 0.5315
+  = −0.081; vs anchored-off 0.5292 = −0.079. Relaxed adapter 0.507 < bare 0.531. The trained adapter DEGRADES both
+  cells vs training-free (longdocurl −0.08, mmlongdoc −0.066). Off-benchmark ALR gains = format-learning, NO transfer.
+- **PAQ-ALR FAILS the mandate, decisively.** Did NOT auto-run 3e-4 (LR-independent failure). All four longdocurl attacks
+  now exhausted: pure-selection (P0 STOP), ColQwen2-wrapper (mandate-fail), read-resolution (dead), reader-training
+  (now dead). The both-cell mandate has NO remaining credible path.
+- STANDS = training-free PAQ: mmlongdoc BEAT +0.079/LB95+0.041, longdocurl parity. One-cell scoped paper (paq_aaai.tex,
+  Sol-reviewed) is the honest deliverable. → HUMAN framing call (accept scoped / new idea / re-target). Sealed pin
+  UNTOUCHED; GPU idle. Overnight autonomy delivered the decisive mandate answer.
