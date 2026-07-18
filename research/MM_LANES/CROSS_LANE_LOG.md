@@ -991,3 +991,11 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   grad-checkpoint + empty_cache. colqwen-scores needs IPv4-ONLINE (orch env fix, not code). stage-a-eval = downstream of
   the OOM (no ckpt). Full mini eval will be CAPPED (--limit-docs ~120-150; eval_plan 740u uncapped = ~20K decodes).
 - Overnight contract holding: autonomous chain, milestone commits, off-meter reviews. GPU idle, lock free (smoke released).
+
+### 2026-07-18 01:04Z · ORCHESTRATOR · PAQ-ALR MINI (1e-4 screen) LAUNCHED overnight (autonomous)
+- Smoke v2 passed all 3 legs (OOM fixed via L_loc-off + 14K render; train ~45GiB; colqwen online+IPv4; eval runs).
+- MINI bg bm1u16p9u (lock PID 143246): train alr 1e-4 (1424 units/2600 ex/2 ep, resumable) → colqwen --limit-docs 120
+  (online) → stage-a-eval --limit-docs 120 arms,mmld → verdict; ~8-10h; milestone commit; MINI_DONE marker. GATE
+  (v2): conversion +0.03 AND fairness Δ_paq−Δ_col≥0.01 & LB95>0 AND mmlongdoc no-reg ≥−0.005 & LB95>−0.01 AND breadth
+  AND V0-transfer. On completion: off-meter review → GO (HOLD full-train for human) / NO-GO-1e-4 (autonomously try 3e-4
+  before concluding) / PARTIAL (Fable). Sealed pin UNTOUCHED.
