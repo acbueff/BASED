@@ -977,3 +977,10 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
 - NOTE (Fable flag): AHS-uni are 3rd-party June-2025 repackagings (fidelity-verified, sha-pinned) not the official RRC
   distribution; DUDE per-doc licenses in the fetched datalineage CSV if a licensing review is wanted (human, non-urgent).
 - Sealed pin UNTOUCHED; GPU idle.
+
+### 2026-07-18 00:45Z · ORCHESTRATOR · corpus-prep COMPLETE (verified) → GPU smoke next
+- DUDE+MP-train fetched 33G; multi-source provenance 7665/9256 kept (pHash 1587 dominant); build @MIN_PAGES=4 = 2600
+  examples (proper strata, ≥4pp docs), eval_plan 740u/2494q. Verified counts in research/paq_alr/{provenance_manifest,
+  alr_train_data}.json. **Eval must be CAPPED (--limit-docs, both colqwen-scores + stage-a-eval support it) — 740 units
+  is ~20K decodes uncapped.** Launching GPU smoke (train --limit-docs 5 + colqwen --limit-docs 3 + stage-a-eval
+  --limit-docs 3) to prove the full path on the new corpus before the long run. GPU idle, lock free.
