@@ -1,0 +1,13 @@
+BELIEVE-WITH-CAVEATS — decisive next: evaluate the frozen 1e-4 checkpoint on ≥15 LongDocURL DEV documents, saving raw outputs and pairing PAQ adapter-on, anchored adapter-off, and ColQwen2-page arms.
+
+1. The arithmetic GO is real; “+0.363 evidence conversion” is not established. Full-context gain is +0.146—40% of the gold-mask gain—and ColQwen2-page gain is +0.302, 73% of PAQ’s +0.415. Raw outputs were not retained, so format versus content cannot be quantified. Only +0.113 is the measured PAQ/Col interaction, not the format-free conversion gain.
+
+2. MMLongDoc is adverse to the adapter. Anchors alone score 0.405 versus cached frozen 0.258; adapter+anchors scores 0.339. Thus adapter−anchored-off is −0.066, LB95 −0.106, UB95 −0.025: significantly harmful. G6 passes only because anchors overcompensate. Claim net method no-regression, not adapter benefit.
+
+3. G5 is statistically credible as an off-benchmark interaction, but not causally clean. Adapter-on PAQ beats adapter-on Col by +0.047/LB95 +0.012, while frozen PAQ trails Col by −0.065. Additive format gains would cancel, but bounded F1, unequal baselines, and condition-dependent verbosity mean format effects need not be additive. Therefore +0.113 is encouraging PAQ-mask specialization, not proven evidence conversion.
+
+4. Off-benchmark GO predicts only eligibility for LongDocURL screening. It does not support belief in the mandated LongDocURL ColQwen2 beat.
+
+5. Missing answer-only training blocks attribution to ALR traces versus ordinary masked answer-SFT. It does not block testing whether this checkpoint meets the mandate, and alone would not isolate formatting.
+
+6. Do not authorize full training from this result. Authorize only the frozen LongDocURL DEV screen. Add raw-output retention and format-insensitive rescoring at negligible extra cost; train the answer-only control only if LongDocURL transfer is positive.

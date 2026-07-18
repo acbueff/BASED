@@ -1057,3 +1057,22 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   longdocurl-transfer-credibility / answer-only-blocker). Per overnight contract: on GO → review → HOLD proceed for
   human. Recommended next (for human): longdocurl DEV screen (the actual mandate transfer) + answer-only control
   (disentangle format) + 3e-4 sweep. Sealed pin UNTOUCHED; GPU idle, lock free.
+
+### 2026-07-18 · ORCHESTRATOR · Sol review of the Stage-A GO = BELIEVE-WITH-CAVEATS; mmld-HARM catch; hold for human
+- Sol (off-meter; archived research/reviews/paqc_alr_2026-07-17/sol_stageA_verdict_review.txt): the arithmetic GO is real
+  but "evidence conversion" is NOT established. Raw outputs weren't retained → format-vs-content unquantified; only the
+  +0.113 PAQ/Col interaction is measured (not format-free conversion). full-ctx gain +0.146 = 40% of gold gain; ColQwen2
+  gain +0.302 = 73% of PAQ's → most of the +0.36 is shared (format/answer-style), not PAQ-specific.
+- **KEY CATCH (mmld HARM):** anchors-alone 0.405 vs cached-frozen 0.258; **adapter+anchors 0.339** → adapter−anchored-off
+  = **−0.066, LB95 −0.106 (significantly HARMFUL on mmlongdoc)**. g6 "passed" only because the ANCHORS overcompensate vs
+  the bare (unanchored) frozen baseline — the gate baseline was mis-specified. So the trained adapter DAMAGES our one
+  confirmed win (mmlongdoc) once anchors are controlled. Correct claim: net (adapter+anchors) no-regression, NOT adapter
+  benefit.
+- g5 fairness +0.113 = encouraging PAQ-mask SPECIALIZATION, not proven conversion (bounded-F1/unequal-baseline/verbosity
+  → format effects need not cancel additively). Off-benchmark GO ⇒ only ELIGIBILITY for the longdocurl screen.
+- Sol REC: do NOT authorize full training; authorize ONLY the frozen longdocurl DEV screen (≥15 docs; arms = adapter-on
+  PAQ / anchored adapter-off / ColQwen2-pages; RETAIN raw outputs + add FORMAT-INSENSITIVE rescoring); train the
+  answer-only control only IF longdocurl transfer is positive.
+- ORCH: per the overnight contract (GO → review → HOLD proceed for human), and given the mmld-HARM inflection, STOP
+  autonomous escalation here. Present the human the caveated GO + the mmld-harm + Sol's recommended longdocurl-screen
+  plan; HOLD the longdocurl-screen/full-train authorization for them. Sealed pin UNTOUCHED; GPU idle, lock free.
