@@ -1,0 +1,23 @@
+{
+ "n_q": 444,
+ "n_reread": 34,
+ "means": {
+  "paqkv": 0.4042,
+  "rf_broken": 0.3284,
+  "rf_corr": 0.3282
+ },
+ "beat_vs_broken": {
+  "delta": 0.077,
+  "lb95": 0.0393,
+  "ub95": 0.1143,
+  "n_docs": 80,
+  "n_q": 440
+ },
+ "beat_vs_corrected": {
+  "delta": 0.0771,
+  "lb95": 0.0396,
+  "ub95": 0.1151,
+  "n_docs": 80,
+  "n_q": 440
+ }
+}
