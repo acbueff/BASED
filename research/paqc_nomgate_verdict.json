@@ -1,0 +1,69 @@
+{
+ "gate": "N1_nomination_falsifier",
+ "n_q_scored": 463,
+ "n_docs": 80,
+ "n_skip_rows": 0,
+ "n_gold_out_of_range_rows": 0,
+ "n_gold_counts": {
+  "1": 249,
+  "2": 161,
+  ">=3": 53
+ },
+ "allgold_recall@8": 0.7667,
+ "allgold_recall@8_docLB95": 0.7043879907621247,
+ "macro_recall@8": 0.8593,
+ "K_curve": {
+  "2": {
+   "macro": 0.6272,
+   "allgold": 0.4903,
+   "allgold_by_stratum": {
+    "1": 0.8193,
+    "2": 0.1429,
+    ">=3": 0.0
+   }
+  },
+  "4": {
+   "macro": 0.7569,
+   "allgold": 0.6199,
+   "allgold_by_stratum": {
+    "1": 0.9277,
+    "2": 0.3168,
+    ">=3": 0.0943
+   }
+  },
+  "6": {
+   "macro": 0.8271,
+   "allgold": 0.7171,
+   "allgold_by_stratum": {
+    "1": 0.9558,
+    "2": 0.528,
+    ">=3": 0.1698
+   }
+  },
+  "8": {
+   "macro": 0.8593,
+   "allgold": 0.7667,
+   "allgold_by_stratum": {
+    "1": 0.9679,
+    "2": 0.6273,
+    ">=3": 0.2453
+   }
+  },
+  "12": {
+   "macro": 0.9017,
+   "allgold": 0.8229,
+   "allgold_by_stratum": {
+    "1": 0.988,
+    "2": 0.7205,
+    ">=3": 0.3585
+   }
+  }
+ },
+ "PAQ_T_page_recall_ref": 0.68,
+ "PRE_FROZEN_GATES": {
+  "KILL": "allgold@8<0.85",
+  "DOWNGRADE": ">=0.85 & LB95<0.80",
+  "PASS": ">=0.85 & LB95>=0.80"
+ },
+ "CALL": "KILL_N1"
+}

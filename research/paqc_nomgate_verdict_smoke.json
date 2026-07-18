@@ -1,0 +1,69 @@
+{
+ "gate": "N1_nomination_falsifier",
+ "n_q_scored": 33,
+ "n_docs": 3,
+ "n_skip_rows": 0,
+ "n_gold_out_of_range_rows": 0,
+ "n_gold_counts": {
+  "1": 23,
+  "2": 10,
+  ">=3": 0
+ },
+ "allgold_recall@8": 0.8788,
+ "allgold_recall@8_docLB95": 0.5,
+ "macro_recall@8": 0.9394,
+ "K_curve": {
+  "2": {
+   "macro": 0.8333,
+   "allgold": 0.7273,
+   "allgold_by_stratum": {
+    "1": 0.913,
+    "2": 0.3,
+    ">=3": null
+   }
+  },
+  "4": {
+   "macro": 0.8788,
+   "allgold": 0.7879,
+   "allgold_by_stratum": {
+    "1": 0.9565,
+    "2": 0.4,
+    ">=3": null
+   }
+  },
+  "6": {
+   "macro": 0.8788,
+   "allgold": 0.7879,
+   "allgold_by_stratum": {
+    "1": 0.9565,
+    "2": 0.4,
+    ">=3": null
+   }
+  },
+  "8": {
+   "macro": 0.9394,
+   "allgold": 0.8788,
+   "allgold_by_stratum": {
+    "1": 1.0,
+    "2": 0.6,
+    ">=3": null
+   }
+  },
+  "12": {
+   "macro": 0.9545,
+   "allgold": 0.9091,
+   "allgold_by_stratum": {
+    "1": 1.0,
+    "2": 0.7,
+    ">=3": null
+   }
+  }
+ },
+ "PAQ_T_page_recall_ref": 0.68,
+ "PRE_FROZEN_GATES": {
+  "KILL": "allgold@8<0.85",
+  "DOWNGRADE": ">=0.85 & LB95<0.80",
+  "PASS": ">=0.85 & LB95>=0.80"
+ },
+ "CALL": "DOWNGRADE_N1"
+}
