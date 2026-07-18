@@ -1,0 +1,74 @@
+{
+  "raw": {
+    "PAQ": {
+      "n_docs": 16,
+      "n_queries": 106,
+      "extra_params": 0,
+      "peak_vram_bytes": 60032920576,
+      "doc_prep_s": 55.36674194698571,
+      "query_select_s": 4.647387969947886,
+      "query_read_s": 61.626005712896585,
+      "wall_s": 121.64013562983018
+    },
+    "ColQwen2-fresh": {
+      "n_docs": 16,
+      "n_queries": 106,
+      "extra_params": 2246165120,
+      "peak_vram_bytes": 24119971840,
+      "doc_prep_s": 47.94552694397862,
+      "query_select_s": 4.326482842821861,
+      "query_read_s": 61.82302232598886,
+      "wall_s": 114.09503211278934
+    },
+    "full-context": {
+      "n_docs": 16,
+      "n_queries": 106,
+      "extra_params": 0,
+      "peak_vram_bytes": 57852277760,
+      "doc_prep_s": 0.0,
+      "query_select_s": 0.0,
+      "query_read_s": 1675.3511161959032,
+      "wall_s": 1675.3511161959032
+    }
+  },
+  "summary": {
+    "PAQ": {
+      "extra_trained_params_B": 0.0,
+      "peak_vram_GB": 60.03,
+      "per_doc_prep_s": 3.46,
+      "per_query_prep_amortized_s": 0.522,
+      "per_query_select_s": 0.0438,
+      "per_query_read_generate_s": 0.581,
+      "per_query_total_s": 1.148,
+      "queries_per_sec": 0.871,
+      "n_docs": 16,
+      "n_queries": 106
+    },
+    "ColQwen2-fresh": {
+      "extra_trained_params_B": 2.246,
+      "peak_vram_GB": 24.12,
+      "per_doc_prep_s": 2.997,
+      "per_query_prep_amortized_s": 0.452,
+      "per_query_select_s": 0.0408,
+      "per_query_read_generate_s": 0.583,
+      "per_query_total_s": 1.076,
+      "queries_per_sec": 0.929,
+      "n_docs": 16,
+      "n_queries": 106
+    },
+    "full-context": {
+      "extra_trained_params_B": 0.0,
+      "peak_vram_GB": 57.85,
+      "per_doc_prep_s": 0.0,
+      "per_query_prep_amortized_s": 0.0,
+      "per_query_select_s": 0.0,
+      "per_query_read_generate_s": 15.805,
+      "per_query_total_s": 15.805,
+      "queries_per_sec": 0.063,
+      "n_docs": 16,
+      "n_queries": 106
+    }
+  },
+  "ndocs_per_cell": 8,
+  "budget": 0.05
+}
