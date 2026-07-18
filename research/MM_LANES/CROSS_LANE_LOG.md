@@ -1024,3 +1024,14 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   assert ctx≤1.2×target + keep prefill guard. SUCCESS = every unit ctx≤~15K, flat mem, 30/30. (5th memory issue in the
   ALR-train render path; mechanism proven, data-scale rendering being hardened; each caught by smoking not the long run.)
 - GPU idle, lock free. Sealed pin UNTOUCHED.
+
+### 2026-07-18 01:44Z · ORCHESTRATOR · render+mem FIXED (ctx14.5K/peak16.6GiB); now graph-reuse bug (6th issue)
+- Re-smoke: unit 1 ctx=14477 (was 36K), mem live=6.06 peak=16.58 GiB — RENDER + MEMORY fully fixed (physical PIL resize
+  via c1_selector formula; adaptive net ctx≤1.05×target). But exit 1 on the 2nd example: RuntimeError "backward through
+  the graph a second time" — examples reuse the shared frozen prefilled `past`; example-1 backward frees saved tensors
+  example-2 backward needs. Fable fixing: detach `past` K/V to constants (+/- per-example fresh cache view) for
+  per-example graph independence; no retain_graph. Identity-#5 passed on ONE step; the multi-example loop needs this.
+- Trajectory: mem 94→16 GiB, ctx 36K→14.5K, now a training-graph correctness bug (not memory). NOTE for human: the ALR
+  Phase-2 harness has needed 6 rounds of scale/correctness hardening vs the real corpus (mechanism/arch proven; the
+  train harness was CPU-selftest-only + brittle at GPU scale). Each caught by smoking, none wasted a long run.
+- GPU idle, lock free. Sealed pin UNTOUCHED.
