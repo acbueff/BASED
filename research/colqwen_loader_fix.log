@@ -1,0 +1,28 @@
+[fix] loading ColQwen2 vidore/colqwen2-v1.0 ...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 4507.58it/s]
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   9%|▉         | 65/731 [00:00<00:01, 634.90it/s]Loading weights:  19%|█▉        | 138/731 [00:00<00:00, 674.09it/s]Loading weights:  29%|██▊       | 209/731 [00:00<00:00, 686.38it/s]Loading weights:  38%|███▊      | 281/731 [00:00<00:00, 697.35it/s]Loading weights:  54%|█████▍    | 394/731 [00:00<00:00, 848.16it/s]Loading weights:  77%|███████▋  | 565/731 [00:00<00:00, 1138.15it/s]Loading weights: 100%|█████████▉| 728/731 [00:00<00:00, 1269.06it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 1019.61it/s]
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 6674.68it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+=== checkpoint custom_text_proj LoRA tensors ===
+   base_model.model.custom_text_proj.lora_A.weight              shape=(32, 1536) norm=7.4651
+   base_model.model.custom_text_proj.lora_B.weight              shape=(128, 32) norm=0.5856
+=== MODEL custom_text_proj LoRA params (BEFORE patch) ===
+   custom_text_proj.lora_A.default.weight                                 shape=(32, 1536) norm=6.9429
+   custom_text_proj.lora_B.default.weight                                 shape=(128, 32) norm=0.0000
+   lora_A: model-norm 6.9429 vs ckpt-norm 7.4651 | already-matches=False
+   lora_B: model-norm 0.0000 vs ckpt-norm 0.5856 | already-matches=False
+=== AFTER patch — verify model now matches checkpoint ===
+   custom_text_proj.lora_A.default.weight                                 matches_ckpt=True
+   custom_text_proj.lora_B.default.weight                                 matches_ckpt=True
+[fix] RESULT: {'status': 'PATCHED_OK', 'patched': ['custom_text_proj.lora_A.default.weight', 'custom_text_proj.lora_B.default.weight']}
+DIAG_EXIT=0
