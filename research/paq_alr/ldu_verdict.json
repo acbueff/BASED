@@ -1,0 +1,101 @@
+{
+ "verdict": "NO-BEAT",
+ "n_rows": 463,
+ "n_docs": 80,
+ "n_mandate_rows": 463,
+ "n_adapter_imputed_zero": 0,
+ "comparisons": {
+  "mandate_strict": {
+   "delta": -0.061983942589055145,
+   "lb95": -0.1048397003643766,
+   "ub95": -0.01468366907143224,
+   "n_docs": 80,
+   "n_q": 463,
+   "note": "THE mandate test: adapter-on V0@5% \u2212 cached ColQwen2 retrieval_fresh"
+  },
+  "mandate_relaxed": {
+   "delta": -0.005088340639118079,
+   "lb95": -0.05419141306244729,
+   "ub95": 0.04868458030360579,
+   "n_docs": 80,
+   "n_q": 463,
+   "note": "DIAGNOSTIC ONLY: relaxed applies to the adapter side; cached rf stays strict (no raw text) \u2014 format headroom, not a mandate pass"
+  },
+  "beyond_anchors_strict": {
+   "delta": -0.07881550697735679,
+   "lb95": -0.11208470545715662,
+   "ub95": -0.04388196256134305,
+   "n_docs": 80,
+   "n_q": 463,
+   "note": "adapter value beyond the page anchors (Sol), same render+mask"
+  },
+  "beyond_anchors_relaxed": {
+   "delta": -0.1126940876561745,
+   "lb95": -0.15200446671615633,
+   "ub95": -0.0728065334951992,
+   "n_docs": 80,
+   "n_q": 463,
+   "note": "fair: relaxed on BOTH sides"
+  },
+  "vs_bare_strict": null,
+  "vs_bare_relaxed": null,
+  "vs_bare_cached": {
+   "delta": -0.08105377149742214,
+   "lb95": -0.11667972579177574,
+   "ub95": -0.046123857286643005,
+   "n_docs": 80,
+   "n_q": 463,
+   "note": "vs the CACHED topup paqkv@5% per-query accuracy (always available)"
+  },
+  "anchors_only": null
+ },
+ "means": {
+  "adapter_on": {
+   "n": 463,
+   "mean": 0.4504098297835746
+  },
+  "adapter_on_rx": {
+   "n": 463,
+   "mean": 0.5073054317335114
+  },
+  "anchored_off": {
+   "n": 463,
+   "mean": 0.5292253367609314
+  },
+  "anchored_off_rx": {
+   "n": 463,
+   "mean": 0.6199995193896857
+  },
+  "bare": null,
+  "bare_rx": null,
+  "paqkv_cached": {
+   "n": 463,
+   "mean": 0.5314636012809966
+  },
+  "rf": {
+   "n": 463,
+   "mean": 0.5123937723726296
+  },
+  "full": {
+   "n": 463,
+   "mean": 0.5455698453286637
+  },
+  "oracle": {
+   "n": 463,
+   "mean": 0.6092348736542479
+  }
+ },
+ "crosscheck_bare_vs_cached_topup": null,
+ "coverage": {
+  "n_rows": 463,
+  "n_cell_queries": 463,
+  "complete": true
+ },
+ "meta": {
+  "raw": "research/paq_alr/ldu_screen_raw.jsonl",
+  "n_boot": 10000,
+  "built": "2026-07-18T16:49:04",
+  "render_note": "adapter arms render at the PIN target cap (\u2264~1.05\u00d765536); cached rf/paqkv and the fresh bare arm render LARGER (topup ctx median 81K) \u2014 the asymmetry is conservative AGAINST the adapter",
+  "relaxed_note": "mandate_relaxed is adapter-side-only (no cached rf raw text) \u2014 format-headroom diagnostic, never a mandate pass"
+ }
+}

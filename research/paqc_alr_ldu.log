@@ -1,0 +1,99 @@
+=== [ldu] attempt 1 2026-07-18T12:13:17Z (docs done: 0/80) ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:00, 12.27it/s]Loading weights:   5%|▍         | 36/750 [00:00<00:04, 155.05it/s]Loading weights:   8%|▊         | 59/750 [00:00<00:03, 178.54it/s]Loading weights:  11%|█         | 81/750 [00:00<00:03, 186.88it/s]Loading weights:  14%|█▎        | 103/750 [00:00<00:03, 190.93it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:03, 196.33it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:03, 200.51it/s]Loading weights:  23%|██▎       | 169/750 [00:00<00:02, 201.63it/s]Loading weights:  25%|██▌       | 191/750 [00:01<00:02, 205.54it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 207.61it/s]Loading weights:  32%|███▏      | 237/750 [00:01<00:02, 212.46it/s]Loading weights:  35%|███▍      | 259/750 [00:01<00:02, 211.37it/s]Loading weights:  37%|███▋      | 281/750 [00:01<00:02, 208.09it/s]Loading weights:  40%|████      | 303/750 [00:01<00:02, 209.35it/s]Loading weights:  43%|████▎     | 325/750 [00:01<00:02, 207.62it/s]Loading weights:  46%|████▋     | 347/750 [00:01<00:01, 210.52it/s]Loading weights:  50%|█████     | 375/750 [00:01<00:01, 228.05it/s]Loading weights:  53%|█████▎    | 398/750 [00:01<00:01, 226.58it/s]Loading weights:  85%|████████▌ | 641/750 [00:02<00:00, 869.27it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 349.28it/s]
+  [ldu] 4055352          q=9 (182s)
+  [ldu] 4081036          q=20 (480s)
+  [ldu] 4097933          q=4 (110s)
+  [ldu] 4160263          q=3 (30s)
+  [ldu] 4186893          q=7 (173s)
+  [ldu] 4192639          q=7 (150s)
+  [ldu] 4036827          q=3 (39s)
+  [ldu] 4139004          q=7 (157s)
+  [ldu] 4114758          q=10 (266s)
+  [ldu] 4145761          q=3 (71s)
+  [ldu] 4057714          q=6 (134s)
+  [ldu] 4056678          q=4 (88s)
+  [ldu] 4028159          q=10 (234s)
+  [ldu] 4159151          q=3 (43s)
+  [ldu] 4080557          q=3 (50s)
+  [ldu] 4179257          q=3 (38s)
+  [ldu] 4090028          q=6 (93s)
+  [ldu] 4096779          q=4 (58s)
+  [ldu] 4137832          q=4 (131s)
+  [ldu] 4143372          q=3 (52s)
+  [ldu] 4174181          q=5 (128s)
+  [ldu] 4098000          q=5 (96s)
+  [ldu] 4177235          q=3 (89s)
+  [ldu] 4031704          q=3 (34s)
+  [ldu] 4033497          q=4 (84s)
+  [ldu] 4151215          q=9 (190s)
+  [ldu] 4056089          q=3 (80s)
+  [ldu] 4064501          q=4 (95s)
+  [ldu] 4111897          q=4 (44s)
+  [ldu] 4146508          q=5 (135s)
+  [ldu] 4138347          q=9 (213s)
+  [ldu] 4034235          q=4 (96s)
+  [ldu] 4098399          q=3 (33s)
+  [ldu] 4027862          q=34 (370s)
+  [ldu] 4064830          q=8 (202s)
+  [ldu] 4153823          q=7 (164s)
+  [ldu] 4183202          q=5 (138s)
+  [ldu] 4023221          q=3 (80s)
+  [ldu] 4188879          q=9 (191s)
+  [ldu] 4190947          q=5 (128s)
+  [ldu] 4156965          q=8 (137s)
+  [ldu] 4091457          q=4 (42s)
+  [ldu] 4173940          q=14 (308s)
+  [ldu] 4187159          q=4 (43s)
+  [ldu] 4063909          q=13 (316s)
+  [ldu] 4035900          q=4 (41s)
+  [ldu] 4055861          q=5 (59s)
+  [ldu] 4169843          q=6 (57s)
+  [ldu] 4060991          q=3 (78s)
+  [ldu] 4022936          q=5 (58s)
+  [ldu] 4077046          q=4 (49s)
+  [ldu] 4131533          q=3 (81s)
+  [ldu] 4091930          q=10 (97s)
+  [ldu] 4170122          q=3 (88s)
+  [ldu] 4157143          q=3 (41s)
+  [ldu] 4040209          q=3 (72s)
+  [ldu] 4039789          q=4 (65s)
+  [ldu] 4088173          q=6 (127s)
+  [ldu] 4181043          q=3 (93s)
+  [ldu] 4045421          q=3 (88s)
+  [ldu] 4197991          q=8 (194s)
+  [ldu] 4165730          q=4 (38s)
+  [ldu] 4093172          q=6 (167s)
+  [ldu] 4030203          q=6 (72s)
+  [ldu] 4033721          q=7 (156s)
+  [ldu] 4064762          q=5 (72s)
+  [ldu] 4061601          q=17 (340s)
+  [ldu] 4022454          q=4 (85s)
+  [ldu] 4086173          q=4 (101s)
+  [ldu] 4156327          q=4 (92s)
+  [ldu] 4155062          q=3 (36s)
+  [ldu] 4127644          q=6 (140s)
+  [ldu] 4016274          q=4 (107s)
+  [ldu] 4140425          q=3 (90s)
+  [ldu] 4048779          q=5 (135s)
+  [ldu] 4032453          q=3 (77s)
+  [ldu] 4005038          q=5 (134s)
+  [ldu] 4066338          q=3 (46s)
+  [ldu] 4106696          q=3 (51s)
+  [ldu] 4082886          q=4 (93s)
+[ldu] raw decodes + scores → research/paq_alr/ldu_screen_raw.jsonl
+=== [ldu] attempt 1 exit 0  docs 0 -> 80 ===
+=== [ldu-verdict] 2026-07-18T14:49:02Z ===
+====================================================================================================
+  LDU mandate_strict           delta=-0.0620 lb95=-0.1048 ub95=-0.0147 n_docs=80 n_q=463
+  LDU mandate_relaxed          delta=-0.0051 lb95=-0.0542 ub95=+0.0487 n_docs=80 n_q=463
+  LDU beyond_anchors_strict    delta=-0.0788 lb95=-0.1121 ub95=-0.0439 n_docs=80 n_q=463
+  LDU beyond_anchors_relaxed   delta=-0.1127 lb95=-0.1520 ub95=-0.0728 n_docs=80 n_q=463
+  LDU vs_bare_strict           —— (no complete-case rows)
+  LDU vs_bare_relaxed          —— (no complete-case rows)
+  LDU vs_bare_cached           delta=-0.0811 lb95=-0.1167 ub95=-0.0461 n_docs=80 n_q=463
+  LDU anchors_only             —— (no complete-case rows)
+  MEANS {'adapter_on': 0.4504, 'adapter_on_rx': 0.5073, 'anchored_off': 0.5292, 'anchored_off_rx': 0.62, 'bare': None, 'bare_rx': None, 'paqkv_cached': 0.5315, 'rf': 0.5124, 'full': 0.5456, 'oracle': 0.6092}
+LDU MANDATE (adapter-on − ColQwen2 rf, strict): delta=-0.0620 lb95=-0.1048 → NO-BEAT   [written] research/paq_alr/ldu_verdict.json
+====================================================================================================
