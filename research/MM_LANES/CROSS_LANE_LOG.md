@@ -1098,3 +1098,20 @@ Retro: retro/RETRO_2026-07-16.md. Fork tree: scratchpad/fork_decision_tree.md.
   Human chose "one more genuinely-new idea" → Fable ideation was running (output → design_notes/paqc_longdocurl_newattack_
   2026-07-18.md; new session can't message it → check/re-commission). GPU idle, lock free, sealed pin UNTOUCHED, all
   committed unpushed. New Opus-4.8 orchestrator takes over from the handoff file.
+
+### 2026-07-18 · ORCHESTRATOR · genuinely-new ideation COMPLETE (landed at cutover) → folded into handoff
+- Fable ideation done: research/design_notes/paqc_longdocurl_newattack_2026-07-18.md. Ranked N0-N7 (built on the 3 prior
+  docs, forbidden dead-four). NEW evidence: oracle−paqkv headroom is a MULTI-GOLD-PAGE phenomenon (46.4% of q, ≈+0.039
+  pooled = the bar; ColQwen2 also collapses there); union(paqkv,full)=0.5654 vs rf +0.053/LB95+0.0196 (thin ceiling);
+  fresh-contiguous read of self-selected pages is ALREADY ~PAQ-T parity (0.518).
+- **Cheapest-decisive first probe: X0 (read-mode + nomination decomposition, extends F0) + CAP-D (32B/8B-Thinking
+  capacity diagnostic on the 181 oracle-miss q) in ONE GPU session ~5-7 GPU-hr** — decision-complete for every family.
+  Ladder rows 1-4 (~8-11 GPU-hr) decide everything. Live methods: N1 PAQ-GR gather-and-reread (p≈0.12-0.18), N2 F1
+  soft-mask (0.12-0.18), N6 F4 dual-channel structured-text prefill (strongest external evidence +14.6@7B; p 0.15-0.25,
+  parser-framing needs human ratify). N7 per-instance qTTT p≤0.08 (signal ⊂ N4, tempered). Dead: ALR, STRUCT-3, R2,
+  scorer-math, GRPO.
+- **HONEST p: genuinely-new method clears 80-doc DEV ≈ 0.25-0.30; full mandate (sealed + mmld no-reg) ≈ 0.15-0.20;
+  MODAL outcome = the scoped one-cell paper (~40-50%).** Pre-declared STOP: X0 tax<+0.01 & recall@8<0.80 & CAP-D
+  rescue<25% & F4-G1<+0.02 → p≤0.05-0.08, accept scoped paper.
+- NEXT AGENT (per handoff): read this note → off-meter red-team → recommend X0+CAP-D first + GET THE DEADLINE. Sealed
+  pin UNTOUCHED; GPU idle; all committed.
