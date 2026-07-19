@@ -1,0 +1,85 @@
+{
+ "name": "PAQ SEALED ONE-TOUCH FINAL \u2014 mmlongdoc-scoped confirmatory (paqkv@5% vs ColQwen2-fresh CORRECTED-loader @5%) \u2014 FROZEN PROTOCOL (harness built 2026-07-19; NOT YET RUN on sealed)",
+ "created": "2026-07-19T02:06:49",
+ "supersedes": "research/paqc_sealed_final_frozen_meta.json (two-cell pass rule; longdocurl cell subsequently closed on DEV \u2014 all selection lanes dead \u2014 so the scoped paper and this confirmatory are mmlongdoc-ONLY; the sealed longdocurl docs remain UNEVALUATED)",
+ "cell": "mmlongdoc",
+ "protocol": {
+  "paqkv_arm": "frozen scripts/paqc_spike.py path imported verbatim (== run_screen paqkv-only arm == paqc_mmlo_topup, config_hash 8900dffe lineage): build_full_inputs(all pages, target_tokens=pin) -> full_positions -> prefill_context once/doc (sdpa) -> per query preview_tok_scores(scorer='v0', eager toggle) -> block_scores_from_tokens (64-tok stripe) -> select_blocks(r=0.05 nominal-visual) -> restricted_decode (4D additive mask, greedy, max_new=128) -> mmlb_scoring.score_item(docqa)",
+  "rf_arm": "colqwen_loader_fix.load_colqwen_fixed (custom_text_proj LoRA PATCHED = the CORRECTED loader) -> embed pages once/doc (batch 8) -> score_multi_vector per query -> qselect_kv.select_budget(scores, [1]*n_pages, 0.05) -> FRESH read via kg1_screen.render_context + kg1_screen.load_reader (greedy, max_new=128) + mmlb_scoring.score_item \u2014 the SAME path paq_retrieval_arms.phase_b used for the cached rf, so DEV rf reproduces",
+  "phasing": "memory-safe: ColQwen2 scored+freed, then the 8B reader (rf reads) freed, then the 8B paqkv model; resume-safe jsonl artifacts per phase",
+  "statistic": "single-cell doc-cluster paired bootstrap paq.cluster_lb95(rows,'paqkv','rf'), n_boot=10000, seed=0; LB95 = 2.5th pct (two-sided 95% CI lower end)",
+  "imputation": "PRIMARY = complete-case (both arms present). ADVERSARIAL worst-case reported alongside: missing/OOM paqkv -> 0.0, missing/OOM rf -> 1.0, over ALL expected (doc,query) rows of the pin's cell",
+  "generation": {
+   "do_sample": false,
+   "max_new_tokens": 128
+  },
+  "budget_r": 0.05,
+  "scorer": "v0",
+  "block": 64,
+  "seed": 0
+ },
+ "PRE_REGISTERED_BAR": "VERDICT = MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0 on the sealed mmlongdoc cell. The adversarial-imputation LB95, means, n and n_skip are reported alongside (robustness, not the bar).",
+ "dev_reproduction_gate": {
+  "pin": "research/paq_confirm_pin.json",
+  "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+  "known_numbers": {
+   "paqkv": 0.4042,
+   "rf_corr": 0.3282,
+   "beat": 0.0771,
+   "beat_lb95": 0.0396,
+   "source": "research/paq_colqwen_corrected_beat.json (80 mmlongdoc DEV docs, 444 q)"
+  },
+  "assert_windows": {
+   "paqkv": [
+    0.394,
+    0.414
+   ],
+   "rf": [
+    0.318,
+    0.338
+   ],
+   "beat": [
+    0.06,
+    0.09
+   ]
+  },
+  "rule": "--dev-validate must land inside ALL assert windows on the FULL 80-doc DEV cell before the sealed run may be armed; under --limit the hard assert is SKIPPED (subset != reproduction population) and results are informational only.",
+  "note": "beat/rf windows absorb the 4 DEV queries whose cached rf was missing (fresh rf reads all 444) and greedy-decode kernel jitter."
+ },
+ "sealed_set": {
+  "file": "research/paqb_fresh_pin.json",
+  "sha256": "1def74399dc9287d2188da520746994c40b13b519eaec0006ba71dad63267a2c",
+  "contents_read": false,
+  "expected_cell_counts": "mmlongdoc 45 docs / 244 q (as recorded 2026-07-16 in paqc_sealed_final_frozen_meta.json \u2014 NOT re-derived from the pin here)",
+  "discipline": "chmod-444 + UNTOUCHED until the one-touch; evaluated EXACTLY ONCE under human authorization; guard refuses by path, symlink, and content-sha256 tripwire",
+  "power_caveat": "244 q < the 250-q confirmatory floor -> report CI width in the paper"
+ },
+ "guard": {
+  "confirm_phrase": "RUN THE SEALED MMLONGDOC FINAL ONCE",
+  "requires": [
+   "--authorized-final",
+   "interactive TTY typed confirmation",
+   "frozen-component sha256 match"
+  ],
+  "refusal_exit_code": 13,
+  "forbidden_on_sealed": [
+   "--limit",
+   "--dev-validate"
+  ]
+ },
+ "component_sha256": {
+  "scripts/paq_sealed_final.py": "0f92cda9adea4ca0cb08416063d5871640064ca6196ccdd5c7418cd5460472cc",
+  "scripts/paqc_spike.py": "d2be5713218035343bb02dfd998203789a12bb4dc82ed38903097db78fda056c",
+  "scripts/colqwen_loader_fix.py": "c0620508fde9afbc325d012771eb3f110d05636efd7b5be587dda220bf4218c4",
+  "scripts/kg1_screen.py": "35a9a6a792d42016ea48fc743d67d5f035f6793611d59dfd2f6dc569284e64eb",
+  "scripts/mmlb_scoring.py": "4d21437988854fdb8c09d5b6ec59bccce1f17780253676435db5e9e0d88a5ef6",
+  "scripts/qselect_kv.py": "97635c33a7b9a28db7b286e4f2bc716e583ea3d8fbfb73bea6f2b7ef312f33a2",
+  "scripts/paq.py": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2",
+  "scripts/c1_selector.py": "02d4900566974b838c2eded123e814a523646a5050331522c0d5a45ebfdadf88"
+ },
+ "env": {
+  "python": "/home/andbu/miniconda3/envs/ml/bin/python",
+  "colqwen_phase": "ONLINE (HF_HUB_OFFLINE popped, HF_HUB_DISABLE_XET=1, IPv4 forced by colqwen_loader_fix import)",
+  "reader_and_paqkv_phases": "offline-cached Qwen/Qwen3-VL-8B-Instruct"
+ }
+}
