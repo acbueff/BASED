@@ -3,8 +3,9 @@
 
 CONFIRMATORY TEST: paqkv@5% vs ColQwen2-fresh(CORRECTED loader)@5% on a pin's mmlongdoc docs ->
 single-cell doc-cluster LB95(paqkv - rf) + adversarial worst-case imputation (missing paqkv -> 0, missing
-rf -> 1). VERDICT = MANDATE_CONFIRMED iff the COMPLETE-CASE LB95 > 0 (pre-registered bar; the adversarial
-LB95 is reported alongside).
+rf -> 1). VERDICT = MANDATE_CONFIRMED iff the COMPLETE-CASE LB95 > 0 AND (zero skips OR the ADVERSARIAL
+LB95 > 0) -- the adversarial clause binds only when there are skips, so a biased subset from differential
+OOMs cannot false-confirm (Sol sign-off 2026-07-19). Both LB95s, means, n and n_skip are reported.
 
 Both arms reuse the EXACT cached code paths so the DEV pin REPRODUCES the known numbers:
   paqkv@5%  = the frozen scripts/paqc_spike.py path, imported verbatim, mirroring run_screen's paqkv-only
@@ -591,7 +592,8 @@ def compute_verdict(docs, tag, args, is_sealed):
     out = {"mode": "SEALED" if is_sealed else "DEV", "pin": args.pin, "pin_sha256": _sha256_file(args.pin),
            "cell": args.cell, "budget_r": BUDGET, "scorer": SCORER, "limit": args.limit or None,
            "created": time.strftime("%Y-%m-%dT%H:%M:%S"), "frozen_meta": META, "n_skip": n_skip,
-           "prereg_bar": "MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0",
+           "prereg_bar": "MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0 "
+                         "AND (zero skips OR adversarial-imputation LB95 > 0)",
            **stats}
     if args.dev_validate:
         out["dev_validation"], dev_ok = _dev_check(stats, limited=bool(args.limit))
@@ -758,87 +760,112 @@ def selftest():
 # driver
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
-def preflight(docs):
+def preflight(docs, args, is_sealed):
     """BLIND (non-scoring) pin validation BEFORE any model forward, so a data problem aborts WITHOUT
-    consuming the one-shot (Sol sign-off 2026-07-19): required fields, page-count envelope, image
-    readability. No accuracy is computed here -> reading structure/images does not touch the test."""
+    consuming the one-shot (Sol sign-off 2026-07-19): frozen pin-hash match, full doc/query schema, unique
+    query ids, page-count envelope, and FULL image decodability. No accuracy is computed here -> reading
+    structure/images does not touch the statistical test."""
     import kg1_screen as K
     from PIL import Image
     problems = []
+    # (0) bind the pin to the frozen expectation (redundant with the guard for the sealed pin; explicit here)
+    fmeta = json.load(open(META)) if os.path.exists(META) else {}
+    want_sha = (fmeta.get("sealed_set", {}).get("sha256") if is_sealed
+                else fmeta.get("dev_reproduction_gate", {}).get("pin_sha256"))
+    got_sha = _sha256_file(args.pin)
+    if want_sha and got_sha != want_sha:
+        problems.append(f"pin sha256 {got_sha[:16]}.. != frozen-meta expected {want_sha[:16]}..")
+    seen_qids = set()
     for d in docs:
         dn = d.get("doc_name", "?")
-        for f in ("queries", "page_images", "n_pages", "target_tokens"):
+        for f in ("doc_name", "queries", "page_images", "n_pages", "target_tokens"):
             if f not in d:
-                problems.append(f"{dn}: missing field {f!r}")
+                problems.append(f"{dn}: missing doc field {f!r}")
         if "page_images" in d and "n_pages" in d and len(d["page_images"]) != d["n_pages"]:
             problems.append(f"{dn}: n_pages {d['n_pages']} != len(page_images) {len(d['page_images'])}")
         if d.get("n_pages", 0) > 110:
             problems.append(f"{dn}: n_pages {d.get('n_pages')} > 110 envelope")
         for q in d.get("queries", []):
-            if "question" not in q or "gold_page_indices" not in q:
-                problems.append(f"{dn}: a query is missing question/gold_page_indices"); break
-        for j, p in enumerate(d.get("page_images", [])):
+            for qf in ("id", "question", "answer", "gold_page_indices"):
+                if qf not in q:
+                    problems.append(f"{dn}: a query is missing {qf!r}"); break
+            qid = q.get("id")
+            if qid is not None:
+                if qid in seen_qids:
+                    problems.append(f"{dn}: duplicate query id {qid!r}")
+                seen_qids.add(qid)
+        for p in d.get("page_images", []):
             fp = os.path.join(K.IMAGE_ROOT, p)
             if not os.path.exists(fp):
                 problems.append(f"{dn}: missing image {p}")
-            elif j == 0:                                       # sample-verify the first page decodes
+            else:
                 try:
-                    Image.open(fp).verify()
-                except Exception as e:                         # noqa: BLE001 (any decode failure aborts)
+                    Image.open(fp).verify()                    # decode-verify EVERY page (Sol #2)
+                except Exception as e:                         # noqa: BLE001 (any decode failure aborts the run)
                     problems.append(f"{dn}: unreadable image {p} ({e})")
     if problems:
         print(f"[preflight] FAILED ({len(problems)} problems) -> aborting WITHOUT consuming the test:", flush=True)
-        for pr in problems[:20]:
+        for pr in problems[:25]:
             print(f"    - {pr}", flush=True)
         return False
     print(f"[preflight] OK: {len(docs)} docs / {sum(len(d['queries']) for d in docs)} queries; "
-          "fields, page-count envelope, and image readability all pass.", flush=True)
+          "pin-sha bound, full schema, unique query ids, page-count envelope, ALL images decodable.", flush=True)
     return True
 
 
 def write_manifest(docs, tag, args, is_sealed):
-    """Provenance manifest bound to THIS run (Sol sign-off 2026-07-19): pin sha, counts, frozen-component
-    shas + agreement with the frozen meta, the DEV-pass artifact, model revisions, env, budget recording."""
-    import glob as _glob
+    """Provenance manifest bound to THIS run (Sol sign-off 2026-07-19): pin sha (+ match vs frozen meta),
+    counts, frozen-component shas (+ meta agreement), the HASHED DEV-pass artifact, the ACTUAL resolved
+    model revisions (cache refs/main), package versions incl. colpali-engine, env, budget recording."""
+    import importlib.metadata as _md
 
-    def _snap(model_id):
-        base = os.path.expanduser(f"~/.cache/huggingface/hub/models--{model_id.replace('/', '--')}/snapshots")
-        snaps = sorted(_glob.glob(os.path.join(base, "*")))
-        return snaps[-1] if snaps else None
+    def _ver(pkg):
+        try:
+            return _md.version(pkg)
+        except Exception:
+            return None
+
+    def _ref(model_id):                                        # ACTUAL resolved revision, not a glob-guess
+        r = os.path.expanduser(f"~/.cache/huggingface/hub/models--{model_id.replace('/', '--')}/refs/main")
+        return open(r).read().strip() if os.path.exists(r) else None
 
     fmeta = json.load(open(META)) if os.path.exists(META) else {}
     comp = {p: _sha256_file(p) for p in FROZEN_COMPONENTS}
-    dev_verdict_path = _paths("dev")["verdict"]
-    devv = json.load(open(dev_verdict_path)) if os.path.exists(dev_verdict_path) else None
-    try:
-        import transformers, peft, torch
-        vers = {"transformers": transformers.__version__, "peft": peft.__version__, "torch": torch.__version__}
-    except Exception:
-        vers = {}
+    want_sha = (fmeta.get("sealed_set", {}).get("sha256") if is_sealed
+                else fmeta.get("dev_reproduction_gate", {}).get("pin_sha256"))
+    pin_sha = _sha256_file(args.pin)
+    dvp = _paths("dev")["verdict"]
+    devv = json.load(open(dvp)) if os.path.exists(dvp) else None
     man = {
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"), "mode": "SEALED" if is_sealed else "DEV",
-        "pin": args.pin, "pin_sha256": _sha256_file(args.pin), "cell": args.cell,
-        "n_docs": len(docs), "n_queries": sum(len(d["queries"]) for d in docs),
+        "pin": args.pin, "pin_sha256": pin_sha, "pin_sha_matches_frozen_meta": (want_sha == pin_sha),
+        "cell": args.cell, "n_docs": len(docs), "n_queries": sum(len(d["queries"]) for d in docs),
         "budget_r": BUDGET, "scorer": SCORER, "seed": BOOT_SEED, "max_new": MAX_NEW,
         "component_sha256": comp, "component_sha_matches_frozen_meta": comp == fmeta.get("component_sha256"),
-        "dev_reproduction": None if devv is None else {
-            "verdict": devv.get("VERDICT"),
-            "paqkv": (devv.get("means_complete_case") or {}).get("paqkv"),
-            "rf": (devv.get("means_complete_case") or {}).get("rf"),
-            "beat": (devv.get("beat_complete_case") or {}).get("delta"),
-            "dev_validation_ok": (devv.get("dev_validation") or {}).get("ok")},
-        "models": {"colqwen": {"id": "vidore/colqwen2-v1.0", "snapshot": _snap("vidore/colqwen2-v1.0")},
-                   "reader": {"id": "Qwen/Qwen3-VL-8B-Instruct", "snapshot": _snap("Qwen/Qwen3-VL-8B-Instruct")}},
-        "package_versions": vers,
+        "dev_pass_artifact": {
+            "path": dvp, "sha256": _sha256_file(dvp) if os.path.exists(dvp) else None,
+            "verdict": (devv or {}).get("VERDICT"),
+            "paqkv": ((devv or {}).get("means_complete_case") or {}).get("paqkv"),
+            "rf": ((devv or {}).get("means_complete_case") or {}).get("rf"),
+            "beat": ((devv or {}).get("beat_complete_case") or {}).get("delta"),
+            "DEV_REPRODUCED": ((devv or {}).get("dev_validation") or {}).get("DEV_REPRODUCED")},
+        "models": {   # online-"main" loader; the recorded revision IS the actually-resolved commit (refs/main)
+            "colqwen_adapter": {"id": "vidore/colqwen2-v1.0", "revision_main": _ref("vidore/colqwen2-v1.0")},
+            "colqwen_base": {"id": "vidore/colqwen2-base", "revision_main": _ref("vidore/colqwen2-base")},
+            "reader": {"id": "Qwen/Qwen3-VL-8B-Instruct", "revision_main": _ref("Qwen/Qwen3-VL-8B-Instruct")}},
+        "package_versions": {p: _ver(p) for p in
+                             ("transformers", "peft", "torch", "colpali-engine", "huggingface_hub")},
         "env": {k: os.environ.get(k) for k in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_XET")},
+        "env_note": "captured at manifest time (run start); colqwen_loader_fix pops HF offline + forces IPv4 "
+                    "at its import during phase_rf_scores (the documented ColQwen2-online exception).",
         "budget_recording": "paqkv rows record vis_tokens/vis_sel_5/realized_frac_5 (5%-of-context); rf rows "
-                            "record keep(pages)+n_pages (5%-of-pages) -> cross-granularity budget auditable",
+                            "record keep(pages)+n_pages (5%-of-pages) -> cross-granularity 5% auditable",
         "outputs": _paths(tag),
     }
     mpath = f"research/paq_sealed_final_{tag}_manifest.json"
     json.dump(man, open(mpath, "w"), indent=1)
-    print(f"[manifest] wrote {mpath} (component_sha_matches_frozen_meta={man['component_sha_matches_frozen_meta']})",
-          flush=True)
+    print(f"[manifest] wrote {mpath} (pin_sha_match={man['pin_sha_matches_frozen_meta']}, "
+          f"component_sha_match={man['component_sha_matches_frozen_meta']})", flush=True)
     return man
 
 
@@ -876,7 +903,7 @@ def run(args, is_sealed):
     if args.verdict_only:
         compute_verdict(docs, tag, args, is_sealed)
         return
-    if not preflight(docs):            # blind structural/image check; aborts WITHOUT consuming the test
+    if not preflight(docs, args, is_sealed):   # blind structural/image check; aborts WITHOUT consuming the test
         sys.exit(PREFLIGHT_FAIL_EXIT)
     made = _lock()
     try:
