@@ -1,0 +1,44 @@
+{
+ "mode": "SEALED",
+ "pin": "research/paqb_fresh_pin.json",
+ "pin_sha256": "1def74399dc9287d2188da520746994c40b13b519eaec0006ba71dad63267a2c",
+ "cell": "mmlongdoc",
+ "budget_r": 0.05,
+ "scorer": "v0",
+ "limit": null,
+ "created": "2026-07-19T15:10:40",
+ "frozen_meta": "research/paq_sealed_final_mm_frozen_meta.json",
+ "n_skip": 0,
+ "prereg_bar": "MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0 AND (zero skips OR adversarial-imputation LB95 > 0)",
+ "n_expected": 244,
+ "n_complete": 244,
+ "n_missing_paqkv": 0,
+ "n_missing_rf": 0,
+ "n_docs": 45,
+ "means_complete_case": {
+  "paqkv": 0.3957,
+  "rf": 0.3202
+ },
+ "means_adversarial": {
+  "paqkv": 0.3957,
+  "rf": 0.3202
+ },
+ "beat_complete_case": {
+  "delta": 0.0755344589955283,
+  "lb95": 0.028956788321579597,
+  "ub95": 0.1216899288451013,
+  "n_docs": 45,
+  "n_q": 244
+ },
+ "beat_adversarial": {
+  "delta": 0.0755344589955283,
+  "lb95": 0.028956788321579597,
+  "ub95": 0.1216899288451013,
+  "n_docs": 45,
+  "n_q": 244
+ },
+ "adversarial_robust": true,
+ "complete_case_ok": true,
+ "zero_skips": true,
+ "VERDICT": "MANDATE_CONFIRMED"
+}

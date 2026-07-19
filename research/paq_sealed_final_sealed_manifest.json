@@ -1,0 +1,68 @@
+{
+ "created": "2026-07-19T14:48:27",
+ "mode": "SEALED",
+ "pin": "research/paqb_fresh_pin.json",
+ "pin_sha256": "1def74399dc9287d2188da520746994c40b13b519eaec0006ba71dad63267a2c",
+ "pin_sha_matches_frozen_meta": true,
+ "cell": "mmlongdoc",
+ "n_docs": 45,
+ "n_queries": 244,
+ "budget_r": 0.05,
+ "scorer": "v0",
+ "seed": 0,
+ "max_new": 128,
+ "component_sha256": {
+  "scripts/paq_sealed_final.py": "9d60135557224c23a20bbfd6938025eb84844f14efe3284fc2f9632a918aa2aa",
+  "scripts/paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
+  "scripts/colqwen_loader_fix.py": "c0620508fde9afbc325d012771eb3f110d05636efd7b5be587dda220bf4218c4",
+  "scripts/kg1_screen.py": "35a9a6a792d42016ea48fc743d67d5f035f6793611d59dfd2f6dc569284e64eb",
+  "scripts/mmlb_scoring.py": "4d21437988854fdb8c09d5b6ec59bccce1f17780253676435db5e9e0d88a5ef6",
+  "scripts/qselect_kv.py": "97635c33a7b9a28db7b286e4f2bc716e583ea3d8fbfb73bea6f2b7ef312f33a2",
+  "scripts/paq.py": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2",
+  "scripts/c1_selector.py": "02d4900566974b838c2eded123e814a523646a5050331522c0d5a45ebfdadf88"
+ },
+ "component_sha_matches_frozen_meta": true,
+ "dev_pass_artifact": {
+  "path": "research/paq_sealed_final_dev_verdict.json",
+  "sha256": "79d0cfb07e2f4d161b24d8d531347fbf9926763fad5051d178420a1d47b4a03f",
+  "verdict": "MANDATE_CONFIRMED",
+  "paqkv": 0.4046,
+  "rf": 0.3284,
+  "beat": 0.07620741807903743,
+  "DEV_REPRODUCED": true
+ },
+ "models": {
+  "colqwen_adapter": {
+   "id": "vidore/colqwen2-v1.0",
+   "revision_main": "83a0134c8f274b3688d8dbde26de8a5b109ad8b4"
+  },
+  "colqwen_base": {
+   "id": "vidore/colqwen2-base",
+   "revision_main": "9fe8a713422a7cb4ef79ca77a09b381ee2243101"
+  },
+  "reader": {
+   "id": "Qwen/Qwen3-VL-8B-Instruct",
+   "revision_main": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+  }
+ },
+ "package_versions": {
+  "transformers": "5.5.4",
+  "peft": "0.19.1",
+  "torch": "2.10.0",
+  "colpali-engine": "0.3.17",
+  "huggingface_hub": "1.11.0"
+ },
+ "env": {
+  "HF_HUB_OFFLINE": "1",
+  "TRANSFORMERS_OFFLINE": "1",
+  "HF_HUB_DISABLE_XET": "1"
+ },
+ "env_note": "captured at manifest time (run start); colqwen_loader_fix pops HF offline + forces IPv4 at its import during phase_rf_scores (the documented ColQwen2-online exception).",
+ "budget_recording": "paqkv rows record vis_tokens/vis_sel_5/realized_frac_5 (5%-of-context); rf rows record keep(pages)+n_pages (5%-of-pages) -> cross-granularity 5% auditable",
+ "outputs": {
+  "rfsel": "research/paq_sealed_final_sealed_rfsel.json",
+  "rf_rows": "research/paq_sealed_final_sealed_rf_rows.jsonl",
+  "paqkv_rows": "research/paq_sealed_final_sealed_paqkv_rows.jsonl",
+  "verdict": "research/paq_sealed_final_sealed_verdict.json"
+ }
+}
