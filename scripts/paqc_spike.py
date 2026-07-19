@@ -355,30 +355,32 @@ def restricted_decode(model, proc, inputs, past, full_pos, ctx_end, allowed_ctx,
     causal = torch.tril(torch.ones(S, S, dtype=torch.bool, device=dev)).view(1, 1, S, S)
     allow4d = torch.cat([ctx_block, causal], dim=-1)                         # (1,1,S,ctx_end+S)
     mask = _add_mask(allow4d, dtype, dev)
-    with torch.no_grad():
-        out = model(input_ids=suffix_ids, position_ids=suffix_pos, attention_mask=mask,
-                    past_key_values=past, use_cache=True)
-    logits = out.logits[0, -1].float()
-    first_logits = logits.detach().clone() if capture_first_logits else None
-    tok = int(logits.argmax())
-    gen = [tok]
-    cur_len = ctx_end + S
-    # next generated position = text continuation (all 3 M-RoPE dims equal for text)
-    pos3 = (full_pos[:, :, ctx_end + S - 1] + 1).view(3, 1, 1).contiguous()
-    ones_tail = None
-    while len(gen) < max_new and tok not in eos_set:
-        kv_len = cur_len + 1
-        tail = torch.ones(kv_len - ctx_end, dtype=torch.bool, device=dev)    # suffix+gen+self all causal-allowed
-        row = torch.cat([allowed_t, tail]).view(1, 1, 1, kv_len)
-        m1 = _add_mask(row, dtype, dev)
+    try:
         with torch.no_grad():
-            out = model(input_ids=torch.tensor([[tok]], device=dev), position_ids=pos3,
-                        attention_mask=m1, past_key_values=past, use_cache=True)
-        cur_len += 1
-        tok = int(out.logits[0, -1].float().argmax())
-        gen.append(tok)
-        pos3 = pos3 + 1
-    past.crop(ctx_end)                                                       # restore for reuse
+            out = model(input_ids=suffix_ids, position_ids=suffix_pos, attention_mask=mask,
+                        past_key_values=past, use_cache=True)
+        logits = out.logits[0, -1].float()
+        first_logits = logits.detach().clone() if capture_first_logits else None
+        tok = int(logits.argmax())
+        gen = [tok]
+        cur_len = ctx_end + S
+        # next generated position = text continuation (all 3 M-RoPE dims equal for text)
+        pos3 = (full_pos[:, :, ctx_end + S - 1] + 1).view(3, 1, 1).contiguous()
+        while len(gen) < max_new and tok not in eos_set:
+            kv_len = cur_len + 1
+            tail = torch.ones(kv_len - ctx_end, dtype=torch.bool, device=dev)    # suffix+gen+self all causal-allowed
+            row = torch.cat([allowed_t, tail]).view(1, 1, 1, kv_len)
+            m1 = _add_mask(row, dtype, dev)
+            with torch.no_grad():
+                out = model(input_ids=torch.tensor([[tok]], device=dev), position_ids=pos3,
+                            attention_mask=m1, past_key_values=past, use_cache=True)
+            cur_len += 1
+            tok = int(out.logits[0, -1].float().argmax())
+            gen.append(tok)
+            pos3 = pos3 + 1
+    finally:
+        past.crop(ctx_end)                     # restore for reuse EVEN on OOM/exception (else a decode-OOM
+                                               # leaves partial appended KV -> contaminates the next query)
     text = proc.decode(gen, skip_special_tokens=True)
     return {"text": text, "gen_ids": gen, "first_logits": first_logits}
 

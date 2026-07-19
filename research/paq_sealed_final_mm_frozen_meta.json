@@ -1,6 +1,6 @@
 {
  "name": "PAQ SEALED ONE-TOUCH FINAL \u2014 mmlongdoc-scoped confirmatory (paqkv@5% vs ColQwen2-fresh CORRECTED-loader @5%) \u2014 FROZEN PROTOCOL (harness built 2026-07-19; NOT YET RUN on sealed)",
- "created": "2026-07-19T02:06:49",
+ "created": "2026-07-19T11:40:03",
  "supersedes": "research/paqc_sealed_final_frozen_meta.json (two-cell pass rule; longdocurl cell subsequently closed on DEV \u2014 all selection lanes dead \u2014 so the scoped paper and this confirmatory are mmlongdoc-ONLY; the sealed longdocurl docs remain UNEVALUATED)",
  "cell": "mmlongdoc",
  "protocol": {
@@ -18,7 +18,7 @@
   "block": 64,
   "seed": 0
  },
- "PRE_REGISTERED_BAR": "VERDICT = MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0 on the sealed mmlongdoc cell. The adversarial-imputation LB95, means, n and n_skip are reported alongside (robustness, not the bar).",
+ "PRE_REGISTERED_BAR": "VERDICT = MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0 AND (zero skips OR adversarial-imputation LB95 > 0) on the sealed mmlongdoc cell. Strengthened per Sol sign-off 2026-07-19: the adversarial clause binds ONLY when there are skips, so a biased subset from differential OOMs cannot false-confirm; with zero skips the complete-case bar is unbiased and binds alone. Means, n, n_skip, and BOTH LB95s (complete-case + adversarial) are reported.",
  "dev_reproduction_gate": {
   "pin": "research/paq_confirm_pin.json",
   "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
@@ -68,8 +68,8 @@
   ]
  },
  "component_sha256": {
-  "scripts/paq_sealed_final.py": "0f92cda9adea4ca0cb08416063d5871640064ca6196ccdd5c7418cd5460472cc",
-  "scripts/paqc_spike.py": "d2be5713218035343bb02dfd998203789a12bb4dc82ed38903097db78fda056c",
+  "scripts/paq_sealed_final.py": "3e5c57dd4fa7276eec5ed3bc7c49748ef3aa7b634c542dff57af5e56b9fcdf02",
+  "scripts/paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
   "scripts/colqwen_loader_fix.py": "c0620508fde9afbc325d012771eb3f110d05636efd7b5be587dda220bf4218c4",
   "scripts/kg1_screen.py": "35a9a6a792d42016ea48fc743d67d5f035f6793611d59dfd2f6dc569284e64eb",
   "scripts/mmlb_scoring.py": "4d21437988854fdb8c09d5b6ec59bccce1f17780253676435db5e9e0d88a5ef6",

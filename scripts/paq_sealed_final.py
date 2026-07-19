@@ -71,6 +71,8 @@ CONFIRM_PHRASE = "RUN THE SEALED MMLONGDOC FINAL ONCE"
 GUARD_EXIT = 13                                        # sealed-pin guard refusal
 ARM_MISMATCH_EXIT = 14                                 # frozen-component sha mismatch at sealed time
 DEV_FAIL_EXIT = 4                                      # --dev-validate reproduction failure
+PREFLIGHT_FAIL_EXIT = 5                                 # blind preflight failure (abort WITHOUT consuming the test)
+LOCK_CONTENTION_EXIT = 6                                # another LIVE process holds the GPU lock
 DEV_TARGET = {"paqkv": (0.394, 0.414), "rf": (0.318, 0.338), "beat": (0.06, 0.09)}
 DEV_KNOWN = {"paqkv": 0.4042, "rf_corr": 0.3282, "beat": 0.0771, "beat_lb95": 0.0396,
              "source": "research/paq_colqwen_corrected_beat.json (80 mmlongdoc DEV docs, 444 q)"}
@@ -216,9 +218,12 @@ def write_meta():
             "budget_r": BUDGET, "scorer": SCORER, "block": 64, "seed": 0,
         },
         "PRE_REGISTERED_BAR": "VERDICT = MANDATE_CONFIRMED iff complete-case doc-cluster "
-                              "LB95(paqkv@5% - rf_corrected@5%) > 0 on the sealed mmlongdoc cell. "
-                              "The adversarial-imputation LB95, means, n and n_skip are reported alongside "
-                              "(robustness, not the bar).",
+                              "LB95(paqkv@5% - rf_corrected@5%) > 0 AND (zero skips OR adversarial-imputation "
+                              "LB95 > 0) on the sealed mmlongdoc cell. Strengthened per Sol sign-off "
+                              "2026-07-19: the adversarial clause binds ONLY when there are skips, so a "
+                              "biased subset from differential OOMs cannot false-confirm; with zero skips the "
+                              "complete-case bar is unbiased and binds alone. Means, n, n_skip, and BOTH "
+                              "LB95s (complete-case + adversarial) are reported.",
         "dev_reproduction_gate": {
             "pin": DEV_PIN, "pin_sha256": _sha256_file(DEV_PIN),
             "known_numbers": DEV_KNOWN,
@@ -305,7 +310,12 @@ def beat_stats(expected_rows):
 
     beat_cc = P.cluster_lb95(complete, "paqkv", "rf", n_boot=N_BOOT, seed=BOOT_SEED) if complete else None
     beat_adv = P.cluster_lb95(adversarial, "paqkv", "rf", n_boot=N_BOOT, seed=BOOT_SEED) if adversarial else None
-    confirmed = bool(beat_cc and beat_cc["lb95"] > 0)
+    complete_case_ok = bool(beat_cc and beat_cc["lb95"] > 0)
+    adversarial_robust = bool(beat_adv and beat_adv["lb95"] > 0)
+    zero_skips = (len(complete) == n)
+    # Binding bar (Sol sign-off 2026-07-19): complete-case LB95>0 AND (no skips OR adversarial LB95>0),
+    # so a biased subset produced by differential OOMs cannot false-confirm.
+    confirmed = complete_case_ok and (zero_skips or adversarial_robust)
     return {
         "n_expected": n, "n_complete": len(complete),
         "n_missing_paqkv": len(miss_p), "n_missing_rf": len(miss_r),
@@ -313,7 +323,8 @@ def beat_stats(expected_rows):
         "means_complete_case": {"paqkv": mean(complete, "paqkv"), "rf": mean(complete, "rf")},
         "means_adversarial": {"paqkv": mean(adversarial, "paqkv"), "rf": mean(adversarial, "rf")},
         "beat_complete_case": beat_cc, "beat_adversarial": beat_adv,
-        "adversarial_robust": bool(beat_adv and beat_adv["lb95"] > 0),
+        "adversarial_robust": adversarial_robust,
+        "complete_case_ok": complete_case_ok, "zero_skips": zero_skips,
         "VERDICT": "MANDATE_CONFIRMED" if confirmed else "NOT_CONFIRMED",
     }
 
@@ -659,13 +670,22 @@ def selftest():
     assert s["n_missing_paqkv"] == 1 and s["n_missing_rf"] == 1
     assert s["means_complete_case"] == {"paqkv": 1.0, "rf": 0.0}
     assert s["beat_complete_case"]["delta"] == 1.0 and s["beat_complete_case"]["lb95"] == 1.0
-    assert s["VERDICT"] == "MANDATE_CONFIRMED"
     # adversarial: m1 -> paqkv 0 (diff -0.5), m2 -> rf 1 (diff -0.5); 12 docs, point = mean per-query diff
     assert s["means_adversarial"]["paqkv"] == round((30 * 1.0 + 0.0 + 0.5) / 32, 4)
     assert s["means_adversarial"]["rf"] == round((30 * 0.0 + 0.5 + 1.0) / 32, 4)
     assert s["beat_adversarial"]["delta"] < 1.0 and s["beat_adversarial"]["lb95"] <= s["beat_complete_case"]["lb95"]
+    assert s["VERDICT"] == "MANDATE_CONFIRMED"      # 2 skips but adversarial still clears (10 strong docs)
     neg = [{"cell": CELL, "doc_name": f"n{i}", "qi": 0, "paqkv": 0.0, "rf": 1.0} for i in range(6)]
     assert beat_stats(neg)["VERDICT"] == "NOT_CONFIRMED"
+
+    # ── 3b. BINDING bar (Sol sign-off 2026-07-19): complete-case passes, but skips present AND adversarial
+    #        fails -> NOT_CONFIRMED (the old complete-case-only bar would have wrongly confirmed) ──
+    biased = ([{"cell": CELL, "doc_name": f"c{i}", "qi": 0, "paqkv": 1.0, "rf": 0.0} for i in range(3)]
+              + [{"cell": CELL, "doc_name": f"s{i}", "qi": 0, "paqkv": 0.0, "rf": None} for i in range(6)])
+    sb = beat_stats(biased)
+    assert sb["complete_case_ok"] and sb["beat_complete_case"]["lb95"] > 0        # complete-case alone WOULD pass
+    assert (not sb["zero_skips"]) and (not sb["adversarial_robust"])              # but there are skips + adv fails
+    assert sb["VERDICT"] == "NOT_CONFIRMED", sb                                   # -> binding bar rejects it
 
     # ── 4. pin_is_sealed unit checks (path + symlink; DEV pin must NOT trip) ──
     assert pin_is_sealed(SEALED_PIN) and pin_is_sealed(os.path.join(REPO, SEALED_PIN))
@@ -738,10 +758,108 @@ def selftest():
 # driver
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
+def preflight(docs):
+    """BLIND (non-scoring) pin validation BEFORE any model forward, so a data problem aborts WITHOUT
+    consuming the one-shot (Sol sign-off 2026-07-19): required fields, page-count envelope, image
+    readability. No accuracy is computed here -> reading structure/images does not touch the test."""
+    import kg1_screen as K
+    from PIL import Image
+    problems = []
+    for d in docs:
+        dn = d.get("doc_name", "?")
+        for f in ("queries", "page_images", "n_pages", "target_tokens"):
+            if f not in d:
+                problems.append(f"{dn}: missing field {f!r}")
+        if "page_images" in d and "n_pages" in d and len(d["page_images"]) != d["n_pages"]:
+            problems.append(f"{dn}: n_pages {d['n_pages']} != len(page_images) {len(d['page_images'])}")
+        if d.get("n_pages", 0) > 110:
+            problems.append(f"{dn}: n_pages {d.get('n_pages')} > 110 envelope")
+        for q in d.get("queries", []):
+            if "question" not in q or "gold_page_indices" not in q:
+                problems.append(f"{dn}: a query is missing question/gold_page_indices"); break
+        for j, p in enumerate(d.get("page_images", [])):
+            fp = os.path.join(K.IMAGE_ROOT, p)
+            if not os.path.exists(fp):
+                problems.append(f"{dn}: missing image {p}")
+            elif j == 0:                                       # sample-verify the first page decodes
+                try:
+                    Image.open(fp).verify()
+                except Exception as e:                         # noqa: BLE001 (any decode failure aborts)
+                    problems.append(f"{dn}: unreadable image {p} ({e})")
+    if problems:
+        print(f"[preflight] FAILED ({len(problems)} problems) -> aborting WITHOUT consuming the test:", flush=True)
+        for pr in problems[:20]:
+            print(f"    - {pr}", flush=True)
+        return False
+    print(f"[preflight] OK: {len(docs)} docs / {sum(len(d['queries']) for d in docs)} queries; "
+          "fields, page-count envelope, and image readability all pass.", flush=True)
+    return True
+
+
+def write_manifest(docs, tag, args, is_sealed):
+    """Provenance manifest bound to THIS run (Sol sign-off 2026-07-19): pin sha, counts, frozen-component
+    shas + agreement with the frozen meta, the DEV-pass artifact, model revisions, env, budget recording."""
+    import glob as _glob
+
+    def _snap(model_id):
+        base = os.path.expanduser(f"~/.cache/huggingface/hub/models--{model_id.replace('/', '--')}/snapshots")
+        snaps = sorted(_glob.glob(os.path.join(base, "*")))
+        return snaps[-1] if snaps else None
+
+    fmeta = json.load(open(META)) if os.path.exists(META) else {}
+    comp = {p: _sha256_file(p) for p in FROZEN_COMPONENTS}
+    dev_verdict_path = _paths("dev")["verdict"]
+    devv = json.load(open(dev_verdict_path)) if os.path.exists(dev_verdict_path) else None
+    try:
+        import transformers, peft, torch
+        vers = {"transformers": transformers.__version__, "peft": peft.__version__, "torch": torch.__version__}
+    except Exception:
+        vers = {}
+    man = {
+        "created": time.strftime("%Y-%m-%dT%H:%M:%S"), "mode": "SEALED" if is_sealed else "DEV",
+        "pin": args.pin, "pin_sha256": _sha256_file(args.pin), "cell": args.cell,
+        "n_docs": len(docs), "n_queries": sum(len(d["queries"]) for d in docs),
+        "budget_r": BUDGET, "scorer": SCORER, "seed": BOOT_SEED, "max_new": MAX_NEW,
+        "component_sha256": comp, "component_sha_matches_frozen_meta": comp == fmeta.get("component_sha256"),
+        "dev_reproduction": None if devv is None else {
+            "verdict": devv.get("VERDICT"),
+            "paqkv": (devv.get("means_complete_case") or {}).get("paqkv"),
+            "rf": (devv.get("means_complete_case") or {}).get("rf"),
+            "beat": (devv.get("beat_complete_case") or {}).get("delta"),
+            "dev_validation_ok": (devv.get("dev_validation") or {}).get("ok")},
+        "models": {"colqwen": {"id": "vidore/colqwen2-v1.0", "snapshot": _snap("vidore/colqwen2-v1.0")},
+                   "reader": {"id": "Qwen/Qwen3-VL-8B-Instruct", "snapshot": _snap("Qwen/Qwen3-VL-8B-Instruct")}},
+        "package_versions": vers,
+        "env": {k: os.environ.get(k) for k in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_XET")},
+        "budget_recording": "paqkv rows record vis_tokens/vis_sel_5/realized_frac_5 (5%-of-context); rf rows "
+                            "record keep(pages)+n_pages (5%-of-pages) -> cross-granularity budget auditable",
+        "outputs": _paths(tag),
+    }
+    mpath = f"research/paq_sealed_final_{tag}_manifest.json"
+    json.dump(man, open(mpath, "w"), indent=1)
+    print(f"[manifest] wrote {mpath} (component_sha_matches_frozen_meta={man['component_sha_matches_frozen_meta']})",
+          flush=True)
+    return man
+
+
 def _lock():
     if os.path.exists(".haste_gpu.lock"):
-        print(f"[lock] .haste_gpu.lock present: {open('.haste_gpu.lock').read().strip()} (single-owner assumed)")
-        return False
+        held = open(".haste_gpu.lock").read().strip()
+        parts = held.split()
+        pid = int(parts[1]) if len(parts) >= 2 and parts[1].isdigit() else None
+        alive = False
+        if pid is not None and pid != os.getpid():
+            try:
+                os.kill(pid, 0); alive = True          # signal ok -> process is alive
+            except ProcessLookupError:
+                alive = False                          # no such process -> stale lock
+            except PermissionError:
+                alive = True                           # exists but not ours to signal -> alive
+        if alive:                                      # Sol sign-off 2026-07-19: contention is FATAL
+            print(f"[lock] FATAL: GPU lock held by a LIVE process: {held!r}. Refusing to run concurrently "
+                  f"(a co-resident GPU job could corrupt this one-shot). exit {LOCK_CONTENTION_EXIT}.", flush=True)
+            sys.exit(LOCK_CONTENTION_EXIT)
+        print(f"[lock] stale lock {held!r} (pid not alive) -> taking over.", flush=True)
     open(".haste_gpu.lock", "w").write(f"paq_sealed_final {os.getpid()} {time.time()}\n")
     return True
 
@@ -758,8 +876,11 @@ def run(args, is_sealed):
     if args.verdict_only:
         compute_verdict(docs, tag, args, is_sealed)
         return
+    if not preflight(docs):            # blind structural/image check; aborts WITHOUT consuming the test
+        sys.exit(PREFLIGHT_FAIL_EXIT)
     made = _lock()
     try:
+        write_manifest(docs, tag, args, is_sealed)   # provenance manifest bound to this run
         phase_rf_scores(docs, tag)     # ColQwen2 CORRECTED loader (online), freed before the reader
         phase_rf_read(docs, tag)       # fresh rf reads (kg1 reader), freed before the paqkv model
         phase_paqkv(docs, tag)         # the frozen paqc_spike paqkv@5% arm
