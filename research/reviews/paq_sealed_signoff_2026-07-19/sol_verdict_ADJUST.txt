@@ -1,0 +1,25 @@
+The signal is credible, but the frozen protocol is not signable as-is.
+
+1. The statistic is sound; the missingness rule is not. Doc-cluster pairing and the 2.5th-percentile bound are conservative. But complete-case confirmation can pass on a biased subset after differential OOMs. Require either:
+- 244/244 complete with zero skips, or
+- adversarial-imputation LB95 > 0 as the binding fallback.
+
+2. DEV reproduction strongly validates normal-path execution, but sealed-specific failures remain. The harness does not enforce the frozen sealed-pin hash, exact 45-doc/244-query counts, schema, unique IDs, or asset availability. Add one blind, non-scoring preflight inside the authorized invocation, before any model forward: hash, counts, schema, image readability, context-length/capacity envelope. Abort without consuming the test if it fails.
+
+3. Power is marginal but not a reason for more DEV tuning. Empirical resampling of the 80 DEV clusters to 45 documents estimates:
+- unchanged +0.076 effect: approximately 14–15% failure probability;
+- true +0.060 after winner’s-curse discount: approximately 31–35%;
+- true +0.050: approximately 46–50%.
+
+The 244-versus-250 shortfall itself adds only about 1.2% to the standard error; 45 clusters and winner’s curse dominate. A budget sweep or second reader does not increase power for this endpoint and risks further DEV adaptation. More held-out documents would; otherwise accept this type-II risk.
+
+4. Corrected ColQwen2 is unequivocally the right comparator—the broken loader does not instantiate the trained model. However, the corrected arm is not reproducibly frozen: it loads an unpinned online model ID, while the patch selects the first cached snapshot via `glob`. Pin exact model/processor/adapter revisions and package versions, use the matching adapter blob, and run offline. Unseen-document variation is legitimate generalization risk; mutable weights are not.
+
+5. Must fix before firing:
+- Bind the sealed pin hash, counts, DEV-pass artifact, model revisions, environment, and intermediate outputs to one run manifest.
+- Make GPU-lock contention fatal.
+- Abort or safely recover on OOM; `restricted_decode` must crop the shared cache in `finally` because a decode OOM can contaminate later queries.
+- Resolve the “matched 5%” claim: PAQ uses 5% visual-token blocks while RF uses 5% pages and rerenders them. Record actual input/KV tokens for both arms; relabel as nominal cross-granularity 5% or enforce a common absolute token budget.
+- Refreeze hashes and repeat the full 80-doc DEV reproduction after these changes.
+
+ADJUST

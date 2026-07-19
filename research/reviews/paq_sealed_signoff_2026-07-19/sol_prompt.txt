@@ -1,0 +1,29 @@
+You are an off-meter, cross-family adversarial reviewer giving the FINAL SIGN-OFF before an IRREVERSIBLE, one-shot, held-out "sealed" confirmatory test in an ML research program. Be skeptical and concrete. Your job is to catch any flaw in the FROZEN CONFIG that would invalidate or waste this one-shot, and to give a clear GO / ADJUST / NO-GO.
+
+CWD is /home/andbu/Documents/autoresearch/BASED. You may read files.
+
+## Context
+Program: PAQ-KV — a training-free, index-free, single-model, reversible below-page KV-block selection method for multi-query long-document visual QA, read by a frozen Qwen3-VL-8B. Mandate: a METHOD that BEATS ColQwen2-fresh (a 2.246B trained visual retriever) on ACCURACY at matched 5% budget, doc-cluster LB95 > 0. The both-cell mandate is dead; the scoped result is MMLongBench-Doc-ONLY. On the 80-doc DEV pin, paqkv@5% 0.4042 vs corrected ColQwen2 0.3282 = +0.077 [doc-cluster LB95 +0.040].
+
+We are about to run ONCE on a SEALED, disjoint, held-out set (45 mmlongdoc docs / 244 q), chmod-444, evaluated exactly once under human authorization. VERDICT = MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv - rf_corrected) > 0 on the sealed cell.
+
+## What just happened (the arming gate)
+The sealed harness `scripts/paq_sealed_final.py --dev-validate` was run on the 80-doc DEV pin via the EXACT sealed code paths and REPRODUCED all three frozen windows:
+  paqkv 0.4046 in [.394,.414]; rf(corrected ColQwen2) 0.3284 in [.318,.338]; beat +0.0762 [doc-cluster LB95 +0.0391] in [.06,.09]; 80 docs / 444 q, 0 skip, adversarial-robust -> DEV VERDICT MANDATE_CONFIRMED.
+All 8 frozen component sha256 + the sealed-pin sha256 (1def7439...) + DEV-pin sha256 currently MATCH the frozen meta (so no exit-14 hash drift).
+
+## Files to read
+- research/paq_sealed_final_mm_frozen_meta.json  (the FROZEN protocol/bar/DEV-target/guard/env — the thing you are signing off)
+- research/paq_sealed_final_dev_verdict.json      (the DEV reproduction verdict above)
+- research/paq_colqwen_corrected_beat.json         (the corrected-loader DEV beat; note the loader-defect fix was verified immaterial: gold-recall +0.005, selection Jaccard 0.947, rf net -0.0002)
+- scripts/paq_sealed_final.py                      (the harness; docstring explains both arms + guard)
+- research/paq_bm25_verdict.json, research/paq_caps_verdict.json (supporting baselines: BM25 +0.193, CAPS-style control +0.048)
+
+## The decision (answer these, then give GO / ADJUST / NO-GO)
+1. Is the pre-registered bar sound (complete-case doc-cluster LB95 > 0; adversarial worst-case imputation reported alongside, not as the bar)? Any way this bar is gameable or mis-specified for a one-shot?
+2. Does DEV reproduction via the sealed code paths adequately de-risk the harness for the sealed set, or is there a plausible way the harness reproduces DEV yet is subtly wrong on the sealed docs (e.g., render/tokenization/OOM-skip handling on documents the harness has never seen)? What single check, if any, is worth doing BEFORE firing?
+3. Winner's-curse / power: DEV beat is +0.077 [LB95 +0.039] on 444 q; the sealed set is 244 q / 45 docs (below the program's 250-q power floor). Estimate the risk that the sealed LB95 does NOT clear 0 even though the effect is real, and say whether that risk is acceptable to fire now or argues for hardening first (e.g., a full-pin budget sweep / a non-Qwen 2nd-reader) BEFORE spending the one-shot.
+4. Is the CORRECTED-loader ColQwen2 the right comparator for the sealed rf arm (vs the broken loader the earlier numbers used)? Any risk the corrected loader behaves differently on unseen docs?
+5. Anything else that MUST be verified or changed before this irreversible one-shot.
+
+Keep it tight and decisive. End with exactly one of: GO / ADJUST (list the must-fix items) / NO-GO (with the reason).
