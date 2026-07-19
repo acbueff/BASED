@@ -1,0 +1,8 @@
+1. RESOLVED — Executable verdict logic and emitted preregistration text now state the binding bar.
+2. RESOLVED — Exact pin-SHA binding deterministically fixes counts; a separate 45/244 assertion is unnecessary.
+3. RESOLVED — OOM cache restoration remains correct.
+4. RESOLVED — Live lock contention remains fatal.
+5. RESOLVED — Pin/components, hashed DEV artifact, versions, and environment timing are adequately recorded for the clean sealed namespace.
+6. STILL-OPEN — `refs/main` is read before online loading and may change during loading; `_ckpt_custom_text_proj()` also selects `snapshots/*[0]`. Hard-pinning is not the only solution, but the actually loaded revisions must be captured and enforced reliably.
+
+STILL-ADJUST

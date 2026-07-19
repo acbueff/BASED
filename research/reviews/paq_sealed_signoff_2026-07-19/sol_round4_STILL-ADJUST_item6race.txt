@@ -1,0 +1,1 @@
+STILL-ADJUST — The manifest precedes unpinned online loads, so `main` can advance after preflight and the actually loaded revision can differ from the recorded snapshot.
