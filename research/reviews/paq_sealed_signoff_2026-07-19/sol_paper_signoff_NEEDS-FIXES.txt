@@ -1,0 +1,125 @@
+## Final sign-off
+
+The sealed headline is valid and correctly rounded:
+
+- 45 documents / 244 queries, zero skips
+- PAQ-KV 0.3957 vs ColQwen2 0.3202
+- paired Δ=0.0755, document-clustered LB95=0.0290
+- complete-case and adversarial results coincide
+- verdict: `MANDATE_CONFIRMED`
+
+However, several correctness/scope statements must be fixed before submission.
+
+## Must-fix correctness and honesty
+
+1. Separate sealed and DEV evidence in “Out-of-sample confirmation”
+The paragraph incorrectly says the effect is “+0.076 on both cohorts.” The registered DEV paired effect is +0.0771; sealed is +0.0755.
+
+Use: “The sealed effect (+0.076) closely matches the DEV estimate (+0.077).”
+
+More importantly, the paragraph immediately follows the sealed result with full-context and oracle intervals that are DEV-only. Start a new sentence explicitly:
+
+> Separately, on the 80-document DEV pin, PAQ-KV was not statistically distinguishable from full context or the gold-page oracle. Neither reference arm was evaluated on the sealed set.
+
+The conclusion needs the same scope: only PAQ-KV-vs-ColQwen2 was sealed-confirmed.
+
+2. Fix the false “Every accuracy number … 80-document pin” statement
+The Evidence Status paragraph is contradicted by the paper’s 30-document mechanism screen, 157-query budget screen, 24-document cache audit, and 50-document extension.
+
+Replace it with:
+
+> Primary full-method accuracy results use the 80-document DEV pins unless explicitly labelled otherwise; mechanism, budget, and integrity analyses use the stated subsets. Only the MMLongBench-Doc PAQ-KV-versus-ColQwen2 comparison was evaluated on the sealed set.
+
+Also replace Appendix wording such as “distinct top-up cohort”: it is the same 80-document DEV pin, with a distinct run/query coverage.
+
+3. Correct the loader-integrity scope
+`paq_colqwen_corrected_beat.json` supports the corrected loader only for MMLongBench-Doc. The paper’s claims that:
+
+- “All headline numbers use the corrected loader,”
+- the correction “can only strengthen” ColQwen2, and
+- LongDocURL is “unaffected”
+
+are not defensible. Corrected QA accuracy actually decreased slightly, 0.3284→0.3282, and LongDocURL was not rerun.
+
+State instead:
+
+> The corrected loader is used for the MMLongBench-Doc DEV headline, sealed comparison, and systems run. LongDocURL and the historical page-level panel use the earlier loader and are labelled accordingly.
+
+Either rerun LongDocURL or retain it explicitly as an uncorrected-loader DEV hold. Do not infer correction direction.
+
+4. Fix BM25 coverage
+“Every page covered” contradicts `paq_bm25_verdict.json`:
+
+- 2,098 pages: upstream text
+- 788 pages: OCR
+- 33 pages: no text source
+
+Say:
+
+> 2,886/2,919 pages had text; 33 remained textless, but all 444 queries had at least one nonzero page score.
+
+The reported 0.2109, +0.193, and LB95=+0.152 are correct.
+
+5. Qualify the CAPS-style control
+The numerical claim is correct: 0.3561, Δ=+0.0481, LB95=+0.0091. But describe it as:
+
+> a no-weight-training, benchmark-cross-validated CAPS-style control, not published CAPS.
+
+It does not by itself isolate granularity because the page-level control also changes the attention scorer. Attribute the causal granularity evidence to the matched-scorer 30-document audit; call the full-cohort CAPS comparison supporting evidence. Keep “thin.”
+
+The JSON’s generic note that ITT “may still straddle zero” conflicts with its 444/444 coverage and identical LB95=0.0091; clean that artifact before release.
+
+6. Disclose the systems timing exclusion
+The headline arithmetic is correct for the designated deployment components:
+
+- 1.039 s/query vs 0.462: 2.25× slower than ColQwen2
+- 8.1519 GiB vs 0.0111 GiB: approximately 730× more state
+- 11.588/1.039: approximately 11× faster than full-context rereading
+
+But the artifact records another 1.989 s/query spent rebuilding full inputs in the current harness. Add a table note:
+
+> PAQ-KV latency excludes 1.989 s/query of removable research-harness input reconstruction; the current implementation’s component sum is 3.028 s/query.
+
+Also report that generated lengths differ (5.3/3.5/4.1 tokens). Rename the table column from “trained params” to “additional retriever/selector parameters beyond the shared reader.”
+
+The no-speed-win framing against ColQwen2 is otherwise clear and honest.
+
+7. Fix method-description inaccuracies
+- “≤64K tokens” conflicts with measured evaluation inputs reaching approximately 92K positions. Define 64K as a nominal rendering target, or report realized transformer lengths.
+- The reader is not simply “eager attention”: prefill/read use SDPA; preview temporarily uses eager attention.
+- “identical reader and scorer” is ambiguous/false: the reader and QA evaluator are shared, but the selection scorers differ.
+- “no second VLM has been run” should be “no second reader VLM has been evaluated.”
+- Scope “cheap,” “inexpensive,” and “exact” to “relative to full-context rereading” and “identity-verified in six audited cases.”
+
+8. Resolve remaining internal/provenance issues
+- Standardize the page-router LongDocURL value: it appears as both 0.385 and 0.386.
+- Keep the authoritative DEV set throughout: 0.4042/0.3282, paired +0.0771, LB95=0.0396. Mention the fresh-harness 0.4046/0.3284 result only as a labelled reproducibility check, preferably in the appendix.
+- The corrected-loader JSON does not contain the claimed recall 0.539/0.534 or Jaccard 0.947. Add the supporting artifact or remove those details.
+- Rebuild before submission: the existing log is stale and contains older headline values. Remove the local XeTeX style shim for the official build.
+
+## Over-claim assessment
+
+The required oracle wording is largely correct: the paper consistently says “not statistically distinguishable,” provides the interval, and disclaims demonstrated equality. Preserve that.
+
+Change the conclusion’s broader “dispersed-evidence regime” claim to “on MMLongBench-Doc.” LongDocURL’s conversion-bound interpretation should remain explicitly a DEV-set hypothesis, not a demonstrated regime law.
+
+## Concrete two-page trim plan
+
+Highest-yield cuts:
+
+1. Delete the results-panel figure; Table `tab:paqkv` and the audit prose duplicate it.
+2. Delete the loop figure and move the algorithm to the appendix; retain the three-step prose and mask-mechanism figure.
+3. Move `tab:pins` and `tab:isolation` to the appendix; inline their counts and two principal deltas.
+4. Halve the Contributions list and abstract; both repeat nearly every result.
+5. Compress Related Work to two paragraphs, removing the region/crop citation inventory.
+6. Delete “Correction of an earlier over-claim”; drafting history belongs in the appendix or review record.
+7. Turn the four mechanism-audit bullets and caveat paragraph into two sentences.
+8. Keep BM25 and CAPS in one compact paragraph; move the screen-only 2.5%/10% budget discussion to the appendix.
+9. Remove the body “Page-Level History” subsection; Appendix B already contains it.
+10. Compress both negative-ablation paragraphs by half while retaining each verdict and key number.
+11. Reduce Systems to the table plus one paragraph.
+12. Replace nine Limitations bullets with five; move the detailed LongDocURL decomposition, base-model-ceiling counts, and protocol residues to the appendix.
+
+This should recover roughly 2.2–2.7 pages without removing any essential evidence.
+
+**NEEDS-FIXES — the sealed result is sound, but the cohort, loader, BM25, systems-exclusion, and protocol-description issues above are mandatory before submission; then apply the listed trims.**
