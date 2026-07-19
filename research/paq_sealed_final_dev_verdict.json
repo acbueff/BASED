@@ -6,10 +6,10 @@
  "budget_r": 0.05,
  "scorer": "v0",
  "limit": null,
- "created": "2026-07-19T10:47:43",
+ "created": "2026-07-19T12:53:44",
  "frozen_meta": "research/paq_sealed_final_mm_frozen_meta.json",
  "n_skip": 0,
- "prereg_bar": "MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0",
+ "prereg_bar": "MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0 AND (zero skips OR adversarial-imputation LB95 > 0)",
  "n_expected": 444,
  "n_complete": 444,
  "n_missing_paqkv": 0,
@@ -38,6 +38,8 @@
   "n_q": 444
  },
  "adversarial_robust": true,
+ "complete_case_ok": true,
+ "zero_skips": true,
  "VERDICT": "MANDATE_CONFIRMED",
  "dev_validation": {
   "known": {
