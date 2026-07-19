@@ -1,6 +1,6 @@
 {
  "name": "PAQ SEALED ONE-TOUCH FINAL \u2014 mmlongdoc-scoped confirmatory (paqkv@5% vs ColQwen2-fresh CORRECTED-loader @5%) \u2014 FROZEN PROTOCOL (harness built 2026-07-19; NOT YET RUN on sealed)",
- "created": "2026-07-19T11:53:01",
+ "created": "2026-07-19T12:03:52",
  "supersedes": "research/paqc_sealed_final_frozen_meta.json (two-cell pass rule; longdocurl cell subsequently closed on DEV \u2014 all selection lanes dead \u2014 so the scoped paper and this confirmatory are mmlongdoc-ONLY; the sealed longdocurl docs remain UNEVALUATED)",
  "cell": "mmlongdoc",
  "protocol": {
@@ -68,7 +68,7 @@
   ]
  },
  "component_sha256": {
-  "scripts/paq_sealed_final.py": "145d2e8338c71719250ab62a9189e8083c620dc49518ca9ed34a9246d42d2ab0",
+  "scripts/paq_sealed_final.py": "9d60135557224c23a20bbfd6938025eb84844f14efe3284fc2f9632a918aa2aa",
   "scripts/paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
   "scripts/colqwen_loader_fix.py": "c0620508fde9afbc325d012771eb3f110d05636efd7b5be587dda220bf4218c4",
   "scripts/kg1_screen.py": "35a9a6a792d42016ea48fc743d67d5f035f6793611d59dfd2f6dc569284e64eb",

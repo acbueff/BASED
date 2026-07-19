@@ -765,6 +765,7 @@ def preflight(docs, args, is_sealed):
     consuming the one-shot (Sol sign-off 2026-07-19): frozen pin-hash match, full doc/query schema, unique
     query ids, page-count envelope, and FULL image decodability. No accuracy is computed here -> reading
     structure/images does not touch the statistical test."""
+    import glob as _glob
     import kg1_screen as K
     from PIL import Image
     problems = []
@@ -803,6 +804,20 @@ def preflight(docs, args, is_sealed):
                     Image.open(fp).verify()                    # decode-verify EVERY page (Sol #2)
                 except Exception as e:                         # noqa: BLE001 (any decode failure aborts the run)
                     problems.append(f"{dn}: unreadable image {p} ({e})")
+    # ColQwen/reader revision reliability (Sol #6): each model must have EXACTLY ONE cached snapshot ==
+    # refs/main, so the online loader AND colqwen_loader_fix._ckpt_custom_text_proj's glob resolve the SAME,
+    # recorded revision (no ambiguous glob, no mid-load drift). Abort-before-consuming if not.
+    for mid in ("vidore/colqwen2-v1.0", "vidore/colqwen2-base", "Qwen/Qwen3-VL-8B-Instruct"):
+        cbase = os.path.expanduser(f"~/.cache/huggingface/hub/models--{mid.replace('/', '--')}")
+        snaps = sorted(os.path.basename(s) for s in _glob.glob(os.path.join(cbase, "snapshots", "*"))
+                       if os.path.isdir(s))
+        refp = os.path.join(cbase, "refs", "main")
+        ref = open(refp).read().strip() if os.path.exists(refp) else None
+        if len(snaps) != 1:
+            problems.append(f"{mid}: expected exactly 1 cached snapshot, found {len(snaps)} {snaps} "
+                            "(ambiguous resolved revision)")
+        elif ref and snaps[0] != ref:
+            problems.append(f"{mid}: cached snapshot {snaps[0][:12]} != refs/main {ref[:12]}")
     if problems:
         print(f"[preflight] FAILED ({len(problems)} problems) -> aborting WITHOUT consuming the test:", flush=True)
         for pr in problems[:25]:
