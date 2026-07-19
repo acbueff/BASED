@@ -1,0 +1,79 @@
+{
+ "mode": "DEV",
+ "pin": "research/paq_confirm_pin.json",
+ "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+ "cell": "mmlongdoc",
+ "budget_r": 0.05,
+ "scorer": "v0",
+ "limit": null,
+ "created": "2026-07-19T10:47:43",
+ "frozen_meta": "research/paq_sealed_final_mm_frozen_meta.json",
+ "n_skip": 0,
+ "prereg_bar": "MANDATE_CONFIRMED iff complete-case doc-cluster LB95(paqkv@5% - rf_corrected@5%) > 0",
+ "n_expected": 444,
+ "n_complete": 444,
+ "n_missing_paqkv": 0,
+ "n_missing_rf": 0,
+ "n_docs": 80,
+ "means_complete_case": {
+  "paqkv": 0.4046,
+  "rf": 0.3284
+ },
+ "means_adversarial": {
+  "paqkv": 0.4046,
+  "rf": 0.3284
+ },
+ "beat_complete_case": {
+  "delta": 0.07620741807903743,
+  "lb95": 0.03911559701063087,
+  "ub95": 0.1142019904818262,
+  "n_docs": 80,
+  "n_q": 444
+ },
+ "beat_adversarial": {
+  "delta": 0.07620741807903743,
+  "lb95": 0.03911559701063087,
+  "ub95": 0.1142019904818262,
+  "n_docs": 80,
+  "n_q": 444
+ },
+ "adversarial_robust": true,
+ "VERDICT": "MANDATE_CONFIRMED",
+ "dev_validation": {
+  "known": {
+   "paqkv": 0.4042,
+   "rf_corr": 0.3282,
+   "beat": 0.0771,
+   "beat_lb95": 0.0396,
+   "source": "research/paq_colqwen_corrected_beat.json (80 mmlongdoc DEV docs, 444 q)"
+  },
+  "checks": {
+   "paqkv": {
+    "observed": 0.4046,
+    "window": [
+     0.394,
+     0.414
+    ],
+    "pass": true
+   },
+   "rf": {
+    "observed": 0.3284,
+    "window": [
+     0.318,
+     0.338
+    ],
+    "pass": true
+   },
+   "beat": {
+    "observed": 0.0762,
+    "window": [
+     0.06,
+     0.09
+    ],
+    "pass": true
+   }
+  },
+  "hard_assert": "APPLIED",
+  "DEV_REPRODUCED": true
+ }
+}
