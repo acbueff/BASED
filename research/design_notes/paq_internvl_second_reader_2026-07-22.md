@@ -86,5 +86,35 @@ is viable. No monkey-patch needed.
 
 ---
 
-### Phase 1 — pre-register frozen bar + framing-B experiment + §8.4 harness fixes — NEXT
-*(pending)*
+### Phase 1 — pre-registration (frozen bar + design decisions) — 2026-07-22
+**⚠️ NEW CONSTRAINT discovered: InternVL3.5-8B `max_position_embeddings = 40960` (HARD).** The Qwen3-VL-8B run used
+~64–92K contexts; InternVL cannot. → **Design decision (mine, documented):** render the SAME page sets within a
+**TARGET_CTX = 36000**-token budget (coarser per-page tiling), disclosed as a reduced-resolution setting. The matched
+5% is *relative* (blocks attended vs pages read); realized fractions recorded. Fair because both arms use the same
+InternVL rendering; it is InternVL's native capacity. **Budget policy:** `tiles_per_page = clamp(round((0.85·36000/256)
+/ n_pages), 1, 12)` (analog of the 8B's `per_img_tokens = max(64, 0.8·target // n_img)`); 110-page cap × 256 = 28160
+< 40960 so 1 tile/page always fits; a doc that still overflows → recorded `skip: ctx-overflow`, never a crash.
+
+**Pre-registered experiment (framing B, reader-own selection):** on the DEV pin (`paq_confirm_pin.json`, 80 mmlongdoc
+docs / 444 q), InternVL prefills each doc ONCE, then per query computes its OWN question→context attention (v0 = mean
+over all heads+layers), selects top-5% stripe-64 blocks, and decodes under the reversible 4D restricted-attention mask
+over its own retained cache.
+- **PRIMARY BAR:** doc-cluster `LB95(paqkv_iv − colqwen_iv) > 0` (`paq.cluster_lb95`, seed 0, n_boot 10000).
+- **BINDING adversarial** (fixes §8.4 #2): impute every missing pin query in its doc cluster (method 0 / comparator
+  1), recompute the doc-cluster LB95; verdict READER2_TRANSFERS iff n_paired≥300 AND n_docs≥60 AND complete-case
+  LB95>0 AND (0 missing OR imputed-LB95>0). A mean-delta flag is NOT sufficient.
+- **IDENTITY GATE (fixes §8.4 #1):** an audit (all-true 4D mask == native, token-for-token, AND chunked == single)
+  on ≥2 docs incl. ≥1 with n_pages≥30 must PASS + be bound to reader+code-hash; the verdict refuses without it.
+- **Comparator:** cached ColQwen2 per-page scores (`paq_retrieval_scores.json`, NO new ColQwen2 runs) → top-5% pages
+  → InternVL fresh read (matched page budget).
+- **STOP:** LB95≤0 → READER2_NO_TRANSFER; report honestly ("did not replicate on InternVL"); the confirmed 8B beat is
+  untouched. Identity FAIL → implementation incompatibility, STOP + escalate.
+- **DEV-pin generality control, NOT a new sealed claim.** Sealed pin UNTOUCHED.
+
+**Build dispatched off-meter (codex, NON-MAX, verified maxMode=false ×2)** with a precise spec
+(`scratchpad/internvl_port_spec.md`): `scripts/paq_internvl_reader.py` reusing the validated spike primitives + the
+pure helpers, implementing the arms + the §8.4-fixed frozen bar/verdict. Orchestrator owns GPU + review + off-meter
+verify. `--selftest` (CPU) must pass before any GPU. *(build in progress; result appended next)*
+
+### Phase 2 — identity audit + arms run — pending
+*(pending the port build + adversarial review)*
