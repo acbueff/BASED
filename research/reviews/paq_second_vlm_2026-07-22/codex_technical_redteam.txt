@@ -1,0 +1,13 @@
+VERDICT: NOTE-HAS-DEFECTS
+
+1) OVERSTATED — `full_positions`/`restricted_decode` do require `model.model.get_rope_index` + custom 4D mask passthrough (`masking_utils._preprocess_mask_arguments` early-exit on 4D), but this is not Qwen3-only: Qwen2.5 has a call-compatible `get_rope_index`.
+2) OVERSTATED — Qwen2.5 port is structurally light (signature compatible; `second_per_grid_ts` optional/video-only; image token id 151655; `max_pixels` supported), but the “same 28x28 geometry so mapping likely exact” part is false on cached configs (`Qwen3-VL-8B patch_size=16, merge_size=2` vs `Qwen2.5-VL-7B patch_size=14, merge_size=2`), so `map_selection` is likely often proportional; identity gate is not sufficient.
+3) CONFIRM — InternVL3.5-8B-HF is heavy for framing-B: no `get_rope_index`, no M-RoPE path, GotOcr2/crop-to-patches processor stack, and different image token id (cached config: 151671), so positions/continuation/mapping assumptions must be re-derived.
+4) OVERSTATED — Path-1 estimate is optimistic; realistic is ~6-10 eng hours + ~4-9 GPU-hours for full 80 docs/444q decode; identity check closer to ~10-30 min.
+5) WRONG — decode does refuse without frozen meta (`decode` asserts `META_OUT`), but the “mismatch<=5% assert is sound” claim is weak: consistency checks only `vis_sel` token-count equality (not selected block identity), allows up to 5% drift, and does not validate semantic equivalence.
+
+Corrected Path-1 cost: ENG 6-10h, GPU 4-9h.
+
+Single biggest technical risk (Path-1): selection transfer is not 1:1 because Qwen3 vs Qwen2.5 visual tokenization geometry differs, forcing proportional mapping and budget drift; identity_check does NOT catch this (it only checks keep-all decoding behavior, not sparse mapped-mask fidelity).
+
+Concrete harness bug/pitfall: `identity_check()` computes both `chunked_eq_single` and `single_eq_vanilla`, but verdict PASS only requires `chunked_eq_single`; plus `decode()` does not gate on a PASSed identity file at all.

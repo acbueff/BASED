@@ -1,0 +1,23 @@
+VERDICT: ADJUST
+
+REVIEWER SCORE — as-is: 6/10 (weak accept). Single-reader evidence costs about one point, but I would not reject primarily for it given the sealed confirmation.
+REVIEWER SCORE — with proposed Path 1 added: 6.5/10. It is a useful within-lineage control, but as currently designed it is not a full-method transfer.
+REVIEWER SCORE — with cross-family added: 7/10 for the proposed selection-only InternVL control; 8/10 if the full method, including reader-own selection, transfers.
+
+SAME-FAMILY-SUFFICIENT? NO. A true Qwen2.5-VL end-to-end result would meaningfully help by testing a different generation and M-RoPE variant, but it would not answer whether the architecture transfers beyond Qwen-VL. The proposed result helps even less: Qwen3-VL-8B still produces the selections, so it tests Qwen3-selected evidence under Qwen2.5 masked reading, not PAQ-KV driven by a second reader.
+
+SINGLE HIGHEST-VALUE ADDITION: an end-to-end cross-family run in which the second reader produces its own attention scores, selects its own blocks, and performs audited restricted decode. That is the experiment that actually closes the reviewer objection.
+
+I would not reject the current paper solely for one reader. The disclosure and sealed one-touch result substantially reduce tuning concerns. The damaging combination is narrower: one positive benchmark cell, a mechanism tied to Qwen M-RoPE/mask internals, no speed or memory win, and no architectural replication. That combination keeps the paper at weak accept rather than confident accept.
+
+1. Path 1 is mislabeled as “full-method” and “method-faithful.” The harness explicitly selects on Qwen3-VL-8B and only decodes on reader 2. This violates the paper’s defining reader-own-attention/single-model loop. Fix: either recompute preview scores and selections with Qwen2.5-VL itself, or relabel the experiment “Qwen3-selection transfer to a Qwen2.5 masked reader” and make no full-method claim.
+
+2. Path-1-first is the wrong sequence if the objective is reviewer-risk reduction. A same-lineage transferred-selection result has lower information value than a clean cross-family control. If only one experiment is affordable, lead with cross-family; if both are intended, predeclare both now rather than deciding whether to run Path 2 after observing Path 1. The cheaper strong move currently missed is a true Qwen2.5 reader-own-selection run; it is likely still much cheaper than an InternVL full port.
+
+3. The identity gate is not actually enforced as described. In `identity_check`, PASS checks only `chunked_eq_single`; it records but ignores `single_eq_vanilla`. `decode` also does not require a PASS artifact matching the reader/revision/config, so a failed or stale check does not block GPU decoding. Fix: require both equalities, bind the artifact to model revision and code/config hashes, test at least one long/stress document rather than only the two smallest, and make `decode` refuse otherwise.
+
+4. “Adversarial-imputation-robust” is not implemented at the stated statistical bar. The verdict computes a worst-case mean delta, not an imputed document-cluster bootstrap LB95, and can still emit `READER2_TRANSFERS` while merely flagging `fragile`. Fix: materialize missing query rows within their documents, recompute the clustered LB95 after worst-case imputation, and require that LB95—not the mean—to clear zero for the positive verdict.
+
+5. Path 2 risks a budget/granularity confound. InternVL tiling does not make fractional token order a defensible spatial mapping, while expanding selected blocks to ordinary page re-reads can exceed the evidence budget and no longer tests below-page masked selection. Fix: freeze an explicit reader-agnostic page-ranking conversion, enforce exactly matched pages or matched visual tokens, report realized budgets, and call it selection-content transfer only. A valid null must appear in the paper; an identity failure is an implementation incompatibility, not evidence that “the win is reader-specific,” and a negative on one reader supports only “did not replicate on reader X.”
+
+The single biggest risk before spending any GPU: the experiment/claim mismatch. A positive current Path 1 result is tempting to advertise as second-reader full-method generality, but the selector remains Qwen3-VL-8B; that overclaim would damage credibility more than leaving the honest single-reader limitation in place.

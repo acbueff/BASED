@@ -1,12 +1,20 @@
 # Decision note — does the PAQ-KV paper need a SECOND VLM (reader)? — 2026-07-22
 
-**Author:** orchestration agent (Opus-4.8 [1M]). **Status:** DRAFT for off-meter red-team → then human go/no-go.
+**Author:** orchestration agent (Opus-4.8 [1M]). **Status:** RED-TEAMED (Sol + codex, NON-MAX, 2026-07-22). **§8
+supersedes §0/§2–§5 where they conflict** — the red-team overturned this draft's central "Path 1 is cheap AND
+method-faithful" claim. Read §8 for the corrected picture and the recommendation that goes to the human.
 **Scope:** the §6 investigation from `HANDOFF_PROMPT_2026-07-22_second_vlm.md`. Decision-first; no GPU spent; no
 code changed; sealed pin UNTOUCHED. All architecture claims below are verified by CPU-only config/class
 introspection (`research/design_notes/probe_readers_2026-07-22.py`), reading the harness + method source, and the
 banked selections.
 
 ---
+
+> **⚠️ CORRECTED BY §8.** Two draft claims below are WRONG and the red-team killed them: (1) the as-built harness is
+> **NOT method-faithful** — it *selects on Qwen3-VL-8B* and only decodes on reader-2, so reader-2 never runs the
+> reader's-own-attention loop that defines PAQ-KV (it's a *selection-transfer* experiment); (2) the Qwen2.5-VL
+> selection does **NOT map "exact" 1:1** — Qwen3 patch_size 16 vs Qwen2.5 patch_size 14 → *proportional* (coarser) +
+> budget drift; and the identity-check does **not** gate `--decode` and ignores `single_eq_vanilla`. See §8.
 
 ## 0. TL;DR (bottom line first)
 
@@ -194,3 +202,94 @@ attack rather than answering it.
 - Banked selections: `research/paq_reader2_selections.json` (80 docs / 444 q, 444/444 match, 0 skip).
 - Paper wording: `../BASED-PAQ-paper/paq_aaai.tex:110,201` (HEAD `5f33759`).
 - Numbers: DEV +0.077 [LB95 +0.040] (80/444); SEALED +0.076 [LB95 +0.029] (45/244) — `paq_sealed_final_sealed_verdict.json`.
+
+---
+
+## 8. RED-TEAM RESULTS + REVISED RECOMMENDATION (Sol + codex, NON-MAX, 2026-07-22) — AUTHORITATIVE
+
+Off-meter Sol (`gpt-5.6-sol-xhigh`, reviewer-simulator + strategy) = **ADJUST**; codex (`gpt-5.3-codex-high`,
+technical) = **NOTE-HAS-DEFECTS**. Raw: `scratchpad/redteam_sol.txt`, `scratchpad/redteam_codex.txt`. Both catches
+below are **independently verified against source** by me. Archived: `research/reviews/paq_second_vlm_2026-07-22/`
+(`sol_reviewer_redteam.txt`, `codex_technical_redteam.txt`).
+
+### 8.1 What the red-team overturned (all confirmed)
+1. **Not method-faithful (Sol #1, decisive).** `paq_reader2_generality.select()` runs on `SELECT_MODEL =
+   Qwen3-VL-8B`; `decode()` maps the *banked 8B selection* onto reader-2 and masked-decodes. **Reader-2 never scores
+   its own blocks** → the reader's-own-attention single-model loop that *is* PAQ-KV is absent. As-built it tests
+   "Qwen3-VL-8B-selected evidence read under reader-2's masked decode" = a **selection-transfer** control, no matter
+   which reader. Advertising a positive as "second-reader full-method generality" would be an **overclaim** — Sol's
+   #1 risk, "more damaging than leaving the honest limitation."
+2. **Mapping is proportional, not exact (codex #2, verified).** Qwen3-VL-8B `patch_size=16` (32 px/token) vs
+   Qwen2.5-VL-7B `patch_size=14` (28 px/token) → different per-page token counts → `map_selection` returns
+   **"proportional"** (coarser) + **budget drift**. The `--identity-check` does **not** catch this (it only tests
+   keep-all decode, never the sparse mapped mask).
+3. **Identity gate is not enforced (Sol #3 = codex bug, verified).** `identity_check` PASS checks only
+   `chunked_eq_single` (`single_eq_vanilla` computed at `:475`, ignored at `:482`); `decode()` never requires a PASS
+   artifact bound to reader/revision/config. My "hard gate / --decode refuses without it" was **false** — `decode()`
+   refuses without the frozen *meta*, not without a passing identity check.
+4. **"Adversarial-imputation-robust" is below the sealed bar (Sol #4, verified).** `verdict()` emits
+   `READER2_TRANSFERS` on complete-case `lb95>0` alone; the worst-case is a **mean-delta `fragile` flag**, not an
+   imputed **doc-cluster LB95** that binds. Weaker than the sealed harness's binding "(0-skip OR adversarial LB95>0)".
+5. **Consistency assert is weak (codex #5).** Checks `vis_sel` token-*count* equality only (not selected-block
+   identity), tolerates ≤5% drift.
+
+### 8.2 Reviewer economics (Sol, harsh-but-fair AAAI-27)
+- **Paper as-is: 6/10 weak accept.** Sol **would not reject** primarily over single-reader — the sealed one-touch
+  substantially defuses the tuning concern. Single-reader costs ≈1 point.
+- **+ Path 1 as-designed (selection-transfer): 6.5/10** — barely moves; not full-method.
+- **+ cross-family selection-only (InternVL A2): 7/10.**
+- **+ true cross-family full method (reader-2 does its own scoring/selection + audited restricted decode): 8/10** —
+  **the single experiment that actually closes the objection.** A true *same-family* Qwen2.5-VL full-loop caps ≈7/10
+  ("does not answer transfer beyond Qwen-VL").
+- Damaging *combination* that keeps it at weak-accept: one positive cell + Qwen-M-RoPE/mask-specific mechanism + no
+  speed/memory win + no architectural replication.
+
+### 8.3 The corrected option set (method-faithful ⇒ reader-2 must select for itself)
+
+| Option | What it is | Faithful? | Family | Sol score | Cost (eng / GPU) | Risk |
+|---|---|---|---|---|---|---|
+| **A — SHIP AS-IS** | strengthen nothing; honest single-reader limitation | — | — | **6/10** | 0 / 0 | none |
+| **A′ — prose only** | argue architectural plausibility (attn + retained KV + 4D mask are generic); still "untested" | — | — | ~6/10 | ~1h / 0 | none |
+| **B — Qwen2.5-VL true full-loop** | add a *reader-2 select* phase (preview+select on Qwen2.5) → masked decode → verdict; harness fixes | ✅ | same | ~7/10 | ~12–18h / ~6–12 GPU-h | med |
+| **C — InternVL cross-family full port** | re-derive positions (1-D RoPE), verify 4D-mask on InternVL attn, tiling geometry, full identity audit, reader-2 select+decode | ✅ | **cross** | **8/10** | multi-day / ~4–9 GPU-h | **high** |
+| **D — selection-transfer control(s)** | the as-built harness (+InternVL re-read), honestly scoped "selection generalizes" | ❌ | either | 6.5–7/10 | ~6–10h / ~4–9 GPU-h | med + **overclaim trap** |
+
+(Codex-corrected costs; my draft's 2–4h/2–4 GPU-h for the as-built path was optimistic. B adds a reader-2 select
+phase the harness does not have today.)
+
+### 8.4 Mandatory harness fixes BEFORE any second-reader number is trusted (all options except A/A′)
+1. `identity_check` PASS must require **`chunked_eq_single` AND `single_eq_vanilla`**, test **≥1 long/stress doc**
+   (not just the 2 smallest), and bind the artifact to model **revision + code/config hash**; `decode()` must
+   **refuse** without a matching PASS.
+2. Replace the mean-delta `fragile` flag with a **worst-case-imputed doc-cluster LB95** that **binds** the positive
+   verdict (materialize missing rows within their documents; require imputed LB95 > 0). Mirror the sealed bar.
+3. For any selection-transfer / Path-D or Path-2 arm: freeze an explicit **reader-agnostic page-ranking conversion**,
+   enforce **exactly-matched pages or matched visual tokens**, and **report realized budgets** (no fractional-token
+   spatial mapping on tiling processors).
+4. Consistency check should compare **selected-block identity**, not just token counts.
+
+### 8.5 Recommendation to the human (revised — this is the go/no-go)
+**Do NOT run the as-built cheap path (Path D / draft "Path 1") as a headline move** — it is not method-faithful,
+maps coarsely with budget drift, and invites the exact overclaim Sol flags as the biggest risk. The honest decision
+is a genuine **cost/payoff fork that is the human's to make**, because the cheap experiments barely move a reviewer
+and the one that does is expensive:
+
+- **If low-regret + economy dominate (paper is already weak-accept, spend is constrained):** **A + A′** — ship as-is,
+  optionally spend ~1h strengthening the limitation prose to argue architectural plausibility. Zero risk.
+- **If maximizing accept-probability is worth a real build and weeks+ allows it:** **C** — the *true cross-family
+  full-method* run on InternVL3.5-8B is the only move that meaningfully lifts the review (Sol 8/10). It is a
+  multi-day port with genuine correctness risk (positions/mask/geometry re-derivation + a full identity audit) →
+  dispatch the port off-meter (codex/Fable) with a tight spec, gate every step, and pre-register.
+- **Middle hedge:** **B** — a *true* Qwen2.5-VL full-loop (reader-2 selects for itself). Method-faithful, cheaper
+  than C, but same-family so it caps ≈7/10 and does not answer cross-family transfer.
+
+**Whichever is chosen (B or C): pre-register BOTH the bar and (if two readers) both experiments up front** (Sol #2 —
+no "decide Path 2 after seeing Path 1" garden-of-forking-paths); apply §8.4 fixes first; keep it a **DEV-pin
+generality control** (sealed pin untouched); and **a null MUST be reported honestly** — an identity/port failure is
+an *implementation incompatibility*, a negative is *"did not replicate on reader X,"* neither is *"the win is
+reader-specific."*
+
+**My single recommendation if forced to one:** the paper is submittable and defensible today; unless the human wants
+to invest in **C** (the only needle-mover) with weeks+ of runway, **ship A + A′ now** and treat a second reader as a
+post-submission / camera-ready strengthening rather than a pre-submission blocker. Bringing the A-vs-B-vs-C spend
+decision to the human.
