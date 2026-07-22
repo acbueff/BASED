@@ -1,0 +1,31 @@
+{
+  "reader": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "doc": "2303.05039v2",
+  "n_pages": 9,
+  "load_s": 10.2,
+  "image_token_id": 151655,
+  "T": 22895,
+  "ctx_end": 22822,
+  "n_runs": 9,
+  "n_image_tokens": 22572,
+  "full_pos_shape": [
+    3,
+    1,
+    22895
+  ],
+  "T1_positions_ok": true,
+  "native_text": " Blue",
+  "T2a_alltrue_eq_native": true,
+  "alltrue_text": " Blue",
+  "T2b_restrict_changes": true,
+  "restrict_text": " Not answerable.",
+  "T3_score_len": 22822,
+  "T3_stats": {
+    "min": 0.0,
+    "max": 0.301969,
+    "stdev": 0.002002
+  },
+  "T3_preview_ok": true,
+  "GATE_paqc_spike_works_on_qwen25vl": true,
+  "peak_gib": 22.5
+}
