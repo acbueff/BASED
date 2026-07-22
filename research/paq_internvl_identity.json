@@ -1,7 +1,8 @@
 {
   "reader": "OpenGVLab/InternVL3_5-8B-HF",
   "expected_reader": "OpenGVLab/InternVL3_5-8B-HF",
-  "code_hash": "c6507ebe9cf7f0c9bd6ad859cfdf3ac5fd3e7e4d64f57f2ba31bbe9e33749ab8",
+  "model_revision": "741a7d03020411e666c6109218ab71e08151ef86",
+  "code_hash": "b54aec32d4d6f8e2cce2fb6087eb0dda3b963953fc8d76f3069f62b444c5002c",
   "chunk_target": 8192,
   "target_ctx": 36000,
   "ctx_limit": 40960,
@@ -14,9 +15,11 @@
       "tiles_per_page": 1,
       "chunked_eq_single": true,
       "single_eq_vanilla": true,
+      "restrict_changes_output": false,
       "chunk_text": "Answer: Left side",
       "single_text": "Answer: Left side",
-      "vanilla_text": "Answer: Left side"
+      "vanilla_text": "Answer: Left side",
+      "restrict_text": "Answer: Left side"
     },
     {
       "doc": "52b3137455e7ca4df65021a200aef724",
@@ -26,17 +29,24 @@
       "tiles_per_page": 1,
       "chunked_eq_single": true,
       "single_eq_vanilla": true,
+      "restrict_changes_output": true,
       "chunk_text": "Answer: Basic flat & layered maps",
       "single_text": "Answer: Basic flat & layered maps",
-      "vanilla_text": "Answer: Basic flat & layered maps"
+      "vanilla_text": "Answer: Basic flat & layered maps",
+      "restrict_text": "Answer: Module 1: Basic Wikidata Querying"
     }
   ],
   "gate_check": {
     "bound_reader_and_code_hash": true,
     "n_rows": 2,
+    "n_rows_non_skipped": 2,
+    "n_distinct_docs_non_skipped": 2,
     "n_rows_all_true": 2,
+    "n_rows_restrict_changes_output_true": 1,
     "has_doc_ge_30_pages": true,
-    "ok": true
+    "ok": true,
+    "expected_model_revision": "741a7d03020411e666c6109218ab71e08151ef86",
+    "bound_model_revision": true
   },
   "verdict": "PASS"
 }

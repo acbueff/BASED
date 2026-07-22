@@ -163,4 +163,31 @@ got; fix spec archived `internvl_fix_spec.md`, dispatched off-meter to codex):
 
 **Plan:** codex applies FIX A–E → orchestrator re-reviews → re-run identity audit (code_hash changes; now also checks
 restrictive-mask sensitivity + binds model revision) → freeze meta → full arms run (80 docs/444q) → off-meter verify
-of the RESULT → analyze → human GO → manuscript. *(fixes in progress)*
+of the RESULT → analyze → human GO → manuscript.
+
+### Phase 2b — fixes applied + re-reviewed — 2026-07-22 (commit `783e2ab`)
+codex (off-meter) applied all FIX A–E; orchestrator re-reviewed every changed function against source:
+- **FIX A/B/C/D/E all correct**: comparator renders at `tiles_override=tiles_doc` + logs both budgets; preview raises
+  `preview-capture-empty` (fails closed); decode hard-gates on frozen-meta + identity PASS bound to reader/code_hash/
+  **model_revision** + run_manifest_sha; identity gate requires ≥2 DISTINCT docs + `restrict_changes_output==True` +
+  revision binding; verdict splits **INCOMPATIBLE / INCOMPLETE / READER2_NO_TRANSFER / READER2_TRANSFERS** with
+  per-row run-manifest + on-pin `(cell,doc,qi,qid)` validation. CPU `--selftest` extended + passes.
+- **⚠️ Orchestrator CAUGHT a real bug in FIX A** (would have silently gutted the comparator): the tile-match check
+  compared the comparator's realized tiles to the *scalar* `tiles_doc` (the requested max_patches), but GotOcr2 adds a
+  **+1 global tile** (requested 12 → realized 13), so `13 != 12` would mark `colq-tile-mismatch` and **skip the
+  comparator for every multi-tile doc** → mass missingness → spurious INCOMPLETE. **Fixed** to compare against the
+  METHOD's *realized* per-page counts `tc0` (order-independent sorted-multiset). **Validated CPU-side**: doc
+  `2303.05039v2` req 12 / realized 13 → new check MATCH, old check "would WRONGLY SKIP comparator".
+- Also reverted codex's out-of-scope edit to `scripts/paq_figs.py` (a paper-figures script, not in the fix spec).
+
+### Phase 2c — hardened re-audit: caught + fixed an over-strict gate — 2026-07-22 (commit after `783e2ab`)
+The first hardened re-audit returned **FAIL — but on the gate criterion, not the mechanism.** Raw GPU data (both
+docs): chunked==single==vanilla ✅, model_revision bound ✅ (`741a7d03…`), 2 distinct docs ✅. But
+`restrict_changes_output`: `52b3137…` = **True** (restrictive mask changed the answer → "Module 1: Basic Wikidata
+Querying" ≠ "Basic flat & layered maps") while `t480_ug_en` = **False** — its query is *text-answerable*
+("Answer: Left side" unchanged when all image columns are blocked). codex's gate required **ALL** docs to change,
+which conflates "the mask gates attention" with "this question needs vision." **Fix:** require **≥1** non-skipped doc
+to change (an ignored mask changes *nothing on any doc*, so one positive is conclusive; row 2 provides it, and the
+spike's T2b proved gating directly). This *satisfies* Sol's intent ("an ignored sparse mask cannot pass on all-true
+identity alone"). Selftest updated (mixed True/False PASSES; all-False FAILS). *(re-audit with the corrected gate
+running; expect PASS on the same GPU data)*

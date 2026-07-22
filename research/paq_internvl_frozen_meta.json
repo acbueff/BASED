@@ -1,0 +1,27 @@
+{
+  "name": "InternVL3.5-8B reader-own PAQ-KV transfer harness (framing B, mmlongdoc)",
+  "created": "2026-07-22T23:03:45",
+  "pin": "research/paq_confirm_pin.json",
+  "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+  "cell": "mmlongdoc",
+  "budget": 0.05,
+  "reader": "OpenGVLab/InternVL3_5-8B-HF",
+  "model_revision": "741a7d03020411e666c6109218ab71e08151ef86",
+  "scorer": "v0 (mean over all heads + question rows, averaged over layers)",
+  "block": 64,
+  "TARGET_CTX": 36000,
+  "MODEL_CTX_LIMIT": 40960,
+  "budget_policy": "tiles_per_page = clamp(round((0.85*TARGET_CTX/256)/n_pages), 1, 12)",
+  "GEN_MAX_NEW": 128,
+  "image_token_id": 151671,
+  "code_hashes": {
+    "paq_internvl_reader.py": "b54aec32d4d6f8e2cce2fb6087eb0dda3b963953fc8d76f3069f62b444c5002c",
+    "paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
+    "paq.py": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2"
+  },
+  "run_manifest_sha": "08104e8ded90bf0d40825fc91bcc9271a39d411b2bb5bc9b27dbc2fef8aa4e04",
+  "PRIMARY_BAR": "READER2_TRANSFERS iff n_paired>=300 AND n_docs>=60 AND complete-case LB95(paqkv_iv-colqwen_iv)>0 AND (n_missing==0 OR adversarial-imputed LB95>0), with identity gate PASS.",
+  "STOP_rule": "Identity gate fail -> INCOMPATIBLE; inadequate coverage/power floors -> INCOMPLETE; otherwise LB95<=0 -> READER2_NO_TRANSFER.",
+  "IDENTITY_GATE": "research/paq_internvl_identity.json must exist, be bound to this reader+code hash, and have matching model_revision, chunked_eq_single==True, single_eq_vanilla==True, and restrict_changes_output==True on >=1 non-skipped doc (proof the sparse mask gates; an ignored mask changes nothing on ANY doc), across >=2 distinct non-skipped docs including >=1 doc with n_pages>=30.",
+  "adversarial_policy": "BINDING adversarial imputation: every missing pin query materialized in its doc cluster as paqkv_iv=0, colqwen_iv=1 before recomputing doc-cluster LB95."
+}
