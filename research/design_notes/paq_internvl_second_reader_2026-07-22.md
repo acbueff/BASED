@@ -1,0 +1,66 @@
+# PAQ-KV second reader — InternVL3.5-8B cross-family full-method port (RUNNING LOG)
+
+**Purpose.** Dedicated, continuously-updated documentation for the second-VLM effort the human authorized on
+2026-07-22 (**Option C** in `paq_second_vlm_2026-07-22.md §8.5`). **This doc stays SEPARATE from the manuscript.**
+Results are folded into `../BASED-PAQ-paper/paq_aaai.tex` ONLY after analysis + a human GO. Append every phase's
+result here as it lands; never overwrite prior entries.
+
+**Mandate for this effort (from the decision note + red-team):** a *true cross-family full-method* run — InternVL
+produces its OWN question→content attention scores, selects its OWN blocks, and decodes under the reversible 4D
+restricted-attention mask over its OWN retained KV cache. Reader-own selection is non-negotiable (Sol #1: the
+banked-8B-selection harness is only a *selection-transfer* control, not the method). Sol reviewer value: **8/10** iff
+this is genuine full-method + audited; a selection-only or overclaimed result is worth less and risks credibility.
+
+**Guardrails (inherited).** Sealed pin `paqb_fresh_pin.json` UNTOUCHED; DEV-pin generality control (NOT a new sealed
+claim); freeze the bar before GPU; doc-cluster `paq.cluster_lb95`; adversarial worst-case imputation that BINDS;
+identity audit (all-true-mask == native) MUST pass before any number is trusted; a null is reported honestly (an
+identity/port failure = implementation incompatibility; a negative = "did not replicate on InternVL"; neither = "the
+win is reader-specific"). NON-MAX for all cursor-agent. Economize (off-meter for mechanical build).
+
+---
+
+## Reader facts (verified CPU-only, transformers 5.5.4) — 2026-07-22
+- **`OpenGVLab/InternVL3_5-8B-HF`**, cached, class `InternVLForConditionalGeneration`, model_type `internvl`.
+- **Text backbone = `Qwen3ForCausalLM`** (`text_config.model_type: qwen3`), `rope_scaling: None`, `rope_theta 1e6`,
+  `max_position_embeddings 40960`. → **standard 1-D RoPE**, positions passed as `position_ids` (arange), **no
+  `get_rope_index`, no M-RoPE**.
+- **Vision** = `internvl_vision` encoder; integration = pixel-shuffle + **dynamic tiling** (`GotOcr2ImageProcessor`,
+  `crop_to_patches`, `min/max_patches`). **image_token_id = 151671** (`<IMG_CONTEXT>`); tokenizer = `Qwen2Tokenizer`.
+- **Consequence (de-risks the port):** because the LM is Qwen3, the transformers unified masking (`masking_utils`)
+  lives in the Qwen3 text model that the InternVL wrapper delegates to → a **custom 4D additive `attention_mask` is
+  very likely honored** (confirm via the identity audit). Positions are *simpler* than Qwen-VL (1-D arange).
+- **HONESTY CAVEAT for the paper (must state):** InternVL3.5-8B is a genuinely different **VLM** (vision encoder,
+  pixel-shuffle/tiling integration, image token, training) but shares a **Qwen3 LM backbone** with Qwen3-VL-8B. This
+  is *why* the KV/attention/mask machinery transfers. It is a legitimate cross-VLM-family result, but the shared LM
+  family must be disclosed — do NOT claim a fully independent architecture.
+- **Load mode:** cached → offline OK (`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_XET=1` + IPv4). NOT the
+  ColQwen2 online exception. Weights ≈ 16–20 GiB bf16, comfortable on 96 GB.
+
+## Port surface (what must change vs the Qwen3-VL method in `paqc_spike.py`)
+| Component | Qwen3-VL-8B | InternVL3.5-8B port |
+|---|---|---|
+| model class / load | `Qwen3VLForConditionalGeneration`, sdpa | `InternVLForConditionalGeneration`, sdpa |
+| positions | `model.model.get_rope_index` → (3,1,T) M-RoPE | `arange(T)` → (1,T) or (T,) 1-D; verify vs model default |
+| `restricted_decode` pos-continuation | `pos3 = full_pos[...,-1]+1` (3-D) | 1-D `+1` continuation |
+| 4D additive mask | honored (Qwen3-VL masking_utils) | **confirm honored** (Qwen3 LM masking_utils) — identity audit |
+| `build_full_inputs` | Qwen proc `max_pixels` | InternVL proc: tiling; chat template; count visual tokens/page |
+| stripe/blocks (`image_token_runs`, `stripe_blocks`) | runs of img-token 151655 | runs of img-token **151671** — logic transfers |
+| attention preview (`preview_tok_scores`, eager hooks) | Qwen3-VL text attn | Qwen3 attn inside `model.language_model` — hookable |
+| reader-own selection | 8B previews+selects | **InternVL previews+selects (framing-B requirement)** |
+| comparator arm (`colqwen_r2`) | cached ColQwen2 pages → `_gen_read` (Qwen) | cached ColQwen2 pages → InternVL fresh read (matched page budget) |
+
+---
+
+## PHASE LOG
+
+### Phase 0 — feasibility spike (identity-audit-first) — IN PROGRESS 2026-07-22
+Goal: cheapest-decisive go/no-go on framing B BEFORE the full port. Probe on a minimal real input (1 page image +
+short question), no MMLongBench pipeline needed:
+1. **Positions**: does explicit `position_ids = arange(T)` reproduce the model's default forward? (→ confirms 1-D.)
+2. **4D-mask honored (crux)**: (a) all-true 4D additive mask over [context | causal suffix] reproduces native
+   `generate(do_sample=False)` token-for-token; (b) a restrictive 4D mask *changes* the output (mask not ignored).
+3. **Attention preview**: eager hooks on `language_model` self-attn fire and expose question→context attention.
+GATE: all pass → commit to the full port (Phases 1–4). Any fail → escalate to human (may need a monkey-patch or be
+infeasible) before spending days.
+
+*(results appended below as they land)*
