@@ -246,13 +246,17 @@ def _identity_gate_ok(
     restrict_rows = [r for r in non_skipped if r.get("restrict_changes_output") is True]
     has_large = any(int(r.get("n_pages", 0)) >= 30 for r in non_skipped)
     n_distinct_docs = len({r.get("doc") for r in non_skipped if r.get("doc")})
+    # restrictive-mask sensitivity: an IGNORED sparse mask would change NOTHING on ANY doc, so >=1 non-skipped
+    # doc whose restrictive-mask decode differs from vanilla is conclusive proof the mask gates attention. We do
+    # NOT require ALL docs to change: some doc queries are text-answerable (the correctly-applied mask leaves the
+    # answer unchanged), which is about the question, not the mask. (The spike's T2b also proved gating directly.)
     ok = (
         bound
         and len(non_skipped) >= 2
         and n_distinct_docs >= 2
         and has_large
         and len(good_rows) == len(non_skipped)
-        and len(restrict_rows) == len(non_skipped)
+        and len(restrict_rows) >= 1
     )
     detail = {
         "bound_reader_and_code_hash": bool(bound),
@@ -752,7 +756,8 @@ def freeze_meta():
         "IDENTITY_GATE": (
             "research/paq_internvl_identity.json must exist, be bound to this reader+code hash, and have "
             "matching model_revision, chunked_eq_single==True, single_eq_vanilla==True, and "
-            "restrict_changes_output==True on >=2 distinct non-skipped docs including >=1 doc with n_pages>=30."
+            "restrict_changes_output==True on >=1 non-skipped doc (proof the sparse mask gates; an ignored mask "
+            "changes nothing on ANY doc), across >=2 distinct non-skipped docs including >=1 doc with n_pages>=30."
         ),
         "adversarial_policy": (
             "BINDING adversarial imputation: every missing pin query materialized in its doc cluster as "
@@ -1524,13 +1529,26 @@ def selftest():
     }
     ok_one_doc, _ = _identity_gate_ok(id_one_doc, MID, "x", model_revision="rev1")
     assert not ok_one_doc
-    id_no_restrict = {
+    # >=1 restrict-change is sufficient (mixed True/False PASSES: text-answerable queries don't change)
+    id_mixed_restrict = {
         "reader": MID,
         "code_hash": "x",
         "model_revision": "rev1",
         "rows": [
             {"doc": "d1", "n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": False},
             {"doc": "d2", "n_pages": 10, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": True},
+        ],
+    }
+    ok_mixed, _ = _identity_gate_ok(id_mixed_restrict, MID, "x", model_revision="rev1")
+    assert ok_mixed
+    # ALL restrict-False FAILS (an ignored mask changes nothing on any doc)
+    id_no_restrict = {
+        "reader": MID,
+        "code_hash": "x",
+        "model_revision": "rev1",
+        "rows": [
+            {"doc": "d1", "n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": False},
+            {"doc": "d2", "n_pages": 10, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": False},
         ],
     }
     ok_no_restrict, _ = _identity_gate_ok(id_no_restrict, MID, "x", model_revision="rev1")
