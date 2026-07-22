@@ -255,3 +255,31 @@ limitation (most honest; adds rigor but concedes reader-specificity); (B) try a 
 M-RoPE family — more likely to transfer → a "transfers within family, not cross-family" partial-positive story, ~7/10
 per Sol; moderate extra work); or (C) drop the second VLM, ship as-is, keep this negative internal (paper submittable
 at weak-accept; zero further risk). Orchestrator recommendation pending the human's risk/effort appetite.
+
+**HUMAN DECISION (2026-07-22): (B) — try Qwen2.5-VL-7B first, then decide.** Also asked whether parameter tuning
+could get InternVL to beat baselines; orchestrator answer = yes-but-integrity-bounded (budget sweep = legitimate;
+scorer/head hunting on the reporting pin = p-hacking per the project's own "DEV-derived = diagnostic only" rule);
+human chose Qwen2.5-VL-first (cleanest signal), InternVL budget sweep deferred.
+
+---
+# PART 2 — Qwen2.5-VL-7B (same-lineage second reader)
+
+**Why cleaner than InternVL:** Qwen2.5-VL-7B is M-RoPE Qwen-VL (`get_rope_index` (3,1,T), image_token 151655,
+14×2=28px/token) with **ctx 128000** → runs at the 8B's native ~64K budget, SAME `build_full_inputs` geometry, **no
+reduced-context/tiling confound**. So `paqc_spike`'s original audited M-RoPE method runs VERBATIM (just a loader
+swap). This is an apples-to-apples replication of the 8B protocol on a different Qwen-VL generation.
+
+### Phase 0 — feasibility spike = GATE PASS — 2026-07-22 (`scripts/paq_qwen25vl_spike.py`, commit `9e7bbad`)
+Reusing `paqc_spike` primitives directly on a Qwen2.5-VL model (doc 2303.05039v2, 9pp → 2508 tok/page, 22.5K ctx):
+T1 positions ok (full_pos (3,1,T)); **T2a all-true 4D mask == native token-for-token** ("Blue"); T2b restrict mask
+changes output ("Not answerable."); T3 preview hooks non-degenerate. peak 22.5 GiB. → `paqc_spike` M-RoPE works
+verbatim on Qwen2.5-VL.
+
+### Phase 1 — harness build (dispatched off-meter to codex) — pending
+`scripts/paq_qwen25vl_reader.py`: reuse `paqc_spike` M-RoPE verbatim + copy the hardened §8.4 verdict/gate/provenance
+from `paq_internvl_reader.py` + Qwen2.5-VL loader + the EXACT 8B comparator protocol (cached ColQwen2 pages →
+`build_full_inputs(keep, target_tokens)` → generate; per_img_tokens scaling as the sealed 8B used — NOT the InternVL
+tiles-matching). Full budget (pin target_tokens, single-shot prefill, no tiling/ctx-limit). Identity gate adapted for
+single-shot (all-true==native + restrict-changes + ≥2 distinct docs + revision binding; no chunked_eq_single). Spec
+`scratchpad/qwen25vl_port_spec.md`. **PRIMARY BAR (pre-registered): doc-cluster LB95(paqkv_q25 − colqwen_q25) > 0 at
+5% → replicates within the Qwen-VL family.** *(build in progress; review → identity → freeze → smoke → full run)*
