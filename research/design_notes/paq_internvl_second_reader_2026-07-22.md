@@ -282,4 +282,43 @@ from `paq_internvl_reader.py` + Qwen2.5-VL loader + the EXACT 8B comparator prot
 tiles-matching). Full budget (pin target_tokens, single-shot prefill, no tiling/ctx-limit). Identity gate adapted for
 single-shot (all-true==native + restrict-changes + ≥2 distinct docs + revision binding; no chunked_eq_single). Spec
 `scratchpad/qwen25vl_port_spec.md`. **PRIMARY BAR (pre-registered): doc-cluster LB95(paqkv_q25 − colqwen_q25) > 0 at
-5% → replicates within the Qwen-VL family.** *(build in progress; review → identity → freeze → smoke → full run)*
+5% → replicates within the Qwen-VL family.**
+
+### Phase 1b — ⚠️ CAUGHT a validity bug pre-run: Qwen2.5-VL contexts blew past its 128K limit — 2026-07-23
+Built + reviewed (`paq_qwen25vl_reader.py`, reader-own selection confirmed, 8B comparator protocol, verdict keys
+consistent, single-shot identity gate correct; reverted codex's REPEAT out-of-scope `paq_figs.py` edit). But the
+first identity audit exposed **contexts of 262K / 189K** (t480 104pp → 262263 tok) — **2× over Qwen2.5-VL's 131072
+limit** (tokenizer warned `262303 > 131072`) → the full run would be **OOD-invalid** on big docs. The identity "PASS"
+there was misleading (mechanism-only at an out-of-range length). **My earlier "no-confound / full 64K" premise was
+WRONG:** Qwen2.5-VL ALSO has a context ceiling (128K), AND — verified CPU-side — its processor **IGNORES the
+per-image `max_pixels`** via every API path (content dict / `processor_kwargs` / `setattr`), so `build_full_inputs`
+rendered every page at native ~2508 tok regardless of budget (docs >~51pp exceed 128K).
+**FIX (orchestrator, surgical):** `build_full_inputs_q25` PRE-RESIZES each page image to `per_img_px =
+per_img_tokens·28·28`, `per_img_tokens = max(64, 0.8·target//n_pages)` (processor-agnostic; verified the 500-tok/pg
+cap holds). Property: total visual ≤ `0.8·target` (~52K @ 65536) for big docs, native for small → **every doc stays
+well under 128K**, faithfully reproducing `build_full_inputs`' INTENDED budget. Committed; selftest passes.
+**Consequence:** Qwen2.5-VL is NOT confound-free after all — it runs at a controlled ~52K budget (milder than
+InternVL's 36K, close to the 8B's 64K nominal, but not identical to whatever the native-long 8B realized). The
+within-Qwen2.5-VL matched-budget comparison remains valid; cross-reader-vs-8B stays confounded (documented).
+### Phase 1c — identity: `single_eq_vanilla` FAIL → teacher-forced audit = MASK_FAITHFUL → gate corrected — 2026-07-23
+Re-audit at the fixed budget: contexts now **in-range (t480 55511, 52b 52813, ~55K)** ✓. But `single_eq_vanilla`
+FAILED on t480 (native " The right side" vs all-true restricted " The camera indicator is on the right side…" —
+diverges at token 2). Ran the **teacher-forced audit** (`paqc_spike.identity_audit` criterion — the test that
+VALIDATED the 8B method): **MASK_FAITHFUL — 0 mask-specific argmax changes, max|Δlogit| = 0.0** across t480/52b/
+measuringsuccess. → the all-true 4D-mask logits are **bit-identical** to native-causal (same cache/positions, eager);
+`single_eq_vanilla=False` is the **benign `generate` is_causal-fastpath kernel artifact** `paqc_spike` documents for
+the 8B (the method's explicit-mask decode is faithful; only `model.generate`'s fused kernel flips an early near-tie).
+**FIX:** folded the teacher-forced check into `identity_check` (records `mask_faithful` + `n_mask_specific_argmax_
+changes` + `max|Δlogit|`) and switched `_identity_gate_ok` to gate on **`mask_faithful`** — matching how the 8B
+method was validated — not token-for-token generate match. Committed; selftest passes.
+
+### Phase 2 — identity PASS (teacher-forced) + freeze + smoke + full run — 2026-07-23
+- **Identity audit = PASS** (`research/paq_qwen25vl_identity.json`): both docs `mask_faithful=True` (n_mask_specific=0,
+  maxΔlogit=0.0), restrict_changes True, 2 distinct docs, ≥30pp doc present, code_hash + model_revision
+  (`cc594898…`) bound, contexts in-range (55511 / 52813).
+- Freeze meta (chmod 444, run_manifest bound) ✓ + 2-doc smoke CLEAN (11/11 paired, 0 skips, realized_frac ~0.057 =
+  the 5% regime, ctx ~53K in-range; early hint: paqkv wins several vs colqwen on doc 1 — but 2 docs, NOT significant).
+- **FULL RUN LAUNCHED** 2026-07-23 ~00:20 (`nohup`, resume-safe; survives disconnect) → `research/paq_qwen25vl_
+  decode_full.log` + `paq_qwen25vl_results.jsonl`. **Morning:** `--verdict` → diagnostics → off-meter verify →
+  analyze here → bring the human the paper-strategy fork. Handoff: `research/HANDOFF_PROMPT_2026-07-23_second_vlm_
+  morning.md`; retro: `retro/RETRO_2026-07-23_second_vlm.md`. NO manuscript edit; sealed pin UNTOUCHED.

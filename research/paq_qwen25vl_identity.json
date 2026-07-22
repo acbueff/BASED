@@ -1,0 +1,49 @@
+{
+  "reader": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "expected_reader": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "code_hash": "dff6d0226c4c40d9c3f89cbd404157563c576c6c83292b21b130dd817ba85f57",
+  "rows": [
+    {
+      "doc": "t480_ug_en",
+      "n_pages": 104,
+      "ctx_end": 55511,
+      "T": 55551,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0,
+      "single_eq_vanilla": false,
+      "restrict_changes_output": true,
+      "single_text": " The camera indicator is on the right side of the infrared camera lens.",
+      "vanilla_text": " The right side",
+      "restrict_text": " The infrared camera lens is on the right side of the camera indicator."
+    },
+    {
+      "doc": "52b3137455e7ca4df65021a200aef724",
+      "n_pages": 94,
+      "ctx_end": 52813,
+      "T": 52857,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0,
+      "single_eq_vanilla": true,
+      "restrict_changes_output": true,
+      "single_text": " Basic flat & layered maps",
+      "vanilla_text": " Basic flat & layered maps",
+      "restrict_text": " Not answerable."
+    }
+  ],
+  "gate_check": {
+    "bound_reader_and_code_hash": true,
+    "n_rows": 2,
+    "n_rows_non_skipped": 2,
+    "n_distinct_docs_non_skipped": 2,
+    "n_rows_mask_faithful": 2,
+    "n_rows_restrict_changes_output_true": 2,
+    "has_doc_ge_30_pages": true,
+    "ok": true,
+    "expected_model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "bound_model_revision": true
+  },
+  "verdict": "PASS"
+}
