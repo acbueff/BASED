@@ -19,8 +19,10 @@ import argparse
 import glob
 import hashlib
 import json
+import math
 import os
 import random
+import re
 import socket
 import stat
 import sys
@@ -29,6 +31,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c1_selector as C1
+import kg1_screen as K
 import mmlb_scoring
 import paq as P
 import paqc_spike as C
@@ -55,7 +58,9 @@ Q_FLOOR, D_FLOOR = 300, 60
 NONINF_MARGIN = -0.03
 COVERAGE_FLOOR_FRAC = 0.9
 TARGET_CTX = -1
-BUDGET_POLICY = "pin_target_tokens_single_shot_prefill_no_tiling_no_ctx_limit"
+BUDGET_POLICY = ("pin_target_tokens; per-image PRE-RESIZE to per_img_tokens=max(64,0.8*target//n_pages) budget "
+                 "(Qwen2.5-VL proc ignores max_pixels) -> total visual <=0.8*target (~52K@65536), keeps ctx well "
+                 "under the 128K limit; single-shot prefill; matched 5% blocks vs 5% pages")
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -292,6 +297,41 @@ def _filter_reader_rows_for_verdict(
 # Data/model utilities
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
+def build_full_inputs_q25(proc, model, item, keep_pages, target_tokens):
+    """Qwen2.5-VL analog of paqc_spike.build_full_inputs, but PRE-RESIZES each page image to the per-image
+    token budget. VERIFIED (CPU): Qwen2.5-VL's processor IGNORES the per-image max_pixels (content dict,
+    processor_kwargs, and setattr all leave every page at native ~2500 tok), which blows a many-page doc past
+    the 128K ctx limit (t480: 104pp -> 262K). Pre-resizing is processor-agnostic and reproduces the INTENDED
+    per_img_tokens budget: with per_img_tokens = max(64, 0.8*target // n_img), total visual <= 0.8*target
+    (~52K at target 65536) for big docs (native for small docs) -> every doc stays well under 128K. Byte-for-byte
+    identical template/sysp/continue_final_message to paqc_spike.build_full_inputs; only the image pixels shrink."""
+    from PIL import Image
+    txt, imgs, question, sysp = K.render_context(item, keep_pages)
+    n_img = max(1, len(imgs))
+    per_img_tokens = max(64, int(0.8 * target_tokens) // n_img)
+    per_img_px = per_img_tokens * 28 * 28
+    parts = re.split(r"(<image>)", txt)
+    content, k = [], 0
+    for c in parts:
+        if c == "<image>":
+            im = Image.open(imgs[k]).convert("RGB")
+            w, h = im.size
+            if w * h > per_img_px:
+                s = math.sqrt(per_img_px / float(w * h))
+                im = im.resize((max(28, int(w * s)), max(28, int(h * s))))
+            content.append({"type": "image", "image": im})
+            k += 1
+        elif c:
+            content.append({"type": "text", "text": c})
+    assert k == len(imgs), f"image count mismatch {k} vs {len(imgs)}"
+    messages = [{"role": "user", "content": content},
+                {"role": "assistant", "content": [{"type": "text", "text": sysp}]}]
+    inputs = proc.apply_chat_template(messages, tokenize=True, add_generation_prompt=False,
+                                      continue_final_message=True, return_dict=True,
+                                      return_tensors="pt").to(model.device)
+    return inputs, sysp
+
+
 def _pin_docs() -> List[Dict]:
     pin = json.load(open(PIN))
     return [d for d in pin["docs"] if d["cell"] == CELL]
@@ -446,7 +486,7 @@ def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int
             item = C._item_for_query(d, q)
             all_pages = list(range(d["n_pages"]))
             try:
-                inputs, _sysp = C.build_full_inputs(proc, model, item, all_pages, d["target_tokens"])
+                inputs, _sysp = build_full_inputs_q25(proc, model, item, all_pages, d["target_tokens"])
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
                 rows.append({
@@ -658,7 +698,7 @@ def decode(
             item0 = C._item_for_query(doc, doc["queries"][0])
             t0 = time.time()
             try:
-                inp0, _ = C.build_full_inputs(proc, model, item0, all_pages, doc["target_tokens"])
+                inp0, _ = build_full_inputs_q25(proc, model, item0, all_pages, doc["target_tokens"])
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
                 skip_doc(out_f, doc, "build-oom")
@@ -720,7 +760,7 @@ def decode(
                     "colq_ctx_end": None,
                 }
                 try:
-                    inputs, _ = C.build_full_inputs(proc, model, item, all_pages, doc["target_tokens"])
+                    inputs, _ = build_full_inputs_q25(proc, model, item, all_pages, doc["target_tokens"])
                 except torch.cuda.OutOfMemoryError:
                     torch.cuda.empty_cache()
                     rec["skip"] = "query-build-oom"
@@ -791,7 +831,7 @@ def decode(
                     keep = Q.select_budget(cqs, [1] * doc["n_pages"], R)
                     rec["keep_colq"] = keep
                     try:
-                        inp_col, _ = C.build_full_inputs(proc, model, item, keep, doc["target_tokens"])
+                        inp_col, _ = build_full_inputs_q25(proc, model, item, keep, doc["target_tokens"])
                         ids_col = inp_col["input_ids"][0].tolist()
                         runs_col = C1.image_token_runs(ids_col, img_tok)
                         colq_ctx_end = runs_col[-1][1] if runs_col else len(ids_col)
