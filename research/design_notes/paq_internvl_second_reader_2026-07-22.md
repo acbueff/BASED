@@ -203,4 +203,36 @@ identity alone"). Selftest updated (mixed True/False PASSES; all-False FAILS).
   ≈ 0.0601** (the paper's nominal-5%/realized-~6% regime); ColQwen2 selects query-specific pages; peak 22.3 GiB,
   ~3.3 s/q.
 - **FULL RUN LAUNCHED** (80 docs / 444 q; resume-safe; the 2 smoke docs already done under this manifest).
-  *(running; verdict + off-meter result verification + analysis follow; NO manuscript edit until human GO)*
+
+### Phase 3 RESULT — READER2_NO_TRANSFER (clean, well-powered NEGATIVE) — 2026-07-22 ⚠️ PENDING off-meter verify
+**Full run complete: 444/444 q, 80 docs, 0 skips, 0 dropped, 0 off-pin, identity PASS.**
+`research/paq_internvl_verdict.json`, `paq_internvl_results.jsonl`, `paq_internvl_diagnostic.json`.
+
+| arm (InternVL, 444 q) | mean |
+|---|---|
+| **paqkv_iv (method, reader-own sel)** | **0.1876** |
+| colqwen_iv (comparator) | 0.2542 |
+| full_iv (reference) | 0.2637 |
+| cached paqkv_8b (same q) | 0.4042 |
+
+- **PRIMARY: doc-cluster LB95(paqkv_iv − colqwen_iv) = −0.0666 [−0.1061, −0.0293]** (entire interval < 0), imputed
+  identical (0 missing). **VERDICT = `READER2_NO_TRANSFER`** (identity PASS + complete coverage → a genuine negative,
+  NOT INCOMPATIBLE/INCOMPLETE). Method realized_frac 0.083 (~8%).
+- SECONDARY: paqkv_iv vs full_iv **−0.076 [−0.113, −0.041]** (on the 8B, paqkv *matched* full). cross-reader
+  paqkv_iv vs paqkv_8b −0.217 (CONFOUNDED by capacity + the reduced 36K/coarse-tiling setting — do NOT lean on it).
+- **Diagnostic (why):** where full_iv==1 (101 answerable q) the method recovers only **0.529**; it loses ~47% of
+  answerable queries to its 8% selection. Non-degenerate (paqkv wins 40 / ties 325 / loses 79 vs comparator) — the
+  mechanism works, but the reader-own selection is net-losing on InternVL.
+- **HONEST READING (within-InternVL, matched setting — the clean comparison):** on InternVL3.5-8B, reader-own
+  PAQ-KV @~8% significantly underperforms BOTH the ColQwen2 comparator AND its own full context at matched budget →
+  **the method's advantage does NOT transfer to InternVL.** Interpretation: InternVL's own attention is a poorer
+  block-selector and/or it is more sensitive to sparse-masked KV than Qwen3-VL-8B; consistent with the 8B beat being
+  (at least partly) reader-specific. **Caveat:** InternVL is a weaker doc-VQA reader in this reduced-context (36K vs
+  64K) setting (full_iv 0.264), so ABSOLUTE numbers aren't comparable to the 8B; the WITHIN-InternVL matched-budget
+  comparisons carry the finding.
+- **This is the pre-registered STOP branch (honest null), NOT a failure of the confirmed 8B result** (untouched). It
+  does NOT blunt the "single reader" reviewer attack — it *confirms* reader-specificity. **Decision-relevant for the
+  human** (report as a strengthened limitation / try a different reader e.g. Qwen2.5-VL / drop).
+- **⚠️ PENDING: off-meter adversarial verification (codex running)** — confirm the negative is GENUINE, not a
+  method-arm handicap the all-true identity audit wouldn't catch (sparse-mask/+1-global-tile mapping; preview hook
+  reading the right tensor). NO manuscript edit; sealed pin UNTOUCHED. Bringing the finding + fork to the human.

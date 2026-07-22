@@ -1,0 +1,9 @@
+{
+  "n": 444,
+  "mean_paqkv": 0.18763511345748193,
+  "mean_colqwen": 0.2542384425180263,
+  "mean_full": 0.2636596644627443,
+  "paqkv_where_full1": 0.5287128712871287,
+  "win_vs_colq": 40,
+  "lose_vs_colq": 79
+}
