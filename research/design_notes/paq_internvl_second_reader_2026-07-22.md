@@ -189,5 +189,18 @@ Querying" ≠ "Basic flat & layered maps") while `t480_ug_en` = **False** — it
 which conflates "the mask gates attention" with "this question needs vision." **Fix:** require **≥1** non-skipped doc
 to change (an ignored mask changes *nothing on any doc*, so one positive is conclusive; row 2 provides it, and the
 spike's T2b proved gating directly). This *satisfies* Sol's intent ("an ignored sparse mask cannot pass on all-true
-identity alone"). Selftest updated (mixed True/False PASSES; all-False FAILS). *(re-audit with the corrected gate
-running; expect PASS on the same GPU data)*
+identity alone"). Selftest updated (mixed True/False PASSES; all-False FAILS).
+
+### Phase 3 — identity PASS + freeze + smoke + FULL RUN — 2026-07-22 (commit `d720f69`)
+- **Identity audit (hardened, corrected gate) = PASS** (`research/paq_internvl_identity.json`): verdict PASS,
+  code_hash bound (`b54aec32`) == current file, model_revision bound (`741a7d03…`), 2 distinct docs, both
+  chunked==single==vanilla, restrict_changes True on `52b3137…`.
+- **Frozen meta** (`research/paq_internvl_frozen_meta.json`, chmod 444): reader + model_revision + `run_manifest_sha`
+  `08104e8e…` + code_hashes bound; TARGET_CTX 36000, R 0.05, GEN_MAX_NEW 128. Decode gate binds against these.
+- **2-doc decode SMOKE = clean** (`research/paq_internvl_decode_smoke.log`): 13/13 rows paired, **0 skips**;
+  comparator NOT spuriously skipped (`colq_tiles=[5]` == method `tiles_doc=5` — matched resolution confirmed at
+  runtime, my tile-match fix validated live); arms give real varied scores (0/1/0.333/0.5); **method realized_frac
+  ≈ 0.0601** (the paper's nominal-5%/realized-~6% regime); ColQwen2 selects query-specific pages; peak 22.3 GiB,
+  ~3.3 s/q.
+- **FULL RUN LAUNCHED** (80 docs / 444 q; resume-safe; the 2 smoke docs already done under this manifest).
+  *(running; verdict + off-meter result verification + analysis follow; NO manuscript edit until human GO)*
