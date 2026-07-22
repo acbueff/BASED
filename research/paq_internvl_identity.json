@@ -1,0 +1,42 @@
+{
+  "reader": "OpenGVLab/InternVL3_5-8B-HF",
+  "expected_reader": "OpenGVLab/InternVL3_5-8B-HF",
+  "code_hash": "c6507ebe9cf7f0c9bd6ad859cfdf3ac5fd3e7e4d64f57f2ba31bbe9e33749ab8",
+  "chunk_target": 8192,
+  "target_ctx": 36000,
+  "ctx_limit": 40960,
+  "rows": [
+    {
+      "doc": "t480_ug_en",
+      "n_pages": 104,
+      "ctx_end": 28044,
+      "T": 28082,
+      "tiles_per_page": 1,
+      "chunked_eq_single": true,
+      "single_eq_vanilla": true,
+      "chunk_text": "Answer: Left side",
+      "single_text": "Answer: Left side",
+      "vanilla_text": "Answer: Left side"
+    },
+    {
+      "doc": "52b3137455e7ca4df65021a200aef724",
+      "n_pages": 94,
+      "ctx_end": 26106,
+      "T": 26148,
+      "tiles_per_page": 1,
+      "chunked_eq_single": true,
+      "single_eq_vanilla": true,
+      "chunk_text": "Answer: Basic flat & layered maps",
+      "single_text": "Answer: Basic flat & layered maps",
+      "vanilla_text": "Answer: Basic flat & layered maps"
+    }
+  ],
+  "gate_check": {
+    "bound_reader_and_code_hash": true,
+    "n_rows": 2,
+    "n_rows_all_true": 2,
+    "has_doc_ge_30_pages": true,
+    "ok": true
+  },
+  "verdict": "PASS"
+}

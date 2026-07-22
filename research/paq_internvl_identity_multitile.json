@@ -1,0 +1,14 @@
+{
+  "doc": "2303.05039v2",
+  "n_pages": 9,
+  "tiles_per_page": 12,
+  "ctx_end": 30191,
+  "T": 30262,
+  "n_chunks": 3,
+  "sum_tiles": 117,
+  "chunked_eq_single": true,
+  "single_eq_vanilla": true,
+  "vanilla_text": "Answer: Purple",
+  "single_text": "Answer: Purple",
+  "chunk_text": "Answer: Purple"
+}

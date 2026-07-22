@@ -116,5 +116,34 @@ over its own retained cache.
 pure helpers, implementing the arms + the §8.4-fixed frozen bar/verdict. Orchestrator owns GPU + review + off-meter
 verify. `--selftest` (CPU) must pass before any GPU. *(build in progress; result appended next)*
 
-### Phase 2 — identity audit + arms run — pending
-*(pending the port build + adversarial review)*
+### Phase 2 — port build + review + identity audit — 2026-07-22
+**Port built off-meter (codex, NON-MAX):** `scripts/paq_internvl_reader.py` (1204 lines; commit `e863e7c`). Reuses the
+validated spike primitives + pure helpers; implements reader-own selection (InternVL previews+selects its own blocks),
+1-D-arange 4D-masked restricted decode, adaptive 36K tiling, matched-page ColQwen2 comparator (cached scores, InternVL
+fresh read), and the §8.4-fixed frozen bar/verdict (binding adversarial-imputed doc-cluster LB95 + hard identity gate).
+
+**Orchestrator self-review = FAITHFUL + CORRECT** (read every critical fn): reader-own selection confirmed (decode:895
+uses `preview_tok_scores_internvl`, never banked 8B); `restricted_decode_internvl` mirrors the validated spike;
+verdict binds on imputed LB95 (not a mean-delta flag) + refuses without a bound identity PASS; CPU `--selftest` passes.
+Protected files + sealed pin untouched (git-verified). One honest INTERPRETATION CAVEAT logged: the comparator reads
+its 5% pages at higher per-page resolution than the method's full-doc prefill (tiles_doc, often 1/pp at the 40K
+limit) — this is *conservative* (helps the comparator, so a positive is robust) and matches the 8B methodology
+(fewer pages → higher per-image budget); to disclose.
+
+**IDENTITY AUDIT — PASS** (`research/paq_internvl_identity.json`, GPU): on 2 real long docs the masked decode
+reproduces native generation TOKEN-FOR-TOKEN and chunked==single:
+| doc | pages | ctx | tiles/pp | chunked==single | single==vanilla |
+|---|---|---|---|---|---|
+| t480_ug_en | 104 | 28044 | 1 | ✅ "Answer: Left side" | ✅ |
+| 52b31374… | 94 | 26106 | 1 | ✅ "Answer: Basic flat & layered maps" | ✅ |
+Gate PASS (bound reader+code_hash, 2 rows all-true, ≥30pp doc present). → the mechanism holds on 100+-page docs at
+36K incl. multi-chunk prefill.
+
+**MULTI-TILE identity — PASS** (`research/paq_internvl_identity_multitile.json`): doc `2303.05039v2`, 9 pages ×
+**13 realized tiles/page** (GotOcr2 adds a global tile beyond the requested 12; the harness derives geometry from the
+ACTUAL image-token runs so tile-offset slicing stays correct), ctx 30191, **3 prefill chunks** → chunked==single==
+vanilla ("Answer: Purple"). → the multi-tile-per-page + multi-chunk chunked-prefill path is validated. **The
+mechanism holds token-for-token across every geometry the full run will hit (1-tile & multi-tile; single & multi-
+chunk; 9–104 pages).** `build_inputs_with_budget` also downshifts tiles if a doc would exceed the 40960 ctx limit.
+
+*(off-meter Sol harness review pending; full arms run gated on Sol ENDORSE + freeze)*
