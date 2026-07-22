@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import glob
 import hashlib
 import json
 import os
@@ -57,6 +58,8 @@ CHUNK_TARGET = 8192
 IMG_TOKEN_ID = 151671
 Q_FLOOR, D_FLOOR = 300, 60
 NONINF_MARGIN = -0.03
+BUDGET_POLICY = "tiles_per_page = clamp(round((0.85*TARGET_CTX/256)/n_pages), 1, 12)"
+COVERAGE_FLOOR_FRAC = 0.9
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -147,6 +150,63 @@ def _self_code_hash() -> str:
     return _script_hash(os.path.abspath(__file__))
 
 
+def _tracked_code_paths() -> Dict[str, str]:
+    this = os.path.abspath(__file__)
+    base = os.path.dirname(this)
+    return {
+        "paq_internvl_reader.py": this,
+        "paqc_spike.py": os.path.abspath(os.path.join(base, "paqc_spike.py")),
+        "paq.py": os.path.abspath(os.path.join(base, "paq.py")),
+    }
+
+
+def _current_code_hashes() -> Dict[str, str]:
+    return {name: _script_hash(path) for name, path in _tracked_code_paths().items()}
+
+
+def _resolved_revision(reader_id: str) -> str:
+    repo = reader_id.replace("/", "--")
+    snaps = sorted({
+        os.path.basename(os.path.normpath(p))
+        for p in glob.glob(os.path.expanduser(f"~/.cache/huggingface/hub/models--{repo}/snapshots/*"))
+        if os.path.isdir(p)
+    })
+    assert len(snaps) == 1, (
+        f"expected exactly one cached snapshot revision for {reader_id}; "
+        f"found {len(snaps)}: {snaps}"
+    )
+    return snaps[0]
+
+
+def _run_manifest_payload(
+    pin_sha: str,
+    code_hashes: Dict[str, str],
+    reader: str,
+    model_revision: str,
+    budget: float,
+    block: int,
+    target_ctx: int,
+    budget_policy: str,
+    gen_max_new: int,
+) -> Dict:
+    return {
+        "pin_sha": pin_sha,
+        "code_hashes": code_hashes,
+        "reader": reader,
+        "model_revision": model_revision,
+        "R": budget,
+        "BLOCK": block,
+        "TARGET_CTX": target_ctx,
+        "budget_policy": budget_policy,
+        "GEN_MAX_NEW": int(gen_max_new),
+    }
+
+
+def _run_manifest_sha(payload: Dict) -> str:
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
 def _interleave_text_and_images(text: str, image_paths: List[str], question: str) -> List[Dict]:
     parts = re.split(r"(<image>)", text)
     content: List[Dict] = []
@@ -163,25 +223,50 @@ def _interleave_text_and_images(text: str, image_paths: List[str], question: str
     return content
 
 
-def _identity_gate_ok(identity_obj: Dict, reader: str, code_hash: str) -> Tuple[bool, Dict]:
+def _identity_gate_ok(
+    identity_obj: Dict,
+    reader: str,
+    code_hash: str,
+    model_revision: Optional[str] = None,
+) -> Tuple[bool, Dict]:
     rows = identity_obj.get("rows", [])
     bound = (
         identity_obj.get("reader") == reader
         and identity_obj.get("code_hash") == code_hash
+        and (
+            model_revision is None
+            or identity_obj.get("model_revision") == model_revision
+        )
     )
+    non_skipped = [r for r in rows if not r.get("skip")]
     good_rows = [
-        r for r in rows
+        r for r in non_skipped
         if r.get("chunked_eq_single") is True and r.get("single_eq_vanilla") is True
     ]
-    has_large = any(int(r.get("n_pages", 0)) >= 30 for r in rows)
-    ok = bound and len(rows) >= 2 and has_large and len(good_rows) == len(rows)
+    restrict_rows = [r for r in non_skipped if r.get("restrict_changes_output") is True]
+    has_large = any(int(r.get("n_pages", 0)) >= 30 for r in non_skipped)
+    n_distinct_docs = len({r.get("doc") for r in non_skipped if r.get("doc")})
+    ok = (
+        bound
+        and len(non_skipped) >= 2
+        and n_distinct_docs >= 2
+        and has_large
+        and len(good_rows) == len(non_skipped)
+        and len(restrict_rows) == len(non_skipped)
+    )
     detail = {
         "bound_reader_and_code_hash": bool(bound),
         "n_rows": len(rows),
+        "n_rows_non_skipped": len(non_skipped),
+        "n_distinct_docs_non_skipped": n_distinct_docs,
         "n_rows_all_true": len(good_rows),
+        "n_rows_restrict_changes_output_true": len(restrict_rows),
         "has_doc_ge_30_pages": bool(has_large),
         "ok": bool(ok),
     }
+    if model_revision is not None:
+        detail["expected_model_revision"] = model_revision
+        detail["bound_model_revision"] = identity_obj.get("model_revision") == model_revision
     return ok, detail
 
 
@@ -209,18 +294,88 @@ def _verdict_label(
     n_paired: int,
     n_docs: int,
     primary_lb95: Optional[float],
+    pin_nq: int,
     n_missing: int,
     imputed_lb95: Optional[float],
 ) -> str:
     if not identity_ok:
-        return "READER2_NO_TRANSFER"
-    if n_paired < Q_FLOOR or n_docs < D_FLOOR or primary_lb95 is None or primary_lb95 <= 0:
+        return "INCOMPATIBLE"
+    if (
+        n_paired < Q_FLOOR
+        or n_docs < D_FLOOR
+        or n_paired < (COVERAGE_FLOOR_FRAC * pin_nq)
+    ):
+        return "INCOMPLETE"
+    if primary_lb95 is None or primary_lb95 <= 0:
         return "READER2_NO_TRANSFER"
     if n_missing == 0:
         return "READER2_TRANSFERS"
     if imputed_lb95 is None or imputed_lb95 <= 0:
         return "READER2_NO_TRANSFER"
     return "READER2_TRANSFERS"
+
+
+def _pin_lookup(pin_docs: List[Dict]) -> Dict[Tuple[str, int], Dict]:
+    out = {}
+    for d in pin_docs:
+        for qi, q in enumerate(d["queries"]):
+            out[(d["doc_name"], int(qi))] = {
+                "cell": d.get("cell", CELL),
+                "qid": q["id"],
+            }
+    return out
+
+
+def _filter_reader_rows_for_verdict(
+    rows: List[Dict],
+    reader_id: str,
+    run_manifest_sha: str,
+    frozen_max_new: int,
+    pin_lookup: Dict[Tuple[str, int], Dict],
+) -> Tuple[List[Dict], Dict]:
+    dedup = {}
+    n_scanned = 0
+    n_dropped_manifest = 0
+    n_dropped_max_new = 0
+    n_off_pin = 0
+    for r in rows:
+        if r.get("reader") != reader_id:
+            continue
+        n_scanned += 1
+        if r.get("run_manifest_sha") != run_manifest_sha:
+            n_dropped_manifest += 1
+            continue
+        try:
+            row_max_new = int(r.get("max_new"))
+        except Exception:
+            n_dropped_max_new += 1
+            continue
+        if row_max_new != int(frozen_max_new):
+            n_dropped_max_new += 1
+            continue
+        try:
+            qi = int(r.get("qi"))
+        except Exception:
+            n_off_pin += 1
+            continue
+        key = (r.get("doc"), qi)
+        pin = pin_lookup.get(key)
+        if pin is None or r.get("cell") != pin["cell"] or r.get("qid") != pin["qid"]:
+            n_off_pin += 1
+            continue
+        rr = dict(r)
+        rr["qi"] = qi
+        dedup[key] = rr
+    kept = list(dedup.values())
+    stats = {
+        "n_reader_rows_scanned": n_scanned,
+        "n_dropped_manifest_mismatch": n_dropped_manifest,
+        "n_dropped_max_new_mismatch": n_dropped_max_new,
+        "n_off_pin_rows": n_off_pin,
+        "n_kept_after_validation": len(kept),
+        "coverage_floor_frac": COVERAGE_FLOOR_FRAC,
+    }
+    return kept, stats
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -485,7 +640,7 @@ def preview_tok_scores_internvl(model, proc, past, ctx_end: int, question: str) 
         past.crop(ctx_end)
         model.set_attn_implementation("sdpa")
     if cap["acc"] is None or cap["n"] == 0:
-        return [0.0] * ctx_end
+        raise RuntimeError("preview-capture-empty")
     return (cap["acc"] / cap["n"]).tolist()
 
 
@@ -555,9 +710,19 @@ def freeze_meta():
         print(f"[freeze] {META_OUT} already exists (frozen) — not overwriting")
         return json.load(open(META_OUT))
     pin_sha = _script_hash(PIN)
-    this = os.path.abspath(__file__)
-    paqc = os.path.abspath(os.path.join(os.path.dirname(this), "paqc_spike.py"))
-    paq = os.path.abspath(os.path.join(os.path.dirname(this), "paq.py"))
+    code_hashes = _current_code_hashes()
+    model_revision = _resolved_revision(MID)
+    run_manifest_payload = _run_manifest_payload(
+        pin_sha=pin_sha,
+        code_hashes=code_hashes,
+        reader=MID,
+        model_revision=model_revision,
+        budget=R,
+        block=BLOCK,
+        target_ctx=TARGET_CTX,
+        budget_policy=BUDGET_POLICY,
+        gen_max_new=GEN_MAX_NEW,
+    )
     meta = {
         "name": "InternVL3.5-8B reader-own PAQ-KV transfer harness (framing B, mmlongdoc)",
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -566,28 +731,28 @@ def freeze_meta():
         "cell": CELL,
         "budget": R,
         "reader": MID,
+        "model_revision": model_revision,
         "scorer": "v0 (mean over all heads + question rows, averaged over layers)",
         "block": BLOCK,
         "TARGET_CTX": TARGET_CTX,
         "MODEL_CTX_LIMIT": MODEL_CTX_LIMIT,
-        "budget_policy": "tiles_per_page = clamp(round((0.85*TARGET_CTX/256)/n_pages), 1, 12)",
+        "budget_policy": BUDGET_POLICY,
+        "GEN_MAX_NEW": GEN_MAX_NEW,
         "image_token_id": IMG_TOKEN_ID,
-        "code_hashes": {
-            "paq_internvl_reader.py": _script_hash(this),
-            "paqc_spike.py": _script_hash(paqc),
-            "paq.py": _script_hash(paq),
-        },
+        "code_hashes": code_hashes,
+        "run_manifest_sha": _run_manifest_sha(run_manifest_payload),
         "PRIMARY_BAR": (
             "READER2_TRANSFERS iff n_paired>=300 AND n_docs>=60 AND complete-case "
             "LB95(paqkv_iv-colqwen_iv)>0 AND (n_missing==0 OR adversarial-imputed LB95>0), with identity gate PASS."
         ),
         "STOP_rule": (
-            "Any failure of power floor / complete-case LB95 / adversarial-imputed LB95 / identity gate -> "
-            "READER2_NO_TRANSFER."
+            "Identity gate fail -> INCOMPATIBLE; inadequate coverage/power floors -> INCOMPLETE; "
+            "otherwise LB95<=0 -> READER2_NO_TRANSFER."
         ),
         "IDENTITY_GATE": (
             "research/paq_internvl_identity.json must exist, be bound to this reader+code hash, and have "
-            "chunked_eq_single==True and single_eq_vanilla==True on >=2 docs including >=1 doc with n_pages>=30."
+            "matching model_revision, chunked_eq_single==True, single_eq_vanilla==True, and "
+            "restrict_changes_output==True on >=2 distinct non-skipped docs including >=1 doc with n_pages>=30."
         ),
         "adversarial_policy": (
             "BINDING adversarial imputation: every missing pin query materialized in its doc cluster as "
@@ -607,6 +772,7 @@ def freeze_meta():
 def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int = 32):
     import torch
 
+    model_revision = _resolved_revision(reader_id)
     docs_all = _pin_docs()
     docs_sorted = sorted(docs_all, key=lambda d: d["n_pages"], reverse=True)
     picks = []
@@ -670,6 +836,13 @@ def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int
                 out_single = restricted_decode_internvl(
                     model, proc, inputs, past_single, ctx_end, [True] * ctx_end, eos, max_new=max_new
                 )
+                allowed_restrict = [True] * ctx_end
+                for s, e in runs:
+                    for j in range(s, e):
+                        allowed_restrict[j] = False
+                out_restrict = restricted_decode_internvl(
+                    model, proc, inputs, past_single, ctx_end, allowed_restrict, eos, max_new=max_new
+                )
                 del past_single
                 torch.cuda.empty_cache()
                 past_chunk = prefill_context_chunked_internvl(
@@ -688,9 +861,11 @@ def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int
                     "tiles_per_page": meta["tiles_per_page"],
                     "chunked_eq_single": out_chunk["gen_ids"] == out_single["gen_ids"],
                     "single_eq_vanilla": out_single["gen_ids"] == van[:len(out_single["gen_ids"])],
+                    "restrict_changes_output": out_restrict["gen_ids"] != van[:max_new],
                     "chunk_text": out_chunk["text"][:120],
                     "single_text": out_single["text"][:120],
                     "vanilla_text": proc.decode(van, skip_special_tokens=True)[:120],
+                    "restrict_text": out_restrict["text"][:120],
                 })
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
@@ -711,13 +886,19 @@ def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int
         out = {
             "reader": reader_id,
             "expected_reader": MID,
+            "model_revision": model_revision,
             "code_hash": _self_code_hash(),
             "chunk_target": CHUNK_TARGET,
             "target_ctx": TARGET_CTX,
             "ctx_limit": MODEL_CTX_LIMIT,
             "rows": rows,
         }
-        ok, detail = _identity_gate_ok(out, reader_id, out["code_hash"])
+        ok, detail = _identity_gate_ok(
+            out,
+            reader_id,
+            out["code_hash"],
+            model_revision=model_revision,
+        )
         out["gate_check"] = detail
         out["verdict"] = "PASS" if ok else "FAIL"
         json.dump(out, open(IDENTITY_OUT, "w"), indent=2)
@@ -740,6 +921,51 @@ def decode(
     max_new: int = GEN_MAX_NEW,
 ):
     assert os.path.exists(META_OUT), f"frozen meta missing: {META_OUT} (run --freeze first)"
+    meta = json.load(open(META_OUT))
+    code_hash = _self_code_hash()
+    resolved_revision = _resolved_revision(reader_id)
+    current_hashes = _current_code_hashes()
+    assert meta.get("reader") == reader_id, (
+        f"frozen meta reader mismatch: meta={meta.get('reader')} run={reader_id}"
+    )
+    assert meta.get("model_revision") == resolved_revision, (
+        f"frozen meta model_revision mismatch: meta={meta.get('model_revision')} "
+        f"resolved={resolved_revision}"
+    )
+    assert meta.get("code_hashes") == current_hashes, (
+        "frozen meta code_hashes do not match current files; re-freeze required"
+    )
+    manifest_payload = _run_manifest_payload(
+        pin_sha=meta["pin_sha256"],
+        code_hashes=meta["code_hashes"],
+        reader=meta["reader"],
+        model_revision=meta["model_revision"],
+        budget=meta["budget"],
+        block=meta["block"],
+        target_ctx=meta["TARGET_CTX"],
+        budget_policy=meta["budget_policy"],
+        gen_max_new=meta["GEN_MAX_NEW"],
+    )
+    assert meta.get("run_manifest_sha") == _run_manifest_sha(manifest_payload), (
+        "frozen meta run_manifest_sha mismatch; re-freeze required"
+    )
+    assert os.path.exists(IDENTITY_OUT), (
+        f"identity artifact missing: {IDENTITY_OUT} (run --identity-check first)"
+    )
+    identity_obj = json.load(open(IDENTITY_OUT))
+    assert identity_obj.get("verdict") == "PASS", "identity verdict is not PASS"
+    assert identity_obj.get("reader") == reader_id, "identity reader mismatch"
+    assert identity_obj.get("code_hash") == code_hash, "identity code_hash mismatch"
+    assert identity_obj.get("model_revision") == resolved_revision, "identity model_revision mismatch"
+    id_ok, id_detail = _identity_gate_ok(
+        identity_obj,
+        reader_id,
+        code_hash,
+        model_revision=resolved_revision,
+    )
+    assert id_ok, f"identity gate failed: {id_detail}"
+    run_manifest_sha = meta["run_manifest_sha"]
+
     import torch
 
     paq8b, baselines, colq = _cached_maps()
@@ -752,7 +978,11 @@ def decode(
         for line in open(RESULTS_OUT):
             try:
                 r = json.loads(line)
-                if r.get("reader") == reader_id:
+                if (
+                    r.get("reader") == reader_id
+                    and r.get("run_manifest_sha") == run_manifest_sha
+                    and int(r.get("max_new", -1)) == int(max_new)
+                ):
                     done.add((r["doc"], int(r["qi"])))
             except Exception:
                 pass
@@ -772,6 +1002,12 @@ def decode(
                 "skip": reason,
                 "mapping_mode": "internvl-native",
                 "gold": q["gold_page_indices"],
+                "run_manifest_sha": run_manifest_sha,
+                "max_new": int(max_new),
+                "method_realized_frac": None,
+                "colq_realized_vis_tokens": None,
+                "colq_realized_frac": None,
+                "colq_ctx_end": None,
             }
             rec.update(extra)
             out_f.write(json.dumps(rec) + "\n")
@@ -822,6 +1058,11 @@ def decode(
             vis_tot = sum(b["ntok"] for b in stripe)
             tiles_doc = int(meta0["tiles_per_page"])
             try:
+                tc0 = _tile_counts_from_runs(runs0)   # method's REALIZED tiles/page (incl. GotOcr2 +1 global tile)
+            except ValueError:
+                skip_doc(out_f, doc, "tile-count-parse", {"ctx_end": ctx_end})
+                continue
+            try:
                 past = (
                     prefill_context_chunked_internvl(model, inp0, runs0, ctx_end, CHUNK_TARGET)
                     if chunk else
@@ -856,10 +1097,16 @@ def decode(
                     "rf_8b": baselines.get((dn, qi), {}).get("rf_8b"),
                     "full_8b": baselines.get((dn, qi), {}).get("full_8b"),
                     "oracle": baselines.get((dn, qi), {}).get("oracle"),
+                    "run_manifest_sha": run_manifest_sha,
+                    "max_new": int(max_new),
                     "paqkv_iv": None,
                     "full_iv": None,
                     "colqwen_iv": None,
                     "random_iv": None,
+                    "method_realized_frac": None,
+                    "colq_realized_vis_tokens": None,
+                    "colq_realized_frac": None,
+                    "colq_ctx_end": None,
                 }
                 try:
                     inputs, meta_q = build_full_inputs_internvl(
@@ -898,9 +1145,15 @@ def decode(
                     vis_sel = sum(stripe[i]["ntok"] for i in sel)
                     rec["vis_sel"] = vis_sel
                     rec["realized_frac"] = round((vis_sel + (ctx_end - vis_tot)) / max(1, ctx_end), 4)
+                    rec["method_realized_frac"] = rec["realized_frac"]
                     allowed = C.allowed_from_blocks(ctx_end, runs0, stripe, sel)
                     out_m = restricted_decode_internvl(model, proc, inputs, past, ctx_end, allowed, eos, max_new=max_new)
                     rec["paqkv_iv"] = mmlb_scoring.score_item("docqa", out_m["text"], item)
+                except RuntimeError as e:
+                    if str(e) == "preview-capture-empty":
+                        rec["skip_method"] = "preview-empty"
+                    else:
+                        raise
                 except torch.cuda.OutOfMemoryError:
                     torch.cuda.empty_cache()
                     rec["skip_method"] = "decode-oom"
@@ -938,20 +1191,48 @@ def decode(
                     keep = Q.select_budget(cqs, [1] * doc["n_pages"], R)
                     rec["keep_colq"] = keep
                     try:
-                        inp_col, meta_col = build_inputs_with_budget(proc, model, item, keep, target_ctx=TARGET_CTX)
+                        inp_col, meta_col = build_full_inputs_internvl(
+                            proc,
+                            model,
+                            item,
+                            keep,
+                            target_ctx=TARGET_CTX,
+                            tiles_override=tiles_doc,
+                        )
+                        rec["colq_ctx_end"] = int(meta_col["ctx_end"])
+                        rec["colq_realized_vis_tokens"] = int(meta_col["n_image_tokens"])
+                        rec["colq_realized_frac"] = round(
+                            rec["colq_realized_vis_tokens"] / max(1, rec["colq_ctx_end"]),
+                            4,
+                        )
                         if meta_col["T"] > MODEL_CTX_LIMIT:
                             rec["skip_colq"] = "ctx-overflow"
                         else:
-                            in_len = inp_col["input_ids"].shape[1]
-                            with torch.no_grad():
-                                out = model.generate(
-                                    **inp_col,
-                                    max_new_tokens=max_new,
-                                    do_sample=False,
-                                    pad_token_id=proc.tokenizer.pad_token_id,
-                                )
-                            txt = proc.decode(out[0, in_len:], skip_special_tokens=True)
-                            rec["colqwen_iv"] = mmlb_scoring.score_item("docqa", txt, item)
+                            ids_col = inp_col["input_ids"][0].tolist()
+                            runs_col = image_token_runs(ids_col, img_tok)
+                            try:
+                                colq_tiles = _tile_counts_from_runs(runs_col)
+                            except Exception:
+                                rec["skip_colq"] = "colq-tile-mismatch"
+                            else:
+                                rec["colq_tile_counts"] = colq_tiles
+                                # matched resolution = the comparator's realized per-page tiling must equal the
+                                # METHOD's realized per-page tiling for the SAME kept pages (order-independent;
+                                # both use max_patches=tiles_doc, so GotOcr2's +1 global tile appears in both).
+                                expected_tiles = sorted(tc0[p] for p in keep)
+                                if len(colq_tiles) != len(keep) or sorted(colq_tiles) != expected_tiles:
+                                    rec["skip_colq"] = "colq-tile-mismatch"
+                            if rec.get("skip_colq") != "colq-tile-mismatch":
+                                in_len = inp_col["input_ids"].shape[1]
+                                with torch.no_grad():
+                                    out = model.generate(
+                                        **inp_col,
+                                        max_new_tokens=max_new,
+                                        do_sample=False,
+                                        pad_token_id=proc.tokenizer.pad_token_id,
+                                    )
+                                txt = proc.decode(out[0, in_len:], skip_special_tokens=True)
+                                rec["colqwen_iv"] = mmlb_scoring.score_item("docqa", txt, item)
                     except torch.cuda.OutOfMemoryError:
                         torch.cuda.empty_cache()
                         rec["skip_colq"] = "read-oom"
@@ -992,18 +1273,32 @@ def verdict(reader_id: str = READER_DEFAULT):
     assert os.path.exists(META_OUT), f"missing frozen meta {META_OUT} (run --freeze first)"
     meta = json.load(open(META_OUT))
     code_hash = _self_code_hash()
-    dedup = {}
-    if os.path.exists(RESULTS_OUT):
-        for line in open(RESULTS_OUT):
-            r = json.loads(line)
-            if r.get("reader") == reader_id:
-                dedup[(r["doc"], int(r["qi"]))] = r
-    rows = list(dedup.values())
-    for r in rows:
-        r["doc_name"] = r["doc"]
+    resolved_revision = _resolved_revision(reader_id)
+
+    assert meta.get("run_manifest_sha"), "frozen meta missing run_manifest_sha"
+    frozen_manifest = meta["run_manifest_sha"]
+    frozen_max_new = int(meta.get("GEN_MAX_NEW", GEN_MAX_NEW))
 
     pin_docs = _pin_docs()
     pin_nq = sum(len(d["queries"]) for d in pin_docs)
+    pin_lookup = _pin_lookup(pin_docs)
+
+    raw_rows = []
+    if os.path.exists(RESULTS_OUT):
+        for line in open(RESULTS_OUT):
+            try:
+                raw_rows.append(json.loads(line))
+            except Exception:
+                continue
+    rows, row_stats = _filter_reader_rows_for_verdict(
+        raw_rows,
+        reader_id=reader_id,
+        run_manifest_sha=frozen_manifest,
+        frozen_max_new=frozen_max_new,
+        pin_lookup=pin_lookup,
+    )
+    for r in rows:
+        r["doc_name"] = r["doc"]
 
     comp = [r for r in rows if r.get("paqkv_iv") is not None and r.get("colqwen_iv") is not None]
     primary = _cl(rows, "paqkv_iv", "colqwen_iv")
@@ -1019,7 +1314,12 @@ def verdict(reader_id: str = READER_DEFAULT):
     id_ok = False
     id_detail = {"ok": False, "reason": "identity artifact missing"}
     if id_obj is not None:
-        id_ok, detail = _identity_gate_ok(id_obj, reader_id, code_hash)
+        id_ok, detail = _identity_gate_ok(
+            id_obj,
+            reader_id,
+            code_hash,
+            model_revision=resolved_revision,
+        )
         id_detail = detail
 
     label = _verdict_label(
@@ -1027,6 +1327,7 @@ def verdict(reader_id: str = READER_DEFAULT):
         n_paired=len(comp),
         n_docs=n_docs,
         primary_lb95=primary_lb,
+        pin_nq=pin_nq,
         n_missing=n_missing,
         imputed_lb95=imputed_lb,
     )
@@ -1036,9 +1337,30 @@ def verdict(reader_id: str = READER_DEFAULT):
     vs_rand = _cl(rows, "paqkv_iv", "random_iv")
     cross_sel = _cl(rows, "paqkv_iv", "paqkv_8b")
     means = {}
-    for k in ("paqkv_iv", "colqwen_iv", "full_iv", "random_iv", "paqkv_8b", "realized_frac"):
+    for k in (
+        "paqkv_iv",
+        "colqwen_iv",
+        "full_iv",
+        "random_iv",
+        "paqkv_8b",
+        "realized_frac",
+        "method_realized_frac",
+        "colq_realized_frac",
+    ):
         vals = [r[k] for r in rows if r.get(k) is not None]
         means[k] = round(sum(vals) / len(vals), 4) if vals else None
+    n_skipped = sum(
+        1 for r in rows
+        if r.get("skip") or r.get("skip_method") or r.get("skip_colq") or r.get("skip_full")
+    )
+    row_validation = dict(row_stats)
+    row_validation.update({
+        "run_manifest_sha": frozen_manifest,
+        "frozen_max_new": frozen_max_new,
+        "n_skipped_rows": n_skipped,
+        "paired_coverage_ratio": round(len(comp) / max(1, pin_nq), 4),
+        "coverage_ok": bool(len(comp) >= (COVERAGE_FLOOR_FRAC * pin_nq)),
+    })
 
     out = {
         "verdict": label,
@@ -1053,6 +1375,8 @@ def verdict(reader_id: str = READER_DEFAULT):
         "n_pin_q": pin_nq,
         "n_missing": n_missing,
         "power_floors": {"Q_FLOOR": Q_FLOOR, "D_FLOOR": D_FLOOR},
+        "coverage_floor_frac": COVERAGE_FLOOR_FRAC,
+        "row_validation": row_validation,
         "identity_gate": id_detail,
         "PRIMARY_complete_case_LB95_paqkv_iv_minus_colqwen_iv": primary,
         "PRIMARY_imputed_LB95_paqkv_iv_minus_colqwen_iv": imputed_primary,
@@ -1075,7 +1399,11 @@ def verdict(reader_id: str = READER_DEFAULT):
     print("=" * 100)
     print(f"INTERNVL READER VERDICT ({reader_id}, cell={CELL}, b={R})")
     print("=" * 100)
-    print(f"  paired={len(comp)}/{pin_nq} docs={n_docs} missing={n_missing} identity_ok={id_ok}")
+    print(
+        f"  paired={len(comp)}/{pin_nq} docs={n_docs} missing={n_missing} "
+        f"dropped={row_stats['n_dropped_manifest_mismatch'] + row_stats['n_dropped_max_new_mismatch']} "
+        f"off_pin={row_stats['n_off_pin_rows']} identity_ok={id_ok}"
+    )
     print(f"  primary LB95(paqkv_iv-colqwen_iv) = {primary}")
     print(f"  imputed LB95(paqkv_iv-colqwen_iv) = {imputed_primary}")
     print(f"  verdict={label} fragile_to_missingness={fragile}")
@@ -1116,12 +1444,13 @@ def selftest():
     assert tc == [1, 1, 1]
     assert _tile_offsets(tc) == [0, 1, 2, 3]
 
-    # verdict tree incl imputation
-    assert _verdict_label(True, 300, 60, 0.001, 0, None) == "READER2_TRANSFERS"
-    assert _verdict_label(True, 300, 60, 0.001, 3, 0.002) == "READER2_TRANSFERS"
-    assert _verdict_label(True, 300, 60, 0.001, 3, -0.01) == "READER2_NO_TRANSFER"
-    assert _verdict_label(False, 300, 60, 0.5, 0, None) == "READER2_NO_TRANSFER"
-    assert _verdict_label(True, 200, 60, 0.5, 0, None) == "READER2_NO_TRANSFER"
+    # verdict labels: incompatible / incomplete / no-transfer / transfers
+    assert _verdict_label(False, 400, 80, 0.5, 400, 0, None) == "INCOMPATIBLE"
+    assert _verdict_label(True, 299, 80, 0.5, 400, 0, None) == "INCOMPLETE"
+    assert _verdict_label(True, 360, 80, 0.5, 450, 0, None) == "INCOMPLETE"
+    assert _verdict_label(True, 400, 80, 0.0, 400, 0, None) == "READER2_NO_TRANSFER"
+    assert _verdict_label(True, 400, 80, 0.001, 400, 3, -0.01) == "READER2_NO_TRANSFER"
+    assert _verdict_label(True, 400, 80, 0.001, 400, 3, 0.002) == "READER2_TRANSFERS"
 
     # adversarial-imputation materialization
     comp = [{"cell": CELL, "doc_name": "d1", "qi": 0, "paqkv_iv": 1.0, "colqwen_iv": 0.0}]
@@ -1146,19 +1475,68 @@ def selftest():
     lb_mix = P.cluster_lb95(mix, "a", "b")
     assert lb_mix["lb95"] <= 0
 
-    # identity-gate checker
+    # row validation: drop mismatched manifest/max_new and off-pin rows; dedup by (doc,qi)
+    pin_docs_rows = [
+        {"cell": CELL, "doc_name": "d1", "queries": [{"id": "q1"}, {"id": "q2"}]},
+        {"cell": CELL, "doc_name": "d2", "queries": [{"id": "q3"}]},
+    ]
+    pin_lookup = _pin_lookup(pin_docs_rows)
+    fake_rows = [
+        {"reader": MID, "run_manifest_sha": "m1", "max_new": GEN_MAX_NEW, "cell": CELL, "doc": "d1", "qi": 0, "qid": "q1", "paqkv_iv": 0.1},
+        {"reader": MID, "run_manifest_sha": "m0", "max_new": GEN_MAX_NEW, "cell": CELL, "doc": "d1", "qi": 1, "qid": "q2"},
+        {"reader": MID, "run_manifest_sha": "m1", "max_new": GEN_MAX_NEW + 1, "cell": CELL, "doc": "d2", "qi": 0, "qid": "q3"},
+        {"reader": MID, "run_manifest_sha": "m1", "max_new": GEN_MAX_NEW, "cell": CELL, "doc": "d2", "qi": 0, "qid": "wrong"},
+        {"reader": MID, "run_manifest_sha": "m1", "max_new": GEN_MAX_NEW, "cell": CELL, "doc": "d1", "qi": 0, "qid": "q1", "paqkv_iv": 0.9},
+    ]
+    kept_rows, kept_stats = _filter_reader_rows_for_verdict(
+        fake_rows,
+        reader_id=MID,
+        run_manifest_sha="m1",
+        frozen_max_new=GEN_MAX_NEW,
+        pin_lookup=pin_lookup,
+    )
+    assert len(kept_rows) == 1
+    assert kept_rows[0]["doc"] == "d1" and kept_rows[0]["qi"] == 0 and kept_rows[0]["paqkv_iv"] == 0.9
+    assert kept_stats["n_dropped_manifest_mismatch"] == 1
+    assert kept_stats["n_dropped_max_new_mismatch"] == 1
+    assert kept_stats["n_off_pin_rows"] == 1
+
+    # identity-gate checker: requires bound revision, >=2 distinct docs, and restrictive-mask sensitivity
     id_obj = {
         "reader": MID,
         "code_hash": "x",
+        "model_revision": "rev1",
         "rows": [
-            {"n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True},
-            {"n_pages": 10, "chunked_eq_single": True, "single_eq_vanilla": True},
+            {"doc": "d1", "n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": True},
+            {"doc": "d2", "n_pages": 10, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": True},
         ],
     }
-    ok, detail = _identity_gate_ok(id_obj, MID, "x")
+    ok, detail = _identity_gate_ok(id_obj, MID, "x", model_revision="rev1")
     assert ok and detail["ok"]
+    id_one_doc = {
+        "reader": MID,
+        "code_hash": "x",
+        "model_revision": "rev1",
+        "rows": [
+            {"doc": "d1", "n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": True},
+            {"doc": "d1", "n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": True},
+        ],
+    }
+    ok_one_doc, _ = _identity_gate_ok(id_one_doc, MID, "x", model_revision="rev1")
+    assert not ok_one_doc
+    id_no_restrict = {
+        "reader": MID,
+        "code_hash": "x",
+        "model_revision": "rev1",
+        "rows": [
+            {"doc": "d1", "n_pages": 31, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": False},
+            {"doc": "d2", "n_pages": 10, "chunked_eq_single": True, "single_eq_vanilla": True, "restrict_changes_output": True},
+        ],
+    }
+    ok_no_restrict, _ = _identity_gate_ok(id_no_restrict, MID, "x", model_revision="rev1")
+    assert not ok_no_restrict
 
-    print("paq_internvl_reader selftest: OK (budget clamp, runs, chunk MECE, imputation, verdict, cluster sign)")
+    print("paq_internvl_reader selftest: OK (budget clamp, runs, chunk MECE, imputation, verdict labels, row validation, identity gate)")
 
 
 def main():
