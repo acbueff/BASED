@@ -63,4 +63,28 @@ short question), no MMLongBench pipeline needed:
 GATE: all pass → commit to the full port (Phases 1–4). Any fail → escalate to human (may need a monkey-patch or be
 infeasible) before spending days.
 
-*(results appended below as they land)*
+**RESULT — GATE PASS (all 4 tests) — 2026-07-22.** `research/paq_internvl_spike.{json,log}`; `scripts/paq_internvl_spike.py`.
+| Test | Result | Evidence |
+|---|---|---|
+| T1 positions (arange==default) | **PASS** | argmax 785==785 → 1-D positions correct; **no M-RoPE needed** |
+| T2a all-true 4D mask == native | **PASS** | token-for-token: *"…ruins of an ancient stone structure perched atop a rocky hill under a clear blue"* (identical) |
+| T2b restrictive mask changes output | **PASS** | blocked 1792 img cols (kept 4) → hallucinates *"a person in a red shirt…whiteboard"* → mask gates attention AND model relies on visual KV |
+| T3 preview hooks fire + non-degenerate | **PASS** | 36/36 layers, score_len 1796==ctx_end, stats min 4e-6 / max 0.515 / stdev 0.0122 |
+
+Confirmed: **the de-risking hypothesis holds empirically** — because the LM is Qwen3, the custom 4D additive mask is
+honored and the restricted-decode mechanism reproduces native decoding; reader-own attention scoring works. Load 8.2s,
+weights **16.5 GiB**, comfortable on 96 GB. GPU + lock clean after.
+
+**Tiling geometry (for the port):** InternVL renders a page into `n_tiles × 256` visual tokens (448²-px tiles;
+448/14/2 = 16, 16²=256/tile). The probe image → **7 tiles → 1792 tokens**, `pixel_values` shape `[7,3,448,448]`, one
+image-token run. So a "page" = one image run of `n_tiles×256` tokens; `stripe_blocks` over that run transfers.
+`image_token_id = 151671`. → the input-budget policy (Phase 1) controls tiles/page to keep total context in the
+~64–92K regime; the matched 5% is relative (blocks attended vs pages read), realized fractions recorded.
+
+→ **DECISION: proceed to the full port (Phases 1–4).** Reader-own selection + reversible 4D masked decode on InternVL
+is viable. No monkey-patch needed.
+
+---
+
+### Phase 1 — pre-register frozen bar + framing-B experiment + §8.4 harness fixes — NEXT
+*(pending)*

@@ -1,0 +1,37 @@
+{
+  "reader": "OpenGVLab/InternVL3_5-8B-HF",
+  "image": "data/mmlongbench/mmlb_image/infoseek/oven_04953565.jpg",
+  "ts": "2026-07-22T22:23:38",
+  "load_s": 8.2,
+  "image_token_id": 151671,
+  "n_layers_attn": 36,
+  "T": 1814,
+  "ctx_end": 1796,
+  "suffix_len": 18,
+  "n_image_runs": 1,
+  "n_image_tokens": 1792,
+  "pixel_values_shape": [
+    7,
+    3,
+    448,
+    448
+  ],
+  "T1_positions_arange_eq_default": true,
+  "native_text": "The image shows the ruins of an ancient stone structure perched atop a rocky hill under a clear blue",
+  "T2a_alltrue_eq_native": true,
+  "alltrue_text": "The image shows the ruins of an ancient stone structure perched atop a rocky hill under a clear blue",
+  "T2b_restrict_changes_output": true,
+  "restrict_text": "The image shows a person in a red shirt and black pants standing in front of a whiteboard with",
+  "n_allowed_restrict": 4,
+  "T3_preview_hooks_fired": 36,
+  "T3_n_attn_layers": 36,
+  "T3_score_len": 1796,
+  "T3_score_stats": {
+    "min": 4e-06,
+    "max": 0.515067,
+    "stdev": 0.012208
+  },
+  "T3_preview_ok": true,
+  "GATE_framing_B_feasible": true,
+  "peak_gib": 16.5
+}
