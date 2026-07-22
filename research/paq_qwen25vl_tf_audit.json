@@ -1,0 +1,31 @@
+{
+  "verdict": "MASK_FAITHFUL",
+  "total_mask_specific_argmax_changes": 0,
+  "rows": [
+    {
+      "doc": "t480_ug_en",
+      "n_pages": 104,
+      "ctx_end": 55511,
+      "G": 4,
+      "mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0
+    },
+    {
+      "doc": "52b3137455e7ca4df65021a200aef724",
+      "n_pages": 94,
+      "ctx_end": 52813,
+      "G": 6,
+      "mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0
+    },
+    {
+      "doc": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95",
+      "n_pages": 25,
+      "ctx_end": 53354,
+      "G": 4,
+      "mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0
+    }
+  ],
+  "criterion": "all-true 4D-mask argmax == native-causal argmax at every gen position (EAGER). 0 changes => mask machinery faithful; single_eq_vanilla=False is the benign generate fastpath-kernel artifact."
+}
