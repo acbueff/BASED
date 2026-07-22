@@ -146,4 +146,21 @@ vanilla ("Answer: Purple"). → the multi-tile-per-page + multi-chunk chunked-pr
 mechanism holds token-for-token across every geometry the full run will hit (1-tile & multi-tile; single & multi-
 chunk; 9–104 pages).** `build_inputs_with_budget` also downshifts tiles if a doc would exceed the 40960 ctx limit.
 
-*(off-meter Sol harness review pending; full arms run gated on Sol ENDORSE + freeze)*
+**Off-meter Sol harness review = ADJUST-FIRST** (`research/reviews/paq_second_vlm_2026-07-22/sol_internvl_harness_review.txt`).
+Confirmed OK: #1 reader-own selection is genuine (banked 8B only secondary/recorded); #2 positions/masks/crop mirror
+the validated spike, identity token-exact. **3 BLOCKING items** (all legitimate — same hardening the sealed harness
+got; fix spec archived `internvl_fix_spec.md`, dispatched off-meter to codex):
+- **#3 (biggest risk):** comparator re-renders its 5% pages from `keep` alone → up to ~12× the method's per-page
+  resolution → breaks matched-budget + makes a null uninterpretable. FIX A: render comparator at `tiles_override=
+  tiles_doc`, assert per-page tile counts match, log both arms' realized budgets.
+- **#4:** decode doesn't hard-gate on a passing identity artifact; "≥2 docs" ≠ ≥2 DISTINCT docs; model revision
+  unbound. FIX C/D: decode refuses without a bound identity PASS; ≥2 distinct docs; bind resolved model revision.
+- **#5:** preview fails OPEN (silent all-zero scores); rows unbound to a run manifest / unvalidated vs pin; identity/
+  coverage failure mislabeled `READER2_NO_TRANSFER`. FIX B/D/E: preview fails CLOSED; per-row run-manifest + on-pin
+  `(cell,doc,qi,qid)` validation + max_new consistency; restrictive-mask sensitivity added to the identity audit;
+  distinct outcomes **INCOMPATIBLE / INCOMPLETE / READER2_NO_TRANSFER / READER2_TRANSFERS** (a port/coverage failure
+  must NOT read as "did not replicate").
+
+**Plan:** codex applies FIX A–E → orchestrator re-reviews → re-run identity audit (code_hash changes; now also checks
+restrictive-mask sensitivity + binds model revision) → freeze meta → full arms run (80 docs/444q) → off-meter verify
+of the RESULT → analyze → human GO → manuscript. *(fixes in progress)*
