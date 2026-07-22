@@ -1,0 +1,36 @@
+VERDICT GENUINE-NEGATIVE
+
+1) Sparse-mask correctness (8% mask to right KV cols): likely correct, not handicap.
+- Mapping is built from the exact context tokenization for that doc, then reused only if query prefix is byte-identical: runs/stripe from `ids0` and `ctx_end`, then per-query guard `idsq[:ctx_end] == ids0[:ctx_end]` (`scripts/paq_internvl_reader.py` 1051-1063, 1137-1141).
+- Sparse mask is constructed directly from selected block position sets over those exact context indices (`scripts/paq_internvl_reader.py` 1148-1155; `scripts/paqc_spike.py` 122-130).
+- The +1 global-tile risk is explicitly controlled in comparator matching: expected per-page realized tile counts are derived from the method run and must match comparator runs for kept pages (`scripts/paq_internvl_reader.py` 1066, 1219-1229). In outputs: `skip_colq=0`, `skip_method=0`, `image-run-mismatch=0` (CPU check on `research/paq_internvl_results.jsonl`, n=444).
+- Residual gap: identity gate did not test "ALL BLOCKS selected" path; see cheapest artifact test below.
+
+2) Reader-own preview scorer hook/range: hook appears to read real attention over correct key range.
+- Hook source: captures first 4D tensor from decoder self-attn module output, then slices `[:ctx_end]` (`scripts/paq_internvl_reader.py` 603-648).
+- Decoder module discovery targets language self-attn layers and excludes vision modules (`scripts/paq.py` 465-475).
+- For this installed stack, Qwen3 self-attn returns `(attn_output, attn_weights)` and eager attention returns 4D `attn_weights` (`.../transformers/models/qwen3/modeling_qwen3.py` 196-218, 252-291), so first 4D tensor is attention weights, not KV cache.
+- Spike artifact shows hooks firing all 36 layers and non-flat scores (`research/paq_internvl_spike.json`: `T3_preview_hooks_fired=36`, `T3_score_len=1796`, stdev>0).
+
+3) Matched-budget fairness: legitimate matched design, not obvious asymmetry bug.
+- Comparator uses 5% page budget via `select_budget(..., [1]*n_pages, R)` (`scripts/paq_internvl_reader.py` 1196-1197); method uses 5% visual-token block budget (`scripts/paq_internvl_reader.py` 1148-1153; `scripts/paqc_spike.py` 117-119).
+- Resolution is matched for kept pages by tile-count equality checks (`scripts/paq_internvl_reader.py` 1224-1229).
+- CPU check from results: method selected visual tokens mean 1174; comparator realized visual tokens mean 1082 (same order of magnitude), while comparator keeps ~4.55% pages on average. So this is not an obvious "method got much less evidence" artifact.
+- `colq_realized_frac~0.896` is a different denominator artifact (fraction of comparator’s own short context), not evidence of unfair budgeting.
+
+4) Other method-arm-specific depressant:
+- No execution-path handicap signals in run data: 444/444 paired, no skips of any type (`skip`, `skip_method`, `skip_colq`, `skip_full` all zero in CPU audit).
+- Full-path sanity within same harness is coherent: `full_iv=0.264` near `colqwen_iv=0.254`, while method is lower (`paqkv_iv=0.188`), indicating degradation is specific to selected-mask arm, not global reader collapse.
+- Identity+multitile checks pass chunked prefill and all-true decode equivalence (`research/paq_internvl_identity.json`, `research/paq_internvl_identity_multitile.json`), reducing risk of generic deepstack/pixel-shuffle corruption.
+
+5) Labeling and comparison framing:
+- `READER2_NO_TRANSFER` is the honest label under the frozen rule (LB95<=0 after identity/power/coverage pass).
+- Within-InternVL comparisons are the right primary evidence: `paqkv_iv < colqwen_iv` and `paqkv_iv < full_iv` at matched setting.
+- Cross-reader `paqkv_iv - paqkv_8b` is confounded (different reader family) and should be secondary context only.
+
+Single most likely artifact route + cheapest test:
+- Most plausible remaining artifact is not "all-true mask ignored", but a block->column mismatch that appears only for sparse selections (identity all-true would miss this).
+- Cheap decisive test (few docs, same harness): decode with `allowed_from_blocks(..., selected=ALL_BLOCKS)` and compare token-for-token to `allowed_ctx=[True]*ctx_end` (and/or `full_iv`) on 10-20 random queries including high-tile docs. Any mismatch => harness defect; exact match => mapping path validated.
+
+Report safety:
+- Safe to report as an honest cross-family null, with one caveat sentence: "the remaining low-probability artifact check is ALL_BLOCKS==ALL_TRUE equivalence for sparse-mask path; not yet explicitly audited."

@@ -233,6 +233,25 @@ identity alone"). Selftest updated (mixed True/False PASSES; all-False FAILS).
 - **This is the pre-registered STOP branch (honest null), NOT a failure of the confirmed 8B result** (untouched). It
   does NOT blunt the "single reader" reviewer attack — it *confirms* reader-specificity. **Decision-relevant for the
   human** (report as a strengthened limitation / try a different reader e.g. Qwen2.5-VL / drop).
-- **⚠️ PENDING: off-meter adversarial verification (codex running)** — confirm the negative is GENUINE, not a
-  method-arm handicap the all-true identity audit wouldn't catch (sparse-mask/+1-global-tile mapping; preview hook
-  reading the right tensor). NO manuscript edit; sealed pin UNTOUCHED. Bringing the finding + fork to the human.
+- **✅ VERIFIED GENUINE (off-meter codex + orchestrator CPU audit).**
+  `research/reviews/paq_second_vlm_2026-07-22/codex_internvl_result_verification.txt`. codex = **GENUINE-NEGATIVE**
+  on all 5 checks (sparse-mask mapped to the right KV columns; the eager hook reads real question→content attention
+  weights on Qwen3's `(attn_output, attn_weights)`, not KV; matched 5%-blocks-vs-5%-pages budget legitimate — method
+  vis-sel mean 1174 tok vs comparator 1082 tok, same order; no method-arm-specific depressant; `READER2_NO_TRANSFER`
+  honest, within-InternVL comparisons are the right primary evidence, cross-reader-8B is confounded). codex's one
+  residual (the identity audit tested all-true but not the *sparse* block→column path) was **closed** by a CPU audit
+  (`ALL_BLOCKS → allow-vector == [True]*ctx_end` and sparse subsets mask exactly the right columns, on docs with
+  5/7/12 tiles/pp incl. the +1-global-tile geometry — **exact**). **The negative is not a mapping/harness artifact.**
+
+**FINDING (final, verified):** On InternVL3.5-8B, reader-own PAQ-KV @~8% significantly UNDERPERFORMS both the
+ColQwen2 comparator (**−0.067 [−0.106, −0.029]**) and its own full context (−0.076 [−0.113, −0.041]) at matched
+budget → **the method's advantage does NOT transfer to this cross-family reader.** Mechanistic reading: the method's
+efficacy depends on the *reader's own attention being a good below-page retriever* — a property Qwen3-VL-8B has and
+InternVL3.5-8B lacks here (it recovers only 53% of answerable queries). Honest cross-family null; the confirmed 8B
+sealed beat is untouched and unaffected. This *confirms* (does not blunt) the "single reader" limitation.
+
+**→ DECISION FOR THE HUMAN (scope/strategy — routed):** (A) report the InternVL null as a strengthened, mechanistic
+limitation (most honest; adds rigor but concedes reader-specificity); (B) try a same-lineage reader (Qwen2.5-VL-7B,
+M-RoPE family — more likely to transfer → a "transfers within family, not cross-family" partial-positive story, ~7/10
+per Sol; moderate extra work); or (C) drop the second VLM, ship as-is, keep this negative internal (paper submittable
+at weak-accept; zero further risk). Orchestrator recommendation pending the human's risk/effort appetite.
