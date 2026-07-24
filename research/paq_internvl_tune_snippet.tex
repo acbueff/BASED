@@ -1,0 +1,14 @@
+% AUTO-GENERATED snippet (paq_internvl_tune_report.py) — DEV-tuning note, NOT for the manuscript without a GO.
+\subsection*{DEV-only tuning of InternVL3.5-8B PAQ-KV (held-out estimate)}
+On a frozen TUNE/HELDOUT split of the DEV pin (sealed set untouched), we swept the selection budget and the
+attention read-out/aggregation/boundary policy. Table below: the budget--accuracy frontier (all 80 DEV docs).
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+$R$ & $n$ & method & comparator & full & $\mathrm{LB}_{95}$(m$-$c) \\\midrule
+0.05 & 444 & 0.1876 & 0.2542 & 0.2637 & -0.1063 \\
+0.1 & 444 & 0.2367 & 0.2762 & 0.2637 & -0.0827 \\
+0.2 & 444 & 0.2664 & 0.2767 & 0.2637 & -0.0482 \\
+0.3 & 444 & 0.2684 & 0.2691 & 0.2637 & -0.0364 \\
+\bottomrule\end{tabular}\end{center}
+Tuned config $C^*={'scorer': 'max_heads', 'agg': 'mean', 'keep': 'off', 'R': 0.1}$ at $R^*=0.1$: does read-out/agg/boundary help beyond budget (paired
+$C^*-$default)? \textbf{no}. Noninferiority to comparator: \textbf{NOT_NONINFERIOR}. This is a DEV held-out
+estimate at $n{\approx}40$ (CI half-width ${\sim}0.06$), not a sealed claim.

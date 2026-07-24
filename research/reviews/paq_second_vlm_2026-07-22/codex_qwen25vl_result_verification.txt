@@ -1,0 +1,53 @@
+VERDICT GENUINE-NULL-WITH-CAVEATS
+
+1) Sparse-mask correctness (~6% block mask to right KV cols): no concrete bug found; one residual audit gap remains.
+- The method arm is wired exactly as `runs -> stripe blocks -> per-query scores -> selected blocks -> allowed columns -> restricted decode`: `BASED/scripts/paq_qwen25vl_reader.py:728-741`, `803-815`.
+- The per-query prefix guard is present and strict (`idsq[:ctx_end] == ids0[:ctx_end]` and same `ctx_end`), preventing cache/mapping reuse under drift: `BASED/scripts/paq_qwen25vl_reader.py:795-799`.
+- Block->column logic is the shared audited primitive path (`stripe_blocks`, `block_scores_from_tokens`, `select_blocks`, `allowed_from_blocks`, `restricted_decode`, `full_positions`, `preview_tok_scores`): `BASED/scripts/paqc_spike.py:61-70`, `108-130`, `304-317`, `342-385`, `430-478`.
+- Full run has no skip/coverage pathology that could hide mapping failures (`n_paired=444`, `n_skipped_rows=0`, no off-pin): `BASED/research/paq_qwen25vl_verdict.json:8-12`, `18-30`.
+- Residual (same class as InternVL): no explicit Qwen2.5 audit yet for `ALL_BLOCKS` path equivalence to `ALL_TRUE` decode path on real docs/queries.
+
+2) Reader-own preview scorer hook: yes, it reads real question->context attention (not KV), on language self-attn only.
+- Preview hook attaches to decoder self-attn modules and captures first 4D tensor from module output, then reduces over heads/question rows to context-token scores: `BASED/scripts/paqc_spike.py:430-478` (esp. `448-453`).
+- Module discovery excludes vision modules (`"visual"`/`"vision"` filtered): `BASED/scripts/paq.py:465-475`.
+- Qwen2.5-VL attention returns `(attn_output, attn_weights)`; eager kernel explicitly computes/returns 4D `attn_weights`: `/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:182-204`, `744-759`.
+- Spike artifact confirms non-degenerate preview signal (`score_len == ctx_end`, non-zero variance): `BASED/research/paq_qwen25vl_spike.json:22-29` and log `BASED/research/paq_qwen25vl_spike.log:11-14`.
+
+3) Reduced-budget confound (hardest): mostly matched by construction, but with a real asymmetry that is conservative against method.
+- (a) Matched-framework check passes:
+  - Both arms are built via the same `build_full_inputs_q25(..., target_tokens)` function: method `BASED/scripts/paq_qwen25vl_reader.py:784`, comparator `:855`.
+  - Method budget is top-5% visual blocks (`select_blocks(..., R)`): `:807`.
+  - Comparator budget is top-5% pages (`select_budget(cqs, [1]*n_pages, R)`): `:852`.
+  - Re-derived from `BASED/research/paq_qwen25vl_results.jsonl` (444 rows): `vis_sel` mean 2505.50 (median 2625), `colq_realized_vis_tokens` mean 3878.73 (median 2580, max 12540), matching reported values.
+- (b) Method-arm-specific handicap exists (not a coding bug, but real):
+  - `per_img_tokens = max(64, int(0.8*target)//n_img)` and resizing depends on `n_img`: `BASED/scripts/paq_qwen25vl_reader.py:314-325`.
+  - Method uses `n_img = n_pages` (often large), so pages are downscaled more in full-doc prefill; comparator typically uses 1-5 pages, so often near-native on kept pages.
+  - Re-derived from rows: comparator gets larger visual-token budget on average and often higher per-page detail; this biases against method, not in its favor.
+- (c) Tie interpretation:
+  - Primary CI is centered near zero and straddles zero (`delta=+0.0074`, `LB95=-0.037`, `UB95=+0.049`): `BASED/research/paq_qwen25vl_verdict.json:43-49`.
+  - Per-query outcomes are tie-heavy (re-derived: wins 54 / ties 331 / losses 59).
+  - Given comparator mean visual budget is larger, this null is conservative-for-method, not an obvious artifact inflating method.
+
+4) Identity criterion (teacher-forced mask_faithful) is the correct gate; not laundering a broken decode.
+- Gate is explicitly keyed to `mask_faithful` on non-skipped rows (not `single_eq_vanilla`): `BASED/scripts/paq_qwen25vl_reader.py:155-173`.
+- The code comments document exactly why (`generate` fastpath divergence is benign; authoritative test is teacher-forced argmax parity under all-true 4D mask vs native causal): `BASED/scripts/paq_qwen25vl_reader.py:156-158`, `535-539`.
+- Implementation computes masked vs unmasked teacher-forced logits in eager and records argmax-change count + max |logit diff|: `BASED/scripts/paq_qwen25vl_reader.py:542-547`, `555-559`.
+- Artifacts show this passed with zero mask-specific changes and zero max diff, including the big doc where `single_eq_vanilla=false`: `BASED/research/paq_qwen25vl_identity.json:12-16`, `26-30`; `BASED/research/paq_qwen25vl_tf_audit.json:2-4`, `30`.
+- This validates mask machinery faithfulness for all-true path; it does not by itself prove sparse block->column path correctness (separate residual in §1).
+
+5) Labeling + framing: honest.
+- `READER2_NO_TRANSFER` is mechanically correct under pre-registered rule `primary_lb95 <= 0`: `BASED/scripts/paq_qwen25vl_reader.py:227-228`; output label `BASED/research/paq_qwen25vl_verdict.json:2`.
+- Primary evidence is correctly within-reader, matched-framework (`paqkv_q25` vs `colqwen_q25`): `BASED/research/paq_qwen25vl_verdict.json:43-56`.
+- Cross-reader vs 8B is correctly secondary and confounded: `BASED/research/paq_qwen25vl_verdict.json:67-83`.
+- No hidden failure mode masquerading as null: full coverage (`444/444`, `80 docs`, `0 missing`, `0 skipped`, `0 off-pin`) and identity PASS are all explicit: `BASED/research/paq_qwen25vl_verdict.json:8-12`, `18-42`.
+- I tried to falsify this as an artifact and did not find a concrete implementation defect that can manufacture this near-zero tie.
+
+Single most likely artifact route + cheapest test:
+- Most likely remaining artifact route: sparse block->column mapping mismatch that appears only when using `allowed_from_blocks(...)` with partial selections (all-true identity cannot catch it).
+- Cheapest decisive test (small GPU sample, 10-20 queries incl. high-page docs):
+  - Build `allowed_all_blocks = allowed_from_blocks(ctx_end, runs, blocks, selected=range(len(blocks)))` (`BASED/scripts/paqc_spike.py:122-130`) and compare against `allowed_ctx=[True]*ctx_end` decode (`:342-385`) on identical cache/positions.
+  - Require teacher-forced argmax parity and max|Δlogit|=0 between those two paths at every generation step; any mismatch => mapping/path bug.
+  - Optional CPU precheck: assert boolean-mask identity of `allowed_all_blocks` vs all-True for each sampled doc.
+
+Report safety:
+- Safe to report as an honest within-family null, with caveats that (i) sparse-path ALL_BLOCKS==ALL_TRUE equivalence is still the top residual check, and (ii) the reduced-budget setup is asymmetrically conservative against the method.

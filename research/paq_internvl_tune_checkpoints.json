@@ -1,0 +1,53 @@
+{
+  "stages": {
+    "freeze": {
+      "status": "ok",
+      "time": "2026-07-24T09:41:22",
+      "detail": {
+        "manifest": "/home/andbu/Documents/autoresearch/BASED/research/paq_internvl_tune_frozen_manifest.json"
+      }
+    },
+    "cache-previews": {
+      "status": "ok",
+      "time": "2026-07-24T09:50:13",
+      "detail": {
+        "stage": "cache-previews",
+        "split": "all",
+        "n_total_split_q": 444,
+        "n_new_cached": 216,
+        "n_skipped": 0
+      }
+    },
+    "frontier": {
+      "status": "ok",
+      "time": "2026-07-24T10:38:46",
+      "detail": {
+        "n_rows_file": 3996,
+        "out": "/home/andbu/Documents/autoresearch/BASED/research/paq_internvl_tune_frontier.json"
+      }
+    },
+    "tune": {
+      "status": "ok",
+      "time": "2026-07-24T12:05:28",
+      "detail": {
+        "selection": "/home/andbu/Documents/autoresearch/BASED/research/paq_internvl_tune_selection.json",
+        "lock": "/home/andbu/Documents/autoresearch/BASED/research/paq_internvl_tune_cstar_lock.json",
+        "cstar_hash": "cfd719b3a397b9f164751f3f4a6158dc6111ccb02482dba5bed05914c6908908"
+      }
+    },
+    "heldout": {
+      "status": "ok",
+      "time": "2026-07-24T12:17:32",
+      "detail": {
+        "verdict": "/home/andbu/Documents/autoresearch/BASED/research/paq_internvl_tune_verdict.json"
+      }
+    },
+    "run-all": {
+      "status": "ok",
+      "time": "2026-07-24T12:17:32",
+      "detail": {
+        "done_marker": "/home/andbu/Documents/autoresearch/BASED/research/paq_internvl_tune.DONE"
+      }
+    }
+  }
+}

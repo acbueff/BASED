@@ -1,0 +1,2025 @@
+{
+  "name": "paq_internvl_tune_frozen_manifest",
+  "created": "2026-07-24T09:29:16",
+  "cell": "mmlongdoc",
+  "dev_pin_path": "research/paq_confirm_pin.json",
+  "dev_pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+  "pre_registration_path": "research/design_notes/paq_internvl_tune_prereg_2026-07-24.md",
+  "pre_registration_sha256": "e8358f75d76451a0fe8ef9121537c2662fe1829db2ed8e0dae95408b6c751245",
+  "seed": 0,
+  "split": {
+    "seed": 0,
+    "tune_docs": [
+      "05-03-18-political-release",
+      "0e94b4197b10096b1f4c699701570fbf",
+      "12-15-15-ISIS-and-terrorism-release-final",
+      "2023.acl-long.386",
+      "2023.findings-emnlp.248",
+      "2210.02442v1",
+      "2305.13186v3",
+      "2309.17421v2",
+      "2310.07609v1",
+      "2311.16502v3",
+      "2312.04350v3",
+      "2312.09390v1",
+      "2405.09818v1",
+      "698bba535087fa9a7f9009e172a7f763",
+      "BESTBUY_2023_10K",
+      "Bergen-Brochure-en-2022-23",
+      "NUS-Business-School-BBA-Brochure-2024",
+      "PG_20.07.30_U.S.-Views-China_final",
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1",
+      "PRE_2022.09.29_NSL-politics_REPORT",
+      "PWC_opportunity_of_lifetime",
+      "SAO-StudentSupport_Guidebook-Content",
+      "StudentSupport_Guidebook",
+      "a5879805d70c854ea4361e43a84e3bb2",
+      "afe620b9beac86c1027b96d31d396407",
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95",
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95",
+      "earthlinkweb-150213112111-conversion-gate02_95",
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95",
+      "efd88e41c5f2606c57929cac6c1c0605",
+      "f86d073b0d735ac873a65d906ba82758",
+      "fdac8d1e9ef56519371df7e6532df27d",
+      "formwork-150318073913-conversion-gate01_95",
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95",
+      "nova_y70",
+      "obs-productdesc-en",
+      "owners-manual-2170416",
+      "q1-2023-bilibili-inc-investor-presentation",
+      "reportq32015-151009093138-lva1-app6891_95",
+      "t480_ug_en"
+    ],
+    "heldout_docs": [
+      "0b85477387a9d0cc33fca0f4becaa0e5",
+      "2024.ug.eprospectus",
+      "2303.05039v2",
+      "2401.18059v1",
+      "379f44022bb27aa53efd5d322c7b57bf",
+      "52b3137455e7ca4df65021a200aef724",
+      "7c3f6204b3241f142f0f8eb8e1fefe7a",
+      "ACTIVISIONBLIZZARD_2019_10K",
+      "AMAZON_2017_10K",
+      "BRO-GL-MMONEY",
+      "COSTCO_2021_10K",
+      "Independents-Report",
+      "Macbook_air",
+      "NETFLIX_2015_10K",
+      "NIKE_2021_10K",
+      "PG_2020.03.09_US-Germany_FINAL",
+      "PH_2016.06.08_Economy-Final",
+      "PI_2017.10.04_Automation_FINAL",
+      "PP_2019.01.17_Trump-economy_FINAL2",
+      "PP_2021.04.22_voting-access_REPORT",
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017",
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95",
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95",
+      "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95",
+      "bariumswallowpresentation-090810084400-phpapp01_95",
+      "bdf54dxa",
+      "camry_ebrochure",
+      "competitiveoutcomes-091006065143-phpapp01_95",
+      "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95",
+      "ddoseattle-150627210357-lva1-app6891_95",
+      "disciplined-agile-business-analysis-160218012713_95",
+      "e79deb02a0c0e87511080836c5d4347b",
+      "f1f5242528411b262be447e61e2eb10f",
+      "f8d3a162ab9507e021d83dd109118b60",
+      "finalmediafindingspdf-141228031149-conversion-gate02_95",
+      "guojixueshengshenghuozhinanyingwen9.1",
+      "honor_watch_gs_pro",
+      "mi_phone",
+      "stereo_headset",
+      "transform-software-delivery-with-valueedge-brochure"
+    ],
+    "tertile_by_doc": {
+      "2303.05039v2": 0,
+      "2310.07609v1": 0,
+      "0e94b4197b10096b1f4c699701570fbf": 0,
+      "7c3f6204b3241f142f0f8eb8e1fefe7a": 0,
+      "a5879805d70c854ea4361e43a84e3bb2": 0,
+      "0b85477387a9d0cc33fca0f4becaa0e5": 0,
+      "BRO-GL-MMONEY": 0,
+      "05-03-18-political-release": 0,
+      "379f44022bb27aa53efd5d322c7b57bf": 0,
+      "e79deb02a0c0e87511080836c5d4347b": 0,
+      "f8d3a162ab9507e021d83dd109118b60": 0,
+      "PWC_opportunity_of_lifetime": 0,
+      "2023.findings-emnlp.248": 0,
+      "698bba535087fa9a7f9009e172a7f763": 0,
+      "afe620b9beac86c1027b96d31d396407": 0,
+      "efd88e41c5f2606c57929cac6c1c0605": 0,
+      "f1f5242528411b262be447e61e2eb10f": 0,
+      "f86d073b0d735ac873a65d906ba82758": 0,
+      "fdac8d1e9ef56519371df7e6532df27d": 0,
+      "transform-software-delivery-with-valueedge-brochure": 0,
+      "PG_2020.03.09_US-Germany_FINAL": 0,
+      "PG_20.07.30_U.S.-Views-China_final": 0,
+      "2401.18059v1": 0,
+      "Independents-Report": 0,
+      "PH_2016.06.08_Economy-Final": 0,
+      "2023.acl-long.386": 0,
+      "2210.02442v1": 0,
+      "NUS-Business-School-BBA-Brochure-2024": 1,
+      "PP_2021.04.22_voting-access_REPORT": 1,
+      "2312.04350v3": 1,
+      "2405.09818v1": 1,
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95": 1,
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1": 1,
+      "camry_ebrochure": 1,
+      "12-15-15-ISIS-and-terrorism-release-final": 1,
+      "2024.ug.eprospectus": 1,
+      "2305.13186v3": 1,
+      "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95": 1,
+      "q1-2023-bilibili-inc-investor-presentation": 1,
+      "PP_2019.01.17_Trump-economy_FINAL2": 1,
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95": 1,
+      "2312.09390v1": 1,
+      "owners-manual-2170416": 1,
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017": 1,
+      "reportq32015-151009093138-lva1-app6891_95": 1,
+      "NIKE_2021_10K": 1,
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95": 1,
+      "mi_phone": 1,
+      "ddoseattle-150627210357-lva1-app6891_95": 1,
+      "guojixueshengshenghuozhinanyingwen9.1": 1,
+      "nova_y70": 1,
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95": 1,
+      "disciplined-agile-business-analysis-160218012713_95": 1,
+      "honor_watch_gs_pro": 1,
+      "bdf54dxa": 2,
+      "SAO-StudentSupport_Guidebook-Content": 2,
+      "StudentSupport_Guidebook": 2,
+      "earthlinkweb-150213112111-conversion-gate02_95": 2,
+      "finalmediafindingspdf-141228031149-conversion-gate02_95": 2,
+      "Bergen-Brochure-en-2022-23": 2,
+      "AMAZON_2017_10K": 2,
+      "PI_2017.10.04_Automation_FINAL": 2,
+      "competitiveoutcomes-091006065143-phpapp01_95": 2,
+      "COSTCO_2021_10K": 2,
+      "stereo_headset": 2,
+      "obs-productdesc-en": 2,
+      "BESTBUY_2023_10K": 2,
+      "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95": 2,
+      "2309.17421v2": 2,
+      "PRE_2022.09.29_NSL-politics_REPORT": 2,
+      "formwork-150318073913-conversion-gate01_95": 2,
+      "NETFLIX_2015_10K": 2,
+      "ACTIVISIONBLIZZARD_2019_10K": 2,
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95": 2,
+      "Macbook_air": 2,
+      "bariumswallowpresentation-090810084400-phpapp01_95": 2,
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95": 2,
+      "2311.16502v3": 2,
+      "52b3137455e7ca4df65021a200aef724": 2,
+      "t480_ug_en": 2
+    },
+    "counts": {
+      "tune": {
+        "0": 14,
+        "1": 13,
+        "2": 13
+      },
+      "heldout": {
+        "0": 13,
+        "1": 14,
+        "2": 13
+      }
+    }
+  },
+  "allowlist": {
+    "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+    "cell": "mmlongdoc",
+    "n_entries": 444,
+    "entries_hash": "627b375f9b0dabea4313d7570c3400c57a4dae58f9306b206eb85eec4b5a6514",
+    "lookup": {
+      "05-03-18-political-release|0": {
+        "qid": "mmlongdoc_214",
+        "h": "09a31d8f3a3b98985ae9cb862170d8a1800727b2a521b669585814abe2414acf"
+      },
+      "05-03-18-political-release|1": {
+        "qid": "mmlongdoc_215",
+        "h": "1ee04030d52ce25b296e128b03a2335dabe92480eb89ca97c5cce7daec79b2bd"
+      },
+      "05-03-18-political-release|2": {
+        "qid": "mmlongdoc_216",
+        "h": "ae0c54401d33f2f0052b723ccc9b62d3b9ce7f1d37f165d507a5f9a65f18dc49"
+      },
+      "05-03-18-political-release|3": {
+        "qid": "mmlongdoc_512",
+        "h": "2106947e2ce1ebfc5d5664cd017e50cbd71b370cf0c9fcd89f572003f53b5194"
+      },
+      "05-03-18-political-release|4": {
+        "qid": "mmlongdoc_513",
+        "h": "a090752860428f056104de4941398c5fb2cea2314bbc6d7787696798d05b884e"
+      },
+      "0b85477387a9d0cc33fca0f4becaa0e5|0": {
+        "qid": "mmlongdoc_43",
+        "h": "e0bef48683aafbc76723e739239d197898d144831ab1107516cdc560bf85ac99"
+      },
+      "0b85477387a9d0cc33fca0f4becaa0e5|1": {
+        "qid": "mmlongdoc_44",
+        "h": "a75919339e803e73d52390fa2862d9ee284448824f43acdc3a540ed78ff52633"
+      },
+      "0b85477387a9d0cc33fca0f4becaa0e5|2": {
+        "qid": "mmlongdoc_222",
+        "h": "330fd8370263f74415309818de8df6909a36e943289ce1da7dc6b363dad02105"
+      },
+      "0b85477387a9d0cc33fca0f4becaa0e5|3": {
+        "qid": "mmlongdoc_223",
+        "h": "f44bcbb4dfcbc581a0fb9b58688336e5991596af77f9eea9a1847581e7fa995d"
+      },
+      "0b85477387a9d0cc33fca0f4becaa0e5|4": {
+        "qid": "mmlongdoc_875",
+        "h": "61f2016425d646486d54ff2baef25c9b57ac27afa664ace19d5a210dd0a3e501"
+      },
+      "0e94b4197b10096b1f4c699701570fbf|0": {
+        "qid": "mmlongdoc_4",
+        "h": "135f3dc6af8e111bd6d26c93579915e2253b68816a229e00a1692f909e5a66f6"
+      },
+      "0e94b4197b10096b1f4c699701570fbf|1": {
+        "qid": "mmlongdoc_5",
+        "h": "a44b6fdc25ea63909c6a8a5dc655c23b56c305ee868c7a65bd50c53835718a5d"
+      },
+      "0e94b4197b10096b1f4c699701570fbf|2": {
+        "qid": "mmlongdoc_6",
+        "h": "908bedd1daf5bcb194d182887f72ff4650278e473b26baa99e6d1c8d5880f660"
+      },
+      "0e94b4197b10096b1f4c699701570fbf|3": {
+        "qid": "mmlongdoc_496",
+        "h": "34074244f6b4f3d898d9e301529f36ca889f4ca35a72cd3688f22bc9baa627f8"
+      },
+      "0e94b4197b10096b1f4c699701570fbf|4": {
+        "qid": "mmlongdoc_850",
+        "h": "bacdeccde1d4e466d61e9abd01916041566ee005adb15ca905ed4113fd3625e0"
+      },
+      "12-15-15-ISIS-and-terrorism-release-final|0": {
+        "qid": "mmlongdoc_92",
+        "h": "453c4e4dc247c752d4d895037edf8d48289a1f6e8470a1910c7fb61a62ab4e9a"
+      },
+      "12-15-15-ISIS-and-terrorism-release-final|1": {
+        "qid": "mmlongdoc_323",
+        "h": "0a86abec3be9e0f0588cecc10caea87c92cc81f08eb1d4ac6353895abd7bc0f9"
+      },
+      "12-15-15-ISIS-and-terrorism-release-final|2": {
+        "qid": "mmlongdoc_908",
+        "h": "b6130e4430538efc697c7b90679db9c340f96935ac01423a292ab19bc06756ea"
+      },
+      "2023.acl-long.386|0": {
+        "qid": "mmlongdoc_106",
+        "h": "dbc25c5ff4677e72f0d7fa9c3a81a4eb674ec05c4f6926f290d2672688574127"
+      },
+      "2023.acl-long.386|1": {
+        "qid": "mmlongdoc_345",
+        "h": "24b071abeb7a08690d3f5b8caa9fb31743abe3f9b397022b0bced142bf262094"
+      },
+      "2023.acl-long.386|2": {
+        "qid": "mmlongdoc_346",
+        "h": "7f4687587ffd6f103f1f53eaae2cf7026da6b4f41e0ccc9ef5a79fb143da4cd1"
+      },
+      "2023.acl-long.386|3": {
+        "qid": "mmlongdoc_562",
+        "h": "ad2ab8ef303e7efcd02bf1b7551c4e04d3e13cc5ce57de517c030c167ad64d82"
+      },
+      "2023.acl-long.386|4": {
+        "qid": "mmlongdoc_915",
+        "h": "40daf193f4d4c862692a6620563d5e9204d843e020b3d9392084f99ce58ece78"
+      },
+      "2023.findings-emnlp.248|0": {
+        "qid": "mmlongdoc_104",
+        "h": "9c06bd543f7cfd8ffd9d1539bf07b1cba4e8402248377e1aaee98af984a6d1fc"
+      },
+      "2023.findings-emnlp.248|1": {
+        "qid": "mmlongdoc_105",
+        "h": "ab6fac93b79dd9a048fadfe9d81c13dc6af2e0140f8f668858e20e5cef7887dd"
+      },
+      "2023.findings-emnlp.248|2": {
+        "qid": "mmlongdoc_341",
+        "h": "deb829b87b6c07bf846dd1ba6b63586ae6ecd72f44564cd27b9cba6c7105ea3d"
+      },
+      "2023.findings-emnlp.248|3": {
+        "qid": "mmlongdoc_342",
+        "h": "631da3d04855adcfafacba31fb0f9f8dda7a1f809c0539600053dca694093db5"
+      },
+      "2023.findings-emnlp.248|4": {
+        "qid": "mmlongdoc_343",
+        "h": "d589d413e321f54830c959441e0b0dda0e9ce4b3686369a36c449b88a0b10c2f"
+      },
+      "2023.findings-emnlp.248|5": {
+        "qid": "mmlongdoc_344",
+        "h": "ad7cddbfc12dfdb84fecb18d6aedab543e713e70aa902d390b7c7f2859f6fc2c"
+      },
+      "2024.ug.eprospectus|0": {
+        "qid": "mmlongdoc_26",
+        "h": "cf5a9cf09ee520cddab004ed6d6c212ad2a49d21e59f23a65d3754ba61ae1874"
+      },
+      "2024.ug.eprospectus|1": {
+        "qid": "mmlongdoc_27",
+        "h": "d39bb196172b18d0bcac4c5344cb3c6252c9008c6da65f683d52c7a7a49be67b"
+      },
+      "2024.ug.eprospectus|2": {
+        "qid": "mmlongdoc_186",
+        "h": "597e854dfbee8b2ccafb7fef560381cf10ea652c49763ea860e1f8026deede28"
+      },
+      "2210.02442v1|0": {
+        "qid": "mmlongdoc_124",
+        "h": "71063932f96c3a876650ff9f0f1e2c9d40128555d1cede663d7279fb42adfc17"
+      },
+      "2210.02442v1|1": {
+        "qid": "mmlongdoc_125",
+        "h": "d5b11cd0c03ca0515e7145b5116debf118515a5239a386a393e00175f6d6288c"
+      },
+      "2210.02442v1|2": {
+        "qid": "mmlongdoc_385",
+        "h": "fe20035aa8dff371039e1316a2a2dab41000a7f0048a5cacbee81b6bba74adc0"
+      },
+      "2210.02442v1|3": {
+        "qid": "mmlongdoc_386",
+        "h": "34b0e1708c89f7eae18f980c1ac935b82eeee311d6fba6834ed7922a2eb20f4c"
+      },
+      "2210.02442v1|4": {
+        "qid": "mmlongdoc_387",
+        "h": "331123bfab415a612a76b457195c7a1a1858b7c442c4e62a8961a162aacaff8b"
+      },
+      "2303.05039v2|0": {
+        "qid": "mmlongdoc_52",
+        "h": "926672459f62114e4323d432f118d55bc59176a473e27c46032eb6fab6c844a1"
+      },
+      "2303.05039v2|1": {
+        "qid": "mmlongdoc_53",
+        "h": "fd7754e0c3189ded8af048713cf287196eebf5a55a5ea88ed549dc24de3ba78d"
+      },
+      "2303.05039v2|2": {
+        "qid": "mmlongdoc_242",
+        "h": "2384be1a7c4ba7f302813dd360927d450a5165a9d3bd753d0fcf8dd66ac02023"
+      },
+      "2303.05039v2|3": {
+        "qid": "mmlongdoc_519",
+        "h": "2ff85e59006665adb2c14391f6b0e702aea835cfaf39208fbfe98ec41d4ee0c0"
+      },
+      "2303.05039v2|4": {
+        "qid": "mmlongdoc_520",
+        "h": "d504db9a4c9fa8661b1e0921c74b12ca9cb13e05e012806374268e8834afd34f"
+      },
+      "2303.05039v2|5": {
+        "qid": "mmlongdoc_882",
+        "h": "5bbcc4c0e460a80760f7ab7bf6aeda12baa8c02ab17dbed7032465fd42483fa1"
+      },
+      "2305.13186v3|0": {
+        "qid": "mmlongdoc_243",
+        "h": "ca7b84cc9ae169de42619f5ddbf3ae82e8ec9c2f863ec024bd9305388e45d9d0"
+      },
+      "2305.13186v3|1": {
+        "qid": "mmlongdoc_244",
+        "h": "d1061d22dc8e59ca5ef32378df7c8cb8cb87fcbfc680a7b57200f7b3337d14a6"
+      },
+      "2305.13186v3|2": {
+        "qid": "mmlongdoc_245",
+        "h": "fb52f0bb24c196876d280ab62d9aafac4b92e4720312c052f0e5a14407fc11f8"
+      },
+      "2305.13186v3|3": {
+        "qid": "mmlongdoc_246",
+        "h": "fc3cee0cc87144adb3727f7308b43f50000391fd3e5a100139bd9efe6fa73e0d"
+      },
+      "2305.13186v3|4": {
+        "qid": "mmlongdoc_521",
+        "h": "40ec7479c4555fc7401e3ca949d640840b7bedb76cde74366be72e5dce1107e6"
+      },
+      "2305.13186v3|5": {
+        "qid": "mmlongdoc_883",
+        "h": "c612d0f70c2f7fc315c9d43e1f206585152c57e57ee5463efc7cf7630c7ef225"
+      },
+      "2305.13186v3|6": {
+        "qid": "mmlongdoc_884",
+        "h": "4688300995835c41c45fcfddad63f0ea34332aca6d1de7848900a5ef4e68c4dd"
+      },
+      "2309.17421v2|0": {
+        "qid": "mmlongdoc_82",
+        "h": "e7d696ff4933b6302acef023001558646707bad723fc3df19e43693ffd1aa8fb"
+      },
+      "2309.17421v2|1": {
+        "qid": "mmlongdoc_83",
+        "h": "490d87aa0f6de6b09b3d4ea7f58fb1e0688830536634d7b359fccdb14d6f4df5"
+      },
+      "2309.17421v2|2": {
+        "qid": "mmlongdoc_84",
+        "h": "5f9eb667393853ee695c06d4d69b933b67cf4f03789936b4046df54212ccfbd3"
+      },
+      "2309.17421v2|3": {
+        "qid": "mmlongdoc_85",
+        "h": "696a22a7c17482b520372c24fc86e536e213f716345bd91bda31bb6d9901655c"
+      },
+      "2309.17421v2|4": {
+        "qid": "mmlongdoc_554",
+        "h": "bfe5b5c80d9d332b258a7a049710f6579c35879d7db4be9baa1baa2dfb18f067"
+      },
+      "2309.17421v2|5": {
+        "qid": "mmlongdoc_555",
+        "h": "d1b8ea9f46849f1a4e7396997c070e4926844afe6d492e4e72361f208a4cd376"
+      },
+      "2310.07609v1|0": {
+        "qid": "mmlongdoc_51",
+        "h": "fa754dfa7e78d82b8a5364ce2127d9a28dc4b757da7845404fcbc31a8136a007"
+      },
+      "2310.07609v1|1": {
+        "qid": "mmlongdoc_238",
+        "h": "2775188c238320c26f90ca192e2f06fcad60fb9634d8a35ab37f297da447b1d2"
+      },
+      "2310.07609v1|2": {
+        "qid": "mmlongdoc_239",
+        "h": "fdb31ed5964686d420dc3c18d46a15b8be2fbcbd3d6ba17d296cb44ac160f1c5"
+      },
+      "2310.07609v1|3": {
+        "qid": "mmlongdoc_240",
+        "h": "e53f9e0cf4e81ad1344dc9629c652f78a20bfcdf50b6682ed15d1b8d57e7b3ee"
+      },
+      "2310.07609v1|4": {
+        "qid": "mmlongdoc_241",
+        "h": "29c310e167f503425fec936724aa60731c2b06bfa07de9a80c775b9a04706d69"
+      },
+      "2310.07609v1|5": {
+        "qid": "mmlongdoc_518",
+        "h": "9bc02280e1d6b7cb9ec779b6c8c7beb102ee6a34e94854c165e321088857041f"
+      },
+      "2311.16502v3|0": {
+        "qid": "mmlongdoc_141",
+        "h": "59f1bd28ac86cd078d675e8d7b4a17b21240f7dcaa5d3eeadcee02a429687f00"
+      },
+      "2311.16502v3|1": {
+        "qid": "mmlongdoc_208",
+        "h": "de0b654e69e3724223f9dfa2a4120a78cadaa0fca7c4dd30f8c84223fbea6fd8"
+      },
+      "2311.16502v3|2": {
+        "qid": "mmlongdoc_209",
+        "h": "da8e3f407711bfb6798d28ca65e2c072bc1a1057563cbd5aa75a80dfade6c161"
+      },
+      "2311.16502v3|3": {
+        "qid": "mmlongdoc_419",
+        "h": "8abd67209b21710d1c06803a541c80895a062de83fd977cd1ccee1c2f848581c"
+      },
+      "2311.16502v3|4": {
+        "qid": "mmlongdoc_420",
+        "h": "dbef085bc54ab737eba50592f8e098aa4a2183b576cfbac8bce31455e65d218a"
+      },
+      "2311.16502v3|5": {
+        "qid": "mmlongdoc_421",
+        "h": "8b63fd53878fa0df3f78d71fb20c21206cc5ee4de492b65337af7584a99ba2f9"
+      },
+      "2311.16502v3|6": {
+        "qid": "mmlongdoc_508",
+        "h": "8abef86c3a45bb2a537fb47e7697b9c2a4358ce703514bcd3da043ebbe481ae3"
+      },
+      "2311.16502v3|7": {
+        "qid": "mmlongdoc_509",
+        "h": "dd29cf535a953ba2ea0f4f3d0aad8a677f10f1ecbb7d37e62f2864402c2034e2"
+      },
+      "2311.16502v3|8": {
+        "qid": "mmlongdoc_870",
+        "h": "356fd8e27176d658facf13fc6481e89bf07a0f1b8c409a46f624777b1a8e71f0"
+      },
+      "2311.16502v3|9": {
+        "qid": "mmlongdoc_951",
+        "h": "ff5f11f61bb3c47c508a698a00f6e5c3261260aa2d59eedcb3010f92eb0ec268"
+      },
+      "2311.16502v3|10": {
+        "qid": "mmlongdoc_952",
+        "h": "837edd94113c6c780a8d47d40db7b0da0377aa44fd70aea973cd00193997235e"
+      },
+      "2312.04350v3|0": {
+        "qid": "mmlongdoc_152",
+        "h": "0488d8a6c4d46bfa23500a25ce892ab11b698a3aafc9f24307673e128b804796"
+      },
+      "2312.04350v3|1": {
+        "qid": "mmlongdoc_153",
+        "h": "143a6aef7050cde87f7061564e86078c32713d06c3f55d5dad0a82bfd4b0f0c6"
+      },
+      "2312.04350v3|2": {
+        "qid": "mmlongdoc_460",
+        "h": "bb7e114492a8db80c2544f8ef160a526b5b27aebde54c4fdbe6fd901c180f3c3"
+      },
+      "2312.04350v3|3": {
+        "qid": "mmlongdoc_461",
+        "h": "faa053ffb27eeb6eed13f34850fe5d5ec6d37896f9603907f8a298b84ae64228"
+      },
+      "2312.09390v1|0": {
+        "qid": "mmlongdoc_143",
+        "h": "4de0d1779efbd58f471efb64aed50ad4fc7ae4c61cae44fb234d1b856f4dffe6"
+      },
+      "2312.09390v1|1": {
+        "qid": "mmlongdoc_426",
+        "h": "eb362222f2e81806ea4142f28619801b0b560d8e9fe40bfe817eef4fd515d3f0"
+      },
+      "2312.09390v1|2": {
+        "qid": "mmlongdoc_427",
+        "h": "9863abda67de47bcb52a7e246a4dca4fefc5831777ed81cdebc1632bdc177a16"
+      },
+      "2312.09390v1|3": {
+        "qid": "mmlongdoc_954",
+        "h": "2f9d1b5a456535c1e367b36897376d6a4d5b3950b339f07e52ecc7d17fd4295b"
+      },
+      "2401.18059v1|0": {
+        "qid": "mmlongdoc_17",
+        "h": "eda99f7609aaac24e60085ba862068e8bed13c41bd003d4d8e5acefe0c9e788b"
+      },
+      "2401.18059v1|1": {
+        "qid": "mmlongdoc_856",
+        "h": "47d8b80c904be34ed8730cafdbd477a04d7e4f15cf60b1fc434c56eb0e999c15"
+      },
+      "2401.18059v1|2": {
+        "qid": "mmlongdoc_857",
+        "h": "97465ace19f99a69c848ac2bdc72251bb24067ca4a8f1c496816e4a528a211fd"
+      },
+      "2401.18059v1|3": {
+        "qid": "mmlongdoc_858",
+        "h": "5b5e4440777771599f721a7d31134b1fc906859c49dc82196553db998266ac45"
+      },
+      "2405.09818v1|0": {
+        "qid": "mmlongdoc_126",
+        "h": "ab788790782b97dbcfdfe928cfabb9b6b9b22bf5f53e945ffe64bfe63a62b2aa"
+      },
+      "2405.09818v1|1": {
+        "qid": "mmlongdoc_127",
+        "h": "48da56fa1e5cb7080204091827496d810430286e6ef0fc5a6fe8a2f0e592f087"
+      },
+      "2405.09818v1|2": {
+        "qid": "mmlongdoc_388",
+        "h": "7662bbce027e37c1361845d35aed219b6b677bfe95d781ca718ed20bfbb7824a"
+      },
+      "2405.09818v1|3": {
+        "qid": "mmlongdoc_389",
+        "h": "8d275fe1e07fea2ea80ac72edbdbdbc2d175e1b056c7555bb45ef2ab7eb2fc65"
+      },
+      "2405.09818v1|4": {
+        "qid": "mmlongdoc_933",
+        "h": "8739fa7c717ed316b1e85d61fcc2ef417ba378927e9d7412c055cac2ee0b5cf9"
+      },
+      "379f44022bb27aa53efd5d322c7b57bf|0": {
+        "qid": "mmlongdoc_194",
+        "h": "4beb5e70746e48c98948c60300410ce178724f8b93f38269f4635c05172b70f3"
+      },
+      "379f44022bb27aa53efd5d322c7b57bf|1": {
+        "qid": "mmlongdoc_648",
+        "h": "fc12416c022003d958a71d7ede655c27d5e29cd05ac79d290f98edc0eb3e6840"
+      },
+      "379f44022bb27aa53efd5d322c7b57bf|2": {
+        "qid": "mmlongdoc_865",
+        "h": "e7562e68f610d361e792ad43be238da90854d1b2ee1a086b381916140850c84c"
+      },
+      "379f44022bb27aa53efd5d322c7b57bf|3": {
+        "qid": "mmlongdoc_866",
+        "h": "9e929dceaa8d2943ef299d2b9dff12c366a8f484b82efc41625549c02e463528"
+      },
+      "52b3137455e7ca4df65021a200aef724|0": {
+        "qid": "mmlongdoc_8",
+        "h": "ca0cd4107edc145e5a8a56d8075a16e8993b03f1c6be033ebc7334f7275615e0"
+      },
+      "52b3137455e7ca4df65021a200aef724|1": {
+        "qid": "mmlongdoc_9",
+        "h": "954ec307a0b41f1847161c22d84960281f9119455884517c4d5e91f00f082045"
+      },
+      "52b3137455e7ca4df65021a200aef724|2": {
+        "qid": "mmlongdoc_10",
+        "h": "8f992721e068ac32dee1fddd93f2a338fb106541738cd9023e2578d7f2fd10c3"
+      },
+      "698bba535087fa9a7f9009e172a7f763|0": {
+        "qid": "mmlongdoc_45",
+        "h": "f4f79c0cdbd8bae36146bdaea4e7d63f39f40b7bf8fbdc82e570ecc0d49e8498"
+      },
+      "698bba535087fa9a7f9009e172a7f763|1": {
+        "qid": "mmlongdoc_224",
+        "h": "e7df9547c3b4d83b80ecd4acdcb9d57fd0b31afe4f9e1f47f95cd4e215a31d89"
+      },
+      "698bba535087fa9a7f9009e172a7f763|2": {
+        "qid": "mmlongdoc_225",
+        "h": "f200b902d7a184e860180982c847139bcebe25793ad8b3032729ec875937063f"
+      },
+      "698bba535087fa9a7f9009e172a7f763|3": {
+        "qid": "mmlongdoc_402",
+        "h": "2047326f8d75514a47d84d2077dd786c6df8626521b39ea00aeac1e961f0e897"
+      },
+      "698bba535087fa9a7f9009e172a7f763|4": {
+        "qid": "mmlongdoc_403",
+        "h": "9807fdef5dffe3ca105fb02bc1e19390a8a15366ec699e4f11721350e1d517b8"
+      },
+      "698bba535087fa9a7f9009e172a7f763|5": {
+        "qid": "mmlongdoc_404",
+        "h": "52dc9b97e3d523f5e9346a0e37d511eeca4e9caad6caabbe621daea957947753"
+      },
+      "698bba535087fa9a7f9009e172a7f763|6": {
+        "qid": "mmlongdoc_876",
+        "h": "d7440255740201f956d60977b9a1c6eb2a0c3aa41ad8508198907d69093570ce"
+      },
+      "698bba535087fa9a7f9009e172a7f763|7": {
+        "qid": "mmlongdoc_938",
+        "h": "c2ab2b62242af41830e006210f8c95c8897d3772b480d5720bebd964044befbd"
+      },
+      "7c3f6204b3241f142f0f8eb8e1fefe7a|0": {
+        "qid": "mmlongdoc_114",
+        "h": "c14d65b9b0d2a108379d8b78aae1a515022f4ddeed7a70e677eaf81fad7f1cfb"
+      },
+      "7c3f6204b3241f142f0f8eb8e1fefe7a|1": {
+        "qid": "mmlongdoc_795",
+        "h": "7e7669f04101985d5df6553eda3a6faae9819fc082e510f0a54685493ac9608d"
+      },
+      "7c3f6204b3241f142f0f8eb8e1fefe7a|2": {
+        "qid": "mmlongdoc_924",
+        "h": "80d0e6fb100530f31da9f2ec6c20370b7b0e9838e7980e52f9dd533e2ee013f8"
+      },
+      "ACTIVISIONBLIZZARD_2019_10K|0": {
+        "qid": "mmlongdoc_470",
+        "h": "37cac8e3ef471a7e758d4ca89adf5a882a88c99c6d4eb02e340b64d76d08da80"
+      },
+      "ACTIVISIONBLIZZARD_2019_10K|1": {
+        "qid": "mmlongdoc_579",
+        "h": "5eb056094358bc06b62ebcacf919926d0d60fe77cdde45a8448b532188b96e1a"
+      },
+      "ACTIVISIONBLIZZARD_2019_10K|2": {
+        "qid": "mmlongdoc_580",
+        "h": "132184dda78fb1fce83434c802effd78c5afca15ff6cae7c4603e1e3a29e4b3a"
+      },
+      "ACTIVISIONBLIZZARD_2019_10K|3": {
+        "qid": "mmlongdoc_581",
+        "h": "b694170b493ea9022cbac92edd3b4aaf7b6f5a1b50e53fead9cf5b3c7765bbe5"
+      },
+      "AMAZON_2017_10K|0": {
+        "qid": "mmlongdoc_485",
+        "h": "44955df558ca61dc136a9a3183a127be4e7f594bab8da727337ce7f5256cd1a1"
+      },
+      "AMAZON_2017_10K|1": {
+        "qid": "mmlongdoc_486",
+        "h": "2608d402ab426678c4f6cd052ae40c65ae2c0d8f3b5026a86ee3e89e8fced900"
+      },
+      "AMAZON_2017_10K|2": {
+        "qid": "mmlongdoc_487",
+        "h": "d84598de49d24abdef29c2b4a6b1afd2b35d8a47e2b3a28b2406a29ca0afd644"
+      },
+      "AMAZON_2017_10K|3": {
+        "qid": "mmlongdoc_604",
+        "h": "f4d80158734a619bc18996517c138065191ed581897d92ad3e2c83feec429777"
+      },
+      "AMAZON_2017_10K|4": {
+        "qid": "mmlongdoc_606",
+        "h": "b599e17f8307de77b218c7d7e5bcacc21b6863467b44681a2cd0fbd97c7dcd6a"
+      },
+      "AMAZON_2017_10K|5": {
+        "qid": "mmlongdoc_607",
+        "h": "32a25c4eef473d2eea1fc631eb453add02f0a5d1d3762baaa91ce6a20ded61cf"
+      },
+      "AMAZON_2017_10K|6": {
+        "qid": "mmlongdoc_609",
+        "h": "54fbb09f77bdde904f204f7d3dadbe02c380b9261800cc6e2ef90ecb356a7ff0"
+      },
+      "AMAZON_2017_10K|7": {
+        "qid": "mmlongdoc_610",
+        "h": "1bab5ab475c9e2b8590b991b643328fc86574420aa236829c00e7038dae0d60d"
+      },
+      "AMAZON_2017_10K|8": {
+        "qid": "mmlongdoc_612",
+        "h": "a1070ad5a5f0d3f61bd25dc22f4395041dcc7245e71815fb0a591254795641c8"
+      },
+      "AMAZON_2017_10K|9": {
+        "qid": "mmlongdoc_613",
+        "h": "21c36cb8829c5eea2c68fdafb0b5c8e46eab9ee540b3b0f568473c1e99b9c606"
+      },
+      "BESTBUY_2023_10K|0": {
+        "qid": "mmlongdoc_165",
+        "h": "39d005683e0ff656ce05d1bc0fa9ebbbe3a09422ebae80c891876ac4462c006a"
+      },
+      "BESTBUY_2023_10K|1": {
+        "qid": "mmlongdoc_488",
+        "h": "6a4f608fa8dac74165d9e2ca756687a1d6fcefd54de45eb55fee4ebbc6eddaa2"
+      },
+      "BESTBUY_2023_10K|2": {
+        "qid": "mmlongdoc_489",
+        "h": "07e106509fb9ec5426ed6c19bec074fa778d26be149ae680afc1f5a6f19f25eb"
+      },
+      "BESTBUY_2023_10K|3": {
+        "qid": "mmlongdoc_490",
+        "h": "32337801011bd7368d0ffcbb7a958f9fd8e427c5c7bc4ae9e022ada106d8d8aa"
+      },
+      "BESTBUY_2023_10K|4": {
+        "qid": "mmlongdoc_491",
+        "h": "e9f665f75c27cefafb2719caab1afdeaaea89a3baabb5c9ff5203b5501ce38fa"
+      },
+      "BESTBUY_2023_10K|5": {
+        "qid": "mmlongdoc_492",
+        "h": "4edfd140c5fb38b2b9904810b8c5636ace0f458dcd39b55572921cb40674d54d"
+      },
+      "BESTBUY_2023_10K|6": {
+        "qid": "mmlongdoc_616",
+        "h": "67590994890e26dcfd10132943ed3e959d361a201320cfe0d44705292cb7fe88"
+      },
+      "BESTBUY_2023_10K|7": {
+        "qid": "mmlongdoc_617",
+        "h": "01676e56fdda4376faf324061d7bb0446dd023ca501c10697a93df276421cd7c"
+      },
+      "BESTBUY_2023_10K|8": {
+        "qid": "mmlongdoc_618",
+        "h": "fc990844b766fe2ba94b39da3d04a5f7376deddc7b565f279a9cbb0cc4fa3a18"
+      },
+      "BESTBUY_2023_10K|9": {
+        "qid": "mmlongdoc_619",
+        "h": "e794cdf92eebd5262d276a65a30c4ec255549719202363eee39e2394d6bc33b5"
+      },
+      "BESTBUY_2023_10K|10": {
+        "qid": "mmlongdoc_620",
+        "h": "3d6888131f6e91fdd69037383d207b1e9ef90dff4d335195464598ede5896528"
+      },
+      "BESTBUY_2023_10K|11": {
+        "qid": "mmlongdoc_621",
+        "h": "17582eb33d60a442c158105a31a90a6a4756a19e1b0114c970566b36fea6ba0a"
+      },
+      "BESTBUY_2023_10K|12": {
+        "qid": "mmlongdoc_622",
+        "h": "1710c4135a389459fbf487cfd37041e4a649e6e59d443a18d0a90311baee091a"
+      },
+      "BESTBUY_2023_10K|13": {
+        "qid": "mmlongdoc_623",
+        "h": "4fefedf4b2e2d0a947f28c763f7786cf9e705f649daa42e096d42c245fd7cc3e"
+      },
+      "BESTBUY_2023_10K|14": {
+        "qid": "mmlongdoc_624",
+        "h": "982f8ad8b3aacfee369b8defca5da1a33ad3de0c8ab22d23d89b312f8e8c6699"
+      },
+      "BESTBUY_2023_10K|15": {
+        "qid": "mmlongdoc_625",
+        "h": "f7d77f3df8973c93729c88d2a56b1765e3eb1f7f1b778765e0edd63fa0c117a0"
+      },
+      "BRO-GL-MMONEY|0": {
+        "qid": "mmlongdoc_133",
+        "h": "31ca2da9186e65c9aad65c50f862614e59f12c27d807060ae6d10cd0e1072c84"
+      },
+      "BRO-GL-MMONEY|1": {
+        "qid": "mmlongdoc_134",
+        "h": "50498637501d406ab3aeebaa9ce343747f19a440221b5b236491665301c2fe39"
+      },
+      "BRO-GL-MMONEY|2": {
+        "qid": "mmlongdoc_135",
+        "h": "8a28a3b03aa9c60c8106614ccb4d8407c4e3160e010659d2b59d987e5793a7e5"
+      },
+      "BRO-GL-MMONEY|3": {
+        "qid": "mmlongdoc_394",
+        "h": "60df1b2fdfab3425b5be84185a3e11d65c4859d56c29fb1d54f5f79fbeacc6c3"
+      },
+      "BRO-GL-MMONEY|4": {
+        "qid": "mmlongdoc_935",
+        "h": "9904e61ba2c8e16647a90bdf9105fbf52c9f7d1b94f17a7a220431272ae5c8f5"
+      },
+      "Bergen-Brochure-en-2022-23|0": {
+        "qid": "mmlongdoc_28",
+        "h": "05593e064ed4352f527696a989b684da6f8d3fbc0ba5d069237a4c0272994d16"
+      },
+      "Bergen-Brochure-en-2022-23|1": {
+        "qid": "mmlongdoc_187",
+        "h": "27c404c24e4d3249cce31361ed66172ade48102bf925ec7f2e7727ff8719ef91"
+      },
+      "Bergen-Brochure-en-2022-23|2": {
+        "qid": "mmlongdoc_188",
+        "h": "923b0bdae4abfb3cb1dff5464f964f001d01c7f169c1c978884e9c6ac4c70a39"
+      },
+      "Bergen-Brochure-en-2022-23|3": {
+        "qid": "mmlongdoc_189",
+        "h": "5400d7b071bc742cb5ff103944cddd558471f9296c33678498fbf0af958b2271"
+      },
+      "COSTCO_2021_10K|0": {
+        "qid": "mmlongdoc_471",
+        "h": "7d1abddd4b6dafa31d3e86b1f73844ec8b5573660f349052b2fca22f6d2d45c0"
+      },
+      "COSTCO_2021_10K|1": {
+        "qid": "mmlongdoc_472",
+        "h": "7304516c0885a8a634608c9a3be4812b6a8d51bbe1ba754887a1d10c98a2e4ff"
+      },
+      "COSTCO_2021_10K|2": {
+        "qid": "mmlongdoc_473",
+        "h": "6767ec77472e50d4e9e435a148fcb1b76d4ea61d5f7aa3b6aea6fb0de0e23bb7"
+      },
+      "COSTCO_2021_10K|3": {
+        "qid": "mmlongdoc_474",
+        "h": "2263ba766b08a79760714787efc60751f1e55ddc19be8f75f81df8d32d6b46c1"
+      },
+      "COSTCO_2021_10K|4": {
+        "qid": "mmlongdoc_475",
+        "h": "cee1b5c1505bc84b39cd85f6557b79505673ade23f4ec3929930cd7363ae6a38"
+      },
+      "COSTCO_2021_10K|5": {
+        "qid": "mmlongdoc_476",
+        "h": "93485baa2eea9836fdeb6874422da2015d7fcde74258502936cfb6b2328b58a0"
+      },
+      "COSTCO_2021_10K|6": {
+        "qid": "mmlongdoc_477",
+        "h": "57dbde211eac869c0eed8b8831248c98f402cdc3730496e0fb7b16bc60eb53c1"
+      },
+      "COSTCO_2021_10K|7": {
+        "qid": "mmlongdoc_478",
+        "h": "13ce3e1be938ad41ddc3b6c888c661d1835783d9538782f99a3837e620dcf38c"
+      },
+      "COSTCO_2021_10K|8": {
+        "qid": "mmlongdoc_479",
+        "h": "60317818e0c3e2fdddcc7805be7d91316323db2a6cfbaf629ea7b38590cfe60e"
+      },
+      "COSTCO_2021_10K|9": {
+        "qid": "mmlongdoc_480",
+        "h": "56bed1c5731bb40ff0ab935cb9d2f74d64895c46f7fc45737f4019eb59c8ac7d"
+      },
+      "COSTCO_2021_10K|10": {
+        "qid": "mmlongdoc_583",
+        "h": "fecf19ba5237983ddc14f4dde824f335cc8e80342dbeb46fb4fea66b1a958190"
+      },
+      "COSTCO_2021_10K|11": {
+        "qid": "mmlongdoc_584",
+        "h": "d66eff4ffa0277825774baa3acd63048c54407b7b742364b5ab08bfe20133d4a"
+      },
+      "COSTCO_2021_10K|12": {
+        "qid": "mmlongdoc_585",
+        "h": "0bb3d8feeba774925f1fbd3a0f978a0635a3660b3a793350b981fb7d49301e08"
+      },
+      "COSTCO_2021_10K|13": {
+        "qid": "mmlongdoc_586",
+        "h": "dbf215aec303c27856b75b60a468e8a8f33f5f30e75796174fb7af16340b6fd2"
+      },
+      "COSTCO_2021_10K|14": {
+        "qid": "mmlongdoc_587",
+        "h": "c3a496cf5fb60e5585307c9f28ceb1d8669476e8386e7d0c90392cdae5459f3a"
+      },
+      "Independents-Report|0": {
+        "qid": "mmlongdoc_3",
+        "h": "4e81acc7b25b9c022b0a45f50c1e09e05a4f75237e2756502096df9b29ea055d"
+      },
+      "Independents-Report|1": {
+        "qid": "mmlongdoc_168",
+        "h": "8be651d10d5bd7d4c440e69110ce04f9643638e8b398fd2788de70789ae5b0e6"
+      },
+      "Independents-Report|2": {
+        "qid": "mmlongdoc_169",
+        "h": "ed7d2041d770c1018109a3294d6e56d41ebae7f61b18876a356d30a63d27d29b"
+      },
+      "Independents-Report|3": {
+        "qid": "mmlongdoc_495",
+        "h": "e9497ee842427ac6ab282f74099e7d0faf0e093706545ead6211db1e72b51d54"
+      },
+      "Macbook_air|0": {
+        "qid": "mmlongdoc_41",
+        "h": "8c1f6e4aa4f4f783092e86c1af89528223563d84dab3d330d04f7c434b27dd5e"
+      },
+      "Macbook_air|1": {
+        "qid": "mmlongdoc_42",
+        "h": "ab317c615b6476bef867a40aba9b488c0242fbdb35b3cc3f210dfa0ac535939e"
+      },
+      "Macbook_air|2": {
+        "qid": "mmlongdoc_213",
+        "h": "544422548579f764f2e6d38030fd10ff1d2dfb57388413bfb03caeff88dd8a5b"
+      },
+      "Macbook_air|3": {
+        "qid": "mmlongdoc_871",
+        "h": "cef97f19b892e2759b324f150bb7f4936f264509fea4593364832efbad1f42a5"
+      },
+      "Macbook_air|4": {
+        "qid": "mmlongdoc_872",
+        "h": "72690eb91c15bfabc1565b1c5201fea589ff33e958b6287bdf28ddad77635cf7"
+      },
+      "Macbook_air|5": {
+        "qid": "mmlongdoc_873",
+        "h": "28b4452b861d7fc0507870c16643c85d38228f6cb93ce2f09b4f4ccfcebccf59"
+      },
+      "NETFLIX_2015_10K|0": {
+        "qid": "mmlongdoc_163",
+        "h": "6acc5b0e56a783e63cf40b4e49e63730f3917da13b49aafd800f94e03f9c77be"
+      },
+      "NETFLIX_2015_10K|1": {
+        "qid": "mmlongdoc_481",
+        "h": "712b713bafd990855754e243a3ece5108a17f2b5bfd2af5445538498804148cf"
+      },
+      "NETFLIX_2015_10K|2": {
+        "qid": "mmlongdoc_482",
+        "h": "968faea2eef873b70b5b92b3ef8b8435c4f83999c2bf8fa2684dc35647493854"
+      },
+      "NETFLIX_2015_10K|3": {
+        "qid": "mmlongdoc_483",
+        "h": "06f6ab56b5100c422b2da1d5ac3f0df1eed7a62134a757e3e15e47ffcfac3ea1"
+      },
+      "NETFLIX_2015_10K|4": {
+        "qid": "mmlongdoc_588",
+        "h": "6ba2757985437f2fefd70e6e0faa5e0eac92ba059c4fb565f2ebadbef01d8ab5"
+      },
+      "NETFLIX_2015_10K|5": {
+        "qid": "mmlongdoc_589",
+        "h": "df85e3ccf603240cbd74c43b4b217a8dec5ea8c5a0a71059a0ae66c465f2f195"
+      },
+      "NETFLIX_2015_10K|6": {
+        "qid": "mmlongdoc_590",
+        "h": "3a942e7a2fc3ed9c1ab641983c675fe8b204824ad3d786950825557505327ffa"
+      },
+      "NETFLIX_2015_10K|7": {
+        "qid": "mmlongdoc_591",
+        "h": "cc7c4a1cd2d82206616c0a8932a886c0f9a2c32e4f10679fa7fe8f3cced52f44"
+      },
+      "NETFLIX_2015_10K|8": {
+        "qid": "mmlongdoc_592",
+        "h": "16e4614f149c1b7861570cfc017c35aae2613547969cae68dffcba00ecba0df5"
+      },
+      "NETFLIX_2015_10K|9": {
+        "qid": "mmlongdoc_593",
+        "h": "3d58219fbaab0a917fda05a6c6a5a3da30995ac1665bee693a8ddbafe905bb16"
+      },
+      "NETFLIX_2015_10K|10": {
+        "qid": "mmlongdoc_594",
+        "h": "519451282327e3a079a81d2bf75e91bc093f19e059f1e4d23b1415d2561cdb30"
+      },
+      "NETFLIX_2015_10K|11": {
+        "qid": "mmlongdoc_595",
+        "h": "e4c481a71dc24a9ec991a5ff0a5b7ede86acc38ae52863f98a868031baf4ce2c"
+      },
+      "NIKE_2021_10K|0": {
+        "qid": "mmlongdoc_484",
+        "h": "ae5da4e05876b2682dc37536565b78a81110d9adaa72927bd8d54d85cde9ca50"
+      },
+      "NIKE_2021_10K|1": {
+        "qid": "mmlongdoc_596",
+        "h": "769374a70c33f6a70d3172e72dea5333abf99da7535df6c6f2a2d964e0547e3b"
+      },
+      "NIKE_2021_10K|2": {
+        "qid": "mmlongdoc_597",
+        "h": "be4cc708d9819b760fa54290d8a79c576961d8edf56a7aaf7610fafc36fc797d"
+      },
+      "NIKE_2021_10K|3": {
+        "qid": "mmlongdoc_598",
+        "h": "ebea4fb4e3af9a3f582c199394bd7e4e503e7f68a130cdb04ce64889b6644d00"
+      },
+      "NIKE_2021_10K|4": {
+        "qid": "mmlongdoc_599",
+        "h": "4b7b41f9c5cf1c0d3a6e810ffcbc850a6933c6c21a23402b39b9a806a4997ee0"
+      },
+      "NIKE_2021_10K|5": {
+        "qid": "mmlongdoc_600",
+        "h": "0ed66149a25546a54886179813e3b26a01d0290ae4f917d47adac0bdef0326b6"
+      },
+      "NIKE_2021_10K|6": {
+        "qid": "mmlongdoc_601",
+        "h": "90c124d703e65d897204754212aacbbebfef661cad11f9f76afd10ef8bd65502"
+      },
+      "NIKE_2021_10K|7": {
+        "qid": "mmlongdoc_602",
+        "h": "7570ad3bd366ccb090616d46a0675cf9bd24a69ca12c641508442ada7dcfadd0"
+      },
+      "NIKE_2021_10K|8": {
+        "qid": "mmlongdoc_603",
+        "h": "4f185ab10583e3ffaef7e8079fa3e1ef65d195f05bb4752528dc47535fe529e2"
+      },
+      "NUS-Business-School-BBA-Brochure-2024|0": {
+        "qid": "mmlongdoc_465",
+        "h": "2921a51147699d8f7c2b323c59dd626b01d8e700e4a760e1af7964318366df87"
+      },
+      "NUS-Business-School-BBA-Brochure-2024|1": {
+        "qid": "mmlongdoc_466",
+        "h": "e0086a613a23547a4c362fcb2d0bb84402ba8101be4cb92c2258795af53e2ad2"
+      },
+      "NUS-Business-School-BBA-Brochure-2024|2": {
+        "qid": "mmlongdoc_467",
+        "h": "a142248a6d9013e01f63315219a5c6ac591a0d5353ff11c2e30d35ea0a20b0e2"
+      },
+      "PG_20.07.30_U.S.-Views-China_final|0": {
+        "qid": "mmlongdoc_146",
+        "h": "5e328b96855ab165edea72ed42d3222d6f7d2bf31f3bd750423d4a13979affce"
+      },
+      "PG_20.07.30_U.S.-Views-China_final|1": {
+        "qid": "mmlongdoc_444",
+        "h": "e1c7d6fffd73ccfc5a26b66688194506e9ec219abbb13f875e0a0769af503b69"
+      },
+      "PG_20.07.30_U.S.-Views-China_final|2": {
+        "qid": "mmlongdoc_572",
+        "h": "38392df8866fd70885c4e00cd20800dc6e93589e94643261309c490b7329dabd"
+      },
+      "PG_20.07.30_U.S.-Views-China_final|3": {
+        "qid": "mmlongdoc_573",
+        "h": "1c8e332d2b17c3430ae55e7fb7897e67c04b29a4ae4026449717dc6aab450531"
+      },
+      "PG_20.07.30_U.S.-Views-China_final|4": {
+        "qid": "mmlongdoc_574",
+        "h": "9f5fa159d473a9bc51e798cdbc644afb3a4f8697d6e01eeefbab8dcf583fac84"
+      },
+      "PG_2020.03.09_US-Germany_FINAL|0": {
+        "qid": "mmlongdoc_501",
+        "h": "aa12c4be01313b9ed30914c9030d6b7ffc5527284386d7da654b63f3691ef210"
+      },
+      "PG_2020.03.09_US-Germany_FINAL|1": {
+        "qid": "mmlongdoc_502",
+        "h": "ef5fdcfc8a3514af0180136c4c9b99ce687f5ac9a3ee6ea5a890818df2edb3aa"
+      },
+      "PG_2020.03.09_US-Germany_FINAL|2": {
+        "qid": "mmlongdoc_503",
+        "h": "e414e3774fb66cc79cbfbd2a278a7b222f4e84bfdebde89df0dea5e9c149c1c2"
+      },
+      "PG_2020.03.09_US-Germany_FINAL|3": {
+        "qid": "mmlongdoc_864",
+        "h": "e0f015d9d6fa32baf1d2c2b06d39252fcfe8469934428cebfc27b1115e719619"
+      },
+      "PH_2016.06.08_Economy-Final|0": {
+        "qid": "mmlongdoc_0",
+        "h": "f2718d24858d222ac4bad17b7391283f047822294b77442a9acc88d1bf506631"
+      },
+      "PH_2016.06.08_Economy-Final|1": {
+        "qid": "mmlongdoc_1",
+        "h": "1f771828876b23fd5d4917327a519fad27276ec2475666de1723ba8a274fc5a8"
+      },
+      "PH_2016.06.08_Economy-Final|2": {
+        "qid": "mmlongdoc_2",
+        "h": "5bb097c342959e7a4bf695fcf0c800c24ef6c3c42d0b43eb19d28bf1f68366f9"
+      },
+      "PH_2016.06.08_Economy-Final|3": {
+        "qid": "mmlongdoc_166",
+        "h": "e2f169352e1ff0825a9a0f3dbf7a4845d83960a7f0d521ca2b3333cbab54a4e5"
+      },
+      "PH_2016.06.08_Economy-Final|4": {
+        "qid": "mmlongdoc_167",
+        "h": "dd94cda20299edca6dfb385de2e905f1060d4db3195ebb484d1661d351107b41"
+      },
+      "PI_2017.10.04_Automation_FINAL|0": {
+        "qid": "mmlongdoc_396",
+        "h": "911184638544d54216910438d938ce8fbf2d2ca652a106fdc08364144c55ccdb"
+      },
+      "PI_2017.10.04_Automation_FINAL|1": {
+        "qid": "mmlongdoc_397",
+        "h": "6b503e3f9443ee3b8e9875fc1f8c05c4bcffe4493956293717352f33d60f353d"
+      },
+      "PI_2017.10.04_Automation_FINAL|2": {
+        "qid": "mmlongdoc_566",
+        "h": "6017f75017cd43c744692d2d15082c0a326eec43d4ac645dbd9f111323e49ba9"
+      },
+      "PI_2017.10.04_Automation_FINAL|3": {
+        "qid": "mmlongdoc_567",
+        "h": "b431ec35927c9570b4efff55e14bc38e87e4dad5da1a5d1273068bbbbd88c693"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|0": {
+        "qid": "mmlongdoc_523",
+        "h": "c70f8bfa85ec76209aa8ceb8ba747422fdabb615a7aa5e9452d58abec8479d1a"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|1": {
+        "qid": "mmlongdoc_524",
+        "h": "5223cb0340df2dda639725c89594e9959f4a8827c8126b3585216c255938eb1d"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|2": {
+        "qid": "mmlongdoc_525",
+        "h": "80e4980c6f240f7e7a1c1515debb244d21e24f3a9729d27e4350daa263db6336"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|3": {
+        "qid": "mmlongdoc_526",
+        "h": "4ee627249ae4f53a933c42b2aa2080eff7294ab3ed1c7ff41ec040e48f3fec58"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|4": {
+        "qid": "mmlongdoc_527",
+        "h": "b1063dce709ef21e54ed6ed745343252fc13962a57c15bdb2d06bafa635c6de3"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|5": {
+        "qid": "mmlongdoc_528",
+        "h": "28e6a1e240c34f09ae913610ae5f9768eac72078eeb1e3800f9fc40006bb10c2"
+      },
+      "PP_2019.01.17_Trump-economy_FINAL2|6": {
+        "qid": "mmlongdoc_529",
+        "h": "71c9d4967a9be038ccc19ad53fb28845344f17331f1d96b8aa2fc0c0c959ba0b"
+      },
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1|0": {
+        "qid": "mmlongdoc_364",
+        "h": "d98b6e45fe3bbbfd37cb33f0c83a6927d534dccef17ebbc31e91901c644f9a85"
+      },
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1|1": {
+        "qid": "mmlongdoc_365",
+        "h": "3f75152e5793a1e5c13b3c84f41c47b56cd29674322c0c7777725fdbdfcb71f6"
+      },
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1|2": {
+        "qid": "mmlongdoc_366",
+        "h": "32aeb957faa5b99781810edcf4a60231970a0e6b4e10b6e57a0f5444220a9f7e"
+      },
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1|3": {
+        "qid": "mmlongdoc_367",
+        "h": "67a9aa5dc681c403bad6508bcfd5d9107ce38794702bb5da95108cd117ae8088"
+      },
+      "PP_2020.08.06_COVID-19-Restrictions_FINAL-1|4": {
+        "qid": "mmlongdoc_923",
+        "h": "23cf24d6c32df3484f76c0167202f2dfcce1fa4d3e4ce0317e65924a153f8dc2"
+      },
+      "PP_2021.04.22_voting-access_REPORT|0": {
+        "qid": "mmlongdoc_145",
+        "h": "80425f992cbaa2ec84e6e947d528fd4549d2e403ca094f7270628272f8217fea"
+      },
+      "PP_2021.04.22_voting-access_REPORT|1": {
+        "qid": "mmlongdoc_570",
+        "h": "ab072e8ab6c1f6f4c40780ee8f815d90f1dd2c068ff7a63245ddf038eb00553e"
+      },
+      "PP_2021.04.22_voting-access_REPORT|2": {
+        "qid": "mmlongdoc_571",
+        "h": "aa17f8a9119a273debada4a858bfe3a7de25c80c6ff3268d74edabbc987fc4c8"
+      },
+      "PRE_2022.09.29_NSL-politics_REPORT|0": {
+        "qid": "mmlongdoc_70",
+        "h": "1cd26b7e74d7cddef1bcdc04da06f47f08a0e2cc4046080da216f4e62ad7f08d"
+      },
+      "PRE_2022.09.29_NSL-politics_REPORT|1": {
+        "qid": "mmlongdoc_71",
+        "h": "efe2f3108da853483a5583f6edbb33fd385cf109aa0f704caf29eb6a4cd3a5e1"
+      },
+      "PRE_2022.09.29_NSL-politics_REPORT|2": {
+        "qid": "mmlongdoc_551",
+        "h": "8fe8776d8332839857470bf317ea2ab97bcbfa36d0352a77eb8620dd8e96f08d"
+      },
+      "PRE_2022.09.29_NSL-politics_REPORT|3": {
+        "qid": "mmlongdoc_905",
+        "h": "2607dbb752fb469bf362755f15c1d320f9881439fc47eef5491dabf3a829ae33"
+      },
+      "PWC_opportunity_of_lifetime|0": {
+        "qid": "mmlongdoc_144",
+        "h": "92b715a6a90bc7a12b1dfe3bc0a0e1569a3ff447f4bb4e0b931d47c5f9d4525f"
+      },
+      "PWC_opportunity_of_lifetime|1": {
+        "qid": "mmlongdoc_441",
+        "h": "99a81102f8137c614c58b3a24aa6326e87ab3fdb2dab1ceb17062e0609245bdc"
+      },
+      "PWC_opportunity_of_lifetime|2": {
+        "qid": "mmlongdoc_442",
+        "h": "4ac99e2c430757d012a559053bc0e12d15531b7af30e3e67fbdd70f8de1d7ad7"
+      },
+      "PWC_opportunity_of_lifetime|3": {
+        "qid": "mmlongdoc_443",
+        "h": "5e534fe26ddba2297874eb471abe071ed89594b298ca93dcdeb598d157b32da4"
+      },
+      "PWC_opportunity_of_lifetime|4": {
+        "qid": "mmlongdoc_957",
+        "h": "507fd9dd64614d78ffb6473913cc151def5889a82ccf988350bb80344fda4026"
+      },
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017|0": {
+        "qid": "mmlongdoc_68",
+        "h": "00529ea9129223f8face67bd2a377a50d304bce6410bd5edc4f8c20171bbf5b9"
+      },
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017|1": {
+        "qid": "mmlongdoc_69",
+        "h": "e26e667400f566fd613dae7dbafe658ccdf69644d01428ff1794f498a44645a8"
+      },
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017|2": {
+        "qid": "mmlongdoc_307",
+        "h": "1f284da0ef64999939a9a9c7e49a844f18adb0fa5e41c8cccffafd5a3915788f"
+      },
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017|3": {
+        "qid": "mmlongdoc_308",
+        "h": "ab434d0c5b4a9cc4b4f6be29f7f0a0ae35aae11dc21ef97e3245a5869bea3ed0"
+      },
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017|4": {
+        "qid": "mmlongdoc_549",
+        "h": "830832606a2fc6ba6bc3d11f4126215dcdb5d8237e41b5a5c0e0aea347a887fb"
+      },
+      "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017|5": {
+        "qid": "mmlongdoc_550",
+        "h": "488e05743502f7de00881460839a3a9673bead5e18a2e44324ae649fcc0b3677"
+      },
+      "SAO-StudentSupport_Guidebook-Content|0": {
+        "qid": "mmlongdoc_156",
+        "h": "c5d9320816c19796fa856aebddd9d78eeb93faabf1fdfb20a2d3127483653085"
+      },
+      "SAO-StudentSupport_Guidebook-Content|1": {
+        "qid": "mmlongdoc_157",
+        "h": "eaf09e865b20c9f8e6c7239ce5bdfda2a862630ad587836c5ddab2ddb8aa6126"
+      },
+      "SAO-StudentSupport_Guidebook-Content|2": {
+        "qid": "mmlongdoc_158",
+        "h": "f8e1610e147f2ae92eff5a6d9669c0d313e3119a427fefaaf9a00a0de62f2c49"
+      },
+      "SAO-StudentSupport_Guidebook-Content|3": {
+        "qid": "mmlongdoc_159",
+        "h": "c7a3655907eb1c9f1f77a0c03c9f6e63c086f3f38b36e4b520addaa96f38bf1e"
+      },
+      "SAO-StudentSupport_Guidebook-Content|4": {
+        "qid": "mmlongdoc_462",
+        "h": "5d2b3f7d5cb2c75358f0bda35e01e5223e0094f8db69ce369f585437c6bc4bb9"
+      },
+      "StudentSupport_Guidebook|0": {
+        "qid": "mmlongdoc_87",
+        "h": "743dd5f201e81fb7cfe98a4736c44ede0d1137b0231f8d17f04a39720cf8b203"
+      },
+      "StudentSupport_Guidebook|1": {
+        "qid": "mmlongdoc_88",
+        "h": "d977de1d22d5cc7723a13bd0b20c6c3c1c12784edddeb3486b9c128542d6cbbf"
+      },
+      "StudentSupport_Guidebook|2": {
+        "qid": "mmlongdoc_320",
+        "h": "14dcb373e7b8d67a122202d8a908653d081e9bb248818b93e0e182b56d2de92a"
+      },
+      "StudentSupport_Guidebook|3": {
+        "qid": "mmlongdoc_321",
+        "h": "dbd3d6ec3c463ee08a41fab7a7fc2716f57f12cbbcfb733f615dfd00d49e5867"
+      },
+      "StudentSupport_Guidebook|4": {
+        "qid": "mmlongdoc_907",
+        "h": "be6cc4d3b8dc3f0c4ee8c35eae53ecd3af23e733620fb2baf99103a98713b7c2"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|0": {
+        "qid": "mmlongdoc_95",
+        "h": "c366aa3b57e836b41a97c011aa72ff316f5c667cb03b9a2701d5c60ba1e2cd3c"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|1": {
+        "qid": "mmlongdoc_96",
+        "h": "772af6b4c07636421feeb56965fc33a5158e9452bdbb490823f36f3f8986115d"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|2": {
+        "qid": "mmlongdoc_97",
+        "h": "f5afd80389f86aad8cecbf6c345c544a3fe322d300847d1578b3d5edd9831ade"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|3": {
+        "qid": "mmlongdoc_98",
+        "h": "d73310968b787098c9ae6af222b6c68ab5c48abfad4441b111e58ddc241ea52a"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|4": {
+        "qid": "mmlongdoc_329",
+        "h": "0b259c1718d219a99c953a5246690f8fc55f6e65a7f0779c66ef4fbee971f23c"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|5": {
+        "qid": "mmlongdoc_766",
+        "h": "35e38bd9001ab8918f66ea0cb4fc1c1a2f7c84bb579cac32b618e81bcaca8742"
+      },
+      "a5879805d70c854ea4361e43a84e3bb2|6": {
+        "qid": "mmlongdoc_910",
+        "h": "881c97a340f512613b3e327a6855b6b74aad2ef100ab7dab8b4f50f94704d212"
+      },
+      "afe620b9beac86c1027b96d31d396407|0": {
+        "qid": "mmlongdoc_57",
+        "h": "85a58468dcbc2d9c4d56d883339cd31f6591f1b62abe535475fa85b201f81621"
+      },
+      "afe620b9beac86c1027b96d31d396407|1": {
+        "qid": "mmlongdoc_263",
+        "h": "145ef97e8e8ab699b9e3e39a3469258a735439432ea0ab83cd9ee8917b706ff6"
+      },
+      "afe620b9beac86c1027b96d31d396407|2": {
+        "qid": "mmlongdoc_264",
+        "h": "35ae38aec1290d97d6e1db6797e13d327864ceb6ad3ae335580e98f38e53ae26"
+      },
+      "afe620b9beac86c1027b96d31d396407|3": {
+        "qid": "mmlongdoc_265",
+        "h": "24efe090364a229efd0baa8f4775a02c05f2e18a8abc0a2e464714a36e801db3"
+      },
+      "afe620b9beac86c1027b96d31d396407|4": {
+        "qid": "mmlongdoc_266",
+        "h": "50b739689242e5d4b0a42036fe923f09ad5e6da52ce6aa173799b9ec7802be00"
+      },
+      "afe620b9beac86c1027b96d31d396407|5": {
+        "qid": "mmlongdoc_536",
+        "h": "bc99a1db31596951a43ff59df214fd72cc846028822db55ee43957288b0ab11f"
+      },
+      "afe620b9beac86c1027b96d31d396407|6": {
+        "qid": "mmlongdoc_537",
+        "h": "24e9805c50e8c83e0d53feed787804769b41422e95349c4d733847aff754f6b2"
+      },
+      "afe620b9beac86c1027b96d31d396407|7": {
+        "qid": "mmlongdoc_891",
+        "h": "44eb38c76238a508437903f67cf84397676bc85d798381d014901d6b7b90bfcf"
+      },
+      "afe620b9beac86c1027b96d31d396407|8": {
+        "qid": "mmlongdoc_892",
+        "h": "2120611bebd86074f340eb87575431f74348ed0b90bf48fc7d4964efcd2496de"
+      },
+      "afe620b9beac86c1027b96d31d396407|9": {
+        "qid": "mmlongdoc_893",
+        "h": "d613ed28c72f097d2e57e355220a34cabfbfb51871d5b160cd8065257377c5b2"
+      },
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95|0": {
+        "qid": "mmlongdoc_78",
+        "h": "9ab4485b90cbfbece676ba4c91394196a8e23a8b54f7b336cd7db681a7e8808c"
+      },
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95|1": {
+        "qid": "mmlongdoc_79",
+        "h": "7edc66511746b63e475be921c5b65712c07cf8c3ae95ac709357a4c9deaea26d"
+      },
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95|2": {
+        "qid": "mmlongdoc_80",
+        "h": "d9478f23c25b3d984086e1314bb97fe41b48e9e788bb942025e5635020a3b1fc"
+      },
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95|3": {
+        "qid": "mmlongdoc_81",
+        "h": "d4fa99568a2ec06c8037259f5c6bde613194988e558fc71aba105eedad6039b3"
+      },
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95|4": {
+        "qid": "mmlongdoc_316",
+        "h": "8a5021e87c2a9619ad88bf52b91457eb4db1509556b954689475682124060893"
+      },
+      "amb-siteaudits-ds15-150204174043-conversion-gate01_95|5": {
+        "qid": "mmlongdoc_317",
+        "h": "d5f6b2dadececf6bd8ee7e404fb4e25865d280109291299d12fd218ae88caec5"
+      },
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95|0": {
+        "qid": "mmlongdoc_38",
+        "h": "3e1559280975ef444033630275a88978718199b2748561056bbfb743d348124e"
+      },
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95|1": {
+        "qid": "mmlongdoc_39",
+        "h": "f3be16c2e8ef6d7dc0252bb6d48bf14ee1c56b1e1f553e595b30137ec0300585"
+      },
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95|2": {
+        "qid": "mmlongdoc_207",
+        "h": "2a7acc8db74d1ac3ed78d5eefad91fb2ab4a60a16c32e72db31220ea58c81c60"
+      },
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95|3": {
+        "qid": "mmlongdoc_506",
+        "h": "7abe058278306d7f459c2d1089c60d57416ff0904859c054dc28439367259805"
+      },
+      "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95|4": {
+        "qid": "mmlongdoc_507",
+        "h": "6623c6231e7f1075de9b25d01ef8f4ff24a65bee26dee34c5130549074b32141"
+      },
+      "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95|0": {
+        "qid": "mmlongdoc_36",
+        "h": "914d5e98007f8d6765421512461d2084abc19414b07dde52729bc8da57481446"
+      },
+      "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95|1": {
+        "qid": "mmlongdoc_202",
+        "h": "4cfd2fe8fc24a825bb60fa531499c70be56f73fbb123ac5d7574b3cb98d53e59"
+      },
+      "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95|2": {
+        "qid": "mmlongdoc_203",
+        "h": "5f7e0f5d1d7b8f85550726a7a7fc0daa95bfe7b7218bc55b0a7646755955f966"
+      },
+      "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95|3": {
+        "qid": "mmlongdoc_868",
+        "h": "7f8bc6a456ae677fe437c5a3d2d568afa2a35343cdc776ab472b253637ad6a03"
+      },
+      "bariumswallowpresentation-090810084400-phpapp01_95|0": {
+        "qid": "mmlongdoc_102",
+        "h": "0d827951bf79f0f3484ecbcad93b881157f830b29c45d1e6aae97cd23379469b"
+      },
+      "bariumswallowpresentation-090810084400-phpapp01_95|1": {
+        "qid": "mmlongdoc_103",
+        "h": "1715cdb862c70b455edcda48cba9b8b74c25df3e9758c49fb0eb3c2730f2dd43"
+      },
+      "bariumswallowpresentation-090810084400-phpapp01_95|2": {
+        "qid": "mmlongdoc_333",
+        "h": "0f2c0bffc5cc32a9e8c30cde3faac16edbbdc4cec0684fe8d4f7ccd31112c9e5"
+      },
+      "bariumswallowpresentation-090810084400-phpapp01_95|3": {
+        "qid": "mmlongdoc_334",
+        "h": "f092662d36d9017baed831244921721415a8f479c2e57c665e6b112e1b40d20c"
+      },
+      "bariumswallowpresentation-090810084400-phpapp01_95|4": {
+        "qid": "mmlongdoc_335",
+        "h": "b747a7d85c7bda356c18ab2d302eaabaf92d7ff4545801412cbdad0e1daf2952"
+      },
+      "bariumswallowpresentation-090810084400-phpapp01_95|5": {
+        "qid": "mmlongdoc_337",
+        "h": "1a23368f7f75bb6f7a80a04ebae645f99dd61662bd38e4aec33095a78623dd76"
+      },
+      "bdf54dxa|0": {
+        "qid": "mmlongdoc_248",
+        "h": "2ef397d5b7e6761eb462ef3cf55a6b7129c0a852237e7606151a77c1e7bad84d"
+      },
+      "bdf54dxa|1": {
+        "qid": "mmlongdoc_249",
+        "h": "427bb6c9320c3efa4b92e32c20f8045e77e971aad90a1dba63ac0d68ed97f55a"
+      },
+      "bdf54dxa|2": {
+        "qid": "mmlongdoc_250",
+        "h": "5472fd3163d8616dee647609d2383fabea2af5e8517927a4323881152270d704"
+      },
+      "bdf54dxa|3": {
+        "qid": "mmlongdoc_251",
+        "h": "2ed206269b1795f0c805d8bb6d2094d5525b60d23da407335b68cfc9538b3c31"
+      },
+      "bdf54dxa|4": {
+        "qid": "mmlongdoc_252",
+        "h": "af6fcded2e1e36f0ae64e67e2f46b55ba0019eb6e80fe4b734f4e0085fa9296e"
+      },
+      "bdf54dxa|5": {
+        "qid": "mmlongdoc_253",
+        "h": "268ae22a5505f536e3834d2e0f43597349a99a4e099328e35ee4bff421c08cc0"
+      },
+      "camry_ebrochure|0": {
+        "qid": "mmlongdoc_302",
+        "h": "6382ab67ebb0b38f01024c009f72445dffde9c493fe1962a66eae4e0c36c89f7"
+      },
+      "camry_ebrochure|1": {
+        "qid": "mmlongdoc_303",
+        "h": "e47a5989bfff1a5525b3d58e421880d0383b4ba548147dd4985f426d61df2368"
+      },
+      "camry_ebrochure|2": {
+        "qid": "mmlongdoc_304",
+        "h": "0e020d2f6400389bf8fd4b79ca10282f0817ffb61d35eaffcb43038061f58c16"
+      },
+      "camry_ebrochure|3": {
+        "qid": "mmlongdoc_903",
+        "h": "ea1a9ac298a4efe5b954a091f17dfd233c44203f466e6c2b2afc2f48c8cecdc9"
+      },
+      "competitiveoutcomes-091006065143-phpapp01_95|0": {
+        "qid": "mmlongdoc_338",
+        "h": "e0282b1e3339509087b5a4b059ec3ec1d7a328aa76d243c616665650567c5152"
+      },
+      "competitiveoutcomes-091006065143-phpapp01_95|1": {
+        "qid": "mmlongdoc_339",
+        "h": "b60710b89ecfcfb8492a45ba00e58b024e1acc509179d0df48ccadce3344a0be"
+      },
+      "competitiveoutcomes-091006065143-phpapp01_95|2": {
+        "qid": "mmlongdoc_340",
+        "h": "db8e5d712872fe8a0a58fb03e4174432d2c118cb052547efc1c9268b29414eed"
+      },
+      "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95|0": {
+        "qid": "mmlongdoc_451",
+        "h": "3a103950f0900a9b8f9c0d7df321c9e2759f0d02780b378ae4f91aac020259ab"
+      },
+      "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95|1": {
+        "qid": "mmlongdoc_452",
+        "h": "3ad89f5089f6b55d5c543844d4d408fd6ea8a7d7ff2bc9801854df9d2543771b"
+      },
+      "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95|2": {
+        "qid": "mmlongdoc_453",
+        "h": "0c960a5bbf16877e6fd9a47339a82835cff39c7661cadb74b061de57dc004d39"
+      },
+      "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95|3": {
+        "qid": "mmlongdoc_959",
+        "h": "6d95c0ec456ff4ac0477efbc1d7267639182ab337ead8d4602e47586e2932f21"
+      },
+      "ddoseattle-150627210357-lva1-app6891_95|0": {
+        "qid": "mmlongdoc_12",
+        "h": "0ea09d687b4292fc1f310ef86b97548f15374f4f88cd43e37d0fccf4ed29145c"
+      },
+      "ddoseattle-150627210357-lva1-app6891_95|1": {
+        "qid": "mmlongdoc_13",
+        "h": "5fdf21bb1f995e8d4d830bc7459e317d10a14685e197899255aadbeeccf4a518"
+      },
+      "ddoseattle-150627210357-lva1-app6891_95|2": {
+        "qid": "mmlongdoc_852",
+        "h": "4320e75f77ba6b9b89af3f74e3979c19cb70d84044a10042f4635fd76167e42d"
+      },
+      "ddoseattle-150627210357-lva1-app6891_95|3": {
+        "qid": "mmlongdoc_853",
+        "h": "128ca9ae2b5a3d34d768b97bbd197a9f22d502778bada973feea6f0bc23fa682"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|0": {
+        "qid": "mmlongdoc_49",
+        "h": "fe7f9829812701ab44c58c8fe42a2b6003eb3412f2143f97fff36524417fc10c"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|1": {
+        "qid": "mmlongdoc_50",
+        "h": "4d7759122e445885701fe43d9e1f8738f14472bf5a61eea328fd0ba452c42ed1"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|2": {
+        "qid": "mmlongdoc_237",
+        "h": "bd3a55a3e7bb72fa548b20eda6287d55ca76e64373c8a6790230300aacfc378e"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|3": {
+        "qid": "mmlongdoc_517",
+        "h": "11f9d1cbd0440ce18dcfe6e0cd848b4a85c6ffda95908217b82c4a08703a9e25"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|4": {
+        "qid": "mmlongdoc_879",
+        "h": "59bd7ae13968ae696e5992cbd53d1211a296a0547856e77b4d2a0379b9949961"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|5": {
+        "qid": "mmlongdoc_880",
+        "h": "9f5a43778c7c77bc140c2dad6dd77db7c8366f9b73ff3e6969f8123c43a134be"
+      },
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95|6": {
+        "qid": "mmlongdoc_881",
+        "h": "b31ab48dae77b08cdb2a60a76ac18b01e19159e5742d8a870ffad2b5f617f645"
+      },
+      "disciplined-agile-business-analysis-160218012713_95|0": {
+        "qid": "mmlongdoc_454",
+        "h": "2f49c668febb810e6b01e3049eca897d2ea62f6cc256352483d6915c5ca623ba"
+      },
+      "disciplined-agile-business-analysis-160218012713_95|1": {
+        "qid": "mmlongdoc_455",
+        "h": "51e4187a5f98dbe5316caf96bd231bb568da778a4a9fc581563c17318e5ba2ef"
+      },
+      "disciplined-agile-business-analysis-160218012713_95|2": {
+        "qid": "mmlongdoc_457",
+        "h": "72b79b28626a84a078d4e56e53222679563a716c6ed42989e860e88d3e81fdba"
+      },
+      "disciplined-agile-business-analysis-160218012713_95|3": {
+        "qid": "mmlongdoc_458",
+        "h": "1e2a1bed07419ec8140e44db661b1358673f17a064975c08e3811549651c31cc"
+      },
+      "disciplined-agile-business-analysis-160218012713_95|4": {
+        "qid": "mmlongdoc_963",
+        "h": "d59b6f17cc8bb5fb28f218ab8bcbcd9d4abb0bd4b4d037798fb6534c59fe2b0d"
+      },
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95|0": {
+        "qid": "mmlongdoc_941",
+        "h": "ae193a85f0e19d952b1053e581134dd7d266e95dbb3960b5af6308fa67451040"
+      },
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95|1": {
+        "qid": "mmlongdoc_942",
+        "h": "57a2c3d40f61cb1535ca1285e73c9a94c482c8d7a99115dec7eb74db87115d45"
+      },
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95|2": {
+        "qid": "mmlongdoc_943",
+        "h": "243df82e339a77b234005df97159d7a7632fb4b66b3cbfad15e4d88f2e981e45"
+      },
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95|3": {
+        "qid": "mmlongdoc_944",
+        "h": "fe44ceaf1f2a2504b9489b9697d8278e62156abfecd216e29577e314950ad039"
+      },
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95|4": {
+        "qid": "mmlongdoc_945",
+        "h": "450b936ed222b1645264edb51a4657ba1dd366615dc9aebbb67335cf841eecbc"
+      },
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95|5": {
+        "qid": "mmlongdoc_946",
+        "h": "bb533184f529ba291be6cb985f417d296ab0fd360fe2dcb46519a2f35730f569"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|0": {
+        "qid": "mmlongdoc_58",
+        "h": "b8b5f65422ec192d62db194ed1a2de67c94bedf7ca302a1bfc60e7f95dfc5389"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|1": {
+        "qid": "mmlongdoc_59",
+        "h": "96e53016f9f7878da707b5a73604ac3b611b03dcd6a2c2729c7bb729036fbb70"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|2": {
+        "qid": "mmlongdoc_269",
+        "h": "433fa2e5f4677ad4c36aae7a77c6333d18431da5d8546a558540d9f48d8f4854"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|3": {
+        "qid": "mmlongdoc_270",
+        "h": "5193744d7cd7599c5392cb3a9eb31e878a87cd62fc2ef6b2799bc7d0372ddb52"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|4": {
+        "qid": "mmlongdoc_271",
+        "h": "1e0cef91e895a3d0711e3485c196fb4f120983d8f106e15c20fe88cb59fa026c"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|5": {
+        "qid": "mmlongdoc_272",
+        "h": "4cf97211dc796a313bac9edfc8194ba70875b079ead40cf92c52f465e6ce5b1d"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|6": {
+        "qid": "mmlongdoc_894",
+        "h": "fe4a7a0d5003f800f6ab138c05ea5e5fb134bbc69e67c8b5adb185e48344b45a"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|7": {
+        "qid": "mmlongdoc_895",
+        "h": "467b3cf0d2200eeda9f76be566574dbddfb12efee92896bfaf47362a4fc848b9"
+      },
+      "e79deb02a0c0e87511080836c5d4347b|8": {
+        "qid": "mmlongdoc_896",
+        "h": "bd86bde761006708e7e9e3f87c0f12486520e79010d6af27cf34a63fa0107606"
+      },
+      "earthlinkweb-150213112111-conversion-gate02_95|0": {
+        "qid": "mmlongdoc_101",
+        "h": "701bf9bc7f046c3ae3e6fbda8af0c60604a169b9941cdeaaa85c2c1fada154d0"
+      },
+      "earthlinkweb-150213112111-conversion-gate02_95|1": {
+        "qid": "mmlongdoc_332",
+        "h": "8e42c9c66b522f076dd403743b55cf71cc7386756f32f569cbae9e19402c7ffa"
+      },
+      "earthlinkweb-150213112111-conversion-gate02_95|2": {
+        "qid": "mmlongdoc_560",
+        "h": "d59f3109debf5d5c38b0e16c208223649677335dfdf7b91b27f4474ef6c051ee"
+      },
+      "earthlinkweb-150213112111-conversion-gate02_95|3": {
+        "qid": "mmlongdoc_561",
+        "h": "062f4e8bafdbe30343eb60f14b4794b22435e10f02e07e833aa8b479e0dcb2ca"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|0": {
+        "qid": "mmlongdoc_61",
+        "h": "f7ff82194674d0936cfa498b3292ce4600238dcd4167d5dbc54fa3d9addfd7f2"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|1": {
+        "qid": "mmlongdoc_276",
+        "h": "c6007278b32a92eeb847945cd50dd7333112c9ac415a75ce98db80e5475b4ed0"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|2": {
+        "qid": "mmlongdoc_277",
+        "h": "a12c0579f49854d84600cbfca55745a61872e88407a5764daddff865540c572c"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|3": {
+        "qid": "mmlongdoc_278",
+        "h": "9bc93d3b791ff0cd3fc00f04925addc3e44a38303afc0cef7b3e3b2a7c1ef317"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|4": {
+        "qid": "mmlongdoc_538",
+        "h": "11d7c0ed3f3c8bd89469e2d37b05f423f00a84349809406860a85304c7b7721d"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|5": {
+        "qid": "mmlongdoc_539",
+        "h": "afd4b577d4dbe955f7943089ec3b06fa7116ba4ac8bca02f00dabbf75ac9d74a"
+      },
+      "ecommerceopportunityindia-141124010546-conversion-gate01_95|6": {
+        "qid": "mmlongdoc_540",
+        "h": "0d64ba9bc6d5647b76ff787b028997cdd8975ce2240e6d203a40838e386c08ea"
+      },
+      "efd88e41c5f2606c57929cac6c1c0605|0": {
+        "qid": "mmlongdoc_31",
+        "h": "9f3a5d1dcd51b510949f0f1dade17380235838bab3550ed4fb90402ce8b54b81"
+      },
+      "efd88e41c5f2606c57929cac6c1c0605|1": {
+        "qid": "mmlongdoc_195",
+        "h": "299cafab1f35dbc09ffeaddaf3eddc646032a1761a6c51dae0612d8e3bffce55"
+      },
+      "efd88e41c5f2606c57929cac6c1c0605|2": {
+        "qid": "mmlongdoc_196",
+        "h": "9b838f4b3c9b98f321340dd4faa7f0d07ac9852d8121085e6839a23417d7d79e"
+      },
+      "efd88e41c5f2606c57929cac6c1c0605|3": {
+        "qid": "mmlongdoc_197",
+        "h": "9c8b96f22074f279a51ae80c2d0cfe629c3f443b734a02748cf5834edfaf4da0"
+      },
+      "efd88e41c5f2606c57929cac6c1c0605|4": {
+        "qid": "mmlongdoc_867",
+        "h": "7bc20d1acbe7e6e0fbf1dd0aaff64080bc6c925eb56de6601611b3c5f7fae9d9"
+      },
+      "f1f5242528411b262be447e61e2eb10f|0": {
+        "qid": "mmlongdoc_115",
+        "h": "c78994dc9262b10e60e340ea50d8600abebfa77028d8cb5553ea11d81d4d2c5e"
+      },
+      "f1f5242528411b262be447e61e2eb10f|1": {
+        "qid": "mmlongdoc_368",
+        "h": "f1920b84b04fe1a267590eed4cb31ce6abf18f5c2c35b3d4e93f1e9b67b26786"
+      },
+      "f1f5242528411b262be447e61e2eb10f|2": {
+        "qid": "mmlongdoc_796",
+        "h": "436377c41d8a55276c5c8d4fbbc6f73c761655919b58f15ed569d0c16399db68"
+      },
+      "f1f5242528411b262be447e61e2eb10f|3": {
+        "qid": "mmlongdoc_925",
+        "h": "04bb03ec88b37640e24843a341daba7125276033188c47b3640b81ddd063e049"
+      },
+      "f86d073b0d735ac873a65d906ba82758|0": {
+        "qid": "mmlongdoc_447",
+        "h": "6ccdf3423b46d53e4c2125bdc8a6326373abe66dd8d538af17701b886fec9ea4"
+      },
+      "f86d073b0d735ac873a65d906ba82758|1": {
+        "qid": "mmlongdoc_449",
+        "h": "9d31dc8ba8f4d935d405cda49e5d5fd9c54e6445359ab22f737a71077e7ad9e2"
+      },
+      "f86d073b0d735ac873a65d906ba82758|2": {
+        "qid": "mmlongdoc_450",
+        "h": "880d5e395b9e6ffe17ccc685ca10f86e6b809c26e2d6259b29e52d2e56984767"
+      },
+      "f86d073b0d735ac873a65d906ba82758|3": {
+        "qid": "mmlongdoc_575",
+        "h": "adb52db6443d912e57cfcc82a9b9ba4f7a3449439e7ed38030c9e1661ef5273b"
+      },
+      "f86d073b0d735ac873a65d906ba82758|4": {
+        "qid": "mmlongdoc_576",
+        "h": "c42de187362a1609e86f3c0c8314032fcd9fa3296fae26e565f6eec53644af88"
+      },
+      "f8d3a162ab9507e021d83dd109118b60|0": {
+        "qid": "mmlongdoc_267",
+        "h": "be339235f2175bcc6a30ba781054f19ffa717f84f4d7c3db2a38ff466eff9e05"
+      },
+      "f8d3a162ab9507e021d83dd109118b60|1": {
+        "qid": "mmlongdoc_268",
+        "h": "052f2ece9c645f21cf14d14b930eb06999f16e17391deea9cea885113b3ba30f"
+      },
+      "f8d3a162ab9507e021d83dd109118b60|2": {
+        "qid": "mmlongdoc_406",
+        "h": "82005a643581c791642e68bc56925c18cce0c9e7facbd245ed8a2c63c128e18e"
+      },
+      "f8d3a162ab9507e021d83dd109118b60|3": {
+        "qid": "mmlongdoc_407",
+        "h": "a33f8c4627e620acdabba085b468d15bdcdc800f955ffb948c6c7fb77bb6acbd"
+      },
+      "f8d3a162ab9507e021d83dd109118b60|4": {
+        "qid": "mmlongdoc_408",
+        "h": "c2ae0a18a3053e146910e37bfb13acef3f568103f673d4cd8fe4fd8b54b4d17b"
+      },
+      "fdac8d1e9ef56519371df7e6532df27d|0": {
+        "qid": "mmlongdoc_7",
+        "h": "6de770fa074ffda3023aa7c57b9f8b20b4e1342353bdc8f31f3a4d5304601565"
+      },
+      "fdac8d1e9ef56519371df7e6532df27d|1": {
+        "qid": "mmlongdoc_170",
+        "h": "c5a3df2f592d5e75b10deb8de8cd51d2707f1d40d67c57ba1ff569abefaa219e"
+      },
+      "fdac8d1e9ef56519371df7e6532df27d|2": {
+        "qid": "mmlongdoc_171",
+        "h": "a98f5c36395d946ff0b2f3c95d38f77216cab39c3b12bcb32f1427af3b0ab2ba"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|0": {
+        "qid": "mmlongdoc_37",
+        "h": "b75d9fd3a1ac226609b65f63626f3c43f5db040ea58bcc8218d8313a220348df"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|1": {
+        "qid": "mmlongdoc_204",
+        "h": "2a3c1bd2ded177a8b95a3c438676837d7763f021f92ff9bcb2a9972e7bfba55e"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|2": {
+        "qid": "mmlongdoc_205",
+        "h": "7356ee79922d057170e2013436eef5570f25c33e8c9f5a0980750bb7168c74bf"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|3": {
+        "qid": "mmlongdoc_206",
+        "h": "5887d0e22a0bb686a34c19e3ece9b051102bb7267f8cf1b097f49ceeca690a15"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|4": {
+        "qid": "mmlongdoc_504",
+        "h": "230c0d7576c8c42fd4703404fa9ca35d574cba7072a1b8fcbf86b811d04256f0"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|5": {
+        "qid": "mmlongdoc_505",
+        "h": "3fca630361608ba6503a7abd2a4f73eb2cddd5c9ea36b48fbe2da36f7b8ec2f3"
+      },
+      "finalmediafindingspdf-141228031149-conversion-gate02_95|6": {
+        "qid": "mmlongdoc_869",
+        "h": "cb38c1567aebecc480d27ad2a20c10dac41fed1d7b6e793c7f713b1afbf42575"
+      },
+      "formwork-150318073913-conversion-gate01_95|0": {
+        "qid": "mmlongdoc_118",
+        "h": "ba8ee030cd2ea188ffb5c0988f1116f5072a5e81c11b2f45af250af417c62be1"
+      },
+      "formwork-150318073913-conversion-gate01_95|1": {
+        "qid": "mmlongdoc_371",
+        "h": "17eb14d88606b9566ee45c050ab41de03389deec5e81e5ba9fd572b78eee4882"
+      },
+      "formwork-150318073913-conversion-gate01_95|2": {
+        "qid": "mmlongdoc_926",
+        "h": "6e39daf6d42a9ebcb6aee913b1fd728a5f7464e6cd6681ae20a249529a8fa6ea"
+      },
+      "formwork-150318073913-conversion-gate01_95|3": {
+        "qid": "mmlongdoc_927",
+        "h": "2db7d5046e8182e7099f13b324d870f14f134c8728ea1d731e651e24576a4a1f"
+      },
+      "guojixueshengshenghuozhinanyingwen9.1|0": {
+        "qid": "mmlongdoc_40",
+        "h": "f222f5f4a4acfd69b2db568cdebf437c0d47e4696eedfbd9dd20f02a45060447"
+      },
+      "guojixueshengshenghuozhinanyingwen9.1|1": {
+        "qid": "mmlongdoc_211",
+        "h": "322d7604e0ca00224fcb2abce3ca623500c19919e8d7a25bbed9de4869371819"
+      },
+      "guojixueshengshenghuozhinanyingwen9.1|2": {
+        "qid": "mmlongdoc_212",
+        "h": "b7b9bc8b804682217e173011ab295bb2cfa81ee4e3dd5a08c14ab87d09f2e09e"
+      },
+      "honor_watch_gs_pro|0": {
+        "qid": "mmlongdoc_20",
+        "h": "804d3390400613afb68610bf22928b73216184f52896c02c5591d2e82d2c6366"
+      },
+      "honor_watch_gs_pro|1": {
+        "qid": "mmlongdoc_21",
+        "h": "1380cbdb4cd19b32759961b6982f02166278c641cdf1608e64c4805bbf5ab9aa"
+      },
+      "honor_watch_gs_pro|2": {
+        "qid": "mmlongdoc_182",
+        "h": "dc1cf5bcb8e3c7ffae5f1448905889bb437591eda6ecd472c8d30b6aceab2b90"
+      },
+      "honor_watch_gs_pro|3": {
+        "qid": "mmlongdoc_861",
+        "h": "1f2aec6b3f11bc44f4acbdae2397e5ac3f581cbb484353855c7d17cb56c2e1fe"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|0": {
+        "qid": "mmlongdoc_76",
+        "h": "7abce8516cde42a0d8c4a7ba31e1f944d0e9e48cb0edda262e535d3e0da142db"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|1": {
+        "qid": "mmlongdoc_77",
+        "h": "eef260507241dca5dcb78324001914c901c3ca88c34a12b349180e099eb93c95"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|2": {
+        "qid": "mmlongdoc_313",
+        "h": "778ded0bfa42072a282c8bbfc6f90ca6614fede66c49724edd942364a41a7245"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|3": {
+        "qid": "mmlongdoc_314",
+        "h": "7aee9eacdedeeff4f9f8d3f98100f95733c1342ba5154faaf328b1254313b18c"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|4": {
+        "qid": "mmlongdoc_315",
+        "h": "34a8ca604f851665b473f56d3d8b1d2e9dedb12062c059c8d14af1964b1e08f3"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|5": {
+        "qid": "mmlongdoc_552",
+        "h": "c5edda0f6a9e859dc932e0d4ebe47ce993e85099736436929835016d50f04c82"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|6": {
+        "qid": "mmlongdoc_553",
+        "h": "662cc7e20615acb80586bfcf6fde2da8cd2b6f7647dac20444d690239e162238"
+      },
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95|7": {
+        "qid": "mmlongdoc_906",
+        "h": "509c58d96a3b6de53e3d6fee84e34c78307b6ebec578a30a3770452c43680b9e"
+      },
+      "mi_phone|0": {
+        "qid": "mmlongdoc_429",
+        "h": "6a856589c513d53c393f3f31e37badfb43fdae10e82e00af6948c9b8fb37e3e7"
+      },
+      "mi_phone|1": {
+        "qid": "mmlongdoc_430",
+        "h": "92dfe0a055fe999aa3b5183fe8cefc9b63837e390e16d0fcdf6f9d73943754db"
+      },
+      "mi_phone|2": {
+        "qid": "mmlongdoc_431",
+        "h": "67d9a49f0209bfd3a4437df485e96a7d89743625eebc21554797f75ffa0f55a1"
+      },
+      "mi_phone|3": {
+        "qid": "mmlongdoc_432",
+        "h": "66f5b36e5515bfff8966b38abc5990ee78041250bebe5e9f3919b04460dbfe39"
+      },
+      "mi_phone|4": {
+        "qid": "mmlongdoc_955",
+        "h": "aed269eae3793331235ca287de7de431e59edd76516a7f44581c4678f5214fa9"
+      },
+      "mi_phone|5": {
+        "qid": "mmlongdoc_956",
+        "h": "2f98f5635312bc135286b8aa8f5a44f4291cf67fd820504377ecbfb195147421"
+      },
+      "nova_y70|0": {
+        "qid": "mmlongdoc_22",
+        "h": "4a98c5075054995eea7213b15014c5de33540eb3fdef6799b4c01e8b41454f86"
+      },
+      "nova_y70|1": {
+        "qid": "mmlongdoc_23",
+        "h": "12b8cb14cfb4cd3b953888ee3bbebbda7f524e538edf2f9b5c81bc1a2fcfeb23"
+      },
+      "nova_y70|2": {
+        "qid": "mmlongdoc_183",
+        "h": "82c5051ef0220d2e52d2c440f7b2fa14d48455a6aa005cd6b18bacb673ddd5b8"
+      },
+      "nova_y70|3": {
+        "qid": "mmlongdoc_862",
+        "h": "8a3857ddc4482e62db9b3f10c0eea29b9d2b486dfe568ff34ace6f72aef1bc60"
+      },
+      "obs-productdesc-en|0": {
+        "qid": "mmlongdoc_54",
+        "h": "e68651146d8ceb4fcc20a99027be1b57026cc8a253280f69a96d248079b77ccf"
+      },
+      "obs-productdesc-en|1": {
+        "qid": "mmlongdoc_254",
+        "h": "dd1825bab9ec3a1f8755710251f64ea37d09f547837d0833d9aaea8a1fc0be38"
+      },
+      "obs-productdesc-en|2": {
+        "qid": "mmlongdoc_255",
+        "h": "55844e2a684deed8d2e8fa92999a93542471b1e5f6c2e14fdd2f3359c4b7dd7a"
+      },
+      "obs-productdesc-en|3": {
+        "qid": "mmlongdoc_256",
+        "h": "d9f09c1e2a9eaf6028e19f529e692a745291c1b00b132b6a05c35cbfea5ad10e"
+      },
+      "obs-productdesc-en|4": {
+        "qid": "mmlongdoc_257",
+        "h": "2d4587fbb5052ab2e7c191fe070ca8c22c1a83cb6a4ba208243b36a3bf5c1b5b"
+      },
+      "obs-productdesc-en|5": {
+        "qid": "mmlongdoc_885",
+        "h": "391b10d36c3e89c56cb2461d3fa5d30d2e5ed00c70b66151d3fbb99909c40f04"
+      },
+      "owners-manual-2170416|0": {
+        "qid": "mmlongdoc_110",
+        "h": "69507ba5df18da043ba38660681f2b77e5a67605ddb311ed0fb902ed0934bc40"
+      },
+      "owners-manual-2170416|1": {
+        "qid": "mmlongdoc_111",
+        "h": "a389eee4a75f1e2a62e81255f0a0a80d777e3161ccada90d28902a701ac476df"
+      },
+      "owners-manual-2170416|2": {
+        "qid": "mmlongdoc_355",
+        "h": "f9736a969372ddbf696a262b276d3ea074f00f71ae83b092db77e888e30ace5c"
+      },
+      "q1-2023-bilibili-inc-investor-presentation|0": {
+        "qid": "mmlongdoc_305",
+        "h": "481b65d0003486dacdc7d189add6d38b04f98bd66c2f7efb95ee3e58a1fd1988"
+      },
+      "q1-2023-bilibili-inc-investor-presentation|1": {
+        "qid": "mmlongdoc_306",
+        "h": "65a0b91c44b4ffb7361daac48847eceeb687934f2ae002dba95167e655636f3d"
+      },
+      "q1-2023-bilibili-inc-investor-presentation|2": {
+        "qid": "mmlongdoc_546",
+        "h": "c049769120ab3852b29224311b016bd96253e6ccb67b41a105d012a1f69792c8"
+      },
+      "q1-2023-bilibili-inc-investor-presentation|3": {
+        "qid": "mmlongdoc_547",
+        "h": "31e6205cd50c209cf368f0879689efcd740826a8eb72985990459a11c3a2266f"
+      },
+      "q1-2023-bilibili-inc-investor-presentation|4": {
+        "qid": "mmlongdoc_548",
+        "h": "082ea3d5ac0dfa1a467a1fc9ace51e912f22c5d80c56f86eb7d4661dca08c46e"
+      },
+      "q1-2023-bilibili-inc-investor-presentation|5": {
+        "qid": "mmlongdoc_904",
+        "h": "124a79e60d15eba452efaf9a794b87330893dd82fd9afc2cc214f5c5c376ac4b"
+      },
+      "reportq32015-151009093138-lva1-app6891_95|0": {
+        "qid": "mmlongdoc_14",
+        "h": "8ba18a6697ab8426594cedfaeadcede1b42bc44d255f5fc37b3dbc1a8a54b032"
+      },
+      "reportq32015-151009093138-lva1-app6891_95|1": {
+        "qid": "mmlongdoc_15",
+        "h": "1dddc6d2ddd53ce46ce086dcd8e24900cdb0963257aef508f7c70944ef2830ed"
+      },
+      "reportq32015-151009093138-lva1-app6891_95|2": {
+        "qid": "mmlongdoc_16",
+        "h": "c63d09eb1f690481730255bf866b4ca0450669a899bc7a213328c3886fe97d35"
+      },
+      "reportq32015-151009093138-lva1-app6891_95|3": {
+        "qid": "mmlongdoc_497",
+        "h": "a01f8ca9ebb187f245356d8d3e80a68efef57daee1e345ecae01185b2adc022d"
+      },
+      "reportq32015-151009093138-lva1-app6891_95|4": {
+        "qid": "mmlongdoc_498",
+        "h": "927b5a2570d5ee3d2b4ddda1d1928aee5f2f9d71c6f26cd02675262ec245346c"
+      },
+      "reportq32015-151009093138-lva1-app6891_95|5": {
+        "qid": "mmlongdoc_854",
+        "h": "8556228dca59d328e957b6dff5a2b54dc2a51f2df9cc3d214d66e8b45e9fc784"
+      },
+      "stereo_headset|0": {
+        "qid": "mmlongdoc_433",
+        "h": "9f0e3e37e4e17b6584e9eec99efdf218278144f2a4e4d87d74edc99004ea486c"
+      },
+      "stereo_headset|1": {
+        "qid": "mmlongdoc_434",
+        "h": "1de8fe5a2c5a9352b14e076cccb70fbe2004be43fb6e2a7f827522d89c753b26"
+      },
+      "stereo_headset|2": {
+        "qid": "mmlongdoc_435",
+        "h": "08aa8015c1cd7d17710b46fad70119e66dcd0a6fac51886b8530fd48ed34e98c"
+      },
+      "stereo_headset|3": {
+        "qid": "mmlongdoc_436",
+        "h": "1a54d2bc6d5e63851ae6bdb8fda1bd821696a1a6ac59dbe8462165f40861e0f7"
+      },
+      "t480_ug_en|0": {
+        "qid": "mmlongdoc_66",
+        "h": "40c08fc20bd01f7d298c984633fe676dee580b5be47c0705d0c37f4b97ba171d"
+      },
+      "t480_ug_en|1": {
+        "qid": "mmlongdoc_294",
+        "h": "19b8d9f56bafef3dd2dc397514c9924c33cc5953666e15094107be02962b9c3d"
+      },
+      "t480_ug_en|2": {
+        "qid": "mmlongdoc_295",
+        "h": "209ff36dbd6f8b5f6bfcc296cba9350bdf71dde4a09f85d8940217095bdce580"
+      },
+      "t480_ug_en|3": {
+        "qid": "mmlongdoc_296",
+        "h": "7b10939f0bb4c6a67d424c5f72f9dfb4e20100ce770d37405e935a64439ca70c"
+      },
+      "t480_ug_en|4": {
+        "qid": "mmlongdoc_297",
+        "h": "93250fb7460eb4bd8b595007a2447f509835716a41094766de9eb29dd1271746"
+      },
+      "transform-software-delivery-with-valueedge-brochure|0": {
+        "qid": "mmlongdoc_136",
+        "h": "20c442128d0d40d23953b75aaf34107fd4f94fa506cddc55e7ea4b9a3858ae26"
+      },
+      "transform-software-delivery-with-valueedge-brochure|1": {
+        "qid": "mmlongdoc_137",
+        "h": "7864fdadcf8eaf2dfe1ac589d2e6e76970b0d8ab0bdd9eb0278947e46763aa96"
+      },
+      "transform-software-delivery-with-valueedge-brochure|2": {
+        "qid": "mmlongdoc_395",
+        "h": "28437126ac8faee641ca22e87d3e31250154f3d7a6e24db7654545472c29f961"
+      },
+      "transform-software-delivery-with-valueedge-brochure|3": {
+        "qid": "mmlongdoc_936",
+        "h": "ad96f07ebfd7085532de01791be060dadc1daef6c3730d6390ca267f7d745109"
+      },
+      "transform-software-delivery-with-valueedge-brochure|4": {
+        "qid": "mmlongdoc_937",
+        "h": "648fb988e47fe66cd592b1119cf4d729fa5ebadd13fcec5cfc3f8df087c0d0a6"
+      }
+    }
+  },
+  "grid": {
+    "R": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "scorers": [
+      "v0_mean_all",
+      "lastq_mean",
+      "max_heads",
+      "entropy_wt"
+    ],
+    "aggregations": [
+      "mean",
+      "max"
+    ],
+    "boundary_keep": [
+      "off",
+      "first_last"
+    ],
+    "default": {
+      "scorer": "v0_mean_all",
+      "agg": "mean",
+      "keep": "off",
+      "R": "per-grid-R"
+    },
+    "neighbor_rule": "R* plus one adjacent R if exists",
+    "selection_tie_rule": "higher paired delta, then keep=off, then lower R"
+  },
+  "missing_data_policy": {
+    "retry_once": true,
+    "conservative_impute": "method=0, comparator=actual_or_1_if_missing",
+    "low_coverage_threshold": 0.05
+  },
+  "frozen_metric": {
+    "type": "doc_cluster_bootstrap",
+    "impl": "paq.cluster_lb95",
+    "n_boot": 10000,
+    "seed": 0,
+    "lb95": "2.5th percentile"
+  },
+  "noninferiority_margin_delta": 0.03,
+  "code_hashes_at_freeze": {
+    "paq_internvl_tune.py": "98a53014785144d912a526a935e7a7c6531581d25bdf4a3cb9d3b18f65e9be53",
+    "paq_internvl_reader.py": "b54aec32d4d6f8e2cce2fb6087eb0dda3b963953fc8d76f3069f62b444c5002c",
+    "paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
+    "paq.py": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2"
+  },
+  "manifest_sha256": "9c7dcc815cb7444e9d104e9e2ed1b4206335c56a29b777601ed0ac1b6ab9e569"
+}

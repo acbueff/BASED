@@ -322,3 +322,70 @@ method was validated — not token-for-token generate match. Committed; selftest
   decode_full.log` + `paq_qwen25vl_results.jsonl`. **Morning:** `--verdict` → diagnostics → off-meter verify →
   analyze here → bring the human the paper-strategy fork. Handoff: `research/HANDOFF_PROMPT_2026-07-23_second_vlm_
   morning.md`; retro: `retro/RETRO_2026-07-23_second_vlm.md`. NO manuscript edit; sealed pin UNTOUCHED.
+
+### Phase 3 RESULT — READER2_NO_TRANSFER by the pre-registered bar, but a NEAR-ZERO TIE (not a negative) — 2026-07-23 ✅ VERIFIED GENUINE
+**Full run complete: 444/444 q, 80 docs, 0 skips, 0 dropped, 0 off-pin, identity PASS (teacher-forced `mask_faithful`).**
+`research/paq_qwen25vl_verdict.json`, `paq_qwen25vl_results.jsonl`.
+
+| arm (Qwen2.5-VL-7B, 444 q, matched ~52K budget, 5% sel) | mean |
+|---|---|
+| **paqkv_q25 (method, reader-own selection)** | **0.2698** |
+| colqwen_q25 (comparator, cached ColQwen2 pages) | 0.2623 |
+| full_q25 (reference) | 0.3237 |
+| cached paqkv_8b (same q, cross-reader) | 0.4042 |
+
+- **PRIMARY: doc-cluster LB95(paqkv_q25 − colqwen_q25) = −0.037 [−0.037, +0.049], delta = +0.0074**, imputed identical
+  (0 missing). **VERDICT = `READER2_NO_TRANSFER`** (fails the pre-registered LB95>0 bar), `fragile_to_missingness=False`.
+  **⚠️ CRITICAL DISTINCTION from InternVL:** this is a **statistical TIE centered near zero** (paqkv nominally *ahead*
+  by +0.7pp; CI straddles 0), **NOT** InternVL's clean *significant* negative (−0.067 [−0.106, −0.029], whole interval
+  < 0). Same LABEL, categorically different RESULT: "no detectable difference within Qwen2.5-VL," not "underperforms."
+- SECONDARY: paqkv_q25 vs full_q25 = **−0.054 [−0.087, −0.024]** (loses ~5.4pp to its own full context — but LESS than
+  InternVL's −0.076). cross-reader paqkv_q25 vs paqkv_8b = **−0.134 [−0.176, −0.095]** — **CONFOUNDED** by capacity
+  (7B<8B) + the reduced ~52K budget; secondary context only, do NOT lean on it.
+- **DIAGNOSTIC (opposite sign to InternVL):** where full_q25==1 (128 answerable q) the method recovers **0.703** vs the
+  comparator's **0.581** — on Qwen2.5-VL, paqkv's reader-own selection is the *better* below-page retriever (InternVL:
+  paqkv recovered only 0.529 and *lost* to the comparator). Per-query paqkv vs colqwen: **wins 54 / ties 331 / losses
+  59** (tie-heavy, near-symmetric → consistent with the ~0 delta).
+- **BUDGET (the fairness crux):** attended visual tokens — method `vis_sel` mean **2505** (median 2626) vs comparator
+  `colq_realized_vis_tokens` mean **3879** (median 2580, max 12540): SAME ORDER, comparator slightly LARGER on the mean.
+  (`method_realized_frac` 0.0625 = attended blocks ÷ full ~50K ctx; `colq_realized_frac` 0.9689 = visual ÷ the
+  comparator's OWN compact context — a different-denominator ratio, NOT "reads 97% of the doc".)
+
+**✅ VERIFIED GENUINE** (orchestrator CPU audits + off-meter codex, NON-MAX):
+- **CPU sparse-mask audit = EXACT** (`research/reviews/paq_second_vlm_2026-07-22/qwen25vl_cpu_sparse_mask_audit.py`):
+  on Qwen2.5-VL geometry (img_tok 151655, contiguous per-page runs, no tiling), `image_token_runs` recovers runs
+  exactly; **ALL_BLOCKS → allow-vector == [True]\*ctx_end**; empty sel → every visual col masked; sparse sel → True
+  exactly on (non-visual) ∪ (selected block positions); `select_blocks` holds the ~5% budget. This **closes the SAME
+  residual codex flagged** (all-true identity can't catch a sparse-only mapping bug) — to the identical standard the
+  InternVL residual was closed. (Also explains the realized_frac range 0.055–0.088: small docs floor higher at the
+  64-token block granularity.)
+- **codex result-verification = GENUINE-NULL-WITH-CAVEATS** (`research/reviews/paq_second_vlm_2026-07-22/codex_qwen25vl_
+  result_verification.txt`): tried to falsify the tie as an artifact, found **no concrete implementation defect** that
+  manufactures it. Confirmed: (1) method wired `runs→blocks→scores→selected→allowed cols→restricted decode`, shared
+  audited primitives, strict per-query prefix guard; (2) preview hook reads REAL question→context attention on
+  language self-attn only (not KV) — Qwen2.5-VL returns 4D `attn_weights`; (4) teacher-forced `mask_faithful` is the
+  correct gate (0 argmax changes, max|Δlogit|=0, incl. the big doc where `single_eq_vanilla=false`); (5) `READER2_NO_
+  TRANSFER` honest, within-reader matched primary, cross-reader-8B correctly secondary-confounded, no failure
+  masquerading as null (444/444, 0 skip). **Two caveats, BOTH favorable to the honest reading:** (i) the sparse-path
+  ALL_BLOCKS==ALL_TRUE check is the top residual → **already closed by the CPU audit above**; (ii) the reduced-budget
+  setup is **asymmetrically CONSERVATIVE AGAINST the method** (method downscales all pages via `n_img=n_pages`;
+  comparator renders its 1–5 kept pages near-native → larger per-page budget) → the true within-family effect is **≥**
+  the observed tie. (Optional belt-and-suspenders left undone as economical: a ~2-GPU-min teacher-forced ALL_BLOCKS==
+  ALL_TRUE *decode* parity; the identity artifact already proves all-true==native at max|Δlogit|=0 and the CPU audit
+  proves ALL_BLOCKS==all-true vector, so by transitivity it holds.)
+
+**FINDING (final, verified):** On Qwen2.5-VL-7B (same Qwen-VL family, different generation, matched ~52K budget),
+reader-own PAQ-KV @~6% is **statistically indistinguishable** from the ColQwen2 comparator (delta +0.0074, doc-cluster
+LB95 [−0.037, +0.049]) → it does **not clear** the pre-registered "transfers" bar (LB95>0), but it is **materially
+better-behaved than InternVL**: it TIES (vs InternVL's significant loss), it is the *better* selector on answerable
+queries (0.703 vs 0.581), and it retains more of full performance (−0.054 vs −0.076). The reduced-budget confound is
+conservative-against-the-method, so this is a floor. **Mechanistic reading: the method's efficacy tracks how good the
+reader's OWN attention is as a below-page retriever — Qwen3-VL-8B (native) strong, Qwen2.5-VL-7B (same family)
+break-even, InternVL3.5-8B (cross-family) net-losing.** A coherent gradient; neither second reader gives a clean
+"transfers" positive.
+
+**→ DECISION FOR THE HUMAN (paper strategy — ROUTED, not decided here):** the two second-VLM results together are
+{InternVL = cross-family significant negative} + {Qwen2.5-VL = within-family near-zero tie}. Options ranked in the
+handoff bring-back (a) nuanced within-vs-cross generality pair; (b) strengthened mechanistic limitation; (c) drop the
+2nd VLM, ship submittable-today paper; (d, deferred) InternVL matched budget-sweep. Sealed pin UNTOUCHED; NO manuscript
+edit pending an explicit human GO.

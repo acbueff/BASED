@@ -1,0 +1,218 @@
+{
+  "stage": "frontier",
+  "cell": "mmlongdoc",
+  "grid_R": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "table": [
+    {
+      "R": 0.05,
+      "default_config_hash": "2f0fb0879b3ab69f90fc9eb92581e46cad11262d84515dc5951b0b35a426cbba",
+      "n_q": 444,
+      "conservative_frac_vs_comparator": 0.0,
+      "conservative_frac_vs_full": 0.0,
+      "means_ci": {
+        "paqkv": {
+          "delta": 0.18763511345748188,
+          "lb95": 0.1459978838874268,
+          "ub95": 0.2314315988539767,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "comparator": {
+          "delta": 0.25423844251802624,
+          "lb95": 0.20863662310763803,
+          "ub95": 0.3023432577536315,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "full": {
+          "delta": 0.2636596644627443,
+          "lb95": 0.2163272012364666,
+          "ub95": 0.31359809894318574,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "delta_ci": {
+        "paqkv_minus_comparator": {
+          "delta": -0.0666033290605444,
+          "lb95": -0.10627620321796659,
+          "ub95": -0.029501524950202928,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "paqkv_minus_full": {
+          "delta": -0.07602455100526241,
+          "lb95": -0.11435590954281709,
+          "ub95": -0.0405983707714521,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "realized_visual_tokens": {
+        "method_mean_vis_sel": 1174.1981981981983,
+        "comparator_mean_vis_sel": 1082.2342342342342,
+        "method_over_comparator_ratio": 1.0849760255727225
+      }
+    },
+    {
+      "R": 0.1,
+      "default_config_hash": "404ed304f4dde01489cc8cbf9fd7153d65bd075fdc540f84e7c4b864f1c1d5b6",
+      "n_q": 444,
+      "conservative_frac_vs_comparator": 0.0,
+      "conservative_frac_vs_full": 0.0,
+      "means_ci": {
+        "paqkv": {
+          "delta": 0.2366597904874049,
+          "lb95": 0.18836077503532753,
+          "ub95": 0.28675903429287086,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "comparator": {
+          "delta": 0.27624525733895355,
+          "lb95": 0.22550113795098364,
+          "ub95": 0.32971294370665455,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "full": {
+          "delta": 0.2636596644627443,
+          "lb95": 0.2163272012364666,
+          "ub95": 0.31359809894318574,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "delta_ci": {
+        "paqkv_minus_comparator": {
+          "delta": -0.03958546685154871,
+          "lb95": -0.08270867052195542,
+          "ub95": 0.0027503447731450394,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "paqkv_minus_full": {
+          "delta": -0.026999873975339417,
+          "lb95": -0.0567117125049672,
+          "ub95": 0.0019719144131080907,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "realized_visual_tokens": {
+        "method_mean_vis_sel": 2322.8828828828828,
+        "comparator_mean_vis_sel": 1948.8288288288288,
+        "method_over_comparator_ratio": 1.1919378698224852
+      }
+    },
+    {
+      "R": 0.2,
+      "default_config_hash": "a2556be83c89abea76a3abd1a349a4110ac161e5db35433cd4da3a27535ca444",
+      "n_q": 444,
+      "conservative_frac_vs_comparator": 0.0,
+      "conservative_frac_vs_full": 0.0,
+      "means_ci": {
+        "paqkv": {
+          "delta": 0.2663641112179124,
+          "lb95": 0.2188334500706538,
+          "ub95": 0.3160348311211023,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "comparator": {
+          "delta": 0.27673759027303135,
+          "lb95": 0.22614493932790636,
+          "ub95": 0.3295295297946738,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "full": {
+          "delta": 0.2636596644627443,
+          "lb95": 0.2163272012364666,
+          "ub95": 0.31359809894318574,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "delta_ci": {
+        "paqkv_minus_comparator": {
+          "delta": -0.010373479055118952,
+          "lb95": -0.0481617128347341,
+          "ub95": 0.024328712262644096,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "paqkv_minus_full": {
+          "delta": 0.0027044467551681065,
+          "lb95": -0.017708570995172892,
+          "ub95": 0.02254796985001922,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "realized_visual_tokens": {
+        "method_mean_vis_sel": 4627.891891891892,
+        "comparator_mean_vis_sel": 4322.594594594595,
+        "method_over_comparator_ratio": 1.07062825130052
+      }
+    },
+    {
+      "R": 0.3,
+      "default_config_hash": "754585d237be40f609b16fd7c09aa7510e079d2df75032768a05f865ead36b2f",
+      "n_q": 444,
+      "conservative_frac_vs_comparator": 0.0,
+      "conservative_frac_vs_full": 0.0,
+      "means_ci": {
+        "paqkv": {
+          "delta": 0.2684366366149656,
+          "lb95": 0.22286422241745607,
+          "ub95": 0.3155232218587438,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "comparator": {
+          "delta": 0.2690919458824048,
+          "lb95": 0.220554124833409,
+          "ub95": 0.3203559755753518,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "full": {
+          "delta": 0.2636596644627443,
+          "lb95": 0.2163272012364666,
+          "ub95": 0.31359809894318574,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "delta_ci": {
+        "paqkv_minus_comparator": {
+          "delta": -0.0006553092674392838,
+          "lb95": -0.03636758786284128,
+          "ub95": 0.03216355991096176,
+          "n_docs": 80,
+          "n_q": 444
+        },
+        "paqkv_minus_full": {
+          "delta": 0.004776972152221254,
+          "lb95": -0.010346142110797183,
+          "ub95": 0.019306992472096194,
+          "n_docs": 80,
+          "n_q": 444
+        }
+      },
+      "realized_visual_tokens": {
+        "method_mean_vis_sel": 6936.504504504504,
+        "comparator_mean_vis_sel": 6606.990990990991,
+        "method_over_comparator_ratio": 1.0498734619076708
+      }
+    }
+  ],
+  "notes": "Q1 descriptive frontier over all 80 DEV docs; no config selection.",
+  "created": "2026-07-24T10:38:46"
+}

@@ -45,3 +45,12 @@ build/
 research/paq_alr/cache/
 mmlb_image/_alr_mpdocvqa/
 data/paq_alr/
+research/paq_alr/ckpt/
+
+# InternVL PAQ-KV tuning: regenerable preview cache + transient run artifacts (not committed)
+research/paq_internvl_tune_preview_npz/
+research/paq_internvl_tune_preview_index.jsonl
+research/paq_internvl_tune*.log
+research/paq_internvl_tune.DONE
+research/paq_internvl_tune_watch.DONE
+research/paq_internvl_tune_runall.pid

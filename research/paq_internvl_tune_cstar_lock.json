@@ -1,0 +1,45 @@
+{
+  "stage": "tune-lock",
+  "created": "2026-07-24T12:05:28",
+  "cstar": {
+    "scorer": "max_heads",
+    "agg": "mean",
+    "keep": "off",
+    "R": 0.1
+  },
+  "cstar_hash": "cfd719b3a397b9f164751f3f4a6158dc6111ccb02482dba5bed05914c6908908",
+  "r_star": 0.1,
+  "split_sha256": "63b82ef6d09d2c658e9d569a3fee2b2bffc3a7d74390c3488ed46f50bd328123",
+  "freeze_manifest_sha256": "9c7dcc815cb7444e9d104e9e2ed1b4206335c56a29b777601ed0ac1b6ab9e569",
+  "code_hashes": {
+    "paq_internvl_tune.py": "98a53014785144d912a526a935e7a7c6531581d25bdf4a3cb9d3b18f65e9be53",
+    "paq_internvl_reader.py": "b54aec32d4d6f8e2cce2fb6087eb0dda3b963953fc8d76f3069f62b444c5002c",
+    "paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
+    "paq.py": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2"
+  },
+  "reader_binding": {
+    "reader_id": "OpenGVLab/InternVL3_5-8B-HF",
+    "reader_code_hash": "b54aec32d4d6f8e2cce2fb6087eb0dda3b963953fc8d76f3069f62b444c5002c",
+    "model_revision": "741a7d03020411e666c6109218ab71e08151ef86"
+  },
+  "cache_shas": {
+    "preview_index_sha256": "9c599f465951f82d349d019073b12fe30bcbdc760df6c69c43d46e86db97d621",
+    "preview_npz_dir_sha256": "4a878436887c9a0af99c700a1a89cb388d882fe2aab7835b20a0316f4cd9b9a4",
+    "frontier_rows_sha256": "146a40f66e4ea320062f41c3c3a09bb6e4917319c636e9a3fb96cfc3f40dfe17",
+    "frontier_table_sha256": "3cf4d3d83c5c8413ff745c76106048284c99e8e4aabab9f7cb7bbf93a4b74bc0",
+    "tune_rows_sha256": "ad9c3689742c2d3b190fc7759fa1bbcef7dcbd5959705f6919f1e4b919a3cc82",
+    "tune_selection_sha256": "eb51fef2a6f13af4cf5b4a7dcbaabc063854abad7c8e1e395ce589009ded5d75"
+  },
+  "metric_impl": {
+    "cluster_lb95_file_sha256": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2",
+    "n_boot": 10000,
+    "seed": 0
+  },
+  "env": {
+    "python": "/home/andbu/miniconda3/envs/ml/bin/python",
+    "python_version": "3.11.6 | packaged by conda-forge | (main, Oct  3 2023, 10:40:35) [GCC 12.3.0]",
+    "platform": "Linux-5.15.0-185-generic-x86_64-with-glibc2.35",
+    "hostname": "fenhabbanis"
+  },
+  "lock_sha256": "8f86efde4804d43ffaaddae21862383d4c8fcef221be3ef3d7be8468719f0ead"
+}

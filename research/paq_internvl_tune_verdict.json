@@ -1,0 +1,57 @@
+{
+  "stage": "heldout",
+  "created": "2026-07-24T12:17:32",
+  "cell": "mmlongdoc",
+  "r_star": 0.1,
+  "cstar": {
+    "scorer": "max_heads",
+    "agg": "mean",
+    "keep": "off",
+    "R": 0.1
+  },
+  "cstar_hash": "cfd719b3a397b9f164751f3f4a6158dc6111ccb02482dba5bed05914c6908908",
+  "n_heldout_docs": 40,
+  "n_heldout_q": 216,
+  "paired_lb95": {
+    "cstar_minus_default": {
+      "delta": 0.015875627640333522,
+      "lb95": -0.013976207676822255,
+      "ub95": 0.04590409283332988,
+      "n_docs": 40,
+      "n_q": 216
+    },
+    "cstar_minus_comparator": {
+      "delta": -0.006362324255675555,
+      "lb95": -0.0547631087313627,
+      "ub95": 0.04134368298941774,
+      "n_docs": 40,
+      "n_q": 216
+    },
+    "cstar_minus_full": {
+      "delta": -0.03080692313610232,
+      "lb95": -0.06617730696065298,
+      "ub95": 0.003747198616311196,
+      "n_docs": 40,
+      "n_q": 216
+    }
+  },
+  "conservative_frac": {
+    "cstar_minus_default": 0.0,
+    "cstar_minus_comparator": 0.0,
+    "cstar_minus_full": 0.0
+  },
+  "q2_call": "NO_GAIN_BEYOND_BUDGET",
+  "q3_noninferiority_margin_delta": 0.03,
+  "q3_call": "NOT_NONINFERIOR",
+  "recovery_at_full_eq_1": {
+    "num": 35,
+    "den": 47,
+    "rate": 0.7446808510638298
+  },
+  "realized_budget_match": {
+    "method_mean_vis_sel": 2125.925925925926,
+    "comparator_mean_vis_sel": 1768.2962962962963,
+    "method_over_comparator_ratio": 1.202245308310992
+  },
+  "lock_sha256": "8f86efde4804d43ffaaddae21862383d4c8fcef221be3ef3d7be8468719f0ead"
+}
