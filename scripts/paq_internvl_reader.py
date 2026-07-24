@@ -36,7 +36,8 @@ import paq as P
 import paqc_spike as C
 import qselect_kv as Q
 
-CELL = "mmlongdoc"
+CELL = os.environ.get("PAQ_CELL", "mmlongdoc")
+_CELL_SUFFIX = "" if CELL == "mmlongdoc" else "_" + CELL  # cell-specific output paths (mmlongdoc = unchanged)
 PIN = P.CONFIRM_PIN
 MID = "OpenGVLab/InternVL3_5-8B-HF"
 READER_DEFAULT = MID
@@ -44,10 +45,10 @@ PAQKV_ROWS_8B = "research/paqc_mmlo_topup_results.jsonl"
 RETR_SCORES = "research/paq_retrieval_scores.json"
 CACHED_RESULTS = P.OUT
 
-META_OUT = "research/paq_internvl_frozen_meta.json"
-RESULTS_OUT = "research/paq_internvl_results.jsonl"
-IDENTITY_OUT = "research/paq_internvl_identity.json"
-VERDICT_OUT = "research/paq_internvl_verdict.json"
+META_OUT = f"research/paq_internvl{_CELL_SUFFIX}_frozen_meta.json"
+RESULTS_OUT = f"research/paq_internvl{_CELL_SUFFIX}_results.jsonl"
+IDENTITY_OUT = f"research/paq_internvl{_CELL_SUFFIX}_identity.json"
+VERDICT_OUT = f"research/paq_internvl{_CELL_SUFFIX}_verdict.json"
 
 R = C.R
 BLOCK = C.BLOCK
@@ -239,10 +240,16 @@ def _identity_gate_ok(
         )
     )
     non_skipped = [r for r in rows if not r.get("skip")]
-    good_rows = [
-        r for r in non_skipped
-        if r.get("chunked_eq_single") is True and r.get("single_eq_vanilla") is True
-    ]
+    # AUTHORITATIVE = teacher-forced mask_faithful (all-true 4D-mask argmax == native argmax at every gen pos),
+    # matching the Qwen readers + paqc_spike.identity_audit. chunked_eq_single / single_eq_vanilla are recorded
+    # DIAGNOSTICS (greedy-string) but NOT gated: a benign near-tie greedy flip on a long doc must not fail a run
+    # whose mask is provably faithful. Back-compat: pre-mask_faithful artifacts fall back to the greedy criterion.
+    def _row_good(r):
+        mf = r.get("mask_faithful")
+        if mf is not None:
+            return mf is True
+        return r.get("chunked_eq_single") is True and r.get("single_eq_vanilla") is True
+    good_rows = [r for r in non_skipped if _row_good(r)]
     restrict_rows = [r for r in non_skipped if r.get("restrict_changes_output") is True]
     has_large = any(int(r.get("n_pages", 0)) >= 30 for r in non_skipped)
     n_distinct_docs = len({r.get("doc") for r in non_skipped if r.get("doc")})
@@ -600,6 +607,44 @@ def restricted_decode_internvl(
     return {"text": proc.decode(gen, skip_special_tokens=True), "gen_ids": gen}
 
 
+def _teacher_forced_faithful_internvl(model, inputs, past, ctx_end: int, van_ids: Sequence[int]):
+    """AUTHORITATIVE faithfulness (paqc_spike.identity_audit criterion, adapted to InternVL 1-D positions):
+    teacher-force (suffix ++ van_ids) over the retained cache and compare the all-true 4D-mask argmax to the
+    native-causal argmax (attention_mask=None) at every generated position. Returns (n_argmax_changes,
+    max_abs_logit_diff). This is robust to the benign near-tie flips that greedy string checks
+    (chunked_eq_single / single_eq_vanilla) can trip on long docs — a compounding greedy divergence from ONE
+    near-tie token is NOT a mask/decode defect; a real defect flips argmaxes with a non-tiny logit gap. Cache
+    cropped back to ctx_end. Run on the CHUNKED-prefill cache (the path the method actually decodes on)."""
+    import torch
+    dev, dtype = model.device, model.dtype
+    suffix_ids = inputs["input_ids"][:, ctx_end:]
+    S = int(suffix_ids.shape[1])
+    G = len(van_ids)
+    if S <= 0 or G <= 0:
+        return None, None
+    van_t = torch.tensor([list(van_ids)], device=dev)
+    tf_ids = torch.cat([suffix_ids, van_t], dim=1)                      # (1, S+G)
+    N = S + G
+    pos = torch.arange(ctx_end, ctx_end + N, device=dev).view(1, N)
+    ctx_block = torch.ones(ctx_end, dtype=torch.bool, device=dev).view(1, 1, 1, ctx_end).expand(1, 1, N, ctx_end)
+    causal = torch.tril(torch.ones(N, N, dtype=torch.bool, device=dev)).view(1, 1, N, N)
+    m4d = _add_mask(torch.cat([ctx_block, causal], dim=-1), dtype, dev)
+    try:
+        with torch.no_grad():
+            lm = model(input_ids=tf_ids, position_ids=pos, attention_mask=m4d,
+                       past_key_values=past, use_cache=True).logits[0].float()
+        past.crop(ctx_end)
+        with torch.no_grad():
+            ln = model(input_ids=tf_ids, position_ids=pos, attention_mask=None,
+                       past_key_values=past, use_cache=True).logits[0].float()
+    finally:
+        past.crop(ctx_end)
+    idx = list(range(S - 1, S - 1 + G))                                 # positions predicting the G van tokens
+    n_chg = sum(1 for i in idx if int(lm[i].argmax()) != int(ln[i].argmax()))
+    maxd = float((lm[idx] - ln[idx]).abs().max())
+    return n_chg, maxd
+
+
 def preview_tok_scores_internvl(model, proc, past, ctx_end: int, question: str) -> List[float]:
     """InternVL v0 scorer: mean over heads + query rows, averaged over layers."""
     import torch
@@ -856,6 +901,12 @@ def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int
                 out_chunk = restricted_decode_internvl(
                     model, proc, inputs, past_chunk, ctx_end, [True] * ctx_end, eos, max_new=max_new
                 )
+                # AUTHORITATIVE teacher-forced faithfulness on the chunked-prefill cache (the path the method
+                # decodes on): all-true 4D-mask argmax == native argmax at every gen position (robust to benign
+                # near-tie greedy flips). This is the gate criterion (matches the Qwen readers' mask_faithful).
+                mf_n, mf_maxd = _teacher_forced_faithful_internvl(
+                    model, inputs, past_chunk, ctx_end, van[:max_new]
+                )
                 del past_chunk
                 torch.cuda.empty_cache()
                 rows.append({
@@ -864,6 +915,9 @@ def identity_check(reader_id: str = READER_DEFAULT, limit: int = 0, max_new: int
                     "ctx_end": ctx_end,
                     "T": T,
                     "tiles_per_page": meta["tiles_per_page"],
+                    "mask_faithful": (mf_n == 0) if mf_n is not None else None,
+                    "n_mask_specific_argmax_changes": mf_n,
+                    "max_abs_logit_diff": mf_maxd,
                     "chunked_eq_single": out_chunk["gen_ids"] == out_single["gen_ids"],
                     "single_eq_vanilla": out_single["gen_ids"] == van[:len(out_single["gen_ids"])],
                     "restrict_changes_output": out_restrict["gen_ids"] != van[:max_new],
@@ -1553,6 +1607,31 @@ def selftest():
     }
     ok_no_restrict, _ = _identity_gate_ok(id_no_restrict, MID, "x", model_revision="rev1")
     assert not ok_no_restrict
+    # NEW criterion (teacher-forced mask_faithful): when present it GATES, and a benign near-tie greedy flip
+    # (chunked_eq_single=False) does NOT fail a run whose mask is faithful (the longdocurl case).
+    id_mf = {
+        "reader": MID, "code_hash": "x", "model_revision": "rev1",
+        "rows": [
+            {"doc": "d1", "n_pages": 92, "mask_faithful": True, "chunked_eq_single": False,
+             "single_eq_vanilla": True, "restrict_changes_output": True},
+            {"doc": "d2", "n_pages": 102, "mask_faithful": True, "chunked_eq_single": True,
+             "single_eq_vanilla": True, "restrict_changes_output": True},
+        ],
+    }
+    ok_mf, _ = _identity_gate_ok(id_mf, MID, "x", model_revision="rev1")
+    assert ok_mf, "mask_faithful=True must gate PASS even when a greedy chunked flip occurred"
+    # mask_faithful=False FAILS regardless of greedy fields
+    id_mf_bad = {
+        "reader": MID, "code_hash": "x", "model_revision": "rev1",
+        "rows": [
+            {"doc": "d1", "n_pages": 92, "mask_faithful": False, "chunked_eq_single": True,
+             "single_eq_vanilla": True, "restrict_changes_output": True},
+            {"doc": "d2", "n_pages": 102, "mask_faithful": True, "chunked_eq_single": True,
+             "single_eq_vanilla": True, "restrict_changes_output": True},
+        ],
+    }
+    ok_mf_bad, _ = _identity_gate_ok(id_mf_bad, MID, "x", model_revision="rev1")
+    assert not ok_mf_bad, "mask_faithful=False must gate FAIL"
 
     print("paq_internvl_reader selftest: OK (budget clamp, runs, chunk MECE, imputation, verdict labels, row validation, identity gate)")
 

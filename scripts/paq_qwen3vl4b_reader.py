@@ -44,7 +44,8 @@ import paq as P
 import paqc_spike as C
 import qselect_kv as Q
 
-CELL = "mmlongdoc"
+CELL = os.environ.get("PAQ_CELL", "mmlongdoc")
+_CELL_SUFFIX = "" if CELL == "mmlongdoc" else "_" + CELL  # cell-specific output paths (mmlongdoc = unchanged)
 PIN = P.CONFIRM_PIN
 MID = "Qwen/Qwen3-VL-4B-Instruct"
 READER_DEFAULT = MID
@@ -52,10 +53,10 @@ PAQKV_ROWS_8B = "research/paqc_mmlo_topup_results.jsonl"
 RETR_SCORES = "research/paq_retrieval_scores.json"
 CACHED_RESULTS = P.OUT
 
-META_OUT = "research/paq_qwen3vl4b_frozen_meta.json"
-RESULTS_OUT = "research/paq_qwen3vl4b_results.jsonl"
-IDENTITY_OUT = "research/paq_qwen3vl4b_identity.json"
-VERDICT_OUT = "research/paq_qwen3vl4b_verdict.json"
+META_OUT = f"research/paq_qwen3vl4b{_CELL_SUFFIX}_frozen_meta.json"
+RESULTS_OUT = f"research/paq_qwen3vl4b{_CELL_SUFFIX}_results.jsonl"
+IDENTITY_OUT = f"research/paq_qwen3vl4b{_CELL_SUFFIX}_identity.json"
+VERDICT_OUT = f"research/paq_qwen3vl4b{_CELL_SUFFIX}_verdict.json"
 
 R = C.R
 BLOCK = C.BLOCK

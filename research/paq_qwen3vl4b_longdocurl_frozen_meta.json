@@ -1,0 +1,26 @@
+{
+  "name": "Qwen3-VL-4B reader-own PAQ-KV transfer harness (framing B, mmlongdoc; size ablation vs sealed 8B)",
+  "created": "2026-07-24T17:20:35",
+  "pin": "research/paq_confirm_pin.json",
+  "pin_sha256": "01f4e203ec67c2d55e6157c80cb1d208f19e3f8e6c0b4d90afcce36cf447eb66",
+  "cell": "longdocurl",
+  "budget": 0.05,
+  "reader": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "scorer": "v0 (mean over all heads + question rows, averaged over layers)",
+  "block": 64,
+  "TARGET_CTX": -1,
+  "budget_policy": "pin_target_tokens; NATIVE per-image max_pixels=per_img_tokens*28*28, per_img_tokens=max(64,0.8*target//n_pages) (paqc_spike.build_full_inputs VERBATIM; Qwen3-VL respects max_pixels; 262K ctx -> no ceiling, ~64K same as sealed 8B); single-shot prefill; matched 5% blocks vs 5% pages",
+  "GEN_MAX_NEW": 128,
+  "image_token_id": 151655,
+  "code_hashes": {
+    "paq_qwen3vl4b_reader.py": "5b2650422102d1971402af99c8c9b7dcae346c2e16f85c76b4e9a25448dcb30f",
+    "paqc_spike.py": "731ed277b60f83099d8a3e9977cc6d654cc0e9223c84d084ac790acf0c2aab00",
+    "paq.py": "34552924bbbba673756952c15d3baf61fb146f654ffafa05d9f3c69593d701e2"
+  },
+  "run_manifest_sha": "8132d683fda3ae10208b99f9817a07a9925d79cc8413e53a1ca0d09d28dace2b",
+  "PRIMARY_BAR": "READER2_TRANSFERS iff n_paired>=300 AND n_docs>=60 AND complete-case LB95(paqkv_q25-colqwen_q25)>0 AND (n_missing==0 OR adversarial-imputed LB95>0), with identity gate PASS.",
+  "STOP_rule": "Identity gate fail -> INCOMPATIBLE; inadequate coverage/power floors -> INCOMPLETE; otherwise LB95<=0 -> READER2_NO_TRANSFER.",
+  "IDENTITY_GATE": "research/paq_qwen3vl4b_identity.json must exist, be bound to this reader+code hash, and have matching model_revision, mask_faithful==True (teacher-forced: all-true 4D-mask argmax == native-causal argmax at every gen position, EAGER, same cache/positions \u2014 paqc_spike.identity_audit criterion; NOT token-for-token generate match, which flags the benign generate fastpath-kernel artifact) on all non-skipped rows, and restrict_changes_output==True on >=1 non-skipped doc (proof the sparse mask gates; an ignored mask changes nothing on ANY doc), across >=2 distinct non-skipped docs incl >=1 with n_pages>=30.",
+  "adversarial_policy": "BINDING adversarial imputation: every missing pin query materialized in its doc cluster as paqkv_q25=0, colqwen_q25=1 before recomputing doc-cluster LB95."
+}

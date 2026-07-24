@@ -1,0 +1,49 @@
+{
+  "reader": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "expected_reader": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "code_hash": "41e408463a6b634d015fcb7cc7c301886f59654172d38827cbcb9a2edaaca0c9",
+  "rows": [
+    {
+      "doc": "4027862",
+      "n_pages": 102,
+      "ctx_end": 54547,
+      "T": 54593,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0,
+      "single_eq_vanilla": true,
+      "restrict_changes_output": true,
+      "single_text": " Onion",
+      "vanilla_text": " Onion",
+      "restrict_text": " Not answerable."
+    },
+    {
+      "doc": "4183202",
+      "n_pages": 92,
+      "ctx_end": 53531,
+      "T": 53585,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0,
+      "single_eq_vanilla": true,
+      "restrict_changes_output": true,
+      "single_text": " Mount Rajiu",
+      "vanilla_text": " Mount Rajiu",
+      "restrict_text": " Not answerable."
+    }
+  ],
+  "gate_check": {
+    "bound_reader_and_code_hash": true,
+    "n_rows": 2,
+    "n_rows_non_skipped": 2,
+    "n_distinct_docs_non_skipped": 2,
+    "n_rows_mask_faithful": 2,
+    "n_rows_restrict_changes_output_true": 2,
+    "has_doc_ge_30_pages": true,
+    "ok": true,
+    "expected_model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "bound_model_revision": true
+  },
+  "verdict": "PASS"
+}

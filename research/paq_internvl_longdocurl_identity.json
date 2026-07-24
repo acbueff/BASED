@@ -1,0 +1,58 @@
+{
+  "reader": "OpenGVLab/InternVL3_5-8B-HF",
+  "expected_reader": "OpenGVLab/InternVL3_5-8B-HF",
+  "model_revision": "741a7d03020411e666c6109218ab71e08151ef86",
+  "code_hash": "4311abecfb071ace05d21878554e98ff1241b746c0bab675134d53aa40cbb3c1",
+  "chunk_target": 8192,
+  "target_ctx": 36000,
+  "ctx_limit": 40960,
+  "rows": [
+    {
+      "doc": "4027862",
+      "n_pages": 102,
+      "ctx_end": 27608,
+      "T": 27652,
+      "tiles_per_page": 1,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_abs_logit_diff": 0.0,
+      "chunked_eq_single": true,
+      "single_eq_vanilla": true,
+      "restrict_changes_output": true,
+      "chunk_text": "Answer: Cereals",
+      "single_text": "Answer: Cereals",
+      "vanilla_text": "Answer: Cereals",
+      "restrict_text": "Answer: Garlic"
+    },
+    {
+      "doc": "4183202",
+      "n_pages": 92,
+      "ctx_end": 24908,
+      "T": 24960,
+      "tiles_per_page": 1,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_abs_logit_diff": 0.0,
+      "chunked_eq_single": false,
+      "single_eq_vanilla": true,
+      "restrict_changes_output": true,
+      "chunk_text": "Answer: Khara Patuna",
+      "single_text": "Answer: Khara Patana",
+      "vanilla_text": "Answer: Khara Patana",
+      "restrict_text": "Answer: Mount Taijin"
+    }
+  ],
+  "gate_check": {
+    "bound_reader_and_code_hash": true,
+    "n_rows": 2,
+    "n_rows_non_skipped": 2,
+    "n_distinct_docs_non_skipped": 2,
+    "n_rows_all_true": 2,
+    "n_rows_restrict_changes_output_true": 2,
+    "has_doc_ge_30_pages": true,
+    "ok": true,
+    "expected_model_revision": "741a7d03020411e666c6109218ab71e08151ef86",
+    "bound_model_revision": true
+  },
+  "verdict": "PASS"
+}

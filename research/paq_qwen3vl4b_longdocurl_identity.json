@@ -1,0 +1,49 @@
+{
+  "reader": "Qwen/Qwen3-VL-4B-Instruct",
+  "expected_reader": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "code_hash": "5b2650422102d1971402af99c8c9b7dcae346c2e16f85c76b4e9a25448dcb30f",
+  "rows": [
+    {
+      "doc": "4027862",
+      "n_pages": 102,
+      "ctx_end": 52496,
+      "T": 52542,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0,
+      "single_eq_vanilla": false,
+      "restrict_changes_output": true,
+      "single_text": " None of the miscellaneous crops are specified as having the highest CIF value in 2020.",
+      "vanilla_text": " None of the miscellaneous crops listed in the document have a CIF value specified for 2020.",
+      "restrict_text": " Not answerable."
+    },
+    {
+      "doc": "4183202",
+      "n_pages": 92,
+      "ctx_end": 176156,
+      "T": 176210,
+      "mask_faithful": true,
+      "n_mask_specific_argmax_changes": 0,
+      "max_masked_vs_unmasked_logit_absdiff": 0.0,
+      "single_eq_vanilla": true,
+      "restrict_changes_output": true,
+      "single_text": " Mount Raiju.",
+      "vanilla_text": " Mount Raiju.",
+      "restrict_text": " The northernmost part of the Herennia Mountains serves as the ancestral home for the dwarves of Taijin."
+    }
+  ],
+  "gate_check": {
+    "bound_reader_and_code_hash": true,
+    "n_rows": 2,
+    "n_rows_non_skipped": 2,
+    "n_distinct_docs_non_skipped": 2,
+    "n_rows_mask_faithful": 2,
+    "n_rows_restrict_changes_output_true": 2,
+    "has_doc_ge_30_pages": true,
+    "ok": true,
+    "expected_model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "bound_model_revision": true
+  },
+  "verdict": "PASS"
+}
