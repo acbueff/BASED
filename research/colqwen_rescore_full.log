@@ -1,0 +1,114 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 3498.17it/s]
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   0%|          | 3/731 [00:00<00:28, 25.29it/s]Loading weights:  13%|█▎        | 93/731 [00:00<00:01, 503.11it/s]Loading weights:  22%|██▏       | 163/731 [00:00<00:00, 584.42it/s]Loading weights:  32%|███▏      | 235/731 [00:00<00:00, 633.94it/s]Loading weights:  42%|████▏     | 307/731 [00:00<00:00, 660.22it/s]Loading weights:  62%|██████▏   | 450/731 [00:00<00:00, 909.38it/s]Loading weights:  85%|████████▌ | 622/731 [00:00<00:00, 1165.45it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 912.81it/s] 
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 7276.27it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+=== checkpoint custom_text_proj LoRA tensors ===
+   base_model.model.custom_text_proj.lora_A.weight              shape=(32, 1536) norm=7.4651
+   base_model.model.custom_text_proj.lora_B.weight              shape=(128, 32) norm=0.5856
+=== MODEL custom_text_proj LoRA params (BEFORE patch) ===
+   custom_text_proj.lora_A.default.weight                                 shape=(32, 1536) norm=6.9167
+   custom_text_proj.lora_B.default.weight                                 shape=(128, 32) norm=0.0000
+   lora_A: model-norm 6.9167 vs ckpt-norm 7.4651 | already-matches=False
+   lora_B: model-norm 0.0000 vs ckpt-norm 0.5856 | already-matches=False
+=== AFTER patch — verify model now matches checkpoint ===
+   custom_text_proj.lora_A.default.weight                                 matches_ckpt=True
+   custom_text_proj.lora_B.default.weight                                 matches_ckpt=True
+  [1/80] measuringsuccessonface pages=25 q=8 scored
+  [2/80] 05-03-18-political-rel pages=17 q=5 scored
+  [3/80] AMAZON_2017_10K        pages=47 q=10 scored
+  [4/80] PI_2017.10.04_Automati pages=48 q=4 scored
+  [5/80] q1-2023-bilibili-inc-i pages=27 q=6 scored
+  [6/80] Bergen-Brochure-en-202 pages=46 q=4 scored
+  [7/80] 12-15-15-ISIS-and-terr pages=27 q=3 scored
+  [8/80] 2310.07609v1           pages=10 q=6 scored
+  [9/80] 2303.05039v2           pages=9 q=6 scored
+  [10/80] SAO-StudentSupport_Gui pages=44 q=5 scored
+  [11/80] honor_watch_gs_pro     pages=42 q=4 scored
+  [12/80] bdf54dxa               pages=43 q=6 scored
+  [13/80] fdac8d1e9ef56519371df7 pages=20 q=3 scored
+  [14/80] efd88e41c5f2606c57929c pages=20 q=5 scored
+  [15/80] Macbook_air            pages=76 q=6 scored
+  [16/80] PP_2021.04.22_voting-a pages=24 q=3 scored
+  [17/80] NETFLIX_2015_10K       pages=61 q=12 scored
+  [18/80] 698bba535087fa9a7f9009 pages=20 q=8 scored
+  [19/80] dr-vorapptchapter1emis pages=70 q=6 scored
+  [20/80] Pew-Research-Center_Hi pages=32 q=6 scored
+  [21/80] 52b3137455e7ca4df65021 pages=94 q=3 scored
+  [22/80] guojixueshengshenghuoz pages=38 q=3 scored
+  [23/80] 0e94b4197b10096b1f4c69 pages=15 q=5 scored
+  [24/80] transform-software-del pages=20 q=5 scored
+  [25/80] ACTIVISIONBLIZZARD_201 pages=63 q=4 scored
+  [26/80] PRE_2022.09.29_NSL-pol pages=60 q=4 scored
+  [27/80] StudentSupport_Guidebo pages=44 q=5 scored
+  [28/80] 2405.09818v1           pages=25 q=5 scored
+  [29/80] competitiveoutcomes-09 pages=48 q=3 scored
+  [30/80] 2312.09390v1           pages=29 q=4 scored
+  [31/80] 2023.acl-long.386      pages=24 q=5 scored
+  [32/80] 2210.02442v1           pages=24 q=5 scored
+  [33/80] PG_2020.03.09_US-Germa pages=21 q=4 scored
+  [34/80] NUS-Business-School-BB pages=24 q=3 scored
+  [35/80] a5879805d70c854ea4361e pages=15 q=7 scored
+  [36/80] PP_2020.08.06_COVID-19 pages=26 q=5 scored
+  [37/80] PG_20.07.30_U.S.-Views pages=22 q=5 scored
+  [38/80] bariumswallowpresentat pages=77 q=6 scored
+  [39/80] 2309.17421v2           pages=60 q=6 scored
+  [40/80] ecommerceopportunityin pages=28 q=7 scored
+  [41/80] amb-siteaudits-ds15-15 pages=41 q=6 scored
+  [42/80] stereo_headset         pages=51 q=4 scored
+  [43/80] 2024.ug.eprospectus    pages=27 q=3 scored
+  [44/80] 2023.findings-emnlp.24 pages=19 q=6 scored
+  [45/80] asdaaburson-marsteller pages=37 q=5 scored
+  [46/80] PP_2019.01.17_Trump-ec pages=28 q=7 scored
+  [47/80] BRO-GL-MMONEY          pages=16 q=5 scored
+  [48/80] f86d073b0d735ac873a65d pages=20 q=5 scored
+  [49/80] camry_ebrochure        pages=26 q=4 scored
+  [50/80] e79deb02a0c0e875110808 pages=17 q=9 scored
+  [51/80] avalaunchpresentations pages=27 q=4 scored
+  [52/80] ddoseattle-15062721035 pages=38 q=4 scored
+  [53/80] f1f5242528411b262be447 pages=20 q=4 scored
+  [54/80] csewt7zsecmmbzjufbyx-s pages=57 q=4 scored
+  [55/80] finalmediafindingspdf- pages=44 q=7 scored
+  [56/80] PWC_opportunity_of_lif pages=18 q=5 scored
+  [57/80] NIKE_2021_10K          pages=37 q=9 scored
+  [58/80] formwork-150318073913- pages=60 q=4 scored
+  [59/80] afe620b9beac86c1027b96 pages=20 q=10 scored
+  [60/80] f8d3a162ab9507e021d83d pages=17 q=5 scored
+  [61/80] BESTBUY_2023_10K       pages=56 q=16 scored
+  [62/80] 2312.04350v3           pages=25 q=4 scored
+  [63/80] 379f44022bb27aa53efd5d pages=17 q=4 scored
+  [64/80] digitalmeasurementfram pages=85 q=7 scored
+  [65/80] 0b85477387a9d0cc33fca0 pages=16 q=5 scored
+  [66/80] 2401.18059v1           pages=23 q=4 scored
+  [67/80] t480_ug_en             pages=104 q=5 scored
+  [68/80] obs-productdesc-en     pages=54 q=6 scored
+  [69/80] 2305.13186v3           pages=27 q=7 scored
+  [70/80] owners-manual-2170416  pages=30 q=3 scored
+  [71/80] PH_2016.06.08_Economy- pages=23 q=5 scored
+  [72/80] disciplined-agile-busi pages=41 q=5 scored
+  [73/80] nova_y70               pages=39 q=4 scored
+  [74/80] Independents-Report    pages=23 q=4 scored
+  [75/80] 2311.16502v3           pages=90 q=11 scored
+  [76/80] reportq32015-151009093 pages=34 q=6 scored
+  [77/80] COSTCO_2021_10K        pages=51 q=15 scored
+  [78/80] 7c3f6204b3241f142f0f8e pages=15 q=3 scored
+  [79/80] earthlinkweb-150213112 pages=44 q=4 scored
+  [80/80] mi_phone               pages=37 q=6 scored
+[wrote] research/paq_colqwen_fixed_scores.json (444 query-scores)
+================================================================================
+n=444 paired=444
+  FIXED  gold-recall@5% = 0.5393
+  BROKEN gold-recall@5% = 0.5342   (cached comparator behind the headline)
+  delta (fixed - broken) = +0.0051
+  mean top-5% Jaccard(fixed, broken) = 0.9474  (1.0 = identical selection)
+  fraction of queries with DIFFERENT top-5% selection = 0.077
+FULL_EXIT=0

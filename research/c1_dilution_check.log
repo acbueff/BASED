@@ -1,0 +1,22 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:55,  4.28it/s]Loading weights:   3%|▎         | 21/750 [00:00<00:09, 76.20it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:06, 110.50it/s]Loading weights:   8%|▊         | 60/750 [00:00<00:04, 140.13it/s]Loading weights:  11%|█         | 82/750 [00:00<00:04, 158.63it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 170.52it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:03, 181.70it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:03, 189.50it/s]Loading weights:  23%|██▎       | 169/750 [00:01<00:02, 196.92it/s]Loading weights:  25%|██▌       | 190/750 [00:01<00:02, 200.43it/s]Loading weights:  28%|██▊       | 211/750 [00:01<00:02, 193.71it/s]Loading weights:  31%|███       | 231/750 [00:01<00:02, 189.33it/s]Loading weights:  33%|███▎      | 251/750 [00:01<00:02, 166.66it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 172.11it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 181.97it/s]Loading weights:  42%|████▏     | 312/750 [00:01<00:02, 186.88it/s]Loading weights:  44%|████▍     | 332/750 [00:01<00:02, 189.69it/s]Loading weights:  47%|████▋     | 352/750 [00:02<00:02, 183.65it/s]Loading weights:  49%|████▉     | 371/750 [00:02<00:02, 179.15it/s]Loading weights:  52%|█████▏    | 390/750 [00:02<00:01, 180.34it/s]Loading weights:  65%|██████▍   | 486/750 [00:02<00:00, 399.63it/s]Loading weights:  82%|████████▏ | 616/750 [00:02<00:00, 656.34it/s]Loading weights:  97%|█████████▋| 731/750 [00:02<00:00, 791.13it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 283.21it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  longdocurl_128K_longdocurl_109 pages= 25 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_722 pages= 51 full=0.00 oracle=0.00
+  longdocurl_128K_longdocurl_113 pages= 51 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_341 pages= 60 full=0.00 oracle=0.00
+  longdocurl_128K_longdocurl_192 pages= 51 full=0.00 oracle=0.00
+  longdocurl_128K_longdocurl_629 pages= 51 full=0.00 oracle=0.00
+  longdocurl_128K_longdocurl_694 pages= 51 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_506 pages= 50 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_145 pages= 85 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_185 pages= 82 full=0.67 oracle=0.40
+  longdocurl_128K_longdocurl_974 pages= 51 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_145 pages= 85 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_185 pages= 82 full=0.67 oracle=0.40
+  longdocurl_128K_longdocurl_79  pages= 77 full=0.67 oracle=0.67
+  longdocurl_128K_longdocurl_111 pages= 73 full=1.00 oracle=1.00
+  longdocurl_128K_longdocurl_341 pages= 60 full=0.00 oracle=0.00
+  longdocurl_128K_longdocurl_494 pages= 53 full=0.00 oracle=0.40
+
+SKIPPED-LARGEST (n=14, mean pages=60): full=0.60 oracle=0.56 gap=-0.04

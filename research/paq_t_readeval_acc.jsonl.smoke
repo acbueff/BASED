@@ -1,0 +1,2 @@
+{"cell": "longdocurl", "doc_name": "4055352", "qi": 0, "n_pages": 62, "fp": "9595fa3b22b5fd02", "gold": [13], "head_used": "21_18", "paq_t": 1.0, "paq_t_hiresmean": 1.0, "keep_paq_t": [5, 12, 13], "keep_meanagg": [1, 12, 13]}
+{"cell": "mmlongdoc", "doc_name": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95", "qi": 0, "n_pages": 25, "fp": "9595fa3b22b5fd02", "gold": [9, 12], "head_used": "21_11", "paq_t": 0.0, "paq_t_hiresmean": 0.0, "keep_paq_t": [12], "keep_meanagg": [12]}

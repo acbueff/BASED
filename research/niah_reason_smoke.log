@@ -1,0 +1,12 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:16,  3.81it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 91.41it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 130.16it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:04, 153.23it/s]Loading weights:  12%|█▏        | 92/750 [00:00<00:03, 168.94it/s]Loading weights:  15%|█▍        | 111/750 [00:00<00:03, 175.06it/s]Loading weights:  18%|█▊        | 132/750 [00:00<00:03, 183.64it/s]Loading weights:  21%|██        | 154/750 [00:00<00:03, 192.54it/s]Loading weights:  23%|██▎       | 174/750 [00:01<00:03, 190.73it/s]Loading weights:  26%|██▌       | 194/750 [00:01<00:02, 187.33it/s]Loading weights:  29%|██▊       | 215/750 [00:01<00:02, 187.02it/s]Loading weights:  32%|███▏      | 237/750 [00:01<00:02, 192.34it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 197.01it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 200.60it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 199.31it/s]Loading weights:  43%|████▎     | 323/750 [00:01<00:02, 200.37it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:02, 202.16it/s]Loading weights:  49%|████▉     | 367/750 [00:02<00:01, 202.52it/s]Loading weights:  52%|█████▏    | 388/750 [00:02<00:01, 204.16it/s]Loading weights:  65%|██████▌   | 489/750 [00:02<00:00, 437.10it/s]Loading weights:  97%|█████████▋| 728/750 [00:02<00:00, 1008.22it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 310.80it/s] 
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/niah_reason.py", line 215, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/niah_reason.py", line 210, in main
+    execute(args); return
+    ^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/niah_reason.py", line 125, in execute
+    s = score_fn(texts, r["question"]); top = NC.topb_pages(s, args.topk)
+                                              ^^^^^^^^^^^^^
+AttributeError: module 'niah_coverage' has no attribute 'topb_pages'

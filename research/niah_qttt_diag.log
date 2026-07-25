@@ -1,0 +1,62 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:28,  8.43it/s]Loading weights:   0%|          | 2/750 [00:00<01:45,  7.07it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 96.34it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 135.38it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:04, 153.31it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 173.82it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 181.31it/s]Loading weights:  18%|█▊        | 137/750 [00:00<00:03, 187.95it/s]Loading weights:  21%|██        | 159/750 [00:01<00:03, 194.50it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:02, 200.60it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 204.23it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 208.27it/s]Loading weights:  33%|███▎      | 246/750 [00:01<00:02, 201.29it/s]Loading weights:  36%|███▌      | 269/750 [00:01<00:02, 202.17it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 199.09it/s]Loading weights:  42%|████▏     | 313/750 [00:01<00:02, 199.67it/s]Loading weights:  45%|████▍     | 335/750 [00:01<00:02, 199.22it/s]Loading weights:  48%|████▊     | 357/750 [00:02<00:01, 199.18it/s]Loading weights:  50%|█████     | 378/750 [00:02<00:01, 198.67it/s]Loading weights:  57%|█████▋    | 427/750 [00:02<00:01, 277.52it/s]Loading weights:  93%|█████████▎| 695/750 [00:02<00:00, 959.53it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 316.01it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  nc_8K_mm-niah-454        qttt=0.0 full=0.0 bm25=1.0 ora=1.0 loss=0.913 traj=[2.6, 2.343, 2.051, 1.732, 1.331, 0.913]
+  nc_8K_mm-niah-487        qttt=0.0 full=0.0 bm25=1.0 ora=1.0 loss=0.989 traj=[2.535, 2.311, 2.043, 1.727, 1.408, 0.989]
+  nc_8K_mm-niah-135        qttt=0.0 full=1.0 bm25=1.0 ora=1.0 loss=1.309 traj=[3.005, 2.767, 2.525, 2.209, 1.805, 1.309]
+  nc_8K_mm-niah-338        qttt=1.0 full=1.0 bm25=0.0 ora=1.0 loss=1.155 traj=[2.727, 2.479, 2.206, 1.885, 1.522, 1.155]
+  nc_8K_mm-niah-571        qttt=0.0 full=1.0 bm25=1.0 ora=1.0 loss=0.998 traj=[2.554, 2.306, 2.018, 1.698, 1.361, 0.998]
+  nc_32K_mm-niah-454       qttt=0.0 full=0.0 bm25=0.0 ora=0.0 loss=0.528 traj=[2.714, 2.403, 1.951, 1.359, 0.87, 0.528]
+  nc_32K_mm-niah-487       qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.571 traj=[2.587, 2.324, 1.882, 1.317, 0.876, 0.571]
+  nc_32K_mm-niah-135       qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.513 traj=[2.535, 2.233, 1.772, 1.239, 0.768, 0.513]
+  nc_32K_mm-niah-338       qttt=1.0 full=1.0 bm25=0.0 ora=1.0 loss=0.44 traj=[2.437, 2.157, 1.728, 1.192, 0.77, 0.44]
+  nc_32K_mm-niah-571       qttt=0.0 full=1.0 bm25=0.0 ora=1.0 loss=0.576 traj=[2.722, 2.473, 2.078, 1.497, 0.954, 0.576]
+  nc_64K_mm-niah-454       qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.49 traj=[2.683, 2.377, 1.87, 1.265, 0.804, 0.49]
+  nc_64K_mm-niah-487       qttt=0.0 full=0.0 bm25=1.0 ora=1.0 loss=0.388 traj=[2.588, 2.264, 1.759, 1.145, 0.702, 0.388]
+  nc_64K_mm-niah-135       qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.578 traj=[2.699, 2.395, 1.888, 1.343, 0.929, 0.578]
+  nc_64K_mm-niah-338       qttt=0.0 full=1.0 bm25=0.0 ora=1.0 loss=0.524 traj=[2.587, 2.271, 1.762, 1.273, 0.85, 0.524]
+  nc_64K_mm-niah-571       qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.446 traj=[2.661, 2.366, 1.827, 1.24, 0.827, 0.446]
+  nc_128K_mm-niah-454      qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.379 traj=[2.635, 2.311, 1.742, 1.176, 0.668, 0.379]
+  nc_128K_mm-niah-487      qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.306 traj=[2.644, 2.323, 1.758, 1.176, 0.668, 0.306]
+  nc_128K_mm-niah-135      qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.486 traj=[2.686, 2.34, 1.812, 1.331, 0.887, 0.486]
+  nc_128K_mm-niah-338      qttt=0.0 full=1.0 bm25=0.0 ora=1.0 loss=0.425 traj=[2.682, 2.352, 1.781, 1.218, 0.736, 0.425]
+  nc_128K_mm-niah-571      qttt=0.0 full=0.0 bm25=0.0 ora=1.0 loss=0.299 traj=[2.596, 2.279, 1.703, 1.131, 0.63, 0.299]
+{
+  "n": 20,
+  "verdict": "NO_WIN_RESCOPE_OR_NEXT",
+  "endpoint": {
+    "qttt_acc": 0.1,
+    "panel_accs": {
+      "full": 0.35,
+      "bm25": 0.25
+    },
+    "best_panel": "full",
+    "vs_best": {
+      "delta": -0.25,
+      "lb95": -0.45,
+      "ub95": -0.1
+    },
+    "min_lb95": -0.45,
+    "WIN": false
+  },
+  "per_cell": {
+    "8K/full": 0.6,
+    "8K/bm25": 0.8,
+    "8K/oracle": 1.0,
+    "8K/qttt": 0.2,
+    "32K/full": 0.4,
+    "32K/bm25": 0.0,
+    "32K/oracle": 0.8,
+    "32K/qttt": 0.2,
+    "64K/full": 0.2,
+    "64K/bm25": 0.2,
+    "64K/oracle": 1.0,
+    "64K/qttt": 0.0,
+    "128K/full": 0.2,
+    "128K/bm25": 0.0,
+    "128K/oracle": 1.0,
+    "128K/qttt": 0.0
+  },
+  "note": "text-only cheap-kill; if WINS -> multimodal + cross-family + n>=500; if NO_WIN -> rescope to a defined baseline family OR next idea (C6/C4/C1-rescope), NO boundary"
+}

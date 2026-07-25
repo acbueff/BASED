@@ -1,0 +1,39 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 4426.71it/s]
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   0%|          | 3/731 [00:00<00:27, 26.95it/s]Loading weights:  14%|█▍        | 101/731 [00:00<00:01, 527.51it/s]Loading weights:  24%|██▎       | 173/731 [00:00<00:00, 599.50it/s]Loading weights:  34%|███▎      | 246/731 [00:00<00:00, 646.42it/s]Loading weights:  43%|████▎     | 317/731 [00:00<00:00, 663.16it/s]Loading weights:  65%|██████▌   | 476/731 [00:00<00:00, 966.94it/s]Loading weights:  89%|████████▉ | 649/731 [00:00<00:00, 1211.24it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 924.42it/s] 
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 9208.08it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+=== checkpoint custom_text_proj LoRA tensors ===
+   base_model.model.custom_text_proj.lora_A.weight              shape=(32, 1536) norm=7.4651
+   base_model.model.custom_text_proj.lora_B.weight              shape=(128, 32) norm=0.5856
+=== MODEL custom_text_proj LoRA params (BEFORE patch) ===
+   custom_text_proj.lora_A.default.weight                                 shape=(32, 1536) norm=6.9243
+   custom_text_proj.lora_B.default.weight                                 shape=(128, 32) norm=0.0000
+   lora_A: model-norm 6.9243 vs ckpt-norm 7.4651 | already-matches=False
+   lora_B: model-norm 0.0000 vs ckpt-norm 0.5856 | already-matches=False
+=== AFTER patch — verify model now matches checkpoint ===
+   custom_text_proj.lora_A.default.weight                                 matches_ckpt=True
+   custom_text_proj.lora_B.default.weight                                 matches_ckpt=True
+  [1/5] measuringsuccessonface pages=25 q=8 scored
+  [2/5] 05-03-18-political-rel pages=17 q=5 scored
+  [3/5] AMAZON_2017_10K        pages=47 q=10 scored
+  [4/5] PI_2017.10.04_Automati pages=48 q=4 scored
+  [5/5] q1-2023-bilibili-inc-i pages=27 q=6 scored
+[wrote] research/paq_colqwen_fixed_scores.json (33 query-scores)
+================================================================================
+n=33 paired=33
+  FIXED  gold-recall@5% = 0.5859
+  BROKEN gold-recall@5% = 0.5859   (cached comparator behind the headline)
+  delta (fixed - broken) = +0.0000
+  mean top-5% Jaccard(fixed, broken) = 0.9697  (1.0 = identical selection)
+  fraction of queries with DIFFERENT top-5% selection = 0.030
+SMOKE_EXIT=0

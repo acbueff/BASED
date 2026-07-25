@@ -1,0 +1,362 @@
+=== clean smoke artifacts 2026-07-18T01:04:20Z ===
+=== [train] attempt 1 2026-07-18T01:04:20Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:31,  8.15it/s]Loading weights:   0%|          | 2/750 [00:00<01:31,  8.18it/s]Loading weights:   2%|▏         | 16/750 [00:00<00:12, 60.08it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 135.40it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:03, 180.42it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 195.68it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:02, 227.39it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:02, 227.17it/s]Loading weights:  24%|██▍       | 180/750 [00:00<00:02, 247.89it/s]Loading weights:  27%|██▋       | 205/750 [00:01<00:02, 244.13it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 256.29it/s]Loading weights:  35%|███▍      | 261/750 [00:01<00:01, 252.86it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:01, 259.13it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:01, 253.64it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 259.44it/s]Loading weights:  49%|████▉     | 371/750 [00:01<00:01, 254.51it/s]Loading weights:  54%|█████▍    | 408/750 [00:01<00:01, 287.63it/s]Loading weights:  86%|████████▌ | 643/750 [00:01<00:00, 885.51it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 375.67it/s]
+[train] variant=alr lr=0.0001 units=1424 examples/epoch=2600 resume@epoch=0 unit_ptr=0
+/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py:1151: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  terms = {"gen": float(loss)}
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1721, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1707, in main
+    train(args.variant, args.lr, epochs=args.epochs, resume=not args.no_resume,
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1147, in train
+    logits, cap, Ssz = tf_teacher_logits(model, inputs, past, fp, ctx_end, allowed, teacher_ids,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 953, in tf_teacher_logits
+    out = model(input_ids=tf_ids, position_ids=tf_pos, attention_mask=mask,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1882, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1830, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1507, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1346, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 952, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 916, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 548, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 492, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 59, in sdpa_attention_forward
+    key = repeat_kv(key, module.num_key_value_groups)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 25, in repeat_kv
+    return hidden_states.reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.20 GiB. GPU 0 has a total capacity of 94.95 GiB of which 413.00 MiB is free. Including non-PyTorch memory, this process has 94.38 GiB memory in use. Of the allocated memory 93.54 GiB is allocated by PyTorch, and 180.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== [train] attempt 1 exit 1 2026-07-18T01:05:29Z ===
+=== [train] attempt 2 2026-07-18T01:05:34Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:32,  8.13it/s]Loading weights:   0%|          | 2/750 [00:00<01:32,  8.12it/s]Loading weights:   2%|▏         | 16/750 [00:00<00:12, 59.39it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 133.93it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:03, 178.34it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 193.89it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:02, 225.37it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:02, 225.17it/s]Loading weights:  24%|██▍       | 180/750 [00:00<00:02, 245.69it/s]Loading weights:  27%|██▋       | 205/750 [00:01<00:02, 242.12it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 254.18it/s]Loading weights:  35%|███▍      | 261/750 [00:01<00:01, 249.64it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:01, 255.99it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:01, 251.49it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 257.43it/s]Loading weights:  49%|████▉     | 371/750 [00:01<00:01, 252.63it/s]Loading weights:  54%|█████▍    | 407/750 [00:01<00:01, 282.65it/s]Loading weights:  85%|████████▍ | 635/750 [00:01<00:00, 860.61it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 372.21it/s]
+[train] variant=alr lr=0.0001 units=1424 examples/epoch=2600 resume@epoch=0 unit_ptr=0
+/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py:1151: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  terms = {"gen": float(loss)}
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1721, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1707, in main
+    train(args.variant, args.lr, epochs=args.epochs, resume=not args.no_resume,
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1147, in train
+    logits, cap, Ssz = tf_teacher_logits(model, inputs, past, fp, ctx_end, allowed, teacher_ids,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 953, in tf_teacher_logits
+    out = model(input_ids=tf_ids, position_ids=tf_pos, attention_mask=mask,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1882, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1830, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1507, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1346, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 952, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 916, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 548, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 492, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 59, in sdpa_attention_forward
+    key = repeat_kv(key, module.num_key_value_groups)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 25, in repeat_kv
+    return hidden_states.reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.20 GiB. GPU 0 has a total capacity of 94.95 GiB of which 403.00 MiB is free. Including non-PyTorch memory, this process has 94.38 GiB memory in use. Of the allocated memory 93.54 GiB is allocated by PyTorch, and 180.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== [train] attempt 2 exit 1 2026-07-18T01:06:44Z ===
+=== [train] attempt 3 2026-07-18T01:06:49Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:32,  8.12it/s]Loading weights:   0%|          | 2/750 [00:00<01:31,  8.16it/s]Loading weights:   2%|▏         | 16/750 [00:00<00:12, 59.28it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 133.93it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:03, 178.93it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 194.66it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:02, 226.47it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:02, 226.31it/s]Loading weights:  24%|██▍       | 180/750 [00:00<00:02, 246.95it/s]Loading weights:  27%|██▋       | 205/750 [00:01<00:02, 243.60it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 255.75it/s]Loading weights:  35%|███▍      | 261/750 [00:01<00:01, 252.57it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:01, 258.72it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:01, 254.14it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 260.12it/s]Loading weights:  50%|████▉     | 372/750 [00:01<00:01, 257.24it/s]Loading weights:  55%|█████▌    | 415/750 [00:01<00:01, 305.88it/s]Loading weights:  86%|████████▌ | 645/750 [00:01<00:00, 883.26it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 374.85it/s]
+[train] variant=alr lr=0.0001 units=1424 examples/epoch=2600 resume@epoch=0 unit_ptr=0
+/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py:1151: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  terms = {"gen": float(loss)}
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1721, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1707, in main
+    train(args.variant, args.lr, epochs=args.epochs, resume=not args.no_resume,
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1147, in train
+    logits, cap, Ssz = tf_teacher_logits(model, inputs, past, fp, ctx_end, allowed, teacher_ids,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 953, in tf_teacher_logits
+    out = model(input_ids=tf_ids, position_ids=tf_pos, attention_mask=mask,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1882, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1830, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1507, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1346, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 952, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 916, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 548, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 492, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 59, in sdpa_attention_forward
+    key = repeat_kv(key, module.num_key_value_groups)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 25, in repeat_kv
+    return hidden_states.reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.20 GiB. GPU 0 has a total capacity of 94.95 GiB of which 413.00 MiB is free. Including non-PyTorch memory, this process has 94.38 GiB memory in use. Of the allocated memory 93.54 GiB is allocated by PyTorch, and 180.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== [train] attempt 3 exit 1 2026-07-18T01:07:58Z ===
+=== [train] attempt 4 2026-07-18T01:08:03Z ===
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:31,  8.15it/s]Loading weights:   0%|          | 2/750 [00:00<01:31,  8.16it/s]Loading weights:   2%|▏         | 16/750 [00:00<00:12, 59.29it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 133.25it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:03, 177.62it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 193.25it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:02, 224.72it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:02, 224.56it/s]Loading weights:  24%|██▍       | 180/750 [00:00<00:02, 244.96it/s]Loading weights:  27%|██▋       | 205/750 [00:01<00:02, 241.64it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 253.44it/s]Loading weights:  35%|███▍      | 261/750 [00:01<00:01, 250.31it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:01, 256.64it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:01, 252.38it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 258.45it/s]Loading weights:  49%|████▉     | 371/750 [00:01<00:01, 253.33it/s]Loading weights:  54%|█████▍    | 407/750 [00:01<00:01, 283.03it/s]Loading weights:  85%|████████▍ | 635/750 [00:01<00:00, 861.14it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 372.13it/s]
+[train] variant=alr lr=0.0001 units=1424 examples/epoch=2600 resume@epoch=0 unit_ptr=0
+/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py:1151: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  terms = {"gen": float(loss)}
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1721, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1707, in main
+    train(args.variant, args.lr, epochs=args.epochs, resume=not args.no_resume,
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 1147, in train
+    logits, cap, Ssz = tf_teacher_logits(model, inputs, past, fp, ctx_end, allowed, teacher_ids,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py", line 953, in tf_teacher_logits
+    out = model(input_ids=tf_ids, position_ids=tf_pos, attention_mask=mask,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1882, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1830, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1507, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1346, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/generic.py", line 952, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 916, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 548, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 492, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 59, in sdpa_attention_forward
+    key = repeat_kv(key, module.num_key_value_groups)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 25, in repeat_kv
+    return hidden_states.reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.20 GiB. GPU 0 has a total capacity of 94.95 GiB of which 403.00 MiB is free. Including non-PyTorch memory, this process has 94.38 GiB memory in use. Of the allocated memory 93.54 GiB is allocated by PyTorch, and 180.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== [train] attempt 4 exit 1 2026-07-18T01:09:13Z ===
+MINI_FAIL train

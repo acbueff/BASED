@@ -1,0 +1,361 @@
+=== corpus-prep START 2026-07-17T22:25:21Z ===
+=== [1/3] fetch --full 2026-07-17T22:25:21Z ===
+[fetch] FULL: 71 files to get (33.27 GB of 34.21 GB requested; rest already on disk)
+[fetch] 1/71 dude_corpus/data/train-00001-of-00023.parquet 402.0 MB in 12s (34.8 MB/s) | cum 0.40/33.27 GB, eta 16m
+[fetch] 2/71 dude_corpus/data/train-00002-of-00023.parquet 470.8 MB in 13s (35.6 MB/s) | cum 0.87/33.27 GB, eta 15m
+[fetch] 3/71 dude_corpus/data/train-00003-of-00023.parquet 405.9 MB in 12s (34.6 MB/s) | cum 1.28/33.27 GB, eta 15m
+[fetch] 4/71 dude_corpus/data/train-00004-of-00023.parquet 415.0 MB in 12s (34.7 MB/s) | cum 1.69/33.27 GB, eta 15m
+[fetch] 5/71 dude_corpus/data/train-00005-of-00023.parquet 395.4 MB in 20s (19.4 MB/s) | cum 2.09/33.27 GB, eta 17m
+[fetch] 6/71 dude_corpus/data/train-00006-of-00023.parquet 423.0 MB in 12s (34.5 MB/s) | cum 2.51/33.27 GB, eta 17m
+[fetch] 7/71 dude_corpus/data/train-00007-of-00023.parquet 444.9 MB in 13s (34.2 MB/s) | cum 2.96/33.27 GB, eta 16m
+[fetch] 8/71 dude_corpus/data/train-00008-of-00023.parquet 426.6 MB in 12s (34.9 MB/s) | cum 3.38/33.27 GB, eta 16m
+[fetch] 9/71 dude_corpus/data/train-00009-of-00023.parquet 437.8 MB in 12s (35.1 MB/s) | cum 3.82/33.27 GB, eta 15m
+[fetch] 10/71 dude_corpus/data/train-00010-of-00023.parquet 401.0 MB in 12s (34.4 MB/s) | cum 4.22/33.27 GB, eta 15m
+[fetch] 11/71 dude_corpus/data/train-00011-of-00023.parquet 427.1 MB in 12s (34.8 MB/s) | cum 4.65/33.27 GB, eta 15m
+[fetch] 12/71 dude_corpus/data/train-00012-of-00023.parquet 431.8 MB in 21s (20.8 MB/s) | cum 5.08/33.27 GB, eta 15m
+[fetch] 13/71 dude_corpus/data/train-00013-of-00023.parquet 450.7 MB in 19s (23.7 MB/s) | cum 5.53/33.27 GB, eta 15m
+[fetch] 14/71 dude_corpus/data/train-00014-of-00023.parquet 455.4 MB in 13s (35.0 MB/s) | cum 5.99/33.27 GB, eta 15m
+[fetch] 15/71 dude_corpus/data/train-00015-of-00023.parquet 431.3 MB in 13s (34.3 MB/s) | cum 6.42/33.27 GB, eta 15m
+[fetch] 16/71 dude_corpus/data/train-00016-of-00023.parquet 404.7 MB in 12s (34.1 MB/s) | cum 6.82/33.27 GB, eta 14m
+[fetch] 17/71 dude_corpus/data/train-00017-of-00023.parquet 437.1 MB in 13s (34.1 MB/s) | cum 7.26/33.27 GB, eta 14m
+[fetch] 18/71 dude_corpus/data/train-00018-of-00023.parquet 438.2 MB in 13s (34.3 MB/s) | cum 7.70/33.27 GB, eta 14m
+[fetch] 19/71 dude_corpus/data/train-00019-of-00023.parquet 435.8 MB in 16s (26.6 MB/s) | cum 8.13/33.27 GB, eta 13m
+[fetch] 20/71 dude_corpus/data/train-00020-of-00023.parquet 425.0 MB in 12s (34.9 MB/s) | cum 8.56/33.27 GB, eta 13m
+[fetch] 21/71 dude_corpus/data/train-00021-of-00023.parquet 462.9 MB in 13s (35.1 MB/s) | cum 9.02/33.27 GB, eta 13m
+[fetch] 22/71 dude_corpus/data/train-00022-of-00023.parquet 430.9 MB in 12s (34.6 MB/s) | cum 9.45/33.27 GB, eta 13m
+[fetch] 23/71 mpdocvqa_corpus/data/train-00001-of-00050.parquet 578.1 MB in 16s (35.1 MB/s) | cum 10.03/33.27 GB, eta 12m
+[fetch] 24/71 mpdocvqa_corpus/data/train-00002-of-00050.parquet 435.2 MB in 18s (24.7 MB/s) | cum 10.47/33.27 GB, eta 12m
+[fetch] 25/71 mpdocvqa_corpus/data/train-00003-of-00050.parquet 484.0 MB in 31s (15.8 MB/s) | cum 10.95/33.27 GB, eta 12m
+[fetch] 26/71 mpdocvqa_corpus/data/train-00004-of-00050.parquet 551.9 MB in 16s (35.0 MB/s) | cum 11.50/33.27 GB, eta 12m
+[fetch] 27/71 mpdocvqa_corpus/data/train-00005-of-00050.parquet 436.9 MB in 13s (33.2 MB/s) | cum 11.94/33.27 GB, eta 12m
+[fetch] 28/71 mpdocvqa_corpus/data/train-00006-of-00050.parquet 418.6 MB in 16s (26.5 MB/s) | cum 12.36/33.27 GB, eta 12m
+[fetch] 29/71 mpdocvqa_corpus/data/train-00007-of-00050.parquet 529.4 MB in 30s (17.5 MB/s) | cum 12.89/33.27 GB, eta 12m
+[fetch] 30/71 mpdocvqa_corpus/data/train-00008-of-00050.parquet 440.6 MB in 12s (35.6 MB/s) | cum 13.33/33.27 GB, eta 11m
+[fetch] 31/71 mpdocvqa_corpus/data/train-00009-of-00050.parquet 494.2 MB in 21s (23.1 MB/s) | cum 13.82/33.27 GB, eta 11m
+[fetch] 32/71 mpdocvqa_corpus/data/train-00010-of-00050.parquet 470.6 MB in 14s (34.7 MB/s) | cum 14.29/33.27 GB, eta 11m
+[fetch] 33/71 mpdocvqa_corpus/data/train-00011-of-00050.parquet 566.7 MB in 16s (35.4 MB/s) | cum 14.86/33.27 GB, eta 10m
+[fetch] 34/71 mpdocvqa_corpus/data/train-00012-of-00050.parquet 465.2 MB in 21s (22.3 MB/s) | cum 15.32/33.27 GB, eta 10m
+[fetch] 35/71 mpdocvqa_corpus/data/train-00013-of-00050.parquet 427.0 MB in 12s (34.7 MB/s) | cum 15.75/33.27 GB, eta 10m
+[fetch] 36/71 mpdocvqa_corpus/data/train-00014-of-00050.parquet 479.0 MB in 14s (35.0 MB/s) | cum 16.23/33.27 GB, eta 10m
+[fetch] 37/71 mpdocvqa_corpus/data/train-00015-of-00050.parquet 480.0 MB in 18s (27.1 MB/s) | cum 16.71/33.27 GB, eta 9m
+[fetch] 38/71 mpdocvqa_corpus/data/train-00016-of-00050.parquet 541.2 MB in 16s (34.5 MB/s) | cum 17.25/33.27 GB, eta 9m
+[fetch] 39/71 mpdocvqa_corpus/data/train-00017-of-00050.parquet 413.7 MB in 12s (33.4 MB/s) | cum 17.67/33.27 GB, eta 9m
+[fetch] 40/71 mpdocvqa_corpus/data/train-00018-of-00050.parquet 487.1 MB in 14s (34.8 MB/s) | cum 18.15/33.27 GB, eta 8m
+[fetch] 41/71 mpdocvqa_corpus/data/train-00019-of-00050.parquet 537.7 MB in 15s (35.4 MB/s) | cum 18.69/33.27 GB, eta 8m
+[fetch] 42/71 mpdocvqa_corpus/data/train-00020-of-00050.parquet 488.7 MB in 14s (34.9 MB/s) | cum 19.18/33.27 GB, eta 8m
+[fetch] 43/71 mpdocvqa_corpus/data/train-00021-of-00050.parquet 459.8 MB in 24s (19.2 MB/s) | cum 19.64/33.27 GB, eta 8m
+[fetch] 44/71 mpdocvqa_corpus/data/train-00022-of-00050.parquet 473.3 MB in 14s (35.0 MB/s) | cum 20.11/33.27 GB, eta 7m
+[fetch] 45/71 mpdocvqa_corpus/data/train-00023-of-00050.parquet 468.8 MB in 47s (10.0 MB/s) | cum 20.58/33.27 GB, eta 7m
+[fetch] 46/71 mpdocvqa_corpus/data/train-00024-of-00050.parquet 490.4 MB in 23s (21.7 MB/s) | cum 21.07/33.27 GB, eta 7m
+[fetch] 47/71 mpdocvqa_corpus/data/train-00025-of-00050.parquet 522.9 MB in 15s (35.4 MB/s) | cum 21.59/33.27 GB, eta 7m
+[fetch] 48/71 mpdocvqa_corpus/data/train-00026-of-00050.parquet 520.4 MB in 23s (22.9 MB/s) | cum 22.11/33.27 GB, eta 7m
+[fetch] 49/71 mpdocvqa_corpus/data/train-00027-of-00050.parquet 467.7 MB in 14s (34.4 MB/s) | cum 22.58/33.27 GB, eta 6m
+[fetch] 50/71 mpdocvqa_corpus/data/train-00028-of-00050.parquet 508.4 MB in 18s (27.5 MB/s) | cum 23.09/33.27 GB, eta 6m
+[fetch] 51/71 mpdocvqa_corpus/data/train-00029-of-00050.parquet 558.5 MB in 16s (35.5 MB/s) | cum 23.65/33.27 GB, eta 6m
+[fetch] 52/71 mpdocvqa_corpus/data/train-00030-of-00050.parquet 555.1 MB in 26s (21.5 MB/s) | cum 24.20/33.27 GB, eta 5m
+[fetch] 53/71 mpdocvqa_corpus/data/train-00031-of-00050.parquet 534.6 MB in 20s (26.7 MB/s) | cum 24.74/33.27 GB, eta 5m
+[fetch] 54/71 mpdocvqa_corpus/data/train-00032-of-00050.parquet 502.6 MB in 15s (34.4 MB/s) | cum 25.24/33.27 GB, eta 5m
+[fetch] 55/71 mpdocvqa_corpus/data/train-00033-of-00050.parquet 431.0 MB in 27s (16.0 MB/s) | cum 25.67/33.27 GB, eta 5m
+[fetch] 56/71 mpdocvqa_corpus/data/train-00034-of-00050.parquet 519.3 MB in 22s (23.3 MB/s) | cum 26.19/33.27 GB, eta 4m
+[fetch] 57/71 mpdocvqa_corpus/data/train-00035-of-00050.parquet 504.4 MB in 14s (35.0 MB/s) | cum 26.70/33.27 GB, eta 4m
+[fetch] 58/71 mpdocvqa_corpus/data/train-00036-of-00050.parquet 442.5 MB in 35s (12.7 MB/s) | cum 27.14/33.27 GB, eta 4m
+[fetch] 59/71 mpdocvqa_corpus/data/train-00037-of-00050.parquet 432.2 MB in 13s (34.6 MB/s) | cum 27.57/33.27 GB, eta 3m
+[fetch] 60/71 mpdocvqa_corpus/data/train-00038-of-00050.parquet 473.9 MB in 14s (35.1 MB/s) | cum 28.04/33.27 GB, eta 3m
+[fetch] 61/71 mpdocvqa_corpus/data/train-00039-of-00050.parquet 537.1 MB in 15s (35.3 MB/s) | cum 28.58/33.27 GB, eta 3m
+[fetch] 62/71 mpdocvqa_corpus/data/train-00040-of-00050.parquet 462.2 MB in 13s (35.0 MB/s) | cum 29.04/33.27 GB, eta 3m
+[fetch] 63/71 mpdocvqa_corpus/data/train-00041-of-00050.parquet 404.6 MB in 12s (34.8 MB/s) | cum 29.45/33.27 GB, eta 2m
+[fetch] 64/71 mpdocvqa_corpus/data/train-00042-of-00050.parquet 509.9 MB in 15s (34.8 MB/s) | cum 29.96/33.27 GB, eta 2m
+[fetch] 65/71 mpdocvqa_corpus/data/train-00043-of-00050.parquet 434.2 MB in 20s (21.9 MB/s) | cum 30.39/33.27 GB, eta 2m
+[fetch] 66/71 mpdocvqa_corpus/data/train-00044-of-00050.parquet 436.3 MB in 23s (19.3 MB/s) | cum 30.83/33.27 GB, eta 1m
+[fetch] 67/71 mpdocvqa_corpus/data/train-00045-of-00050.parquet 523.0 MB in 15s (35.5 MB/s) | cum 31.35/33.27 GB, eta 1m
+[fetch] 68/71 mpdocvqa_corpus/data/train-00046-of-00050.parquet 431.4 MB in 12s (34.6 MB/s) | cum 31.78/33.27 GB, eta 1m
+[fetch] 69/71 mpdocvqa_corpus/data/train-00047-of-00050.parquet 529.0 MB in 15s (35.0 MB/s) | cum 32.31/33.27 GB, eta 1m
+[fetch] 70/71 mpdocvqa_corpus/data/train-00048-of-00050.parquet 414.2 MB in 12s (34.7 MB/s) | cum 32.73/33.27 GB, eta 0m
+[fetch] 71/71 mpdocvqa_corpus/data/train-00049-of-00050.parquet 545.5 MB in 21s (25.9 MB/s) | cum 33.27/33.27 GB, eta 0m
+[fetch] DONE — 33.27 GB in 19.8m
+====================================================================================================
+  dude_qa            AHS-uni/dude-qa                3/  3 files    0.01/  0.01 GB  @ab6b22d605
+  dude_corpus        AHS-uni/dude-corpus           23/ 23 files    9.91/  9.91 GB  @736195e24b
+  mpdocvqa_qa        AHS-uni/mpdocvqa-qa            3/  3 files    0.00/  0.00 GB  @8d2bc84928
+  mpdocvqa_corpus    AHS-uni/mpdocvqa-corpus       50/ 50 files   24.29/ 24.29 GB  @33ada50ffe
+  dude_meta          jordyvl/DUDE_loader            2/  2 files    0.00/  0.00 GB  @b3662175d3
+  TOTAL                                                           34.21/ 34.21 GB
+====================================================================================================
+=== fetch exit 0 2026-07-17T22:45:09Z ===
+=== [2/3] provenance --workers 12 2026-07-17T22:45:09Z ===
+[longdocurl-ocr] 33913 cached, 0 to do (workers=12)
+[mpdocvqa-ocr] 6510 cached, 0 to do (workers=12)
+[dude-ocr] 0 cached, 20925 to do (workers=12)
+  [dude-ocr] 500/20925 (4.7 pages/s, eta 73m)
+  [dude-ocr] 1000/20925 (7.4 pages/s, eta 45m)
+  [dude-ocr] 1500/20925 (8.2 pages/s, eta 40m)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (115684944 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (113921454 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (114468680 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (114960600 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [dude-ocr] 2000/20925 (7.9 pages/s, eta 40m)
+  [dude-ocr] 2500/20925 (8.3 pages/s, eta 37m)
+  [dude-ocr] 3000/20925 (8.4 pages/s, eta 36m)
+  [dude-ocr] 3500/20925 (8.5 pages/s, eta 34m)
+  [dude-ocr] 4000/20925 (8.6 pages/s, eta 33m)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (94080000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [dude-ocr] 4500/20925 (8.6 pages/s, eta 32m)
+  [dude-ocr] 5000/20925 (8.7 pages/s, eta 31m)
+  [dude-ocr] 5500/20925 (8.8 pages/s, eta 29m)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (94080000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [dude-ocr] 6000/20925 (8.8 pages/s, eta 28m)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (164475666 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [dude-ocr] 6500/20925 (8.7 pages/s, eta 28m)
+  [dude-ocr] 7000/20925 (8.7 pages/s, eta 27m)
+  [dude-ocr] 7500/20925 (8.8 pages/s, eta 26m)
+  [dude-ocr] 8000/20925 (8.8 pages/s, eta 25m)
+  [dude-ocr] 8500/20925 (8.8 pages/s, eta 24m)
+  [dude-ocr] 9000/20925 (8.8 pages/s, eta 23m)
+  [dude-ocr] 9500/20925 (8.8 pages/s, eta 22m)
+  [dude-ocr] 10000/20925 (8.8 pages/s, eta 21m)
+  [dude-ocr] 10500/20925 (8.7 pages/s, eta 20m)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (109428855 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [dude-ocr] 11000/20925 (8.7 pages/s, eta 19m)
+  [dude-ocr] 11500/20925 (8.8 pages/s, eta 18m)
+  [dude-ocr] 12000/20925 (8.8 pages/s, eta 17m)
+  [dude-ocr] 12500/20925 (8.8 pages/s, eta 16m)
+  [dude-ocr] 13000/20925 (8.8 pages/s, eta 15m)
+  [dude-ocr] 13500/20925 (8.8 pages/s, eta 14m)
+  [dude-ocr] 14000/20925 (8.8 pages/s, eta 13m)
+  [dude-ocr] 14500/20925 (8.8 pages/s, eta 12m)
+  [dude-ocr] 15000/20925 (8.8 pages/s, eta 11m)
+  [dude-ocr] 15500/20925 (8.8 pages/s, eta 10m)
+  [dude-ocr] 16000/20925 (8.8 pages/s, eta 9m)
+  [dude-ocr] 16500/20925 (8.8 pages/s, eta 8m)
+  [dude-ocr] 17000/20925 (8.8 pages/s, eta 7m)
+  [dude-ocr] 17500/20925 (8.8 pages/s, eta 6m)
+  [dude-ocr] 18000/20925 (8.8 pages/s, eta 6m)
+  [dude-ocr] 18500/20925 (8.8 pages/s, eta 5m)
+  [dude-ocr] 19000/20925 (8.7 pages/s, eta 4m)
+  [dude-ocr] 19500/20925 (8.7 pages/s, eta 3m)
+/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/PIL/Image.py:3451: DecompressionBombWarning: Image size (94080000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [dude-ocr] 20000/20925 (8.7 pages/s, eta 2m)
+  [dude-ocr] 20500/20925 (8.7 pages/s, eta 1m)
+[mpdocvqa_train-ocr] 0 cached, 39457 to do (workers=12)
+  [mpdocvqa_train-ocr] 500/39457 (7.1 pages/s, eta 92m)
+  [mpdocvqa_train-ocr] 1000/39457 (9.0 pages/s, eta 71m)
+  [mpdocvqa_train-ocr] 1500/39457 (9.6 pages/s, eta 66m)
+  [mpdocvqa_train-ocr] 2000/39457 (9.7 pages/s, eta 65m)
+  [mpdocvqa_train-ocr] 2500/39457 (8.9 pages/s, eta 69m)
+  [mpdocvqa_train-ocr] 3000/39457 (9.5 pages/s, eta 64m)
+  [mpdocvqa_train-ocr] 3500/39457 (9.6 pages/s, eta 63m)
+  [mpdocvqa_train-ocr] 4000/39457 (9.6 pages/s, eta 61m)
+  [mpdocvqa_train-ocr] 4500/39457 (9.8 pages/s, eta 59m)
+  [mpdocvqa_train-ocr] 5000/39457 (9.9 pages/s, eta 58m)
+  [mpdocvqa_train-ocr] 5500/39457 (10.0 pages/s, eta 57m)
+  [mpdocvqa_train-ocr] 6000/39457 (10.1 pages/s, eta 55m)
+  [mpdocvqa_train-ocr] 6500/39457 (10.1 pages/s, eta 54m)
+  [mpdocvqa_train-ocr] 7000/39457 (10.2 pages/s, eta 53m)
+  [mpdocvqa_train-ocr] 7500/39457 (10.3 pages/s, eta 52m)
+  [mpdocvqa_train-ocr] 8000/39457 (10.2 pages/s, eta 51m)
+  [mpdocvqa_train-ocr] 8500/39457 (10.1 pages/s, eta 51m)
+  [mpdocvqa_train-ocr] 9000/39457 (10.2 pages/s, eta 50m)
+  [mpdocvqa_train-ocr] 9500/39457 (10.1 pages/s, eta 49m)
+  [mpdocvqa_train-ocr] 10000/39457 (10.2 pages/s, eta 48m)
+  [mpdocvqa_train-ocr] 10500/39457 (10.1 pages/s, eta 48m)
+  [mpdocvqa_train-ocr] 11000/39457 (10.0 pages/s, eta 47m)
+  [mpdocvqa_train-ocr] 11500/39457 (10.1 pages/s, eta 46m)
+  [mpdocvqa_train-ocr] 12000/39457 (10.1 pages/s, eta 45m)
+  [mpdocvqa_train-ocr] 12500/39457 (10.1 pages/s, eta 44m)
+  [mpdocvqa_train-ocr] 13000/39457 (10.1 pages/s, eta 44m)
+  [mpdocvqa_train-ocr] 13500/39457 (10.0 pages/s, eta 43m)
+  [mpdocvqa_train-ocr] 14000/39457 (10.0 pages/s, eta 42m)
+  [mpdocvqa_train-ocr] 14500/39457 (10.0 pages/s, eta 42m)
+  [mpdocvqa_train-ocr] 15000/39457 (10.0 pages/s, eta 41m)
+  [mpdocvqa_train-ocr] 15500/39457 (10.0 pages/s, eta 40m)
+  [mpdocvqa_train-ocr] 16000/39457 (10.0 pages/s, eta 39m)
+  [mpdocvqa_train-ocr] 16500/39457 (9.9 pages/s, eta 39m)
+  [mpdocvqa_train-ocr] 17000/39457 (9.9 pages/s, eta 38m)
+  [mpdocvqa_train-ocr] 17500/39457 (9.9 pages/s, eta 37m)
+  [mpdocvqa_train-ocr] 18000/39457 (10.0 pages/s, eta 36m)
+  [mpdocvqa_train-ocr] 18500/39457 (10.0 pages/s, eta 35m)
+  [mpdocvqa_train-ocr] 19000/39457 (9.9 pages/s, eta 34m)
+  [mpdocvqa_train-ocr] 19500/39457 (10.0 pages/s, eta 33m)
+  [mpdocvqa_train-ocr] 20000/39457 (9.9 pages/s, eta 33m)
+  [mpdocvqa_train-ocr] 20500/39457 (10.0 pages/s, eta 32m)
+  [mpdocvqa_train-ocr] 21000/39457 (9.9 pages/s, eta 31m)
+  [mpdocvqa_train-ocr] 21500/39457 (10.0 pages/s, eta 30m)
+  [mpdocvqa_train-ocr] 22000/39457 (10.0 pages/s, eta 29m)
+  [mpdocvqa_train-ocr] 22500/39457 (10.0 pages/s, eta 28m)
+  [mpdocvqa_train-ocr] 23000/39457 (10.0 pages/s, eta 27m)
+  [mpdocvqa_train-ocr] 23500/39457 (10.0 pages/s, eta 27m)
+  [mpdocvqa_train-ocr] 24000/39457 (10.0 pages/s, eta 26m)
+  [mpdocvqa_train-ocr] 24500/39457 (10.0 pages/s, eta 25m)
+  [mpdocvqa_train-ocr] 25000/39457 (9.9 pages/s, eta 24m)
+  [mpdocvqa_train-ocr] 25500/39457 (9.9 pages/s, eta 23m)
+  [mpdocvqa_train-ocr] 26000/39457 (9.9 pages/s, eta 23m)
+  [mpdocvqa_train-ocr] 26500/39457 (9.9 pages/s, eta 22m)
+  [mpdocvqa_train-ocr] 27000/39457 (9.9 pages/s, eta 21m)
+  [mpdocvqa_train-ocr] 27500/39457 (9.9 pages/s, eta 20m)
+  [mpdocvqa_train-ocr] 28000/39457 (9.9 pages/s, eta 19m)
+  [mpdocvqa_train-ocr] 28500/39457 (10.0 pages/s, eta 18m)
+  [mpdocvqa_train-ocr] 29000/39457 (9.9 pages/s, eta 18m)
+  [mpdocvqa_train-ocr] 29500/39457 (9.9 pages/s, eta 17m)
+  [mpdocvqa_train-ocr] 30000/39457 (9.9 pages/s, eta 16m)
+  [mpdocvqa_train-ocr] 30500/39457 (9.9 pages/s, eta 15m)
+  [mpdocvqa_train-ocr] 31000/39457 (9.9 pages/s, eta 14m)
+  [mpdocvqa_train-ocr] 31500/39457 (9.9 pages/s, eta 13m)
+  [mpdocvqa_train-ocr] 32000/39457 (9.9 pages/s, eta 13m)
+  [mpdocvqa_train-ocr] 32500/39457 (9.9 pages/s, eta 12m)
+  [mpdocvqa_train-ocr] 33000/39457 (9.9 pages/s, eta 11m)
+  [mpdocvqa_train-ocr] 33500/39457 (9.9 pages/s, eta 10m)
+  [mpdocvqa_train-ocr] 34000/39457 (9.9 pages/s, eta 9m)
+  [mpdocvqa_train-ocr] 34500/39457 (9.9 pages/s, eta 8m)
+  [mpdocvqa_train-ocr] 35000/39457 (9.9 pages/s, eta 8m)
+  [mpdocvqa_train-ocr] 35500/39457 (9.9 pages/s, eta 7m)
+  [mpdocvqa_train-ocr] 36000/39457 (9.9 pages/s, eta 6m)
+  [mpdocvqa_train-ocr] 36500/39457 (9.9 pages/s, eta 5m)
+  [mpdocvqa_train-ocr] 37000/39457 (9.9 pages/s, eta 4m)
+  [mpdocvqa_train-ocr] 37500/39457 (9.9 pages/s, eta 3m)
+  [mpdocvqa_train-ocr] 38000/39457 (9.9 pages/s, eta 2m)
+  [mpdocvqa_train-ocr] 38500/39457 (9.9 pages/s, eta 2m)
+  [mpdocvqa_train-ocr] 39000/39457 (9.8 pages/s, eta 1m)
+====================================================================================================
+PROVENANCE: 7665/9256 training docs KEPT (1591 dropped: id=23 phash=1587 minhash=34 shingle=15 title=23; review: minhash=31 shingle=7, blank-train-pages=3576)
+  by source: {'mpdocvqa_val': {'n': 927, 'kept': 826}, 'mpdocvqa_train': {'n': 4619, 'kept': 4190}, 'dude': {'n': 3710, 'kept': 2649}}
+  longdocurl OCR channel: tesseract over 33913 local page JPGs | fetched: {'dude': '3710 docs / 20925 pages (corpus 23/23 shards)', 'mpdocvqa_train': '4619 docs / 39457 pages (corpus 50/50 shards)'}
+  [written] research/paq_alr/provenance_manifest.json
+====================================================================================================
+=== provenance exit 0 2026-07-18T00:44:34Z ===
+=== [3/3] build-data (MIN_PAGES_TRAIN=4) 2026-07-18T00:44:34Z ===
+  [scan-units] shard 1/29: 15 clean units so far
+  [scan-units] shard 2/29: 32 clean units so far
+  [scan-units] shard 3/29: 46 clean units so far
+  [scan-units] shard 4/29: 52 clean units so far
+  [scan-units] shard 5/29: 64 clean units so far
+  [scan-units] shard 6/29: 83 clean units so far
+  [scan-units] shard 7/29: 91 clean units so far
+  [scan-units] shard 8/29: 106 clean units so far
+  [scan-units] shard 9/29: 118 clean units so far
+  [scan-units] shard 10/29: 131 clean units so far
+  [scan-units] shard 11/29: 137 clean units so far
+  [scan-units] shard 12/29: 147 clean units so far
+  [scan-units] shard 13/29: 162 clean units so far
+  [scan-units] shard 14/29: 172 clean units so far
+  [scan-units] shard 15/29: 177 clean units so far
+  [scan-units] shard 16/29: 187 clean units so far
+  [scan-units] shard 17/29: 201 clean units so far
+  [scan-units] shard 18/29: 209 clean units so far
+  [scan-units] shard 19/29: 223 clean units so far
+  [scan-units] shard 20/29: 239 clean units so far
+  [scan-units] shard 21/29: 244 clean units so far
+  [scan-units] shard 22/29: 258 clean units so far
+  [scan-units] shard 23/29: 272 clean units so far
+  [scan-units] shard 24/29: 285 clean units so far
+  [scan-units] shard 25/29: 293 clean units so far
+  [scan-units] shard 26/29: 306 clean units so far
+  [scan-units] shard 27/29: 324 clean units so far
+  [scan-units] shard 28/29: 330 clean units so far
+  [scan-units] shard 29/29: 338 clean units so far
+  [build-data] fetched units: 4534 ({'dude': {'docs': 2649, 'units': 1674}, 'mpdocvqa_train': {'docs': 4190, 'units': 2860}}; gold official=34056 ocr-located=4594 dropped: no-gold=4021 window=10677)
+  [build-data] enriched 500/4872 units (7s)
+  [build-data] enriched 1000/4872 units (9s)
+  [build-data] enriched 1500/4872 units (10s)
+  [build-data] enriched 2000/4872 units (12s)
+  [build-data] enriched 2500/4872 units (13s)
+  [build-data] enriched 3000/4872 units (14s)
+  [build-data] enriched 3500/4872 units (15s)
+  [build-data] enriched 4000/4872 units (16s)
+  [build-data] enriched 4500/4872 units (17s)
+  [build-data] built 500/2470 regular examples
+  [build-data] built 1000/2470 regular examples
+  [build-data] built 1500/2470 regular examples
+  [build-data] built 2000/2470 regular examples
+  [build-data] regular examples: 2470 (from 31026 candidate slots)
+  [build-data] multi-hop examples: 130 (from 9413 distinct-gold pairs)
+  [stage-images] 181 units needed; 181 already staged, 0 to write
+  [stage-fetched] 2880 fetched units needed; 1 already staged, 2879 to write
+  [stage-fetched] mpdocvqa_train shard 1/50: 499 pages written (1s)
+  [stage-fetched] mpdocvqa_train shard 2/50: 892 pages written (2s)
+  [stage-fetched] mpdocvqa_train shard 3/50: 1200 pages written (2s)
+  [stage-fetched] mpdocvqa_train shard 4/50: 1612 pages written (3s)
+  [stage-fetched] mpdocvqa_train shard 5/50: 1771 pages written (4s)
+  [stage-fetched] mpdocvqa_train shard 6/50: 2091 pages written (5s)
+  [stage-fetched] mpdocvqa_train shard 7/50: 2557 pages written (5s)
+  [stage-fetched] mpdocvqa_train shard 8/50: 3103 pages written (6s)
+  [stage-fetched] mpdocvqa_train shard 9/50: 3482 pages written (7s)
+  [stage-fetched] mpdocvqa_train shard 10/50: 3665 pages written (7s)
+  [stage-fetched] mpdocvqa_train shard 11/50: 4066 pages written (8s)
+  [stage-fetched] mpdocvqa_train shard 12/50: 4654 pages written (9s)
+  [stage-fetched] mpdocvqa_train shard 13/50: 4838 pages written (9s)
+  [stage-fetched] mpdocvqa_train shard 14/50: 5254 pages written (10s)
+  [stage-fetched] mpdocvqa_train shard 15/50: 5685 pages written (11s)
+  [stage-fetched] mpdocvqa_train shard 16/50: 6116 pages written (11s)
+  [stage-fetched] mpdocvqa_train shard 17/50: 6528 pages written (12s)
+  [stage-fetched] mpdocvqa_train shard 18/50: 6804 pages written (12s)
+  [stage-fetched] mpdocvqa_train shard 19/50: 7143 pages written (13s)
+  [stage-fetched] mpdocvqa_train shard 20/50: 7445 pages written (13s)
+  [stage-fetched] mpdocvqa_train shard 21/50: 7835 pages written (14s)
+  [stage-fetched] mpdocvqa_train shard 22/50: 8252 pages written (15s)
+  [stage-fetched] mpdocvqa_train shard 23/50: 8557 pages written (15s)
+  [stage-fetched] mpdocvqa_train shard 24/50: 8927 pages written (16s)
+  [stage-fetched] mpdocvqa_train shard 25/50: 9223 pages written (17s)
+  [stage-fetched] mpdocvqa_train shard 26/50: 9547 pages written (17s)
+  [stage-fetched] mpdocvqa_train shard 27/50: 9905 pages written (18s)
+  [stage-fetched] mpdocvqa_train shard 28/50: 10332 pages written (18s)
+  [stage-fetched] mpdocvqa_train shard 29/50: 10758 pages written (19s)
+  [stage-fetched] mpdocvqa_train shard 30/50: 11017 pages written (20s)
+  [stage-fetched] mpdocvqa_train shard 31/50: 11433 pages written (20s)
+  [stage-fetched] mpdocvqa_train shard 32/50: 11841 pages written (21s)
+  [stage-fetched] mpdocvqa_train shard 33/50: 12156 pages written (22s)
+  [stage-fetched] mpdocvqa_train shard 34/50: 12680 pages written (22s)
+  [stage-fetched] mpdocvqa_train shard 35/50: 12888 pages written (23s)
+  [stage-fetched] mpdocvqa_train shard 36/50: 13297 pages written (24s)
+  [stage-fetched] mpdocvqa_train shard 37/50: 13665 pages written (24s)
+  [stage-fetched] mpdocvqa_train shard 38/50: 13868 pages written (25s)
+  [stage-fetched] mpdocvqa_train shard 39/50: 14435 pages written (25s)
+  [stage-fetched] mpdocvqa_train shard 40/50: 14775 pages written (26s)
+  [stage-fetched] mpdocvqa_train shard 41/50: 15166 pages written (27s)
+  [stage-fetched] mpdocvqa_train shard 42/50: 15539 pages written (27s)
+  [stage-fetched] mpdocvqa_train shard 43/50: 15841 pages written (28s)
+  [stage-fetched] mpdocvqa_train shard 44/50: 16228 pages written (28s)
+  [stage-fetched] mpdocvqa_train shard 45/50: 16473 pages written (29s)
+  [stage-fetched] mpdocvqa_train shard 46/50: 16780 pages written (29s)
+  [stage-fetched] mpdocvqa_train shard 47/50: 16963 pages written (30s)
+  [stage-fetched] mpdocvqa_train shard 48/50: 17419 pages written (30s)
+  [stage-fetched] mpdocvqa_train shard 49/50: 17673 pages written (31s)
+  [stage-fetched] mpdocvqa_train shard 50/50: 18069 pages written (32s)
+  [stage-fetched] dude shard 1/23: 18345 pages written (32s)
+  [stage-fetched] dude shard 2/23: 18602 pages written (33s)
+  [stage-fetched] dude shard 3/23: 18894 pages written (33s)
+  [stage-fetched] dude shard 4/23: 19103 pages written (34s)
+  [stage-fetched] dude shard 5/23: 19355 pages written (34s)
+  [stage-fetched] dude shard 6/23: 19724 pages written (35s)
+  [stage-fetched] dude shard 7/23: 19992 pages written (35s)
+  [stage-fetched] dude shard 8/23: 20187 pages written (36s)
+  [stage-fetched] dude shard 9/23: 20493 pages written (36s)
+  [stage-fetched] dude shard 10/23: 20773 pages written (37s)
+  [stage-fetched] dude shard 11/23: 21133 pages written (37s)
+  [stage-fetched] dude shard 12/23: 21557 pages written (38s)
+  [stage-fetched] dude shard 13/23: 21943 pages written (38s)
+  [stage-fetched] dude shard 14/23: 22376 pages written (39s)
+  [stage-fetched] dude shard 15/23: 22801 pages written (39s)
+  [stage-fetched] dude shard 16/23: 23178 pages written (40s)
+  [stage-fetched] dude shard 17/23: 23738 pages written (40s)
+  [stage-fetched] dude shard 18/23: 24136 pages written (41s)
+  [stage-fetched] dude shard 19/23: 24670 pages written (41s)
+  [stage-fetched] dude shard 20/23: 25151 pages written (42s)
+  [stage-fetched] dude shard 21/23: 25506 pages written (43s)
+  [stage-fetched] dude shard 22/23: 25971 pages written (43s)
+  [stage-fetched] dude shard 23/23: 26420 pages written (44s)
+====================================================================================================
+ALR DATA: clean=7389 docs (train=6254 val=1135) | units=4872 (train>= 4p: 2321, eval: 740)
+  examples=2600 by stratum {'gold_fragmented': 832, 'gold_complete': 674, 'paq_noisy': 720, 'hard_negative': 244, 'multi_hop': 130} | eval queries=2494 mh_eval=40 | staged_pages=26420
+  [written] research/paq_alr/alr_train_data.json
+====================================================================================================
+=== build-data exit 0 2026-07-18T00:45:38Z ===
+CORPUS_PREP_COMPLETE 2026-07-18T00:45:38Z

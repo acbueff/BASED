@@ -1,0 +1,14 @@
+{
+ "ckpt_state": {
+  "variant": "alr",
+  "lr": 0.0001,
+  "epoch": 2,
+  "global_ex": 5200
+ },
+ "r": 0.05,
+ "run_bare": false,
+ "n_docs": 80,
+ "n_done_rows": 0,
+ "built": "2026-07-18T14:13:24",
+ "baselines": "rf/full/oracle cached (paq_results.jsonl); paqkv_cached (paqc_topup_results.jsonl)"
+}

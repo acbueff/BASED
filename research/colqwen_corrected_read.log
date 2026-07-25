@@ -1,0 +1,47 @@
+changed-selection queries to re-read: 34 / 444
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:01,  4.14it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:07, 102.66it/s]Loading weights:   8%|▊         | 59/750 [00:00<00:04, 168.20it/s]Loading weights:  11%|█         | 82/750 [00:00<00:03, 180.86it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 189.42it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:03, 197.68it/s]Loading weights:  20%|█▉        | 148/750 [00:00<00:03, 199.95it/s]Loading weights:  23%|██▎       | 170/750 [00:00<00:02, 203.18it/s]Loading weights:  25%|██▌       | 191/750 [00:01<00:02, 192.81it/s]Loading weights:  29%|██▉       | 218/750 [00:01<00:02, 214.19it/s]Loading weights:  32%|███▏      | 241/750 [00:01<00:02, 218.34it/s]Loading weights:  35%|███▌      | 264/750 [00:01<00:02, 217.65it/s]Loading weights:  38%|███▊      | 287/750 [00:01<00:02, 214.93it/s]Loading weights:  41%|████      | 309/750 [00:01<00:02, 209.77it/s]Loading weights:  44%|████▍     | 331/750 [00:01<00:01, 210.62it/s]Loading weights:  47%|████▋     | 353/750 [00:01<00:01, 209.82it/s]Loading weights:  50%|█████     | 375/750 [00:01<00:01, 206.73it/s]Loading weights:  53%|█████▎    | 396/750 [00:02<00:01, 202.44it/s]Loading weights:  83%|████████▎ | 620/750 [00:02<00:00, 779.77it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 332.40it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  reread AMAZON_2017_10K    q5 keep=[8, 25] rf_fixed=0.0
+  reread Macbook_air        q5 keep=[5, 64, 67] rf_fixed=0.05769230769230769
+  reread NETFLIX_2015_10K   q11 keep=[11, 12, 54] rf_fixed=1.0
+  reread dr-vorapptchapter1 q1 keep=[11, 29, 68] rf_fixed=0.0
+  reread dr-vorapptchapter1 q3 keep=[26, 34, 49] rf_fixed=0.0
+  reread dr-vorapptchapter1 q4 keep=[34, 43, 62] rf_fixed=0.0
+  reread dr-vorapptchapter1 q5 keep=[45, 62, 65] rf_fixed=0.0
+  reread transform-software q2 keep=[8] rf_fixed=0.0
+  reread ACTIVISIONBLIZZARD q0 keep=[11, 12, 28] rf_fixed=0.0
+  reread PRE_2022.09.29_NSL q1 keep=[4, 8, 16] rf_fixed=0.0
+  reread PP_2020.08.06_COVI q0 keep=[16] rf_fixed=0.0
+  reread PG_20.07.30_U.S.-V q4 keep=[16] rf_fixed=0.0
+  reread bariumswallowprese q0 keep=[18, 19, 54] rf_fixed=0.3333333333333333
+  reread bariumswallowprese q4 keep=[18, 19, 75] rf_fixed=0.0
+  reread bariumswallowprese q5 keep=[36, 47, 52] rf_fixed=0.0
+  reread amb-siteaudits-ds1 q4 keep=[22, 28] rf_fixed=1.0
+  reread stereo_headset     q3 keep=[39, 41] rf_fixed=0.0
+  reread ddoseattle-1506272 q3 keep=[10] rf_fixed=0.05172413793103449
+  reread NIKE_2021_10K      q2 keep=[17] rf_fixed=0.0
+  reread NIKE_2021_10K      q5 keep=[13] rf_fixed=0.0
+  reread NIKE_2021_10K      q8 keep=[13] rf_fixed=0.0
+  reread f8d3a162ab9507e021 q2 keep=[15] rf_fixed=0.0
+  reread BESTBUY_2023_10K   q2 keep=[31, 43] rf_fixed=1.0
+  reread BESTBUY_2023_10K   q9 keep=[21, 32] rf_fixed=0.0
+  reread BESTBUY_2023_10K   q13 keep=[5, 7] rf_fixed=0.0
+  reread digitalmeasurement q4 keep=[2, 48, 65, 75] rf_fixed=0.0
+  reread t480_ug_en         q4 keep=[20, 37, 38, 49, 91] rf_fixed=0.0
+  reread obs-productdesc-en q2 keep=[3, 12] rf_fixed=0.0
+  reread nova_y70           q3 keep=[10] rf_fixed=0.25
+  reread 2311.16502v3       q3 keep=[0, 1, 82, 86] rf_fixed=0.0
+  reread 2311.16502v3       q10 keep=[19, 23, 81, 89] rf_fixed=0.3333333333333333
+  reread COSTCO_2021_10K    q1 keep=[30, 31] rf_fixed=0.0
+  reread COSTCO_2021_10K    q14 keep=[31, 33] rf_fixed=1.0
+  reread earthlinkweb-15021 q3 keep=[12, 13] rf_fixed=1.0
+====================================================================================
+n_q=444 | re-read 34 changed queries
+  paqkv         = 0.4042
+  rf (BROKEN)   = 0.3284   [cached comparator]
+  rf (CORRECTED)= 0.3282   [fixed ColQwen2 loader]
+  BEAT vs BROKEN     paqkv-rf_broken: {'delta': 0.077, 'lb95': 0.0393, 'ub95': 0.1143, 'n_docs': 80, 'n_q': 440}
+  BEAT vs CORRECTED  paqkv-rf_corr  : {'delta': 0.0771, 'lb95': 0.0396, 'ub95': 0.1151, 'n_docs': 80, 'n_q': 440}
+[wrote] research/paq_colqwen_corrected_beat.json
+READ_EXIT=0

@@ -1,0 +1,48 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:32,  8.10it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 91.60it/s]Loading weights:   6%|▌         | 45/750 [00:00<00:05, 124.79it/s]Loading weights:   8%|▊         | 62/750 [00:00<00:05, 132.10it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 153.89it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 168.77it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:03, 175.26it/s]Loading weights:  20%|█▉        | 147/750 [00:01<00:03, 181.01it/s]Loading weights:  22%|██▏       | 166/750 [00:01<00:03, 181.65it/s]Loading weights:  25%|██▍       | 185/750 [00:01<00:03, 181.84it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 182.31it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 186.98it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 187.72it/s]Loading weights:  36%|███▌      | 268/750 [00:01<00:02, 192.75it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:02, 193.02it/s]Loading weights:  41%|████▏     | 310/750 [00:01<00:02, 193.77it/s]Loading weights:  44%|████▍     | 330/750 [00:01<00:02, 185.87it/s]Loading weights:  47%|████▋     | 349/750 [00:02<00:02, 181.73it/s]Loading weights:  49%|████▉     | 368/750 [00:02<00:02, 183.01it/s]Loading weights:  52%|█████▏    | 389/750 [00:02<00:01, 186.71it/s]Loading weights:  63%|██████▎   | 472/750 [00:02<00:00, 368.58it/s]Loading weights:  80%|███████▉  | 599/750 [00:02<00:00, 627.25it/s]Loading weights:  97%|█████████▋| 724/750 [00:02<00:00, 791.32it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 282.67it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  nc_8K_mm-niah-454          nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-487          nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-454         nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-487         nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-454         nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-487         nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-454        nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-487        nd=0 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+{
+  "n": 8,
+  "per_cell": {
+    "8K/full": 0.0,
+    "8K/oracle": 0.0,
+    "8K/retrieval": 0.0,
+    "8K/random": 0.0,
+    "32K/full": 0.0,
+    "32K/oracle": 0.0,
+    "32K/retrieval": 0.0,
+    "32K/random": 0.0,
+    "64K/full": 0.0,
+    "64K/oracle": 0.0,
+    "64K/retrieval": 0.0,
+    "64K/random": 0.0,
+    "128K/full": 0.0,
+    "128K/oracle": 0.0,
+    "128K/retrieval": 0.0,
+    "128K/random": 0.0
+  },
+  "verdict": "READER_WALL",
+  "route": "counting is a reader wall at <=9B -> cell dead",
+  "full_8k": 0.0,
+  "gate_G0_reader": false,
+  "oracle_minus_full_64_128": {
+    "delta": 0.0,
+    "lb95": 0.0,
+    "ub95": 0.0
+  },
+  "gate_G1_lossy": false,
+  "oracle_minus_bestpanel": {
+    "delta": 0.0,
+    "lb95": 0.0,
+    "ub95": 0.0
+  },
+  "gate_G2_nonsat": false
+}

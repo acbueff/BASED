@@ -1,0 +1,42 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:07,  3.99it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 95.83it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 131.84it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 156.68it/s]Loading weights:  12%|█▏        | 92/750 [00:00<00:03, 172.26it/s]Loading weights:  15%|█▌        | 114/750 [00:00<00:03, 182.50it/s]Loading weights:  18%|█▊        | 136/750 [00:00<00:03, 190.88it/s]Loading weights:  21%|██        | 158/750 [00:00<00:03, 194.34it/s]Loading weights:  24%|██▍       | 180/750 [00:01<00:02, 195.46it/s]Loading weights:  27%|██▋       | 202/750 [00:01<00:02, 199.98it/s]Loading weights:  30%|██▉       | 223/750 [00:01<00:02, 195.64it/s]Loading weights:  33%|███▎      | 245/750 [00:01<00:02, 194.47it/s]Loading weights:  36%|███▌      | 269/750 [00:01<00:02, 201.78it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 209.02it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 207.34it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 203.09it/s]Loading weights:  48%|████▊     | 358/750 [00:01<00:01, 200.55it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 199.47it/s]Loading weights:  62%|██████▏   | 465/750 [00:02<00:00, 380.30it/s]Loading weights:  91%|█████████▏| 685/750 [00:02<00:00, 897.63it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 317.58it/s]
+[c6] training on 4 train ids x 8 steps (lambda=1.0) ...
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  [train] step 0/8 loss=3.115
+  [train] step 1/8 loss=2.202
+  [train] step 2/8 loss=6.321
+  [train] step 3/8 loss=4.709
+  [train] step 4/8 loss=0.099
+  [train] step 5/8 loss=5.817
+  [train] step 6/8 loss=0.759
+  [train] step 7/8 loss=0.001
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+  [eval] c6_128K_mm-niah-294    {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-445    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-531    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+{
+  "n": 3,
+  "method": "c6_distill",
+  "verdict": "NO_WIN",
+  "endpoint": {
+    "method_acc": 0.0,
+    "family_accs": {
+      "vanilla_full": 0.3333333333333333
+    },
+    "best_family": "vanilla_full",
+    "vs_best": {
+      "delta": -0.3333333333333333,
+      "lb95": -1.0,
+      "ub95": 0.0
+    },
+    "min_lb95": -1.0,
+    "beat_family": false
+  },
+  "per_cell": {
+    "128K/vanilla_full": 0.333,
+    "128K/c6_distill": 0.0,
+    "128K/oracle": 0.667
+  },
+  "note": "text-only reasoning-text cheap-kill; WIN -> add c6_supervised ablation + multimodal + cross-family + n>=500; else rescope/next per doctrine (NO boundary)"
+}

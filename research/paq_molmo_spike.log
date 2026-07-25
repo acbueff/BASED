@@ -1,0 +1,1 @@
+[load] processor+model allenai/Molmo-7B-D-0924 (offline, trust_remote_code=True)

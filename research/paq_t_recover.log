@@ -1,0 +1,53 @@
+[recover] 6 recoverable docs; head=21_11; tt ladder [4000, 3000, 2000, 1500]
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:34,  7.90it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 90.73it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 129.22it/s]Loading weights:   9%|▉         | 67/750 [00:00<00:04, 148.07it/s]Loading weights:  11%|█▏        | 85/750 [00:00<00:04, 156.33it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 162.92it/s]Loading weights:  17%|█▋        | 127/750 [00:00<00:03, 173.72it/s]Loading weights:  20%|█▉        | 149/750 [00:01<00:03, 179.40it/s]Loading weights:  23%|██▎       | 171/750 [00:01<00:03, 183.98it/s]Loading weights:  26%|██▌       | 193/750 [00:01<00:02, 189.34it/s]Loading weights:  29%|██▊       | 215/750 [00:01<00:02, 190.55it/s]Loading weights:  32%|███▏      | 237/750 [00:01<00:02, 194.67it/s]Loading weights:  35%|███▍      | 259/750 [00:01<00:02, 200.28it/s]Loading weights:  37%|███▋      | 281/750 [00:01<00:02, 201.58it/s]Loading weights:  40%|████      | 303/750 [00:01<00:02, 200.01it/s]Loading weights:  43%|████▎     | 325/750 [00:01<00:02, 197.25it/s]Loading weights:  46%|████▋     | 347/750 [00:02<00:02, 197.11it/s]Loading weights:  49%|████▉     | 369/750 [00:02<00:01, 198.37it/s]Loading weights:  52%|█████▏    | 391/750 [00:02<00:01, 198.06it/s]Loading weights:  78%|███████▊  | 586/750 [00:02<00:00, 686.59it/s]Loading weights:  99%|█████████▉| 741/750 [00:02<00:00, 917.31it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 307.53it/s]
+  [A] longdocurl/4088173            n=53 scored at tt=4000
+  [A] longdocurl/4093172            n=60 scored at tt=4000
+  [A] mmlongdoc/Macbook_air        n=76 scored at tt=4000
+  [A] mmlongdoc/PRE_2022.09.29_NSL n=60 scored at tt=4000
+  [A] mmlongdoc/2309.17421v2       n=60 scored at tt=4000
+  [A] mmlongdoc/owners-manual-2170 n=30 scored at tt=4000
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:32,  8.12it/s]Loading weights:   3%|▎         | 21/750 [00:00<00:09, 73.95it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:06, 106.02it/s]Loading weights:   8%|▊         | 60/750 [00:00<00:05, 137.61it/s]Loading weights:  11%|█         | 80/750 [00:00<00:04, 156.33it/s]Loading weights:  13%|█▎        | 101/750 [00:00<00:03, 172.59it/s]Loading weights:  16%|█▋        | 122/750 [00:00<00:03, 181.21it/s]Loading weights:  19%|█▉        | 142/750 [00:00<00:03, 183.29it/s]Loading weights:  21%|██▏       | 161/750 [00:01<00:03, 181.57it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:03, 186.85it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 189.20it/s]Loading weights:  30%|███       | 225/750 [00:01<00:02, 189.77it/s]Loading weights:  33%|███▎      | 246/750 [00:01<00:02, 194.53it/s]Loading weights:  35%|███▌      | 266/750 [00:01<00:02, 195.57it/s]Loading weights:  38%|███▊      | 286/750 [00:01<00:02, 190.43it/s]Loading weights:  41%|████      | 306/750 [00:01<00:02, 190.99it/s]Loading weights:  43%|████▎     | 326/750 [00:01<00:02, 186.54it/s]Loading weights:  46%|████▋     | 347/750 [00:02<00:02, 188.42it/s]Loading weights:  49%|████▉     | 369/750 [00:02<00:01, 191.10it/s]Loading weights:  52%|█████▏    | 391/750 [00:02<00:01, 191.51it/s]Loading weights:  79%|███████▉  | 592/750 [00:02<00:00, 698.17it/s]Loading weights:  98%|█████████▊| 737/750 [00:02<00:00, 909.42it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 300.64it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [B] long/4088173          q0 tt=4000 paq_t=0.4
+  [B] long/4088173          q1 tt=4000 paq_t=0.6666666666666666
+  [B] long/4088173          q2 tt=4000 paq_t=1.0
+  [B] long/4088173          q3 tt=4000 paq_t=1.0
+  [B] long/4088173          q4 tt=4000 paq_t=0.4
+  [B] long/4088173          q5 tt=4000 paq_t=0.0
+  [B] long/4093172          q0 tt=4000 paq_t=1.0
+  [B] long/4093172          q1 tt=4000 paq_t=1.0
+  [B] long/4093172          q2 tt=4000 paq_t=0.0784313725490196
+  [B] long/4093172          q3 tt=4000 paq_t=1.0
+  [B] long/4093172          q4 tt=4000 paq_t=1.0
+  [B] long/4093172          q5 tt=4000 paq_t=0.0
+  [B] mmlo/Macbook_air      q0 tt=4000 paq_t=0.0
+  [B] mmlo/Macbook_air      q1 tt=4000 paq_t=0.0
+  [B] mmlo/Macbook_air      q2 tt=4000 paq_t=1.0
+  [B] mmlo/Macbook_air      q3 tt=4000 paq_t=0.19999999999999998
+  [B] mmlo/Macbook_air      q4 tt=4000 paq_t=0.3333333333333333
+  [B] mmlo/Macbook_air      q5 tt=4000 paq_t=0.04166666666666666
+  [B] mmlo/PRE_2022.09.29_N q0 tt=4000 paq_t=0.0
+  [B] mmlo/PRE_2022.09.29_N q1 tt=4000 paq_t=0.0
+  [B] mmlo/PRE_2022.09.29_N q2 tt=4000 paq_t=0.0
+  [B] mmlo/PRE_2022.09.29_N q3 tt=4000 paq_t=0.16666666666666666
+  [B] mmlo/2309.17421v2     q0 tt=4000 paq_t=1.0
+  [B] mmlo/2309.17421v2     q1 tt=4000 paq_t=1.0
+  [B] mmlo/2309.17421v2     q2 tt=4000 paq_t=0.0
+  [B] mmlo/2309.17421v2     q3 tt=4000 paq_t=1.0
+  [B] mmlo/2309.17421v2     q4 tt=4000 paq_t=1.0
+  [B] mmlo/2309.17421v2     q5 tt=4000 paq_t=1.0
+  [B] mmlo/owners-manual-21 q0 tt=4000 paq_t=0.0
+  [B] mmlo/owners-manual-21 q1 tt=4000 paq_t=0.0
+  [B] mmlo/owners-manual-21 q2 tt=4000 paq_t=1.0
+[recover] wrote research/paq_t_readeval_recover_acc.jsonl
+================================================================================================
+PAQ-T READ-EVAL COMBINED VERDICT (complete-case UNION recovered; near-full coverage)
+================================================================================================
+  longdocurl   n=463/463 (+12 rec)  paq_t=0.518 ColQwen2=0.512 delta=+0.006 LB95=-0.018 UB95=+0.030 -> PASS margin; not-beat
+  mmlongdoc    n=440/444 (+19 rec)  paq_t=0.357 ColQwen2=0.328 delta=+0.028 LB95=+0.001 UB95=+0.055 -> PASS margin; BEAT
+  POOLED(eq) delta=+0.017 LB95=-0.000
+
+  COMBINED VERDICT: PAQ_T_ACC_NONINFERIOR
+================================================================================================
+[written] research/paq_t_readeval_combined_verdict.json

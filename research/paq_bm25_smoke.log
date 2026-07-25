@@ -1,0 +1,45 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:36,  7.72it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:07, 95.10it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:05, 131.04it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 153.96it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 168.34it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 178.37it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 184.96it/s]Loading weights:  21%|██▏       | 160/750 [00:01<00:03, 191.41it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 196.57it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 198.60it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 199.41it/s]Loading weights:  33%|███▎      | 247/750 [00:01<00:02, 196.82it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 202.23it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 201.92it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 200.79it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 200.14it/s]Loading weights:  48%|████▊     | 358/750 [00:02<00:01, 201.67it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 200.35it/s]Loading weights:  63%|██████▎   | 473/750 [00:02<00:00, 403.45it/s]Loading weights:  93%|█████████▎| 700/750 [00:02<00:00, 935.68it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 316.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [bm25] measuringsuccessonfa q0 keep=1/25 rec=0.5 acc=0.0
+  [bm25] measuringsuccessonfa q1 keep=1/25 rec=0.0 acc=0.0
+  [bm25] measuringsuccessonfa q2 keep=1/25 rec=0.0 acc=0.0
+  [bm25] measuringsuccessonfa q3 keep=1/25 rec=0.5 acc=0.0
+  [bm25] measuringsuccessonfa q4 keep=1/25 rec=0.5 acc=0.0
+  [bm25] measuringsuccessonfa q5 keep=1/25 rec=0.0 acc=0.0
+  [bm25] measuringsuccessonfa q6 keep=1/25 rec=0.0 acc=0.0
+  [bm25] measuringsuccessonfa q7 keep=1/25 rec=0.3333333333333333 acc=0.5
+  [bm25] 05-03-18-political-r q0 keep=1/17 rec=0.5 acc=0.0
+  [bm25] 05-03-18-political-r q1 keep=1/17 rec=0.5 acc=0.0
+  [bm25] 05-03-18-political-r q2 keep=1/17 rec=0.5 acc=0.0
+  [bm25] 05-03-18-political-r q3 keep=1/17 rec=0.5 acc=0.0
+  [bm25] 05-03-18-political-r q4 keep=1/17 rec=0.5 acc=0.0
+  [bm25] AMAZON_2017_10K      q0 keep=2/47 rec=1.0 acc=1.0
+  [bm25] AMAZON_2017_10K      q1 keep=2/47 rec=1.0 acc=1.0
+  [bm25] AMAZON_2017_10K      q2 keep=2/47 rec=1.0 acc=1.0
+  [bm25] AMAZON_2017_10K      q3 keep=2/47 rec=0.0 acc=0.0
+  [bm25] AMAZON_2017_10K      q4 keep=2/47 rec=0.0 acc=0.0
+  [bm25] AMAZON_2017_10K      q5 keep=2/47 rec=0.0 acc=0.0
+  [bm25] AMAZON_2017_10K      q6 keep=2/47 rec=0.0 acc=0.0
+  [bm25] AMAZON_2017_10K      q7 keep=2/47 rec=0.0 acc=0.0
+  [bm25] AMAZON_2017_10K      q8 keep=2/47 rec=1.0 acc=0.0
+  [bm25] AMAZON_2017_10K      q9 keep=2/47 rec=1.0 acc=1.0
+  [bm25] PI_2017.10.04_Automa q0 keep=2/48 rec=0.5 acc=0.0
+  [bm25] PI_2017.10.04_Automa q1 keep=2/48 rec=0.0 acc=0.0
+  [bm25] PI_2017.10.04_Automa q2 keep=2/48 rec=1.0 acc=1.0
+  [bm25] PI_2017.10.04_Automa q3 keep=2/48 rec=1.0 acc=0.0
+  [bm25] q1-2023-bilibili-inc q0 keep=1/27 rec=0.0 acc=0.0
+  [bm25] q1-2023-bilibili-inc q1 keep=1/27 rec=0.0 acc=0.0
+  [bm25] q1-2023-bilibili-inc q2 keep=1/27 rec=0.0 acc=0.0
+  [bm25] q1-2023-bilibili-inc q3 keep=1/27 rec=0.0 acc=0.0
+  [bm25] q1-2023-bilibili-inc q4 keep=1/27 rec=0.5 acc=0.0
+  [bm25] q1-2023-bilibili-inc q5 keep=1/27 rec=0.0 acc=0.0
+====================================================================================================
+BM25 LEXICAL BASELINE — mmlongdoc @ b=0.05 (doc-cluster LB95, seed 0)
+====================================================================================================
+  bm25=0.1667  (gold-recall 0.3737)  | paqkv=0.3485  rf=0.2576  full=0.3838  oracle=0.3712
+  PRIMARY  LB95(paqkv - bm25) = {'delta': 0.18181818181818182, 'lb95': -0.07142857142857142, 'ub95': 0.47058823529411764, 'n_docs': 5, 'n_q': 33}
+  SECONDARY LB95(rf - bm25)   = {'delta': 0.09090909090909091, 'lb95': -0.07142857142857142, 'ub95': 0.24242424242424243, 'n_docs': 5, 'n_q': 33}
+  VERDICT: INSUFFICIENT_POWER   (missing bm25 rows: 0; all-zero-score queries: 0)
+[written] research/paq_bm25_verdict.json
+BM25_SMOKE_EXIT=0

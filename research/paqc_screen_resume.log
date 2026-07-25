@@ -1,0 +1,74 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[lock] .haste_gpu.lock present: 410475-paqc-screen-resume 2026-07-16T10:21:16+02:00 (fable C-lane) (single-owner assumed)
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:28,  8.46it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 91.70it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 130.67it/s]Loading weights:   9%|▉         | 68/750 [00:00<00:04, 152.48it/s]Loading weights:  11%|█▏        | 86/750 [00:00<00:04, 159.55it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 163.39it/s]Loading weights:  17%|█▋        | 127/750 [00:00<00:03, 177.95it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:03, 186.42it/s]Loading weights:  23%|██▎       | 171/750 [00:01<00:03, 189.28it/s]Loading weights:  26%|██▌       | 193/750 [00:01<00:02, 192.72it/s]Loading weights:  29%|██▉       | 219/750 [00:01<00:02, 211.44it/s]Loading weights:  32%|███▏      | 243/750 [00:01<00:02, 217.80it/s]Loading weights:  35%|███▌      | 266/750 [00:01<00:02, 219.81it/s]Loading weights:  39%|███▊      | 289/750 [00:01<00:02, 216.73it/s]Loading weights:  41%|████▏     | 311/750 [00:01<00:02, 216.24it/s]Loading weights:  44%|████▍     | 333/750 [00:01<00:02, 198.93it/s]Loading weights:  47%|████▋     | 356/750 [00:01<00:01, 200.74it/s]Loading weights:  50%|█████     | 378/750 [00:02<00:01, 200.02it/s]Loading weights:  54%|█████▍    | 407/750 [00:02<00:01, 223.97it/s]Loading weights:  88%|████████▊ | 659/750 [00:02<00:00, 871.42it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 319.14it/s]
+  [screen] skip done longdocurl/4055352 (9 q)
+  [screen] skip done longdocurl/4081036 (20 q)
+  [screen] skip done longdocurl/4097933 (4 q)
+  [screen] skip done longdocurl/4160263 (3 q)
+  [screen] skip done longdocurl/4186893 (7 q)
+  [screen] skip done longdocurl/4192639 (7 q)
+  [screen] skip done longdocurl/4036827 (3 q)
+  [screen] skip done longdocurl/4139004 (7 q)
+  [screen] skip done longdocurl/4114758 (10 q)
+  [screen] skip done longdocurl/4145761 (3 q)
+  [screen] skip done longdocurl/4057714 (6 q)
+  [screen] skip done longdocurl/4056678 (4 q)
+  [screen] skip done longdocurl/4028159 (10 q)
+  [screen] skip done longdocurl/4159151 (3 q)
+  [screen] skip done longdocurl/4080557 (3 q)
+  [screen] skip done longdocurl/4179257 (3 q)
+  [screen] skip done longdocurl/4090028 (6 q)
+  [screen] skip done longdocurl/4096779 (4 q)
+  [screen] skip done longdocurl/4137832 (4 q)
+  [screen] skip done longdocurl/4143372 (3 q)
+  [screen] skip done longdocurl/4174181 (5 q)
+  [screen] skip done longdocurl/4098000 (5 q)
+  [screen] skip done longdocurl/4177235 (3 q)
+  [screen] skip done longdocurl/4031704 (3 q)
+  [screen] skip done longdocurl/4033497 (4 q)
+  [screen] skip done longdocurl/4151215 (9 q)
+  [screen] skip done longdocurl/4056089 (3 q)
+  [screen] skip done longdocurl/4064501 (4 q)
+  [screen] skip done longdocurl/4111897 (4 q)
+  [screen] skip done longdocurl/4146508 (5 q)
+  [screen] skip done mmlongdoc/measuringsuccess (8 q)
+  [screen] skip done mmlongdoc/05-03-18-politic (5 q)
+  [screen] skip done mmlongdoc/AMAZON_2017_10K (10 q)
+  [screen] mmlongdoc/PI_2017.10.04_Au nq=4 ctx=92180 peak=44.5GiB 67s
+  [screen] mmlongdoc/q1-2023-bilibili nq=6 ctx=55580 peak=44.5GiB 59s
+  [screen] mmlongdoc/Bergen-Brochure- nq=4 ctx=89032 peak=44.5GiB 69s
+  [screen] mmlongdoc/12-15-15-ISIS-an nq=3 ctx=51854 peak=44.5GiB 31s
+  [screen] mmlongdoc/2310.07609v1     nq=6 ctx=19868 peak=44.5GiB 19s
+  [screen] mmlongdoc/2303.05039v2     nq=6 ctx=17339 peak=44.5GiB 31s
+  [screen] mmlongdoc/SAO-StudentSuppo nq=5 ctx=64924 peak=44.5GiB 65s
+  [screen] mmlongdoc/honor_watch_gs_p nq=4 ctx=82808 peak=44.5GiB 65s
+  [screen] mmlongdoc/bdf54dxa         nq=6 ctx=82284 peak=44.5GiB 89s
+  [screen] mmlongdoc/fdac8d1e9ef56519 nq=3 ctx=39648 peak=44.5GiB 23s
+  [screen] mmlongdoc/efd88e41c5f2606c nq=5 ctx=38468 peak=44.5GiB 37s
+  [screen] mmlongdoc/Macbook_air      nq=6 ctx=37536 peak=44.5GiB 54s
+  [screen] mmlongdoc/PP_2021.04.22_vo nq=3 ctx=46124 peak=44.5GiB 27s
+  [screen] mmlongdoc/NETFLIX_2015_10K nq=12 ctx=117005 peak=52.2GiB 257s
+  [screen] mmlongdoc/698bba535087fa9a nq=8 ctx=38468 peak=52.2GiB 48s
+  [screen] mmlongdoc/dr-vorapptchapte nq=6 ctx=121938 peak=53.7GiB 116s
+  [screen] mmlongdoc/Pew-Research-Cen nq=6 ctx=61220 peak=53.7GiB 64s
+  [screen] mmlongdoc/52b3137455e7ca4d nq=3 ctx=145862 peak=60.9GiB 142s
+  [screen] mmlongdoc/guojixueshengshe nq=3 ctx=68962 peak=60.9GiB 33s
+  [screen] mmlongdoc/0e94b4197b10096b nq=5 ctx=17273 peak=60.9GiB 15s
+  [screen] mmlongdoc/transform-softwa nq=5 ctx=39488 peak=60.9GiB 37s
+  [screen] mmlongdoc/ACTIVISIONBLIZZA nq=4 ctx=124367 peak=60.9GiB 94s
+  [screen] mmlongdoc/PRE_2022.09.29_N nq=4 ctx=115148 peak=60.9GiB 82s
+  [screen] mmlongdoc/StudentSupport_G nq=5 ctx=64748 peak=60.9GiB 84s
+  [screen] mmlongdoc/2405.09818v1     nq=5 ctx=48043 peak=60.9GiB 38s
+  [screen] mmlongdoc/competitiveoutco nq=3 ctx=83444 peak=60.9GiB 41s
+  [screen] mmlongdoc/2312.09390v1     nq=4 ctx=55719 peak=60.9GiB 99s
+====================================================================================================
+PAQ-C DEV SCREEN VERDICT: G_A_B_BLONG_PASS_but_G_C_or_D_fail  (n=321 q, peak=60.95 GiB)
+  longdocurl  paqkv@5=0.5172 (2.5=0.4722,10=0.5222) full=0.5141 rf=0.4957 ora=0.583 | tile=0.5202 page=0.4784 rand=0.0939 wrongq=0.0712 stale=0.102 realized≈0.0587
+  mmlongdoc   paqkv@5=0.4023 (2.5=0.3974,10=0.3984) full=0.3442 rf=0.2944 ora=0.388 | tile=0.3864 page=0.3486 rand=0.0734 wrongq=0.021 stale=0.0111 realized≈0.0604
+  G_A_ceiling_transfer: PASS  {'per_cell': {'longdocurl': True, 'mmlongdoc': True}}
+  G_B_pooled_trajectory: PASS  {'LB95_paqkv_minus_rf': {'delta': 0.064677474217155, 'lb95': 0.0194328729937558, 'ub95': 0.11425633123791588, 'n_docs': 60, 'n_q': 321}}
+  G_B_long_mandate_guard: PASS  {'point_paqkv_minus_full': 0.0031, 'point_paqkv_minus_rf': 0.0215}
+  G_C_mechanism: PASS  {'LB95_paqkv_minus_random': {'delta': 0.3760520325233924, 'lb95': 0.31246274923575595, 'ub95': 0.4365681034055507, 'n_docs': 60, 'n_q': 321}, 'LB95_paqkv_minus_wrongq_answerable': {'delta': 0.6519064777446719, 'lb95': 0.5823839524518093, 'ub95': 0.7128308825424109, 'n_docs': 54, 'n_q': 184}, 'paqkv_pooled': 0.4597, 'page_attend_pooled': 0.4135, 'n_answerable': 184}
+  G_D_budget_curve: FAIL  {'per_cell': {'longdocurl': True, 'mmlongdoc': False}}
+[written] research/paqc_screen_verdict.json
+====================================================================================================

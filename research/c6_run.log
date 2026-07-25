@@ -1,0 +1,121 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:12,  3.90it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:07, 91.37it/s]Loading weights:   6%|▌         | 45/750 [00:00<00:05, 124.33it/s]Loading weights:   8%|▊         | 62/750 [00:00<00:05, 136.08it/s]Loading weights:  11%|█         | 83/750 [00:00<00:04, 152.65it/s]Loading weights:  14%|█▍        | 104/750 [00:00<00:03, 169.54it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:03, 177.16it/s]Loading weights:  20%|█▉        | 148/750 [00:01<00:03, 182.51it/s]Loading weights:  23%|██▎       | 169/750 [00:01<00:03, 190.01it/s]Loading weights:  26%|██▌       | 192/750 [00:01<00:02, 196.40it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 195.10it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 194.47it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 200.03it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 203.27it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 200.98it/s]Loading weights:  43%|████▎     | 323/750 [00:01<00:02, 201.18it/s]Loading weights:  46%|████▌     | 344/750 [00:01<00:02, 201.73it/s]Loading weights:  49%|████▊     | 365/750 [00:02<00:01, 194.89it/s]Loading weights:  51%|█████▏    | 385/750 [00:02<00:01, 192.19it/s]Loading weights:  64%|██████▍   | 479/750 [00:02<00:00, 402.76it/s]Loading weights:  94%|█████████▍| 705/750 [00:02<00:00, 929.22it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 305.36it/s]
+[c6] training on 528 train ids x 250 steps (lambda=1.0) ...
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  [train] step 0/250 loss=0.004
+  [train] step 41/250 loss=0.091
+  [train] step 82/250 loss=0.420
+  [train] step 123/250 loss=0.111
+  [train] step 164/250 loss=1.142
+  [train] step 205/250 loss=1.062
+  [train] step 246/250 loss=0.648
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+  [eval] c6_64K_mm-niah-294     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-294    {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-445     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-445    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-531     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-531    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-84      {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-84     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-113     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-113    {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-26      {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-26     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-259     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-259    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-287     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-287    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-458     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-458    {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-554     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-554    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-401     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-401    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-18      {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-18     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-340     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-340    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-324     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-324    {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-236     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-236    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-224     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-224    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-61      {'vanilla_full': 0.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-61     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-267     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-267    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-140     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-140    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-464     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-464    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-310     {'vanilla_full': 0.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-310    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-49      {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-49     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-503     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-503    {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-476     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-476    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-58      {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-58     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-346     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-346    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-206     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-206    {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-63      {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-63     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-30      {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-30     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-364     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-364    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-510     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-510    {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-125     {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-125    {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-349     {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_128K_mm-niah-349    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 0.0}
+  [eval] c6_64K_mm-niah-161     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-161    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-355     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-355    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-496     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-496    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-325     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-325    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-216     {'vanilla_full': 0.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-216    {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-455     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-455    {'vanilla_full': 0.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_64K_mm-niah-444     {'vanilla_full': 1.0, 'c6_distill': 0.0, 'oracle': 1.0}
+  [eval] c6_128K_mm-niah-444    {'vanilla_full': 1.0, 'c6_distill': 1.0, 'oracle': 1.0}
+{
+  "n": 80,
+  "method": "c6_distill",
+  "verdict": "NO_WIN",
+  "endpoint": {
+    "method_acc": 0.225,
+    "family_accs": {
+      "vanilla_full": 0.4
+    },
+    "best_family": "vanilla_full",
+    "vs_best": {
+      "delta": -0.175,
+      "lb95": -0.275,
+      "ub95": -0.075
+    },
+    "min_lb95": -0.275,
+    "beat_family": false
+  },
+  "per_cell": {
+    "64K/vanilla_full": 0.525,
+    "64K/c6_distill": 0.275,
+    "64K/oracle": 0.825,
+    "128K/vanilla_full": 0.275,
+    "128K/c6_distill": 0.175,
+    "128K/oracle": 0.775
+  },
+  "note": "text-only reasoning-text cheap-kill; WIN -> add c6_supervised ablation + multimodal + cross-family + n>=500; else rescope/next per doctrine (NO boundary)"
+}

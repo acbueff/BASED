@@ -1,0 +1,13 @@
+{
+  "what": "POST-HOC descriptive contrasts for the LongDocURL 80-doc dev cell: paqkv@5% vs full-context and vs gold-page oracle. Computed 2026-07-24 to back Table 1's '(n.s.)' entry and fill its 'n/a' entry in the AAAI draft.",
+  "why_missing": "paqc_topup.py (2026-07-16, longdocurl) computed ONLY the pre-frozen primary bar LB95(paqkv-rf) and returned HOLD; the vs-full/vs-oracle secondary contrasts were never computed for this cell. paqc_mmlo_topup.py (2026-07-17) added them for mmlongdoc only, which created the asymmetric table. The paper's '-0.014 (n.s.)' was the raw difference of means with an asserted, never-computed 'n.s.'.",
+  "instrument": "IDENTICAL frozen instrument: paq.cluster_lb95 (doc-cluster paired bootstrap, 10,000 draws, seed 0, cluster=doc), same row-loading and imputation path as paqc_mmlo_topup._write_verdict; rows = research/paqc_topup_results.jsonl (cell=longdocurl, 463 queries / 80 docs, 0 skips; full/oracle per-query values joined from cached confirmatory paq_results.jsonl at topup time).",
+  "sanity_reproduction": {
+    "LB95_paqkv5_minus_rf": {"delta": 0.019069828908366972, "lb95": -0.019177002675012055, "ub95": 0.05920724645758268, "n_docs": 80, "n_q": 463},
+    "matches_paqc_topup_verdict_exactly": true
+  },
+  "LB95_paqkv5_minus_full": {"delta": -0.014106244047667024, "lb95": -0.030698280869772693, "ub95": 0.003459823023143459, "n_docs": 80, "n_q": 463},
+  "LB95_paqkv5_minus_oracle": {"delta": -0.0777712723732515, "lb95": -0.11569384955648573, "ub95": -0.0404358356944423, "n_docs": 80, "n_q": 463},
+  "reading": "vs full: -0.014 [-0.031, +0.003] straddles zero, so the draft's '(n.s.)' claim is TRUE (borderline; UB +0.003). vs oracle: -0.078 [-0.116, -0.040] excludes zero, so paqkv is SIGNIFICANTLY below the gold-page oracle on longdocurl. Both are consistent with the paper's scoping (oracle parity is claimed only on mmlongdoc; longdocurl oracle-full headroom +0.064 [LB95 +0.032] per the frontier analysis).",
+  "status": "DEV-pin, post-hoc, descriptive; NOT pre-registered. Same evidentiary status as the mmlongdoc vs-full/vs-oracle rows in Table 1 (those were secondary descriptive outputs of the topup, not pre-frozen bars). The pre-frozen bar for this cell remains LB95(paqkv-rf)>0 = HOLD. Sealed pin untouched; CPU-only re-analysis of retained rows."
+}

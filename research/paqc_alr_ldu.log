@@ -97,3 +97,4 @@ The `use_fast` parameter is deprecated and will be removed in a future version. 
   MEANS {'adapter_on': 0.4504, 'adapter_on_rx': 0.5073, 'anchored_off': 0.5292, 'anchored_off_rx': 0.62, 'bare': None, 'bare_rx': None, 'paqkv_cached': 0.5315, 'rf': 0.5124, 'full': 0.5456, 'oracle': 0.6092}
 LDU MANDATE (adapter-on − ColQwen2 rf, strict): delta=-0.0620 lb95=-0.1048 → NO-BEAT   [written] research/paq_alr/ldu_verdict.json
 ====================================================================================================
+LDU_DONE 2026-07-18T14:49:04Z

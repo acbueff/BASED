@@ -1,0 +1,1158 @@
+[allreaders] start 2026-07-24T14:19:58Z cell=longdocurl
+===== [internvl] 2026-07-24T14:19:58Z =====
+[internvl] identity-check
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/841 [00:00<?, ?it/s]Loading weights:   0%|          | 1/841 [00:00<03:35,  3.90it/s]Loading weights:   3%|▎         | 28/841 [00:00<00:08, 95.49it/s]Loading weights:   6%|▌         | 50/841 [00:00<00:05, 132.73it/s]Loading weights:   9%|▊         | 72/841 [00:00<00:04, 156.03it/s]Loading weights:  11%|█         | 94/841 [00:00<00:04, 172.89it/s]Loading weights:  14%|█▍        | 116/841 [00:00<00:03, 186.67it/s]Loading weights:  16%|█▋        | 138/841 [00:00<00:03, 194.35it/s]Loading weights:  19%|█▉        | 160/841 [00:00<00:03, 198.50it/s]Loading weights:  22%|██▏       | 182/841 [00:01<00:03, 199.46it/s]Loading weights:  25%|██▍       | 208/841 [00:01<00:02, 214.78it/s]Loading weights:  27%|██▋       | 230/841 [00:01<00:02, 211.75it/s]Loading weights:  30%|██▉       | 252/841 [00:01<00:02, 206.06it/s]Loading weights:  33%|███▎      | 274/841 [00:01<00:02, 209.26it/s]Loading weights:  35%|███▌      | 296/841 [00:01<00:02, 205.53it/s]Loading weights:  38%|███▊      | 322/841 [00:01<00:02, 217.70it/s]Loading weights:  41%|████      | 346/841 [00:01<00:02, 216.21it/s]Loading weights:  44%|████▍     | 368/841 [00:01<00:02, 212.04it/s]Loading weights:  46%|████▋     | 390/841 [00:02<00:02, 212.63it/s]Loading weights:  76%|███████▌  | 635/841 [00:02<00:00, 852.21it/s]Loading weights: 100%|██████████| 841/841 [00:02<00:00, 375.90it/s]
+The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+  [ID] 4027862              pages=102 ctx=27608 T=27652
+  [ID] 4183202              pages= 92 ctx=24908 T=24960
+IDENTITY-CHECK FAIL -> research/paq_internvl_longdocurl_identity.json
+[internvl] freeze
+[frozen] research/paq_internvl_longdocurl_frozen_meta.json (chmod 444)
+[internvl] decode
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_internvl_reader.py", line 1600, in <module>
+    main()
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_internvl_reader.py", line 1585, in main
+    decode(
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_internvl_reader.py", line 962, in decode
+    assert identity_obj.get("verdict") == "PASS", "identity verdict is not PASS"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: identity verdict is not PASS
+[internvl] DECODE FAILED
+[allreaders] internvl ended with an error (continuing)
+===== [qwen25vl] 2026-07-24T14:20:29Z =====
+[qwen25vl] identity-check
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<04:29,  2.70it/s]Loading weights:   0%|          | 2/729 [00:00<05:09,  2.35it/s]Loading weights:   1%|          | 6/729 [00:00<01:25,  8.43it/s]Loading weights:   2%|▏         | 17/729 [00:01<00:27, 26.14it/s]Loading weights:   4%|▍         | 28/729 [00:01<00:17, 40.28it/s]Loading weights:   5%|▍         | 34/729 [00:01<00:16, 41.40it/s]Loading weights:   6%|▌         | 41/729 [00:01<00:15, 45.41it/s]Loading weights:   6%|▋         | 47/729 [00:01<00:14, 45.51it/s]Loading weights:   7%|▋         | 54/729 [00:01<00:13, 50.67it/s]Loading weights:   9%|▉         | 65/729 [00:01<00:11, 58.85it/s]Loading weights:  10%|▉         | 72/729 [00:02<00:14, 44.74it/s]Loading weights:  12%|█▏        | 89/729 [00:02<00:09, 67.07it/s]Loading weights:  14%|█▎        | 100/729 [00:02<00:08, 70.25it/s]Loading weights:  15%|█▍        | 108/729 [00:02<00:09, 66.40it/s]Loading weights:  16%|█▌        | 116/729 [00:02<00:10, 59.88it/s]Loading weights:  17%|█▋        | 125/729 [00:02<00:09, 61.19it/s]Loading weights:  19%|█▊        | 136/729 [00:03<00:09, 59.41it/s]Loading weights:  20%|██        | 148/729 [00:03<00:08, 66.83it/s]Loading weights:  21%|██▏       | 155/729 [00:03<00:08, 64.23it/s]Loading weights:  22%|██▏       | 162/729 [00:03<00:10, 55.14it/s]Loading weights:  24%|██▎       | 173/729 [00:03<00:08, 62.04it/s]Loading weights:  25%|██▌       | 184/729 [00:03<00:09, 60.16it/s]Loading weights:  27%|██▋       | 196/729 [00:03<00:07, 67.23it/s]Loading weights:  28%|██▊       | 203/729 [00:04<00:08, 62.79it/s]Loading weights:  29%|██▉       | 210/729 [00:04<00:09, 55.69it/s]Loading weights:  30%|███       | 220/729 [00:04<00:08, 60.27it/s]Loading weights:  32%|███▏      | 232/729 [00:04<00:07, 67.71it/s]Loading weights:  33%|███▎      | 239/729 [00:04<00:07, 64.18it/s]Loading weights:  34%|███▎      | 246/729 [00:04<00:08, 54.94it/s]Loading weights:  35%|███▌      | 256/729 [00:04<00:07, 59.68it/s]Loading weights:  37%|███▋      | 268/729 [00:05<00:06, 67.73it/s]Loading weights:  38%|███▊      | 275/729 [00:05<00:07, 64.64it/s]Loading weights:  39%|███▊      | 282/729 [00:05<00:08, 55.30it/s]Loading weights:  40%|████      | 293/729 [00:05<00:07, 62.28it/s]Loading weights:  42%|████▏     | 304/729 [00:05<00:06, 67.29it/s]Loading weights:  43%|████▎     | 311/729 [00:05<00:06, 64.29it/s]Loading weights:  44%|████▎     | 318/729 [00:05<00:07, 54.55it/s]Loading weights:  45%|████▍     | 327/729 [00:06<00:06, 57.46it/s]Loading weights:  48%|████▊     | 348/729 [00:06<00:04, 91.44it/s]Loading weights:  57%|█████▋    | 417/729 [00:06<00:01, 234.92it/s]Loading weights:  67%|██████▋   | 487/729 [00:06<00:00, 351.52it/s]Loading weights:  76%|███████▌  | 553/729 [00:06<00:00, 431.01it/s]Loading weights:  85%|████████▌ | 623/729 [00:06<00:00, 502.41it/s]Loading weights:  95%|█████████▌| 693/729 [00:06<00:00, 555.29it/s]Loading weights: 100%|██████████| 729/729 [00:06<00:00, 106.92it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [ID] 4027862              pages=102 ctx=54547 T=54593
+  [ID] 4183202              pages= 92 ctx=53531 T=53585
+IDENTITY-CHECK PASS -> research/paq_qwen25vl_longdocurl_identity.json
+[qwen25vl] freeze
+[frozen] research/paq_qwen25vl_longdocurl_frozen_meta.json (chmod 444)
+[qwen25vl] decode
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<04:14,  2.86it/s]Loading weights:   1%|          | 4/729 [00:00<01:12, 10.01it/s]Loading weights:   2%|▏         | 15/729 [00:00<00:19, 36.65it/s]Loading weights:   3%|▎         | 21/729 [00:00<00:19, 37.13it/s]Loading weights:   4%|▍         | 28/729 [00:00<00:16, 42.21it/s]Loading weights:   5%|▍         | 36/729 [00:00<00:13, 51.18it/s]Loading weights:   6%|▌         | 42/729 [00:01<00:15, 45.44it/s]Loading weights:  10%|█         | 76/729 [00:01<00:05, 112.71it/s]Loading weights:  12%|█▏        | 90/729 [00:01<00:05, 117.56it/s]Loading weights:  15%|█▌        | 112/729 [00:01<00:04, 137.48it/s]Loading weights:  19%|█▊        | 136/729 [00:01<00:03, 157.87it/s]Loading weights:  21%|██        | 153/729 [00:01<00:03, 156.36it/s]Loading weights:  24%|██▎       | 172/729 [00:01<00:03, 164.57it/s]Loading weights:  26%|██▌       | 189/729 [00:01<00:03, 161.40it/s]Loading weights:  29%|██▊       | 209/729 [00:02<00:03, 163.22it/s]Loading weights:  31%|███▏      | 228/729 [00:02<00:02, 170.18it/s]Loading weights:  34%|███▎      | 246/729 [00:02<00:02, 161.55it/s]Loading weights:  37%|███▋      | 269/729 [00:02<00:02, 165.39it/s]Loading weights:  40%|████      | 293/729 [00:02<00:02, 178.44it/s]Loading weights:  43%|████▎     | 316/729 [00:02<00:02, 187.08it/s]Loading weights:  46%|████▌     | 335/729 [00:02<00:02, 178.04it/s]Loading weights:  72%|███████▏  | 525/729 [00:02<00:00, 636.87it/s]Loading weights:  98%|█████████▊| 716/729 [00:02<00:00, 987.80it/s]Loading weights: 100%|██████████| 729/729 [00:02<00:00, 245.45it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [D] 4055352            q00 paq=1.0 colq=1.0 full=0.0
+  [D] 4055352            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q05 paq=0.4444444444444445 colq=0.4444444444444445 full=0.2
+  [D] 4055352            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352                done 64s peak=26.7GiB
+  [D] 4081036            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4081036            q01 paq=0.375 colq=0.375 full=0.375
+  [D] 4081036            q02 paq=0.0 colq=0.42857142857142855 full=0.42857142857142855
+  [D] 4081036            q03 paq=0.0 colq=0.2727272727272727 full=0.05555555555555555
+  [D] 4081036            q04 paq=0.3 colq=0.05882352941176471 full=0.05882352941176471
+  [D] 4081036            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q08 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q09 paq=0.0 colq=1.0 full=0.0
+  [D] 4081036            q10 paq=0.0 colq=1.0 full=1.0
+  [D] 4081036            q11 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q12 paq=0.0 colq=1.0 full=0.0
+  [D] 4081036            q13 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q14 paq=0.0 colq=1.0 full=0.0
+  [D] 4081036            q15 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q16 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q17 paq=1.0 colq=0.0 full=1.0
+  [D] 4081036            q18 paq=0.0 colq=1.0 full=0.0
+  [D] 4081036            q19 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036                done 127s peak=27.7GiB
+  [D] 4097933            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4097933            q01 paq=0.0 colq=1.0 full=0.0
+  [D] 4097933            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4097933            q03 paq=1.0 colq=0.0 full=1.0
+  [D] 4097933                done 27s peak=27.7GiB
+  [D] 4160263            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4160263            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4160263            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4160263                done 20s peak=27.7GiB
+  [D] 4186893            q00 paq=1.0 colq=1.0 full=0.5
+  [D] 4186893            q01 paq=0.09848484848484848 colq=0.125 full=0.12179487179487179
+  [D] 4186893            q02 paq=0.020202020202020204 colq=0.0 full=0.020833333333333332
+  [D] 4186893            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4186893            q04 paq=0.0 colq=0.0 full=1.0
+  [D] 4186893            q05 paq=0.0 colq=0.0 full=1.0
+  [D] 4186893            q06 paq=1.0 colq=0.0 full=1.0
+  [D] 4186893                done 68s peak=27.8GiB
+  [D] 4192639            q00 paq=0.027777777777777776 colq=0.0 full=0.06097560975609755
+  [D] 4192639            q01 paq=0.0293040293040293 colq=0.2424242424242424 full=0.29629629629629634
+  [D] 4192639            q02 paq=0.0 colq=0.09523809523809525 full=0.0
+  [D] 4192639            q03 paq=0.0 colq=0.14285714285714288 full=0.08333333333333334
+  [D] 4192639            q04 paq=0.0 colq=0.16666666666666666 full=0.16666666666666666
+  [D] 4192639            q05 paq=0.0 colq=0.09523809523809523 full=0.14583333333333334
+  [D] 4192639            q06 paq=0.0 colq=0.09999999999999999 full=0.02439024390243903
+  [D] 4192639                done 87s peak=27.8GiB
+  [D] 4036827            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4036827            q01 paq=1.0 colq=1.0 full=0.0
+  [D] 4036827            q02 paq=0.0 colq=1.0 full=1.0
+  [D] 4036827                done 20s peak=27.8GiB
+  [D] 4139004            q00 paq=0.07692307692307691 colq=0.28571428571428575 full=0.25
+  [D] 4139004            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4139004            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4139004            q03 paq=0.0 colq=0.0 full=1.0
+  [D] 4139004            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4139004            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4139004            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4139004                done 50s peak=27.8GiB
+  [D] 4114758            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4114758            q01 paq=0.0 colq=1.0 full=0.2
+  [D] 4114758            q02 paq=0.19999999999999998 colq=0.6666666666666666 full=0.0
+  [D] 4114758            q03 paq=0.4444444444444445 colq=1.0 full=0.5714285714285715
+  [D] 4114758            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4114758            q05 paq=0.0 colq=0.16666666666666666 full=0.16
+  [D] 4114758            q06 paq=0.4444444444444445 colq=0.4444444444444445 full=0.4444444444444445
+  [D] 4114758            q07 paq=0.0 colq=0.0 full=0.0
+  [D] 4114758            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4114758            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4114758                done 69s peak=27.8GiB
+  [D] 4145761            q00 paq=0.06666666666666667 colq=0.0 full=0.0
+  [D] 4145761            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4145761            q02 paq=0.0 colq=0.0 full=1.0
+  [D] 4145761                done 34s peak=27.8GiB
+  [D] 4057714            q00 paq=0.08888888888888888 colq=0.0 full=0.07272727272727272
+  [D] 4057714            q01 paq=0.09523809523809525 colq=0.13333333333333333 full=0.09523809523809525
+  [D] 4057714            q02 paq=0.11965811965811966 colq=0.16666666666666666 full=0.16666666666666666
+  [D] 4057714            q03 paq=0.11764705882352941 colq=0.18181818181818182 full=0.11764705882352941
+  [D] 4057714            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4057714            q05 paq=0.0 colq=1.0 full=0.0
+  [D] 4057714                done 44s peak=27.8GiB
+  [D] 4056678            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4056678            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4056678            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4056678            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4056678                done 29s peak=27.9GiB
+  [D] 4028159            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4028159            q01 paq=0.0 colq=0.45454545454545453 full=0.2631578947368421
+  [D] 4028159            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q03 paq=0.16666666666666666 colq=0.1 full=0.1
+  [D] 4028159            q04 paq=0.0 colq=1.0 full=1.0
+  [D] 4028159            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q06 paq=1.0 colq=0.0 full=1.0
+  [D] 4028159            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q08 paq=0.0 colq=1.0 full=0.0
+  [D] 4028159            q09 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159                done 64s peak=27.9GiB
+  [D] 4159151            q00 paq=0.0 colq=0.0 full=1.0
+  [D] 4159151            q01 paq=0.11111111111111112 colq=0.25 full=0.11111111111111112
+  [D] 4159151            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4159151                done 36s peak=27.9GiB
+  [D] 4080557            q00 paq=0.0 colq=0.5 full=0.0
+  [D] 4080557            q01 paq=1.0 colq=0.0 full=1.0
+  [D] 4080557            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4080557                done 23s peak=27.9GiB
+  [D] 4179257            q00 paq=0.3333333333333333 colq=1.0 full=0.0
+  [D] 4179257            q01 paq=0.0 colq=1.0 full=0.0
+  [D] 4179257            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4179257                done 20s peak=27.9GiB
+  [D] 4090028            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4090028            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4090028            q02 paq=0.5 colq=0.5 full=0.5
+  [D] 4090028            q03 paq=0.05243445692883896 colq=0.17543859649122806 full=0.0440251572327044
+  [D] 4090028            q04 paq=0.0 colq=0.3333333333333333 full=0.0
+  [D] 4090028            q05 paq=0.18666666666666668 colq=0.3333333333333333 full=0.18666666666666668
+  [D] 4090028                done 59s peak=27.9GiB
+  [D] 4096779            q00 paq=0.28571428571428575 colq=0.5 full=0.28571428571428575
+  [D] 4096779            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4096779            q02 paq=0.5 colq=0.0 full=0.11764705882352941
+  [D] 4096779            q03 paq=0.6666666666666666 colq=0.6666666666666666 full=0.0
+  [D] 4096779                done 29s peak=27.9GiB
+  [D] 4137832            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832                done 27s peak=27.9GiB
+  [D] 4143372            q00 paq=0.2692307692307692 colq=0.4666666666666667 full=0.2692307692307692
+  [D] 4143372            q01 paq=1.0 colq=0.0 full=0.0
+  [D] 4143372            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4143372                done 28s peak=27.9GiB
+  [D] 4174181            q00 paq=0.0 colq=1.0 full=0.0
+  [D] 4174181            q01 paq=0.2105263157894737 colq=0.5 full=0.2105263157894737
+  [D] 4174181            q02 paq=0.4444444444444445 colq=0.4444444444444445 full=0.5
+  [D] 4174181            q03 paq=0.10714285714285714 colq=0.03333333333333333 full=0.08333333333333331
+  [D] 4174181            q04 paq=1.0 colq=0.0 full=1.0
+  [D] 4174181                done 38s peak=27.9GiB
+  [D] 4098000            q00 paq=0.0 colq=0.3333333333333333 full=0.0
+  [D] 4098000            q01 paq=0.0 colq=0.20833333333333331 full=0.0
+  [D] 4098000            q02 paq=0.0 colq=0.11111111111111112 full=0.0
+  [D] 4098000            q03 paq=0.0 colq=0.11111111111111112 full=0.0
+  [D] 4098000            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4098000                done 30s peak=27.9GiB
+  [D] 4177235            q00 paq=0.0 colq=0.0 full=0.5714285714285715
+  [D] 4177235            q01 paq=0.5 colq=1.0 full=1.0
+  [D] 4177235            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4177235                done 38s peak=27.9GiB
+  [D] 4031704            q00 paq=0.0 colq=0.3333333333333333 full=0.0
+  [D] 4031704            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4031704            q02 paq=0.0 colq=1.0 full=1.0
+  [D] 4031704                done 20s peak=27.9GiB
+  [D] 4033497            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4033497            q01 paq=0.14285714285714288 colq=0.25 full=0.14285714285714288
+  [D] 4033497            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4033497            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4033497                done 27s peak=27.9GiB
+  [D] 4151215            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4151215            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4151215            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4151215            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4151215            q04 paq=1.0 colq=0.0 full=1.0
+  [D] 4151215            q05 paq=0.0 colq=1.0 full=1.0
+  [D] 4151215            q06 paq=0.0 colq=1.0 full=1.0
+  [D] 4151215            q07 paq=1.0 colq=0.0 full=1.0
+  [D] 4151215            q08 paq=0.0 colq=1.0 full=1.0
+  [D] 4151215                done 50s peak=27.9GiB
+  [D] 4056089            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4056089            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4056089            q02 paq=0.6 colq=1.0 full=1.0
+  [D] 4056089                done 21s peak=27.9GiB
+  [D] 4064501            q00 paq=0.5 colq=0.75 full=0.5
+  [D] 4064501            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4064501            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4064501            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4064501                done 29s peak=27.9GiB
+  [D] 4111897            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4111897            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4111897            q02 paq=1.0 colq=0.0 full=0.6
+  [D] 4111897            q03 paq=0.30303030303030304 colq=0.30303030303030304 full=0.30303030303030304
+  [D] 4111897                done 27s peak=27.9GiB
+  [D] 4146508            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4146508            q01 paq=0.0 colq=0.05000000000000001 full=0.06086956521739131
+  [D] 4146508            q02 paq=0.05970149253731344 colq=0.058823529411764705 full=0.0625
+  [D] 4146508            q03 paq=0.0 colq=0.5 full=0.2777777777777778
+  [D] 4146508            q04 paq=0.0 colq=0.0 full=1.0
+  [D] 4146508                done 57s peak=27.9GiB
+  [D] 4138347            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4138347            q01 paq=0.5714285714285715 colq=0.5714285714285715 full=0.5714285714285715
+  [D] 4138347            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4138347            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4138347            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347            q05 paq=0.14285714285714288 colq=0.4444444444444445 full=0.14285714285714288
+  [D] 4138347            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347            q07 paq=1.0 colq=1.0 full=0.0
+  [D] 4138347            q08 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347                done 54s peak=27.9GiB
+  [D] 4034235            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4034235            q01 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4034235            q02 paq=0.10101010101010101 colq=0.16666666666666666 full=0.15942028985507248
+  [D] 4034235            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4034235                done 36s peak=27.9GiB
+  [D] 4098399            q00 paq=0.6666666666666665 colq=0.75 full=0.6666666666666665
+  [D] 4098399            q01 paq=0.0 colq=0.0 full=1.0
+  [D] 4098399            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4098399                done 19s peak=27.9GiB
+  [D] 4027862            q00 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q01 paq=0.28571428571428575 colq=0.0 full=0.28571428571428575
+  [D] 4027862            q02 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q03 paq=0.5 colq=0.5 full=1.0
+  [D] 4027862            q04 paq=0.42857142857142855 colq=0.5 full=0.42857142857142855
+  [D] 4027862            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q06 paq=0.14492753623188406 colq=0.3333333333333333 full=0.14492753623188406
+  [D] 4027862            q07 paq=0.14285714285714288 colq=0.0 full=0.0
+  [D] 4027862            q08 paq=0.0 colq=0.0 full=0.3333333333333333
+  [D] 4027862            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q10 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q11 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q12 paq=1.0 colq=1.0 full=0.0
+  [D] 4027862            q13 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q14 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q15 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q16 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q17 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q18 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q19 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q20 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q21 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q22 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q23 paq=0.0 colq=0.0 full=1.0
+  [D] 4027862            q24 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q25 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q26 paq=1.0 colq=0.0 full=1.0
+  [D] 4027862            q27 paq=1.0 colq=0.0 full=1.0
+  [D] 4027862            q28 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q29 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q30 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q31 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q32 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q33 paq=0.0 colq=1.0 full=0.0
+  [D] 4027862                done 180s peak=27.9GiB
+  [D] 4064830            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q01 paq=0.0 colq=1.0 full=0.0
+  [D] 4064830            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4064830            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q06 paq=1.0 colq=1.0 full=0.0
+  [D] 4064830            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830                done 46s peak=27.9GiB
+  [D] 4153823            q00 paq=0.0 colq=1.0 full=0.0
+  [D] 4153823            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4153823            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4153823            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4153823            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4153823            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4153823            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4153823                done 44s peak=27.9GiB
+  [D] 4183202            q00 paq=0.5 colq=1.0 full=0.5
+  [D] 4183202            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4183202            q02 paq=0.22222222222222218 colq=0.3333333333333333 full=0.05333333333333334
+  [D] 4183202            q03 paq=0.07843137254901962 colq=0.3333333333333333 full=0.19354838709677422
+  [D] 4183202            q04 paq=0.2 colq=0.25 full=0.1111111111111111
+  [D] 4183202                done 53s peak=27.9GiB
+  [D] 4023221            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4023221            q01 paq=0.15384615384615383 colq=0.3333333333333333 full=0.0
+  [D] 4023221            q02 paq=0.0 colq=1.0 full=1.0
+  [D] 4023221                done 24s peak=27.9GiB
+  [D] 4188879            q00 paq=0.17391304347826086 colq=0.75 full=0.2608695652173913
+  [D] 4188879            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879            q02 paq=0.4 colq=0.4 full=0.4
+  [D] 4188879            q03 paq=0.4 colq=0.3333333333333333 full=0.4
+  [D] 4188879            q04 paq=0.11764705882352942 colq=0.3333333333333333 full=0.0
+  [D] 4188879            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879            q06 paq=0.0 colq=1.0 full=1.0
+  [D] 4188879            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879            q08 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879                done 73s peak=27.9GiB
+  [D] 4190947            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4190947            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4190947            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4190947            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4190947            q04 paq=0.0 colq=1.0 full=1.0
+  [D] 4190947                done 33s peak=27.9GiB
+  [D] 4156965            q00 paq=1.0 colq=0.0 full=0.0
+  [D] 4156965            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4156965            q07 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965                done 86s peak=27.9GiB
+  [D] 4091457            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4091457            q01 paq=0.1801801801801802 colq=0.28571428571428575 full=0.1801801801801802
+  [D] 4091457            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4091457            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4091457                done 38s peak=27.9GiB
+  [D] 4173940            q00 paq=0.0 colq=1.0 full=1.0
+  [D] 4173940            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4173940            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q05 paq=0.33333333333333337 colq=0.33333333333333337 full=0.33333333333333337
+  [D] 4173940            q06 paq=0.3 colq=0.5 full=0.5
+  [D] 4173940            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q08 paq=0.0 colq=0.0 full=1.0
+  [D] 4173940            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4173940            q10 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q11 paq=1.0 colq=0.0 full=1.0
+  [D] 4173940            q12 paq=1.0 colq=0.0 full=1.0
+  [D] 4173940            q13 paq=0.0 colq=0.0 full=0.0
+  [D] 4173940                done 84s peak=27.9GiB
+  [D] 4187159            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4187159            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4187159            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4187159            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4187159                done 23s peak=27.9GiB
+  [D] 4063909            q00 paq=0.0 colq=1.0 full=0.0
+  [D] 4063909            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q03 paq=1.0 colq=1.0 full=0.0
+  [D] 4063909            q04 paq=0.0 colq=1.0 full=0.0
+  [D] 4063909            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4063909            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4063909            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q10 paq=1.0 colq=0.0 full=1.0
+  [D] 4063909            q11 paq=0.0 colq=1.0 full=0.0
+  [D] 4063909            q12 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909                done 77s peak=27.9GiB
+  [D] 4035900            q00 paq=0.18181818181818182 colq=1.0 full=0.28571428571428575
+  [D] 4035900            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4035900            q02 paq=1.0 colq=0.0 full=0.0
+  [D] 4035900            q03 paq=1.0 colq=0.0 full=0.0
+  [D] 4035900                done 38s peak=27.9GiB
+  [D] 4055861            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4055861            q01 paq=0.33333333333333337 colq=1.0 full=0.0
+  [D] 4055861            q02 paq=0.42857142857142855 colq=0.25 full=0.42857142857142855
+  [D] 4055861            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4055861            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4055861                done 29s peak=27.9GiB
+  [D] 4169843            q00 paq=0.3333333333333333 colq=0.0 full=1.0
+  [D] 4169843            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4169843            q02 paq=0.5 colq=0.0 full=0.5
+  [D] 4169843            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4169843            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4169843            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4169843                done 36s peak=27.9GiB
+  [D] 4060991            q00 paq=1.0 colq=0.888888888888889 full=0.888888888888889
+  [D] 4060991            q01 paq=0.021592442645074223 colq=0.04807692307692308 full=0.018196856906534324
+  [D] 4060991            q02 paq=0.14285714285714288 colq=0.25 full=0.125
+  [D] 4060991                done 47s peak=27.9GiB
+  [D] 4022936            q00 paq=0.4 colq=0.4 full=0.4
+  [D] 4022936            q01 paq=0.3333333333333333 colq=1.0 full=0.3333333333333333
+  [D] 4022936            q02 paq=0.8 colq=0.5 full=0.8
+  [D] 4022936            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4022936            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4022936                done 29s peak=27.9GiB
+  [D] 4077046            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4077046            q01 paq=0.5 colq=0.5 full=0.5
+  [D] 4077046            q02 paq=0.8 colq=0.8 full=0.8
+  [D] 4077046            q03 paq=1.0 colq=0.0 full=1.0
+  [D] 4077046                done 24s peak=27.9GiB
+  [D] 4131533            q00 paq=0.13793103448275862 colq=0.13793103448275862 full=0.08
+  [D] 4131533            q01 paq=0.0 colq=0.25 full=0.0
+  [D] 4131533            q02 paq=0.11538461538461539 colq=0.16666666666666666 full=0.11111111111111109
+  [D] 4131533                done 39s peak=27.9GiB
+  [D] 4091930            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930            q01 paq=0.8 colq=1.0 full=0.8
+  [D] 4091930            q02 paq=1.0 colq=0.6666666666666666 full=0.3636363636363636
+  [D] 4091930            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4091930            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930            q06 paq=0.16666666666666666 colq=0.16666666666666666 full=0.16666666666666666
+  [D] 4091930            q07 paq=0.3111111111111111 colq=0.0 full=0.3111111111111111
+  [D] 4091930            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4091930            q09 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930                done 49s peak=27.9GiB
+  [D] 4170122            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4170122            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4170122            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4170122                done 25s peak=27.9GiB
+  [D] 4157143            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4157143            q01 paq=1.0 colq=0.0 full=1.0
+  [D] 4157143            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4157143                done 20s peak=27.9GiB
+  [D] 4040209            q00 paq=0.0 colq=0.5 full=0.02857142857142857
+  [D] 4040209            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4040209            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4040209                done 33s peak=27.9GiB
+  [D] 4039789            q00 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4039789            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4039789            q02 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4039789            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4039789                done 24s peak=27.9GiB
+  [D] 4088173            q00 paq=0.0 colq=0.4 full=0.4
+  [D] 4088173            q01 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4088173            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4088173            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4088173            q04 paq=0.6666666666666666 colq=0.6666666666666666 full=0.4
+  [D] 4088173            q05 paq=0.3333333333333333 colq=0.3333333333333333 full=0.16666666666666666
+  [D] 4088173                done 35s peak=27.9GiB
+  [D] 4181043            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4181043            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4181043            q02 paq=0.1111111111111111 colq=0.1111111111111111 full=0.1111111111111111
+  [D] 4181043                done 27s peak=27.9GiB
+  [D] 4045421            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4045421            q01 paq=0.0 colq=1.0 full=0.0
+  [D] 4045421            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4045421                done 22s peak=27.9GiB
+  [D] 4197991            q00 paq=0.13333333333333336 colq=0.0 full=1.0
+  [D] 4197991            q01 paq=0.0 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4197991            q02 paq=0.0 colq=1.0 full=0.2
+  [D] 4197991            q03 paq=0.08080808080808081 colq=0.1568627450980392 full=0.0
+  [D] 4197991            q04 paq=0.10256410256410256 colq=0.1 full=0.33333333333333337
+  [D] 4197991            q05 paq=1.0 colq=0.0 full=1.0
+  [D] 4197991            q06 paq=0.0 colq=1.0 full=0.0
+  [D] 4197991            q07 paq=0.0 colq=1.0 full=0.0
+  [D] 4197991                done 69s peak=27.9GiB
+  [D] 4165730            q00 paq=1.0 colq=0.5 full=1.0
+  [D] 4165730            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4165730            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4165730            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4165730                done 23s peak=27.9GiB
+  [D] 4093172            q00 paq=1.0 colq=1.0 full=0.4
+  [D] 4093172            q01 paq=0.18181818181818182 colq=1.0 full=0.18181818181818182
+  [D] 4093172            q02 paq=0.07407407407407407 colq=0.1568627450980392 full=0.09876543209876544
+  [D] 4093172            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4093172            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4093172            q05 paq=0.0 colq=1.0 full=0.0
+  [D] 4093172                done 51s peak=27.9GiB
+  [D] 4030203            q00 paq=0.7499999999999999 colq=0.7499999999999999 full=0.7499999999999999
+  [D] 4030203            q01 paq=0.2 colq=0.4 full=0.4
+  [D] 4030203            q02 paq=1.0 colq=1.0 full=0.0
+  [D] 4030203            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4030203            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4030203            q05 paq=0.0 colq=0.0 full=1.0
+  [D] 4030203                done 32s peak=27.9GiB
+  [D] 4033721            q00 paq=0.5714285714285715 colq=0.5714285714285715 full=0.5714285714285715
+  [D] 4033721            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q04 paq=0.3157894736842105 colq=1.0 full=0.3157894736842105
+  [D] 4033721            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4033721                done 64s peak=27.9GiB
+  [D] 4064762            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4064762            q01 paq=1.0 colq=0.0 full=1.0
+  [D] 4064762            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4064762            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4064762            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4064762                done 36s peak=27.9GiB
+  [D] 4061601            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q02 paq=0.5 colq=0.0 full=0.5
+  [D] 4061601            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q07 paq=0.0 colq=1.0 full=1.0
+  [D] 4061601            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q10 paq=1.0 colq=0.0 full=1.0
+  [D] 4061601            q11 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q12 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q13 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q14 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q15 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q16 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601                done 133s peak=27.9GiB
+  [D] 4022454            q00 paq=0.0 colq=0.09999999999999999 full=0.0
+  [D] 4022454            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4022454            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4022454            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4022454                done 28s peak=27.9GiB
+  [D] 4086173            q00 paq=0.0 colq=1.0 full=1.0
+  [D] 4086173            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4086173            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4086173            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4086173                done 30s peak=27.9GiB
+  [D] 4156327            q00 paq=0.08695652173913045 colq=0.16666666666666666 full=0.1481481481481481
+  [D] 4156327            q01 paq=0.22222222222222224 colq=0.28571428571428575 full=0.22222222222222224
+  [D] 4156327            q02 paq=0.25 colq=0.25 full=0.25
+  [D] 4156327            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4156327                done 41s peak=27.9GiB
+  [D] 4155062            q00 paq=0.08571428571428572 colq=0.2 full=0.17500000000000002
+  [D] 4155062            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4155062            q02 paq=0.0 colq=1.0 full=0.0
+  [D] 4155062                done 25s peak=27.9GiB
+  [D] 4127644            q00 paq=0.4 colq=0.4 full=0.4
+  [D] 4127644            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4127644            q02 paq=0.0 colq=1.0 full=1.0
+  [D] 4127644            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4127644            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4127644            q05 paq=1.0 colq=0.0 full=1.0
+  [D] 4127644                done 36s peak=27.9GiB
+  [D] 4016274            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4016274            q01 paq=0.0 colq=0.0 full=0.5
+  [D] 4016274            q02 paq=0.0 colq=1.0 full=0.0
+  [D] 4016274            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4016274                done 27s peak=27.9GiB
+  [D] 4140425            q00 paq=0.0 colq=0.0 full=1.0
+  [D] 4140425            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4140425            q02 paq=1.0 colq=1.0 full=0.0
+  [D] 4140425                done 24s peak=27.9GiB
+  [D] 4048779            q00 paq=0.5 colq=1.0 full=0.5714285714285715
+  [D] 4048779            q01 paq=0.0 colq=0.2222222222222222 full=0.1111111111111111
+  [D] 4048779            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4048779            q03 paq=1.0 colq=0.0 full=0.0
+  [D] 4048779            q04 paq=1.0 colq=1.0 full=0.0
+  [D] 4048779                done 30s peak=27.9GiB
+  [D] 4032453            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4032453            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4032453            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4032453                done 21s peak=27.9GiB
+  [D] 4005038            q00 paq=0.11764705882352941 colq=0.4444444444444445 full=0.11764705882352941
+  [D] 4005038            q01 paq=0.0 colq=0.056338028169014086 full=0.1212121212121212
+  [D] 4005038            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4005038            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4005038            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4005038                done 41s peak=27.9GiB
+  [D] 4066338            q00 paq=0.0 colq=1.0 full=1.0
+  [D] 4066338            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4066338            q02 paq=0.0 colq=0.6666666666666666 full=1.0
+  [D] 4066338                done 21s peak=27.9GiB
+  [D] 4106696            q00 paq=0.125 colq=0.0 full=0.125
+  [D] 4106696            q01 paq=0.2916666666666667 colq=0.3333333333333333 full=0.1176470588235294
+  [D] 4106696            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4106696                done 31s peak=27.9GiB
+  [D] 4082886            q00 paq=0.0 colq=0.25 full=0.25
+  [D] 4082886            q01 paq=0.0 colq=0.0 full=0.25
+  [D] 4082886            q02 paq=0.0 colq=0.23076923076923075 full=0.08108108108108107
+  [D] 4082886            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4082886                done 45s peak=27.9GiB
+[qwen25vl] verdict
+====================================================================================================
+QWEN2.5-VL READER VERDICT (Qwen/Qwen2.5-VL-7B-Instruct, cell=longdocurl, b=0.05)
+====================================================================================================
+  paired=463/463 docs=80 missing=0 dropped=0 off_pin=0 identity_ok=True
+  primary LB95(paqkv_q25-colqwen_q25) = {'delta': -0.07757318992889341, 'lb95': -0.11636108068010374, 'ub95': -0.03713369326148194, 'n_docs': 80, 'n_q': 463}
+  imputed LB95(paqkv_q25-colqwen_q25) = {'delta': -0.07757318992889341, 'lb95': -0.11636108068010374, 'ub95': -0.03713369326148194, 'n_docs': 80, 'n_q': 463}
+  verdict=READER2_NO_TRANSFER fragile_to_missingness=False
+[written] research/paq_qwen25vl_longdocurl_verdict.json
+[qwen25vl] OK 2026-07-24T15:18:34Z
+===== [qwen3vl4b] 2026-07-24T15:18:34Z =====
+[qwen3vl4b] identity-check
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:   0%|          | 1/713 [00:00<01:16,  9.28it/s]Loading weights:   7%|▋         | 47/713 [00:00<00:02, 259.58it/s]Loading weights:  12%|█▏        | 86/713 [00:00<00:01, 316.66it/s]Loading weights:  18%|█▊        | 125/713 [00:00<00:01, 342.92it/s]Loading weights:  23%|██▎       | 167/713 [00:00<00:01, 362.43it/s]Loading weights:  29%|██▊       | 204/713 [00:00<00:01, 363.33it/s]Loading weights:  34%|███▍      | 245/713 [00:00<00:01, 376.62it/s]Loading weights:  40%|███▉      | 283/713 [00:00<00:01, 377.09it/s]Loading weights:  45%|████▌     | 321/713 [00:00<00:01, 376.77it/s]Loading weights:  50%|█████     | 359/713 [00:01<00:00, 376.38it/s]Loading weights:  58%|█████▊    | 414/713 [00:01<00:00, 427.26it/s]Loading weights:  96%|█████████▌| 686/713 [00:01<00:00, 1110.85it/s]Loading weights: 100%|██████████| 713/713 [00:01<00:00, 566.90it/s] 
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [ID] 4027862              pages=102 ctx=52496 T=52542
+  [ID] 4183202              pages= 92 ctx=176156 T=176210
+IDENTITY-CHECK PASS -> research/paq_qwen3vl4b_longdocurl_identity.json
+[qwen3vl4b] freeze
+[frozen] research/paq_qwen3vl4b_longdocurl_frozen_meta.json (chmod 444)
+[qwen3vl4b] decode
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:   3%|▎         | 23/713 [00:00<00:03, 229.90it/s]Loading weights:   8%|▊         | 59/713 [00:00<00:02, 305.26it/s]Loading weights:  14%|█▍        | 99/713 [00:00<00:01, 348.28it/s]Loading weights:  19%|█▉        | 136/713 [00:00<00:01, 356.31it/s]Loading weights:  26%|██▌       | 185/713 [00:00<00:01, 402.26it/s]Loading weights:  33%|███▎      | 235/713 [00:00<00:01, 425.17it/s]Loading weights:  39%|███▉      | 278/713 [00:00<00:01, 420.13it/s]Loading weights:  45%|████▍     | 320/713 [00:00<00:00, 412.00it/s]Loading weights:  51%|█████     | 362/713 [00:00<00:00, 400.92it/s]Loading weights:  60%|█████▉    | 426/713 [00:01<00:00, 471.50it/s]Loading weights:  97%|█████████▋| 694/713 [00:01<00:00, 1125.94it/s]Loading weights: 100%|██████████| 713/713 [00:01<00:00, 618.78it/s] 
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [D] 4055352            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q05 paq=0.4444444444444445 colq=0.0 full=0.2
+  [D] 4055352            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4055352            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4055352            q08 paq=0.0 colq=1.0 full=0.0
+  [D] 4055352                done 109s peak=40.8GiB
+  [D] 4081036            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4081036            q01 paq=0.375 colq=0.375 full=0.375
+  [D] 4081036            q02 paq=0.21428571428571425 colq=0.42857142857142855 full=0.375
+  [D] 4081036            q03 paq=0.2727272727272727 colq=0.2727272727272727 full=0.2727272727272727
+  [D] 4081036            q04 paq=0.05263157894736842 colq=0.05882352941176471 full=0.05263157894736842
+  [D] 4081036            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q08 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q09 paq=0.0 colq=1.0 full=0.0
+  [D] 4081036            q10 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q11 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q12 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036            q13 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q14 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036            q15 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q16 paq=1.0 colq=1.0 full=1.0
+  [D] 4081036            q17 paq=1.0 colq=0.0 full=1.0
+  [D] 4081036            q18 paq=0.0 colq=1.0 full=0.0
+  [D] 4081036            q19 paq=0.0 colq=0.0 full=0.0
+  [D] 4081036                done 160s peak=40.8GiB
+  [D] 4097933            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4097933            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4097933            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4097933            q03 paq=0.0 colq=0.0 full=1.0
+  [D] 4097933                done 36s peak=40.8GiB
+  [D] 4160263            q00 paq=1.0 colq=1.0 full=0.0
+  [D] 4160263            q01 paq=0.0 colq=0.0 full=1.0
+  [D] 4160263            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4160263                done 16s peak=40.8GiB
+  [D] 4186893            q00 paq=1.0 colq=1.0 full=0.0
+  [D] 4186893            q01 paq=0.12179487179487179 colq=0.12179487179487179 full=0.125
+  [D] 4186893            q02 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4186893            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4186893            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4186893            q05 paq=0.0 colq=1.0 full=0.0
+  [D] 4186893            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4186893                done 97s peak=40.8GiB
+  [D] 4192639            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4192639            q01 paq=0.29629629629629634 colq=0.2424242424242424 full=0.07207207207207207
+  [D] 4192639            q02 paq=0.09523809523809525 colq=0.24999999999999997 full=0.09523809523809525
+  [D] 4192639            q03 paq=0.125 colq=0.20588235294117646 full=0.06999999999999999
+  [D] 4192639            q04 paq=0.11904761904761904 colq=0.18749999999999997 full=0.03846153846153846
+  [D] 4192639            q05 paq=0.08888888888888889 colq=0.0 full=0.08333333333333333
+  [D] 4192639            q06 paq=0.0 colq=0.09999999999999999 full=0.0
+  [D] 4192639                done 205s peak=40.8GiB
+  [D] 4036827            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4036827            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4036827            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4036827                done 19s peak=40.8GiB
+  [D] 4139004            q00 paq=0.28571428571428575 colq=0.28571428571428575 full=0.28571428571428575
+  [D] 4139004            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4139004            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4139004            q03 paq=1.0 colq=0.0 full=1.0
+  [D] 4139004            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4139004            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4139004            q06 paq=1.0 colq=0.0 full=1.0
+  [D] 4139004                done 68s peak=40.8GiB
+  [D] 4114758            q00 paq=0.5263157894736842 colq=0.0 full=0.9090909090909091
+  [D] 4114758            q01 paq=0.33333333333333337 colq=1.0 full=1.0
+  [D] 4114758            q02 paq=0.16666666666666669 colq=0.25 full=0.16666666666666669
+  [D] 4114758            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4114758            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4114758            q05 paq=0.16 colq=0.16 full=0.16
+  [D] 4114758            q06 paq=0.4444444444444445 colq=0.4444444444444445 full=0.4444444444444445
+  [D] 4114758            q07 paq=0.0 colq=0.0 full=0.0
+  [D] 4114758            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4114758            q09 paq=1.0 colq=0.0 full=0.0
+  [D] 4114758                done 98s peak=40.8GiB
+  [D] 4145761            q00 paq=0.07692307692307693 colq=0.0 full=0.125
+  [D] 4145761            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4145761            q02 paq=0.0 colq=0.0 full=1.0
+  [D] 4145761                done 28s peak=40.8GiB
+  [D] 4057714            q00 paq=0.0 colq=0.0 full=0.04
+  [D] 4057714            q01 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4057714            q02 paq=0.020833333333333332 colq=0.16091954022988506 full=0.020833333333333332
+  [D] 4057714            q03 paq=0.125 colq=0.125 full=0.14545454545454545
+  [D] 4057714            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4057714            q05 paq=1.0 colq=1.0 full=0.0
+  [D] 4057714                done 56s peak=40.8GiB
+  [D] 4056678            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4056678            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4056678            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4056678            q03 paq=0.0 colq=1.0 full=1.0
+  [D] 4056678                done 33s peak=40.8GiB
+  [D] 4028159            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4028159            q01 paq=0.45454545454545453 colq=0.45454545454545453 full=0.2631578947368421
+  [D] 4028159            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q03 paq=0.16666666666666666 colq=0.1 full=0.1
+  [D] 4028159            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4028159            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4028159            q09 paq=1.0 colq=1.0 full=1.0
+  [D] 4028159                done 86s peak=40.8GiB
+  [D] 4159151            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4159151            q01 paq=0.22222222222222224 colq=0.22222222222222224 full=0.22222222222222224
+  [D] 4159151            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4159151                done 25s peak=40.8GiB
+  [D] 4080557            q00 paq=1.0 colq=0.0 full=0.5
+  [D] 4080557            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4080557            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4080557                done 27s peak=40.8GiB
+  [D] 4179257            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4179257            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4179257            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4179257                done 17s peak=40.8GiB
+  [D] 4090028            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4090028            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4090028            q02 paq=0.5 colq=0.5 full=0.5
+  [D] 4090028            q03 paq=0.21212121212121213 colq=0.12121212121212122 full=0.23333333333333336
+  [D] 4090028            q04 paq=0.4 colq=0.4444444444444445 full=0.36363636363636365
+  [D] 4090028            q05 paq=0.24561403508771928 colq=0.3111111111111111 full=0.24561403508771928
+  [D] 4090028                done 45s peak=40.8GiB
+  [D] 4096779            q00 paq=0.0 colq=0.5 full=0.3333333333333333
+  [D] 4096779            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4096779            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4096779            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4096779                done 30s peak=40.8GiB
+  [D] 4137832            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4137832                done 39s peak=40.8GiB
+  [D] 4143372            q00 paq=0.4666666666666667 colq=0.4666666666666667 full=0.4666666666666667
+  [D] 4143372            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4143372            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4143372                done 30s peak=40.8GiB
+  [D] 4174181            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4174181            q01 paq=0.5 colq=0.5 full=0.5
+  [D] 4174181            q02 paq=0.4444444444444445 colq=0.4444444444444445 full=0.4444444444444445
+  [D] 4174181            q03 paq=0.15384615384615385 colq=0.21875 full=0.11538461538461538
+  [D] 4174181            q04 paq=1.0 colq=0.0 full=1.0
+  [D] 4174181                done 43s peak=40.8GiB
+  [D] 4098000            q00 paq=0.3333333333333333 colq=0.3333333333333333 full=0.0
+  [D] 4098000            q01 paq=0.23076923076923075 colq=0.20833333333333331 full=0.25
+  [D] 4098000            q02 paq=0.11111111111111112 colq=0.11111111111111112 full=0.11111111111111112
+  [D] 4098000            q03 paq=0.11111111111111112 colq=0.11111111111111112 full=0.0
+  [D] 4098000            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4098000                done 48s peak=40.8GiB
+  [D] 4177235            q00 paq=0.5714285714285715 colq=1.0 full=0.5714285714285715
+  [D] 4177235            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4177235            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4177235                done 38s peak=40.8GiB
+  [D] 4031704            q00 paq=0.0 colq=0.3333333333333333 full=0.0
+  [D] 4031704            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4031704            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4031704                done 18s peak=40.8GiB
+  [D] 4033497            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4033497            q01 paq=0.25 colq=0.25 full=0.25
+  [D] 4033497            q02 paq=1.0 colq=0.0 full=0.0
+  [D] 4033497            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4033497                done 47s peak=40.8GiB
+  [D] 4151215            q00 paq=0.4 colq=1.0 full=0.4
+  [D] 4151215            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4151215            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4151215            q03 paq=1.0 colq=1.0 full=0.0
+  [D] 4151215            q04 paq=1.0 colq=0.0 full=1.0
+  [D] 4151215            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4151215            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4151215            q07 paq=1.0 colq=0.0 full=1.0
+  [D] 4151215            q08 paq=1.0 colq=1.0 full=1.0
+  [D] 4151215                done 78s peak=40.8GiB
+  [D] 4056089            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4056089            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4056089            q02 paq=0.6 colq=0.6 full=0.6
+  [D] 4056089                done 29s peak=40.8GiB
+  [D] 4064501            q00 paq=0.5454545454545454 colq=0.5454545454545454 full=0.5
+  [D] 4064501            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4064501            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4064501            q03 paq=1.0 colq=0.0 full=1.0
+  [D] 4064501                done 41s peak=40.8GiB
+  [D] 4111897            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4111897            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4111897            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4111897            q03 paq=0.30303030303030304 colq=0.30303030303030304 full=0.30303030303030304
+  [D] 4111897                done 23s peak=40.8GiB
+  [D] 4146508            q00 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4146508            q01 paq=0.07999999999999999 colq=0.04444444444444444 full=0.07999999999999999
+  [D] 4146508            q02 paq=0.058823529411764705 colq=0.058823529411764705 full=0.0625
+  [D] 4146508            q03 paq=0.37499999999999994 colq=0.5 full=0.5
+  [D] 4146508            q04 paq=0.0 colq=0.0 full=1.0
+  [D] 4146508                done 127s peak=45.6GiB
+  [D] 4138347            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4138347            q01 paq=1.0 colq=0.5714285714285715 full=1.0
+  [D] 4138347            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4138347            q03 paq=1.0 colq=0.0 full=1.0
+  [D] 4138347            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347            q05 paq=0.4444444444444445 colq=0.4444444444444445 full=0.4444444444444445
+  [D] 4138347            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347            q08 paq=1.0 colq=1.0 full=1.0
+  [D] 4138347                done 70s peak=45.6GiB
+  [D] 4034235            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4034235            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4034235            q02 paq=0.14492753623188406 colq=0.14492753623188406 full=0.14492753623188406
+  [D] 4034235            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4034235                done 73s peak=45.6GiB
+  [D] 4098399            q00 paq=1.0 colq=1.0 full=0.6666666666666665
+  [D] 4098399            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4098399            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4098399                done 15s peak=45.6GiB
+  [D] 4027862            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q01 paq=0.3333333333333333 colq=0.25 full=0.3333333333333333
+  [D] 4027862            q02 paq=0.0 colq=0.0 full=1.0
+  [D] 4027862            q03 paq=0.5 colq=0.5 full=0.5
+  [D] 4027862            q04 paq=0.42857142857142855 colq=0.42857142857142855 full=0.42857142857142855
+  [D] 4027862            q05 paq=1.0 colq=1.0 full=0.0
+  [D] 4027862            q06 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4027862            q07 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q08 paq=0.0 colq=0.6666666666666666 full=0.0
+  [D] 4027862            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q10 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q11 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q12 paq=0.0 colq=1.0 full=0.0
+  [D] 4027862            q13 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q14 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q15 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q16 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q17 paq=0.0 colq=0.0 full=1.0
+  [D] 4027862            q18 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862            q19 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q20 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q21 paq=1.0 colq=1.0 full=0.0
+  [D] 4027862            q22 paq=0.0 colq=1.0 full=1.0
+  [D] 4027862            q23 paq=1.0 colq=0.0 full=1.0
+  [D] 4027862            q24 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q25 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q26 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q27 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q28 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q29 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q30 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q31 paq=1.0 colq=1.0 full=0.0
+  [D] 4027862            q32 paq=1.0 colq=1.0 full=1.0
+  [D] 4027862            q33 paq=0.0 colq=0.0 full=0.0
+  [D] 4027862                done 176s peak=45.6GiB
+  [D] 4064830            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4064830            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4064830                done 56s peak=45.6GiB
+  [D] 4153823            q00 paq=1.0 colq=0.0 full=0.0
+  [D] 4153823            q01 paq=0.0 colq=1.0 full=1.0
+  [D] 4153823            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4153823            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4153823            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4153823            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4153823            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4153823                done 60s peak=45.6GiB
+  [D] 4183202            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4183202            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4183202            q02 paq=0.04597701149425288 colq=0.16666666666666666 full=0.04597701149425288
+  [D] 4183202            q03 paq=0.23655913978494625 colq=0.282051282051282 full=0.3333333333333333
+  [D] 4183202            q04 paq=0.0 colq=0.2 full=0.0
+  [D] 4183202                done 164s peak=56.7GiB
+  [D] 4023221            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4023221            q01 paq=0.3333333333333333 colq=0.0 full=0.3333333333333333
+  [D] 4023221            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4023221                done 40s peak=56.7GiB
+  [D] 4188879            q00 paq=0.75 colq=0.888888888888889 full=0.75
+  [D] 4188879            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879            q02 paq=0.4 colq=0.2 full=0.2
+  [D] 4188879            q03 paq=0.16666666666666666 colq=0.2 full=0.2
+  [D] 4188879            q04 paq=0.2857142857142857 colq=0.2857142857142857 full=0.2857142857142857
+  [D] 4188879            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879            q06 paq=0.0 colq=1.0 full=0.0
+  [D] 4188879            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4188879            q08 paq=0.0 colq=1.0 full=0.0
+  [D] 4188879                done 111s peak=56.7GiB
+  [D] 4190947            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4190947            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4190947            q02 paq=0.0 colq=1.0 full=0.0
+  [D] 4190947            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4190947            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4190947                done 44s peak=56.7GiB
+  [D] 4156965            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4156965            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4156965            q07 paq=0.0 colq=0.0 full=0.0
+  [D] 4156965                done 98s peak=56.7GiB
+  [D] 4091457            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4091457            q01 paq=0.28571428571428575 colq=0.30303030303030304 full=0.28571428571428575
+  [D] 4091457            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4091457            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4091457                done 28s peak=56.7GiB
+  [D] 4173940            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4173940            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q05 paq=0.33333333333333337 colq=0.33333333333333337 full=0.33333333333333337
+  [D] 4173940            q06 paq=0.5 colq=0.5 full=0.5
+  [D] 4173940            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q08 paq=1.0 colq=0.0 full=1.0
+  [D] 4173940            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4173940            q10 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q11 paq=1.0 colq=1.0 full=1.0
+  [D] 4173940            q12 paq=0.0 colq=0.0 full=1.0
+  [D] 4173940            q13 paq=0.0 colq=0.0 full=0.0
+  [D] 4173940                done 132s peak=56.7GiB
+  [D] 4187159            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4187159            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4187159            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4187159            q03 paq=0.0 colq=1.0 full=1.0
+  [D] 4187159                done 26s peak=56.7GiB
+  [D] 4063909            q00 paq=1.0 colq=0.0 full=0.0
+  [D] 4063909            q01 paq=0.0 colq=1.0 full=0.0
+  [D] 4063909            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4063909            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4063909            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q09 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909            q10 paq=0.0 colq=1.0 full=0.0
+  [D] 4063909            q11 paq=1.0 colq=1.0 full=0.0
+  [D] 4063909            q12 paq=0.0 colq=0.0 full=0.0
+  [D] 4063909                done 131s peak=56.7GiB
+  [D] 4035900            q00 paq=0.8571428571428571 colq=1.0 full=0.8571428571428571
+  [D] 4035900            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4035900            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4035900            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4035900                done 20s peak=56.7GiB
+  [D] 4055861            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4055861            q01 paq=0.0 colq=0.33333333333333337 full=0.33333333333333337
+  [D] 4055861            q02 paq=0.37499999999999994 colq=0.25 full=0.42857142857142855
+  [D] 4055861            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4055861            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4055861                done 33s peak=56.7GiB
+  [D] 4169843            q00 paq=1.0 colq=0.0 full=1.0
+  [D] 4169843            q01 paq=0.6666666666666666 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4169843            q02 paq=1.0 colq=0.0 full=1.0
+  [D] 4169843            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4169843            q04 paq=0.0 colq=0.0 full=1.0
+  [D] 4169843            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4169843                done 31s peak=56.7GiB
+  [D] 4060991            q00 paq=0.888888888888889 colq=0.888888888888889 full=0.888888888888889
+  [D] 4060991            q01 paq=0.05955334987593053 colq=0.05955334987593053 full=0.05955334987593053
+  [D] 4060991            q02 paq=0.23076923076923075 colq=0.23076923076923075 full=0.23076923076923075
+  [D] 4060991                done 65s peak=56.7GiB
+  [D] 4022936            q00 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4022936            q01 paq=0.3333333333333333 colq=0.8 full=0.3333333333333333
+  [D] 4022936            q02 paq=0.8571428571428571 colq=0.8 full=1.0
+  [D] 4022936            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4022936            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4022936                done 30s peak=56.7GiB
+  [D] 4077046            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4077046            q01 paq=0.4 colq=0.25 full=0.4
+  [D] 4077046            q02 paq=0.8 colq=1.0 full=0.8
+  [D] 4077046            q03 paq=1.0 colq=0.0 full=0.6666666666666666
+  [D] 4077046                done 28s peak=56.7GiB
+  [D] 4131533            q00 paq=0.3076923076923077 colq=0.4 full=0.5714285714285715
+  [D] 4131533            q01 paq=0.25 colq=0.25 full=0.25
+  [D] 4131533            q02 paq=0.15625 colq=0.15625 full=0.19999999999999998
+  [D] 4131533                done 48s peak=56.7GiB
+  [D] 4091930            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930            q01 paq=0.8571428571428571 colq=1.0 full=0.8571428571428571
+  [D] 4091930            q02 paq=0.4 colq=0.6666666666666666 full=0.6666666666666666
+  [D] 4091930            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4091930            q05 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930            q06 paq=0.16666666666666666 colq=0.16666666666666666 full=0.16666666666666666
+  [D] 4091930            q07 paq=0.2916666666666667 colq=0.0 full=0.2745098039215686
+  [D] 4091930            q08 paq=0.0 colq=0.0 full=0.0
+  [D] 4091930            q09 paq=1.0 colq=1.0 full=1.0
+  [D] 4091930                done 49s peak=56.7GiB
+  [D] 4170122            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4170122            q01 paq=0.0 colq=1.0 full=0.0
+  [D] 4170122            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4170122                done 40s peak=56.7GiB
+  [D] 4157143            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4157143            q01 paq=1.0 colq=0.0 full=1.0
+  [D] 4157143            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4157143                done 37s peak=56.7GiB
+  [D] 4040209            q00 paq=0.125 colq=0.25 full=0.11764705882352941
+  [D] 4040209            q01 paq=1.0 colq=0.0 full=0.0
+  [D] 4040209            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4040209                done 38s peak=56.7GiB
+  [D] 4039789            q00 paq=0.3333333333333333 colq=0.3333333333333333 full=0.0
+  [D] 4039789            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4039789            q02 paq=0.3333333333333333 colq=0.3333333333333333 full=0.0
+  [D] 4039789            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4039789                done 21s peak=56.7GiB
+  [D] 4088173            q00 paq=0.4 colq=0.4 full=0.4
+  [D] 4088173            q01 paq=0.888888888888889 colq=0.888888888888889 full=0.888888888888889
+  [D] 4088173            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4088173            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4088173            q04 paq=0.4 colq=0.4 full=0.4
+  [D] 4088173            q05 paq=0.2 colq=0.0 full=0.3333333333333333
+  [D] 4088173                done 45s peak=56.7GiB
+  [D] 4181043            q00 paq=0.1818181818181818 colq=0.0 full=0.125
+  [D] 4181043            q01 paq=0.5 colq=0.5 full=0.5
+  [D] 4181043            q02 paq=0.1111111111111111 colq=0.1111111111111111 full=0.1111111111111111
+  [D] 4181043                done 48s peak=56.7GiB
+  [D] 4045421            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4045421            q01 paq=1.0 colq=1.0 full=0.0
+  [D] 4045421            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4045421                done 29s peak=56.7GiB
+  [D] 4197991            q00 paq=0.4444444444444445 colq=1.0 full=0.5
+  [D] 4197991            q01 paq=0.3333333333333333 colq=1.0 full=1.0
+  [D] 4197991            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4197991            q03 paq=0.14814814814814814 colq=0.1568627450980392 full=0.0
+  [D] 4197991            q04 paq=0.1111111111111111 colq=0.16666666666666666 full=0.09523809523809525
+  [D] 4197991            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4197991            q06 paq=0.0 colq=1.0 full=0.0
+  [D] 4197991            q07 paq=1.0 colq=0.0 full=1.0
+  [D] 4197991                done 93s peak=56.7GiB
+  [D] 4165730            q00 paq=1.0 colq=0.5 full=1.0
+  [D] 4165730            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4165730            q02 paq=0.6666666666666666 colq=1.0 full=1.0
+  [D] 4165730            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4165730                done 19s peak=56.7GiB
+  [D] 4093172            q00 paq=1.0 colq=0.0 full=0.6666666666666666
+  [D] 4093172            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4093172            q02 paq=0.12121212121212122 colq=0.17777777777777778 full=0.03333333333333333
+  [D] 4093172            q03 paq=0.0 colq=1.0 full=0.0
+  [D] 4093172            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4093172            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4093172                done 91s peak=56.7GiB
+  [D] 4030203            q00 paq=0.8571428571428571 colq=0.8571428571428571 full=0.8571428571428571
+  [D] 4030203            q01 paq=0.4 colq=0.4 full=0.4
+  [D] 4030203            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4030203            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4030203            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4030203            q05 paq=1.0 colq=0.0 full=1.0
+  [D] 4030203                done 32s peak=56.7GiB
+  [D] 4033721            q00 paq=0.5714285714285715 colq=0.5714285714285715 full=0.5714285714285715
+  [D] 4033721            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4033721            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4033721            q06 paq=1.0 colq=1.0 full=1.0
+  [D] 4033721                done 80s peak=56.7GiB
+  [D] 4064762            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4064762            q01 paq=1.0 colq=0.0 full=1.0
+  [D] 4064762            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4064762            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4064762            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4064762                done 48s peak=56.7GiB
+  [D] 4061601            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q02 paq=0.5 colq=0.0 full=0.5
+  [D] 4061601            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q05 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q06 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q07 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q08 paq=0.0 colq=1.0 full=0.0
+  [D] 4061601            q09 paq=0.0 colq=1.0 full=0.0
+  [D] 4061601            q10 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q11 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q12 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q13 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q14 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601            q15 paq=0.0 colq=0.0 full=0.0
+  [D] 4061601            q16 paq=1.0 colq=1.0 full=1.0
+  [D] 4061601                done 224s peak=56.7GiB
+  [D] 4022454            q00 paq=0.16666666666666666 colq=0.16666666666666666 full=0.16666666666666666
+  [D] 4022454            q01 paq=0.0 colq=0.4166666666666667 full=0.3333333333333333
+  [D] 4022454            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4022454            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4022454                done 47s peak=56.7GiB
+  [D] 4086173            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4086173            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4086173            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4086173            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4086173                done 43s peak=56.7GiB
+  [D] 4156327            q00 paq=0.06896551724137931 colq=0.06451612903225806 full=0.0625
+  [D] 4156327            q01 paq=0.36363636363636365 colq=0.36363636363636365 full=0.36363636363636365
+  [D] 4156327            q02 paq=0.25 colq=0.25 full=0.25
+  [D] 4156327            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4156327                done 57s peak=56.7GiB
+  [D] 4155062            q00 paq=0.2 colq=0.2 full=0.2
+  [D] 4155062            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4155062            q02 paq=0.0 colq=1.0 full=0.0
+  [D] 4155062                done 23s peak=56.7GiB
+  [D] 4127644            q00 paq=0.4 colq=0.4 full=0.4
+  [D] 4127644            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4127644            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4127644            q03 paq=1.0 colq=0.0 full=1.0
+  [D] 4127644            q04 paq=0.0 colq=0.0 full=0.0
+  [D] 4127644            q05 paq=1.0 colq=0.0 full=1.0
+  [D] 4127644                done 46s peak=56.7GiB
+  [D] 4016274            q00 paq=0.6666666666666666 colq=1.0 full=0.6666666666666666
+  [D] 4016274            q01 paq=0.5 colq=1.0 full=0.5
+  [D] 4016274            q02 paq=0.0 colq=1.0 full=0.0
+  [D] 4016274            q03 paq=1.0 colq=1.0 full=1.0
+  [D] 4016274                done 37s peak=56.7GiB
+  [D] 4140425            q00 paq=0.0 colq=0.0 full=0.0
+  [D] 4140425            q01 paq=1.0 colq=1.0 full=1.0
+  [D] 4140425            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4140425                done 31s peak=56.7GiB
+  [D] 4048779            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4048779            q01 paq=0.14285714285714285 colq=0.15384615384615383 full=0.1904761904761905
+  [D] 4048779            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4048779            q03 paq=0.0 colq=1.0 full=1.0
+  [D] 4048779            q04 paq=1.0 colq=1.0 full=1.0
+  [D] 4048779                done 46s peak=56.7GiB
+  [D] 4032453            q00 paq=1.0 colq=1.0 full=1.0
+  [D] 4032453            q01 paq=0.0 colq=0.0 full=1.0
+  [D] 4032453            q02 paq=1.0 colq=1.0 full=1.0
+  [D] 4032453                done 23s peak=56.7GiB
+  [D] 4005038            q00 paq=0.4444444444444445 colq=0.23529411764705882 full=0.4444444444444445
+  [D] 4005038            q01 paq=0.12345679012345678 colq=0.05797101449275361 full=0.05797101449275361
+  [D] 4005038            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4005038            q03 paq=0.0 colq=0.0 full=0.0
+  [D] 4005038            q04 paq=1.0 colq=0.0 full=1.0
+  [D] 4005038                done 85s peak=56.7GiB
+  [D] 4066338            q00 paq=0.0 colq=1.0 full=1.0
+  [D] 4066338            q01 paq=0.0 colq=0.0 full=0.0
+  [D] 4066338            q02 paq=0.5 colq=1.0 full=0.0
+  [D] 4066338                done 23s peak=56.7GiB
+  [D] 4106696            q00 paq=0.21428571428571427 colq=0.16666666666666669 full=0.21428571428571427
+  [D] 4106696            q01 paq=0.3333333333333333 colq=0.3333333333333333 full=0.3333333333333333
+  [D] 4106696            q02 paq=0.0 colq=0.0 full=0.0
+  [D] 4106696                done 27s peak=56.7GiB
+  [D] 4082886            q00 paq=0.0 colq=0.2 full=0.0
+  [D] 4082886            q01 paq=0.2 colq=0.0 full=0.2
+  [D] 4082886            q02 paq=0.23076923076923075 colq=0.23076923076923075 full=0.0
+  [D] 4082886            q03 paq=1.0 colq=1.0 full=0.0
+  [D] 4082886                done 61s peak=56.7GiB
+[qwen3vl4b] verdict
+====================================================================================================
+QWEN2.5-VL READER VERDICT (Qwen/Qwen3-VL-4B-Instruct, cell=longdocurl, b=0.05)
+====================================================================================================
+  paired=463/463 docs=80 missing=0 dropped=0 off_pin=0 identity_ok=True
+  primary LB95(paqkv_q25-colqwen_q25) = {'delta': 0.005783402679297794, 'lb95': -0.027679061854309368, 'ub95': 0.04273116067055522, 'n_docs': 80, 'n_q': 463}
+  imputed LB95(paqkv_q25-colqwen_q25) = {'delta': 0.005783402679297794, 'lb95': -0.027679061854309368, 'ub95': 0.04273116067055522, 'n_docs': 80, 'n_q': 463}
+  verdict=READER2_NO_TRANSFER fragile_to_missingness=False
+[written] research/paq_qwen3vl4b_longdocurl_verdict.json
+[qwen3vl4b] OK 2026-07-24T16:37:58Z
+[allreaders] complete 2026-07-24T16:37:58Z

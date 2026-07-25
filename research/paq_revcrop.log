@@ -1,0 +1,193 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:44,  3.34it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:08, 85.46it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 123.60it/s]Loading weights:   9%|▉         | 69/750 [00:00<00:04, 143.31it/s]Loading weights:  12%|█▏        | 90/750 [00:00<00:04, 162.54it/s]Loading weights:  15%|█▍        | 109/750 [00:00<00:03, 166.79it/s]Loading weights:  17%|█▋        | 128/750 [00:00<00:03, 170.31it/s]Loading weights:  20%|█▉        | 149/750 [00:01<00:03, 175.17it/s]Loading weights:  23%|██▎       | 170/750 [00:01<00:03, 185.10it/s]Loading weights:  26%|██▌       | 192/750 [00:01<00:02, 192.04it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 193.56it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 194.65it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 199.14it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 200.01it/s]Loading weights:  40%|████      | 302/750 [00:01<00:02, 200.60it/s]Loading weights:  43%|████▎     | 323/750 [00:01<00:02, 201.88it/s]Loading weights:  46%|████▌     | 345/750 [00:02<00:02, 195.43it/s]Loading weights:  49%|████▉     | 368/750 [00:02<00:01, 198.73it/s]Loading weights:  52%|█████▏    | 388/750 [00:02<00:01, 198.38it/s]Loading weights:  69%|██████▉   | 519/750 [00:02<00:00, 513.33it/s]Loading weights:  97%|█████████▋| 726/750 [00:02<00:00, 945.32it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 302.20it/s]
+  [A] longdocurl/4055352            n=62 q=9 scored (clean+polluted)
+  [A] longdocurl/4081036            n=40 q=20 scored (clean+polluted)
+  [A] longdocurl/4097933            n=41 q=4 scored (clean+polluted)
+  [A] longdocurl/4160263            n=58 q=3 scored (clean+polluted)
+  [A] longdocurl/4186893            n=47 q=7 scored (clean+polluted)
+  [A] longdocurl/4192639            n=56 q=7 scored (clean+polluted)
+  [A] longdocurl/4036827            n=29 q=3 scored (clean+polluted)
+  [A] longdocurl/4139004            n=44 q=7 scored (clean+polluted)
+  [A] longdocurl/4114758            n=51 q=10 scored (clean+polluted)
+  [A] longdocurl/4145761            n=36 q=3 scored (clean+polluted)
+  [A] longdocurl/4057714            n=54 q=6 scored (clean+polluted)
+  [A] longdocurl/4056678            n=70 q=4 scored (clean+polluted)
+  [A] mmlongdoc/measuringsuccesson n=25 q=8 scored (clean+polluted)
+  [A] mmlongdoc/05-03-18-political n=17 q=5 scored (clean+polluted)
+  [A] mmlongdoc/AMAZON_2017_10K    n=47 q=10 scored (clean+polluted)
+  [A] mmlongdoc/PI_2017.10.04_Auto n=48 q=4 scored (clean+polluted)
+  [A] mmlongdoc/q1-2023-bilibili-i n=27 q=6 scored (clean+polluted)
+  [A] mmlongdoc/Bergen-Brochure-en n=46 q=4 scored (clean+polluted)
+  [A] mmlongdoc/12-15-15-ISIS-and- n=27 q=3 scored (clean+polluted)
+  [A] mmlongdoc/2310.07609v1       n=10 q=6 scored (clean+polluted)
+  [A] mmlongdoc/2303.05039v2       n=9 q=6 scored (clean+polluted)
+  [A] mmlongdoc/SAO-StudentSupport n=44 q=5 scored (clean+polluted)
+  [A] mmlongdoc/honor_watch_gs_pro n=42 q=4 scored (clean+polluted)
+  [A] mmlongdoc/bdf54dxa           n=43 q=6 scored (clean+polluted)
+[A] wrote research/paq_revcrop_sel.json (150 query-selections)
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:40,  7.47it/s]Loading weights:   4%|▎         | 28/750 [00:00<00:07, 93.62it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:05, 131.98it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 155.16it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 168.77it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 177.34it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 184.52it/s]Loading weights:  21%|██▏       | 160/750 [00:01<00:03, 187.43it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 190.67it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 192.39it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 196.85it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 197.00it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 197.53it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 197.69it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 198.21it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 199.78it/s]Loading weights:  48%|████▊     | 358/750 [00:02<00:01, 197.58it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 198.94it/s]Loading weights:  62%|██████▏   | 467/750 [00:02<00:00, 385.07it/s]Loading weights:  97%|█████████▋| 725/750 [00:02<00:00, 998.73it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 314.49it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [B] long/4055352        q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4055352        q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4055352        q2 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4055352        q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4055352        q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4055352        q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4055352        q6 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4055352        q7 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4055352        q8 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q0 paq_c=0.6666666666666666 stale_c=0.0 paq_p=0.6666666666666666 stale_p=0.0
+  [B] long/4081036        q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q3 paq_c=0.05555555555555555 stale_c=0.05555555555555555 paq_p=0.05555555555555555 stale_p=0.05555555555555555
+  [B] long/4081036        q4 paq_c=0.05882352941176471 stale_c=0.05882352941176471 paq_p=0.05882352941176471 stale_p=0.05882352941176471
+  [B] long/4081036        q5 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q6 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q7 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q8 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q9 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q10 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q11 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q12 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q13 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q14 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q15 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q16 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4081036        q17 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q18 paq_c=0.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4081036        q19 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4097933        q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4097933        q1 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4097933        q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4097933        q3 paq_c=0.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4160263        q0 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4160263        q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4160263        q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4186893        q0 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4186893        q1 paq_c=0.125 stale_c=0.125 paq_p=0.125 stale_p=0.125
+  [B] long/4186893        q2 paq_c=0.3333333333333333 stale_c=0.0 paq_p=0.3333333333333333 stale_p=0.0
+  [B] long/4186893        q3 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4186893        q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4186893        q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4186893        q6 paq_c=0.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4192639        q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4192639        q1 paq_c=0.29629629629629634 stale_c=0.0 paq_p=0.29629629629629634 stale_p=0.0
+  [B] long/4192639        q2 paq_c=0.24999999999999997 stale_c=0.24999999999999997 paq_p=0.24999999999999997 stale_p=0.24999999999999997
+  [B] long/4192639        q3 paq_c=0.14285714285714288 stale_c=0.0 paq_p=0.14285714285714288 stale_p=0.0
+  [B] long/4192639        q4 paq_c=0.16666666666666666 stale_c=0.0 paq_p=0.16666666666666666 stale_p=0.0
+  [B] long/4192639        q5 paq_c=0.0 stale_c=0.0 paq_p=0.2916666666666667 stale_p=0.0
+  [B] long/4192639        q6 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4036827        q0 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4036827        q1 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4036827        q2 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4139004        q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4139004        q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4139004        q2 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4139004        q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4139004        q4 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4139004        q5 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4139004        q6 paq_c=0.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4114758        q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4114758        q1 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4114758        q2 paq_c=0.33333333333333337 stale_c=0.0 paq_p=0.33333333333333337 stale_p=0.0
+  [B] long/4114758        q3 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4114758        q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4114758        q5 paq_c=0.16 stale_c=0.0 paq_p=0.16 stale_p=0.0
+  [B] long/4114758        q6 paq_c=0.4444444444444445 stale_c=0.0 paq_p=0.4444444444444445 stale_p=0.0
+  [B] long/4114758        q7 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4114758        q8 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4114758        q9 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4145761        q0 paq_c=0.6666666666666666 stale_c=0.0 paq_p=0.6666666666666666 stale_p=0.0
+  [B] long/4145761        q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4145761        q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4057714        q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.08888888888888888
+  [B] long/4057714        q1 paq_c=0.13333333333333333 stale_c=0.1111111111111111 paq_p=0.13333333333333333 stale_p=0.0
+  [B] long/4057714        q2 paq_c=0.16091954022988506 stale_c=0.0 paq_p=0.16091954022988506 stale_p=0.16091954022988506
+  [B] long/4057714        q3 paq_c=0.18181818181818182 stale_c=0.0 paq_p=0.18181818181818182 stale_p=0.0
+  [B] long/4057714        q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=1.0
+  [B] long/4057714        q5 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4056678        q0 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] long/4056678        q1 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] long/4056678        q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] long/4056678        q3 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=1.0
+  [B] mmlo/measuringsucce q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/measuringsucce q1 paq_c=0.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/measuringsucce q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/measuringsucce q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/measuringsucce q4 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/measuringsucce q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/measuringsucce q6 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/measuringsucce q7 paq_c=0.5 stale_c=0.0 paq_p=0.5 stale_p=0.0
+  [B] mmlo/05-03-18-polit q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/05-03-18-polit q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/05-03-18-polit q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/05-03-18-polit q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/05-03-18-polit q4 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q1 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=1.0
+  [B] mmlo/AMAZON_2017_10 q2 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] mmlo/AMAZON_2017_10 q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q4 paq_c=0.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q6 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q7 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q8 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/AMAZON_2017_10 q9 paq_c=0.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/PI_2017.10.04_ q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/PI_2017.10.04_ q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/PI_2017.10.04_ q2 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/PI_2017.10.04_ q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/q1-2023-bilibi q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/q1-2023-bilibi q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/q1-2023-bilibi q2 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/q1-2023-bilibi q3 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/q1-2023-bilibi q4 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/q1-2023-bilibi q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/Bergen-Brochur q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/Bergen-Brochur q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/Bergen-Brochur q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/Bergen-Brochur q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/12-15-15-ISIS- q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/12-15-15-ISIS- q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/12-15-15-ISIS- q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2310.07609v1   q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2310.07609v1   q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2310.07609v1   q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2310.07609v1   q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2310.07609v1   q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/2310.07609v1   q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2303.05039v2   q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2303.05039v2   q1 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2303.05039v2   q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2303.05039v2   q3 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2303.05039v2   q4 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/2303.05039v2   q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/SAO-StudentSup q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/SAO-StudentSup q1 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] mmlo/SAO-StudentSup q2 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/SAO-StudentSup q3 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/SAO-StudentSup q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/honor_watch_gs q0 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/honor_watch_gs q1 paq_c=1.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/honor_watch_gs q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/honor_watch_gs q3 paq_c=0.4 stale_c=0.0 paq_p=0.4 stale_p=0.0
+  [B] mmlo/bdf54dxa       q0 paq_c=1.0 stale_c=1.0 paq_p=1.0 stale_p=1.0
+  [B] mmlo/bdf54dxa       q1 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/bdf54dxa       q2 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+  [B] mmlo/bdf54dxa       q3 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/bdf54dxa       q4 paq_c=1.0 stale_c=0.0 paq_p=1.0 stale_p=0.0
+  [B] mmlo/bdf54dxa       q5 paq_c=0.0 stale_c=0.0 paq_p=0.0 stale_p=0.0
+====================================================================================================
+REVERSIBILITY CROP EXPOSURE (subset n_rows=150, n_docs=24, b=0.05, coarse 128/3500)
+====================================================================================================
+  acc         paq_clean=0.341 paq_poll=0.382 | stale_clean=0.071 stale_poll=0.092 | gold_static=0.151
+  gold_recall paq_clean=0.503 paq_poll=0.549 | stale_clean=0.123 stale_poll=0.146
+
+  REVERSIBILITY  paq - paq_stale:
+     POLLUTED (buggy, as-frozen): delta=+0.284  LB95=+0.203  UB95=+0.355
+     CLEAN    (crop fix)        : delta=+0.264  LB95=+0.187  UB95=+0.334
+  paq - gold_frequency_static:  POLLUTED delta=+0.228 LB95=+0.163 | CLEAN delta=+0.187 LB95=+0.137
+
+  Reversibility (LB95>0) survives CLEAN on this subset: True  (NOTE: subset CIs are WIDE; a shrunk point delta is the key signal, not subset significance)
+====================================================================================================
+[written] research/paq_revcrop_verdict.json

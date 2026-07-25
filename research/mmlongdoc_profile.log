@@ -1,0 +1,23 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:43,  7.21it/s]Loading weights:   0%|          | 2/750 [00:00<01:47,  6.98it/s]Loading weights:   3%|▎         | 26/750 [00:00<00:08, 89.63it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:05, 128.92it/s]Loading weights:   9%|▉         | 69/750 [00:00<00:04, 149.09it/s]Loading weights:  12%|█▏        | 92/750 [00:00<00:03, 172.43it/s]Loading weights:  15%|█▌        | 113/750 [00:00<00:03, 181.39it/s]Loading weights:  18%|█▊        | 136/750 [00:00<00:03, 192.80it/s]Loading weights:  21%|██        | 158/750 [00:01<00:03, 195.61it/s]Loading weights:  24%|██▍       | 180/750 [00:01<00:02, 196.98it/s]Loading weights:  27%|██▋       | 202/750 [00:01<00:02, 198.31it/s]Loading weights:  30%|██▉       | 224/750 [00:01<00:02, 200.94it/s]Loading weights:  33%|███▎      | 246/750 [00:01<00:02, 197.99it/s]Loading weights:  36%|███▌      | 267/750 [00:01<00:02, 200.06it/s]Loading weights:  39%|███▉      | 291/750 [00:01<00:02, 207.21it/s]Loading weights:  42%|████▏     | 312/750 [00:01<00:02, 205.14it/s]Loading weights:  44%|████▍     | 333/750 [00:01<00:02, 204.74it/s]Loading weights:  47%|████▋     | 356/750 [00:02<00:01, 206.74it/s]Loading weights:  50%|█████     | 377/750 [00:02<00:01, 207.39it/s]Loading weights:  53%|█████▎    | 398/750 [00:02<00:01, 201.50it/s]Loading weights:  84%|████████▎ | 627/750 [00:02<00:00, 799.99it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 312.35it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  mmlongdoc_59         pages= 51 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_89         pages= 51 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_520        pages= 51 full8=0.00 full128=0.00 oracle128=0.00
+  mmlongdoc_463        pages=103 full8=0.00 full128=0.00 oracle128=0.00
+  mmlongdoc_679        pages= 57 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_500        pages= 57 full8=0.00 full128=0.00 oracle128=0.00
+  mmlongdoc_870        pages= 51 full8=0.33 full128=0.33 oracle128=0.33
+  mmlongdoc_165        pages= 51 full8=0.50 full128=0.50 oracle128=0.50
+  mmlongdoc_73         pages= 51 full8=0.00 full128=0.00 oracle128=0.00
+  mmlongdoc_485        pages= 51 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_97         pages= 51 full8=0.67 full128=0.67 oracle128=0.67
+  mmlongdoc_182        pages= 60 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_796        pages= 60 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_7          pages= 55 full8=1.00 full128=1.00 oracle128=1.00
+  mmlongdoc_864        pages= 51 full8=0.11 full128=0.10 oracle128=0.11
+  mmlongdoc_251        pages= 51 full8=1.00 full128=0.00 oracle128=1.00
+  mmlongdoc_54         pages= 51 full8=0.00 full128=0.00 oracle128=0.00
+
+MMLONGDOC (n=17): full@8K=0.57 full@128K=0.51 oracle@128K=0.57
+  LOSSY(full8-full128)=+0.06  ORACLE-HEADROOM(oracle128-full128)=+0.06

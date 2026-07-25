@@ -1,0 +1,21 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:47,  4.48it/s]Loading weights:   3%|▎         | 23/750 [00:00<00:08, 87.98it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:06, 111.56it/s]Loading weights:   8%|▊         | 60/750 [00:00<00:04, 143.55it/s]Loading weights:  11%|█         | 80/750 [00:00<00:04, 161.07it/s]Loading weights:  13%|█▎        | 101/750 [00:00<00:03, 175.76it/s]Loading weights:  16%|█▌        | 120/750 [00:00<00:03, 177.21it/s]Loading weights:  19%|█▊        | 139/750 [00:00<00:03, 176.72it/s]Loading weights:  21%|██▏       | 160/750 [00:01<00:03, 181.63it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:03, 186.01it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 196.61it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 200.12it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 201.85it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 198.50it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 197.33it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 197.81it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 197.75it/s]Loading weights:  48%|████▊     | 358/750 [00:02<00:01, 196.48it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 198.53it/s]Loading weights:  63%|██████▎   | 473/750 [00:02<00:00, 402.83it/s]Loading weights:  94%|█████████▍| 706/750 [00:02<00:00, 952.11it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 311.13it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  mm-niah-294      full8=1 full128=0 oracle128=0 bm25@budget128=0
+  mm-niah-445      full8=1 full128=0 oracle128=1 bm25@budget128=0
+  mm-niah-531      full8=0 full128=0 oracle128=1 bm25@budget128=1
+  mm-niah-84       full8=1 full128=1 oracle128=1 bm25@budget128=1
+  mm-niah-113      full8=1 full128=1 oracle128=1 bm25@budget128=0
+  mm-niah-26       full8=1 full128=0 oracle128=1 bm25@budget128=0
+  mm-niah-259      full8=1 full128=0 oracle128=1 bm25@budget128=0
+  mm-niah-287      full8=1 full128=0 oracle128=0 bm25@budget128=0
+  mm-niah-458      full8=1 full128=0 oracle128=1 bm25@budget128=1
+  mm-niah-554      full8=1 full128=0 oracle128=1 bm25@budget128=1
+  mm-niah-401      full8=0 full128=0 oracle128=0 bm25@budget128=1
+  mm-niah-18       full8=0 full128=0 oracle128=1 bm25@budget128=0
+  mm-niah-340      full8=1 full128=0 oracle128=0 bm25@budget128=0
+  mm-niah-324      full8=1 full128=1 oracle128=0 bm25@budget128=0
+  mm-niah-236      full8=0 full128=0 oracle128=0 bm25@budget128=0
+
+REASONING-TEXT (n=15): full8=0.73 full128=0.20 oracle128=0.60 bm25@budget=0.33
+  LOSSY(f8-f128)=+0.53 ORACLE-HEADROOM(o-f128)=+0.40 RETRIEVAL-GAP(o-bm25)=+0.27

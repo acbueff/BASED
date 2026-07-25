@@ -1,0 +1,76 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:23,  8.95it/s]Loading weights:   0%|          | 2/750 [00:00<01:40,  7.44it/s]Loading weights:   3%|▎         | 24/750 [00:00<00:08, 87.95it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:04, 143.47it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 167.14it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:03, 179.61it/s]Loading weights:  15%|█▌        | 115/750 [00:00<00:03, 187.95it/s]Loading weights:  18%|█▊        | 137/750 [00:00<00:03, 195.53it/s]Loading weights:  21%|██        | 159/750 [00:00<00:02, 200.78it/s]Loading weights:  24%|██▍       | 181/750 [00:01<00:02, 203.82it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:02, 196.48it/s]Loading weights:  31%|███       | 231/750 [00:01<00:02, 219.98it/s]Loading weights:  34%|███▍      | 254/750 [00:01<00:02, 222.40it/s]Loading weights:  37%|███▋      | 277/750 [00:01<00:02, 220.25it/s]Loading weights:  40%|████      | 300/750 [00:01<00:02, 218.59it/s]Loading weights:  43%|████▎     | 322/750 [00:01<00:01, 218.80it/s]Loading weights:  46%|████▌     | 344/750 [00:01<00:01, 217.02it/s]Loading weights:  49%|████▉     | 366/750 [00:01<00:01, 214.04it/s]Loading weights:  52%|█████▏    | 388/750 [00:02<00:01, 211.39it/s]Loading weights:  68%|██████▊   | 513/750 [00:02<00:00, 510.97it/s]Loading weights:  97%|█████████▋| 727/750 [00:02<00:00, 980.09it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 327.40it/s]
+  [nomgate] 1/3 4055352          nq=9 pages=62 ctx=122518 41s
+  [nomgate] 2/3 4081036          nq=20 pages=40 ctx=76628 58s
+  [nomgate] 3/3 4097933          nq=4 pages=41 ctx=81043 14s
+[nomgate] all docs done in 164s
+{
+ "gate": "N1_nomination_falsifier",
+ "n_q_scored": 33,
+ "n_docs": 3,
+ "n_skip_rows": 0,
+ "n_gold_out_of_range_rows": 0,
+ "n_gold_counts": {
+  "1": 23,
+  "2": 10,
+  ">=3": 0
+ },
+ "allgold_recall@8": 0.8788,
+ "allgold_recall@8_docLB95": 0.5,
+ "macro_recall@8": 0.9394,
+ "K_curve": {
+  "2": {
+   "macro": 0.8333,
+   "allgold": 0.7273,
+   "allgold_by_stratum": {
+    "1": 0.913,
+    "2": 0.3,
+    ">=3": null
+   }
+  },
+  "4": {
+   "macro": 0.8788,
+   "allgold": 0.7879,
+   "allgold_by_stratum": {
+    "1": 0.9565,
+    "2": 0.4,
+    ">=3": null
+   }
+  },
+  "6": {
+   "macro": 0.8788,
+   "allgold": 0.7879,
+   "allgold_by_stratum": {
+    "1": 0.9565,
+    "2": 0.4,
+    ">=3": null
+   }
+  },
+  "8": {
+   "macro": 0.9394,
+   "allgold": 0.8788,
+   "allgold_by_stratum": {
+    "1": 1.0,
+    "2": 0.6,
+    ">=3": null
+   }
+  },
+  "12": {
+   "macro": 0.9545,
+   "allgold": 0.9091,
+   "allgold_by_stratum": {
+    "1": 1.0,
+    "2": 0.7,
+    ">=3": null
+   }
+  }
+ },
+ "PAQ_T_page_recall_ref": 0.68,
+ "PRE_FROZEN_GATES": {
+  "KILL": "allgold@8<0.85",
+  "DOWNGRADE": ">=0.85 & LB95<0.80",
+  "PASS": ">=0.85 & LB95>=0.80"
+ },
+ "CALL": "DOWNGRADE_N1"
+}
+SMOKE_EXIT=0

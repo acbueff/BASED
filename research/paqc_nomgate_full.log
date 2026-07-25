@@ -1,0 +1,153 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:47,  4.47it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 100.27it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:04, 140.13it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 160.34it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 176.82it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 185.62it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 194.01it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:02, 200.20it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 200.59it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 202.78it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 202.30it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 201.02it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 200.52it/s]Loading weights:  39%|███▉      | 295/750 [00:01<00:02, 214.23it/s]Loading weights:  42%|████▏     | 317/750 [00:01<00:02, 212.94it/s]Loading weights:  45%|████▌     | 339/750 [00:01<00:01, 212.00it/s]Loading weights:  48%|████▊     | 361/750 [00:01<00:01, 208.55it/s]Loading weights:  51%|█████     | 384/750 [00:02<00:01, 213.30it/s]Loading weights:  68%|██████▊   | 511/750 [00:02<00:00, 518.61it/s]Loading weights:  97%|█████████▋| 727/750 [00:02<00:00, 989.88it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 329.44it/s]
+  [nomgate] 1/80 4055352          nq=9 pages=62 ctx=122518 42s
+  [nomgate] 2/80 4081036          nq=20 pages=40 ctx=76628 56s
+  [nomgate] 3/80 4097933          nq=4 pages=41 ctx=81043 14s
+  [nomgate] 4/80 4160263          nq=3 pages=58 ctx=55980 8s
+  [nomgate] 5/80 4186893          nq=7 pages=47 ctx=97875 27s
+  [nomgate] 6/80 4192639          nq=7 pages=56 ctx=101652 30s
+  [nomgate] 7/80 4036827          nq=3 pages=29 ctx=57343 8s
+  [nomgate] 8/80 4139004          nq=7 pages=44 ctx=86968 25s
+  [nomgate] 9/80 4114758          nq=10 pages=51 ctx=84014 33s
+  [nomgate] 10/80 4145761          nq=3 pages=36 ctx=68972 9s
+  [nomgate] 11/80 4057714          nq=6 pages=54 ctx=90248 21s
+  [nomgate] 12/80 4056678          nq=4 pages=70 ctx=68388 12s
+  [nomgate] 13/80 4028159          nq=10 pages=44 ctx=84284 33s
+  [nomgate] 14/80 4159151          nq=3 pages=28 ctx=53660 7s
+  [nomgate] 15/80 4080557          nq=3 pages=30 ctx=60908 8s
+  [nomgate] 16/80 4179257          nq=3 pages=29 ctx=57343 7s
+  [nomgate] 17/80 4090028          nq=6 pages=53 ctx=61654 15s
+  [nomgate] 18/80 4096779          nq=4 pages=44 ctx=64044 12s
+  [nomgate] 19/80 4137832          nq=4 pages=44 ctx=84284 15s
+  [nomgate] 20/80 4143372          nq=3 pages=32 ctx=63268 8s
+  [nomgate] 21/80 4174181          nq=5 pages=58 ctx=79354 17s
+  [nomgate] 22/80 4098000          nq=5 pages=48 ctx=98660 21s
+  [nomgate] 23/80 4177235          nq=3 pages=44 ctx=86968 13s
+  [nomgate] 24/80 4031704          nq=3 pages=25 ctx=47918 6s
+  [nomgate] 25/80 4033497          nq=4 pages=30 ctx=114488 22s
+  [nomgate] 26/80 4151215          nq=9 pages=25 ctx=98468 35s
+  [nomgate] 27/80 4056089          nq=3 pages=33 ctx=74651 11s
+  [nomgate] 28/80 4064501          nq=4 pages=49 ctx=93854 17s
+  [nomgate] 29/80 4111897          nq=4 pages=76 ctx=53572 9s
+  [nomgate] 30/80 4146508          nq=5 pages=71 ctx=135962 29s
+  [nomgate] 31/80 4138347          nq=9 pages=43 ctx=82370 28s
+  [nomgate] 32/80 4034235          nq=4 pages=67 ctx=132393 24s
+  [nomgate] 33/80 4098399          nq=3 pages=27 ctx=51746 6s
+  [nomgate] 34/80 4027862          nq=34 pages=102 ctx=52496 63s
+  [nomgate] 35/80 4064830          nq=8 pages=56 ctx=75500 25s
+  [nomgate] 36/80 4153823          nq=7 pages=39 ctx=74714 21s
+  [nomgate] 37/80 4183202          nq=5 pages=92 ctx=176156 42s
+  [nomgate] 38/80 4023221          nq=3 pages=56 ctx=107252 16s
+  [nomgate] 39/80 4188879          nq=9 pages=61 ctx=116822 45s
+  [nomgate] 40/80 4190947          nq=5 pages=43 ctx=82370 17s
+  [nomgate] 41/80 4156965          nq=8 pages=28 ctx=55368 17s
+  [nomgate] 42/80 4091457          nq=4 pages=25 ctx=47918 8s
+  [nomgate] 43/80 4173940          nq=14 pages=51 ctx=97682 51s
+  [nomgate] 44/80 4187159          nq=4 pages=25 ctx=49443 8s
+  [nomgate] 45/80 4063909          nq=13 pages=53 ctx=104743 53s
+  [nomgate] 46/80 4035900          nq=4 pages=28 ctx=53660 8s
+  [nomgate] 47/80 4055861          nq=5 pages=30 ctx=57488 11s
+  [nomgate] 48/80 4169843          nq=6 pages=25 ctx=49443 11s
+  [nomgate] 49/80 4060991          nq=3 pages=59 ctx=116593 18s
+  [nomgate] 50/80 4022936          nq=5 pages=31 ctx=59402 12s
+  [nomgate] 51/80 4077046          nq=4 pages=32 ctx=61316 11s
+  [nomgate] 52/80 4131533          nq=3 pages=54 ctx=103424 15s
+  [nomgate] 53/80 4091930          nq=10 pages=27 ctx=51746 20s
+  [nomgate] 54/80 4170122          nq=3 pages=53 ctx=101510 15s
+  [nomgate] 55/80 4157143          nq=3 pages=30 ctx=59318 8s
+  [nomgate] 56/80 4040209          nq=3 pages=46 ctx=88112 12s
+  [nomgate] 57/80 4039789          nq=4 pages=26 ctx=48532 8s
+  [nomgate] 58/80 4088173          nq=6 pages=53 ctx=73314 18s
+  [nomgate] 59/80 4181043          nq=3 pages=27 ctx=85118 12s
+  [nomgate] 60/80 4045421          nq=3 pages=45 ctx=86198 12s
+  [nomgate] 61/80 4197991          nq=8 pages=38 ctx=72800 23s
+  [nomgate] 62/80 4165730          nq=4 pages=50 ctx=48868 9s
+  [nomgate] 63/80 4093172          nq=6 pages=60 ctx=114908 32s
+  [nomgate] 64/80 4030203          nq=6 pages=30 ctx=61428 15s
+  [nomgate] 65/80 4033721          nq=7 pages=46 ctx=88112 26s
+  [nomgate] 66/80 4064762          nq=5 pages=27 ctx=51746 11s
+  [nomgate] 67/80 4061601          nq=17 pages=61 ctx=116822 80s
+  [nomgate] 68/80 4022454          nq=4 pages=48 ctx=98660 18s
+  [nomgate] 69/80 4086173          nq=4 pages=51 ctx=97682 18s
+  [nomgate] 70/80 4156327          nq=4 pages=61 ctx=94252 16s
+  [nomgate] 71/80 4155062          nq=3 pages=42 ctx=56096 7s
+  [nomgate] 72/80 4127644          nq=6 pages=36 ctx=68972 17s
+  [nomgate] 73/80 4016274          nq=4 pages=47 ctx=92893 17s
+  [nomgate] 74/80 4140425          nq=3 pages=46 ctx=83548 12s
+  [nomgate] 75/80 4048779          nq=5 pages=44 ctx=84284 18s
+  [nomgate] 76/80 4032453          nq=3 pages=36 ctx=68972 10s
+  [nomgate] 77/80 4005038          nq=5 pages=46 ctx=88112 19s
+  [nomgate] 78/80 4066338          nq=3 pages=35 ctx=67058 10s
+  [nomgate] 79/80 4106696          nq=3 pages=52 ctx=49993 7s
+  [nomgate] 80/80 4082886          nq=4 pages=56 ctx=110668 22s
+[nomgate] all docs done in 2489s
+{
+ "gate": "N1_nomination_falsifier",
+ "n_q_scored": 463,
+ "n_docs": 80,
+ "n_skip_rows": 0,
+ "n_gold_out_of_range_rows": 0,
+ "n_gold_counts": {
+  "1": 249,
+  "2": 161,
+  ">=3": 53
+ },
+ "allgold_recall@8": 0.7667,
+ "allgold_recall@8_docLB95": 0.7043879907621247,
+ "macro_recall@8": 0.8593,
+ "K_curve": {
+  "2": {
+   "macro": 0.6272,
+   "allgold": 0.4903,
+   "allgold_by_stratum": {
+    "1": 0.8193,
+    "2": 0.1429,
+    ">=3": 0.0
+   }
+  },
+  "4": {
+   "macro": 0.7569,
+   "allgold": 0.6199,
+   "allgold_by_stratum": {
+    "1": 0.9277,
+    "2": 0.3168,
+    ">=3": 0.0943
+   }
+  },
+  "6": {
+   "macro": 0.8271,
+   "allgold": 0.7171,
+   "allgold_by_stratum": {
+    "1": 0.9558,
+    "2": 0.528,
+    ">=3": 0.1698
+   }
+  },
+  "8": {
+   "macro": 0.8593,
+   "allgold": 0.7667,
+   "allgold_by_stratum": {
+    "1": 0.9679,
+    "2": 0.6273,
+    ">=3": 0.2453
+   }
+  },
+  "12": {
+   "macro": 0.9017,
+   "allgold": 0.8229,
+   "allgold_by_stratum": {
+    "1": 0.988,
+    "2": 0.7205,
+    ">=3": 0.3585
+   }
+  }
+ },
+ "PAQ_T_page_recall_ref": 0.68,
+ "PRE_FROZEN_GATES": {
+  "KILL": "allgold@8<0.85",
+  "DOWNGRADE": ">=0.85 & LB95<0.80",
+  "PASS": ">=0.85 & LB95>=0.80"
+ },
+ "CALL": "KILL_N1"
+}
+FULL_EXIT=0

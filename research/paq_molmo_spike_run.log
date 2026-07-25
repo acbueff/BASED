@@ -1,0 +1,23 @@
+[load] processor+model allenai/Molmo-7B-D-0924 (offline, trust_remote_code=True)
+`MolmoProcessor` defines `image_processor_class = 'AutoImageProcessor'`, which is deprecated. Register the correct mapping in `AutoImageProcessor` instead.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/585 [00:00<?, ?it/s]Loading weights:   1%|          | 6/585 [00:00<00:19, 30.14it/s]Loading weights:   2%|▏         | 10/585 [00:00<00:22, 25.23it/s]Loading weights:   4%|▎         | 21/585 [00:00<00:16, 34.90it/s]Loading weights:   5%|▍         | 28/585 [00:00<00:17, 32.52it/s]Loading weights:   6%|▌         | 35/585 [00:01<00:15, 36.40it/s]Loading weights:   8%|▊         | 49/585 [00:01<00:09, 54.74it/s]Loading weights:  10%|▉         | 56/585 [00:01<00:09, 54.87it/s]Loading weights:  12%|█▏        | 69/585 [00:01<00:07, 65.20it/s]Loading weights:  13%|█▎        | 76/585 [00:01<00:08, 60.13it/s]Loading weights:  14%|█▍        | 83/585 [00:01<00:09, 50.81it/s]Loading weights:  15%|█▌        | 89/585 [00:01<00:10, 48.73it/s]Loading weights:  16%|█▌        | 95/585 [00:02<00:10, 47.37it/s]Loading weights:  18%|█▊        | 104/585 [00:02<00:10, 45.12it/s]Loading weights:  19%|█▊        | 109/585 [00:02<00:11, 40.49it/s]Loading weights:  20%|██        | 119/585 [00:02<00:09, 48.13it/s]Loading weights:  23%|██▎       | 133/585 [00:02<00:10, 42.06it/s]Loading weights:  24%|██▍       | 140/585 [00:03<00:09, 45.85it/s]Loading weights:  26%|██▌       | 153/585 [00:03<00:07, 54.33it/s]Loading weights:  27%|██▋       | 159/585 [00:03<00:09, 45.22it/s]Loading weights:  29%|██▊       | 168/585 [00:03<00:09, 43.12it/s]Loading weights:  30%|██▉       | 175/585 [00:03<00:09, 42.62it/s]Loading weights:  31%|███       | 182/585 [00:03<00:08, 46.37it/s]Loading weights:  32%|███▏      | 189/585 [00:04<00:09, 40.17it/s]Loading weights:  34%|███▎      | 197/585 [00:05<00:23, 16.67it/s]Loading weights: 100%|██████████| 585/585 [00:05<00:00, 108.55it/s]
+Traceback (most recent call last):
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_molmo_spike.py", line 718, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_molmo_spike.py", line 714, in main
+    return _run_spike()
+           ^^^^^^^^^^^^
+  File "/home/andbu/Documents/autoresearch/BASED/scripts/paq_molmo_spike.py", line 270, in _run_spike
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 380, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4136, in from_pretrained
+    loading_info = cls._finalize_model_loading(model, load_config, loading_info)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/andbu/miniconda3/envs/ml/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4293, in _finalize_model_loading
+    model.tie_weights(missing_keys=loading_info.missing_keys, recompute_mapping=False)
+TypeError: MolmoForCausalLM.tie_weights() got an unexpected keyword argument 'missing_keys'

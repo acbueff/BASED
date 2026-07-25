@@ -1,0 +1,149 @@
+[systems] 8 mmlongdoc docs (frozen order), qmax=4, r=0.05, max_new=128
+[systems] docs: ['measuringsuccessonfacebo', '05-03-18-political-relea', 'AMAZON_2017_10K', 'PI_2017.10.04_Automation', 'q1-2023-bilibili-inc-inv', 'Bergen-Brochure-en-2022-', '12-15-15-ISIS-and-terror', '2310.07609v1']
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 18176.83it/s]
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:54,  4.29it/s]Loading weights:   3%|▎         | 24/750 [00:00<00:08, 89.79it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 124.33it/s]Loading weights:   9%|▉         | 67/750 [00:00<00:04, 161.16it/s]Loading weights:  11%|█▏        | 86/750 [00:00<00:03, 169.87it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 172.51it/s]Loading weights:  17%|█▋        | 127/750 [00:00<00:03, 182.96it/s]Loading weights:  20%|██        | 152/750 [00:00<00:02, 202.70it/s]Loading weights:  23%|██▎       | 173/750 [00:01<00:02, 204.43it/s]Loading weights:  26%|██▋       | 197/750 [00:01<00:02, 213.93it/s]Loading weights:  29%|██▉       | 219/750 [00:01<00:02, 213.91it/s]Loading weights:  32%|███▏      | 241/750 [00:01<00:02, 210.82it/s]Loading weights:  35%|███▌      | 263/750 [00:01<00:02, 212.94it/s]Loading weights:  38%|███▊      | 285/750 [00:01<00:02, 209.90it/s]Loading weights:  41%|████      | 308/750 [00:01<00:02, 214.26it/s]Loading weights:  44%|████▍     | 330/750 [00:01<00:01, 213.05it/s]Loading weights:  47%|████▋     | 352/750 [00:01<00:01, 214.68it/s]Loading weights:  50%|████▉     | 374/750 [00:01<00:01, 213.78it/s]Loading weights:  53%|█████▎    | 396/750 [00:02<00:01, 212.78it/s]Loading weights:  83%|████████▎ | 621/750 [00:02<00:00, 808.18it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 329.00it/s]
+  [paqkv] measuringsuccesson q0 ctx=43543 sel=34/675blk select=0.22s decode=0.29s gen=2 (build=1.28s excl) cold=7.3s kv=5.98GiB
+  [paqkv] measuringsuccesson q1 ctx=43543 sel=34/675blk select=0.10s decode=0.24s gen=2 (build=1.28s excl) cold=7.3s kv=5.98GiB
+  [paqkv] measuringsuccesson q2 ctx=43543 sel=34/675blk select=0.13s decode=0.82s gen=7 (build=1.28s excl) cold=7.3s kv=5.98GiB
+  [paqkv] measuringsuccesson q3 ctx=43543 sel=34/675blk select=0.19s decode=0.70s gen=6 (build=1.31s excl) cold=7.3s kv=5.98GiB
+  [paqkv] 05-03-18-political q0 ctx=32657 sel=26/510blk select=0.11s decode=0.46s gen=5 (build=1.09s excl) cold=5.0s kv=4.48GiB
+  [paqkv] 05-03-18-political q1 ctx=32657 sel=26/510blk select=0.17s decode=0.55s gen=6 (build=1.07s excl) cold=5.0s kv=4.48GiB
+  [paqkv] 05-03-18-political q2 ctx=32657 sel=26/510blk select=0.14s decode=0.46s gen=5 (build=1.07s excl) cold=5.0s kv=4.48GiB
+  [paqkv] 05-03-18-political q3 ctx=32657 sel=26/510blk select=0.14s decode=0.46s gen=5 (build=1.09s excl) cold=5.0s kv=4.48GiB
+  [paqkv] AMAZON_2017_10K    q0 ctx=90167 sel=71/1410blk select=0.31s decode=1.14s gen=5 (build=2.97s excl) cold=18.5s kv=12.38GiB
+  [paqkv] AMAZON_2017_10K    q1 ctx=90167 sel=72/1410blk select=0.33s decode=1.57s gen=7 (build=3.09s excl) cold=18.5s kv=12.38GiB
+  [paqkv] AMAZON_2017_10K    q2 ctx=90167 sel=71/1410blk select=0.22s decode=1.80s gen=8 (build=3.07s excl) cold=18.5s kv=12.38GiB
+  [paqkv] AMAZON_2017_10K    q3 ctx=90167 sel=72/1410blk select=0.30s decode=1.14s gen=5 (build=3.09s excl) cold=18.5s kv=12.38GiB
+  [paqkv] PI_2017.10.04_Auto q0 ctx=92180 sel=72/1440blk select=0.30s decode=1.16s gen=5 (build=2.95s excl) cold=19.1s kv=12.66GiB
+  [paqkv] PI_2017.10.04_Auto q1 ctx=92180 sel=73/1440blk select=0.21s decode=0.71s gen=3 (build=3.02s excl) cold=19.1s kv=12.66GiB
+  [paqkv] PI_2017.10.04_Auto q2 ctx=92180 sel=72/1440blk select=0.33s decode=1.16s gen=5 (build=3.01s excl) cold=19.1s kv=12.66GiB
+  [paqkv] PI_2017.10.04_Auto q3 ctx=92180 sel=73/1440blk select=0.32s decode=1.17s gen=5 (build=3.01s excl) cold=19.1s kv=12.66GiB
+  [paqkv] q1-2023-bilibili-i q0 ctx=55580 sel=44/864blk select=0.11s decode=0.73s gen=5 (build=1.73s excl) cold=9.7s kv=7.63GiB
+  [paqkv] q1-2023-bilibili-i q1 ctx=55580 sel=44/864blk select=0.13s decode=0.45s gen=3 (build=1.73s excl) cold=9.7s kv=7.63GiB
+  [paqkv] q1-2023-bilibili-i q2 ctx=55580 sel=44/864blk select=0.15s decode=0.73s gen=5 (build=1.73s excl) cold=9.7s kv=7.63GiB
+  [paqkv] q1-2023-bilibili-i q3 ctx=55580 sel=44/864blk select=0.15s decode=0.73s gen=5 (build=1.71s excl) cold=9.7s kv=7.63GiB
+  [paqkv] Bergen-Brochure-en q0 ctx=89032 sel=113/1426blk select=0.25s decode=3.54s gen=16 (build=3.26s excl) cold=18.6s kv=12.23GiB
+  [paqkv] Bergen-Brochure-en q1 ctx=89032 sel=113/1426blk select=0.27s decode=0.90s gen=4 (build=3.28s excl) cold=18.6s kv=12.23GiB
+  [paqkv] Bergen-Brochure-en q2 ctx=89032 sel=109/1426blk select=0.27s decode=0.68s gen=3 (build=3.27s excl) cold=18.6s kv=12.23GiB
+  [paqkv] Bergen-Brochure-en q3 ctx=89032 sel=113/1426blk select=0.26s decode=0.90s gen=4 (build=3.28s excl) cold=18.6s kv=12.23GiB
+  [paqkv] 12-15-15-ISIS-and- q0 ctx=51854 sel=41/810blk select=0.22s decode=0.55s gen=4 (build=1.70s excl) cold=9.0s kv=7.12GiB
+  [paqkv] 12-15-15-ISIS-and- q1 ctx=51854 sel=41/810blk select=0.12s decode=0.42s gen=3 (build=1.73s excl) cold=9.0s kv=7.12GiB
+  [paqkv] 12-15-15-ISIS-and- q2 ctx=51854 sel=41/810blk select=0.20s decode=1.75s gen=13 (build=1.71s excl) cold=9.0s kv=7.12GiB
+  [paqkv] 2310.07609v1       q0 ctx=19868 sel=16/310blk select=0.07s decode=0.31s gen=5 (build=0.71s excl) cold=2.9s kv=2.73GiB
+  [paqkv] 2310.07609v1       q1 ctx=19868 sel=16/310blk select=0.08s decode=0.25s gen=4 (build=0.71s excl) cold=2.9s kv=2.73GiB
+  [paqkv] 2310.07609v1       q2 ctx=19868 sel=16/310blk select=0.08s decode=0.25s gen=4 (build=0.71s excl) cold=2.9s kv=2.73GiB
+  [paqkv] 2310.07609v1       q3 ctx=19868 sel=16/310blk select=0.08s decode=0.25s gen=4 (build=0.71s excl) cold=2.9s kv=2.73GiB
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 16131.94it/s]
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<03:00,  4.15it/s]Loading weights:   4%|▎         | 27/750 [00:00<00:07, 96.58it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:05, 133.54it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 160.05it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 173.03it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 182.45it/s]Loading weights:  19%|█▉        | 142/750 [00:00<00:02, 202.82it/s]Loading weights:  22%|██▏       | 164/750 [00:00<00:02, 207.83it/s]Loading weights:  25%|██▌       | 191/750 [00:01<00:02, 211.92it/s]Loading weights:  29%|██▊       | 214/750 [00:01<00:02, 211.97it/s]Loading weights:  31%|███▏      | 236/750 [00:01<00:02, 209.17it/s]Loading weights:  34%|███▍      | 258/750 [00:01<00:02, 208.33it/s]Loading weights:  37%|███▋      | 281/750 [00:01<00:02, 209.90it/s]Loading weights:  40%|████      | 303/750 [00:01<00:02, 210.51it/s]Loading weights:  43%|████▎     | 325/750 [00:01<00:02, 207.66it/s]Loading weights:  46%|████▋     | 347/750 [00:01<00:01, 207.07it/s]Loading weights:  49%|████▉     | 369/750 [00:01<00:01, 206.49it/s]Loading weights:  52%|█████▏    | 391/750 [00:02<00:01, 208.47it/s]Loading weights:  85%|████████▌ | 639/750 [00:02<00:00, 862.03it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 333.03it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [full] measuringsuccesson q0 in_len=43627 read=7.0s gen=1
+  [full] measuringsuccesson q1 in_len=43578 read=7.0s gen=1
+  [full] measuringsuccesson q2 in_len=43596 read=7.1s gen=6
+  [full] measuringsuccesson q3 in_len=43617 read=7.1s gen=5
+  [full] 05-03-18-political q0 in_len=32722 read=5.2s gen=4
+  [full] 05-03-18-political q1 in_len=32759 read=5.3s gen=5
+  [full] 05-03-18-political q2 in_len=32733 read=5.2s gen=4
+  [full] 05-03-18-political q3 in_len=32746 read=5.2s gen=4
+  [full] AMAZON_2017_10K    q0 in_len=90221 read=19.1s gen=5
+  [full] AMAZON_2017_10K    q1 in_len=90233 read=19.0s gen=6
+  [full] AMAZON_2017_10K    q2 in_len=90218 read=19.1s gen=7
+  [full] AMAZON_2017_10K    q3 in_len=90223 read=19.0s gen=4
+  [full] PI_2017.10.04_Auto q0 in_len=92235 read=19.5s gen=4
+  [full] PI_2017.10.04_Auto q1 in_len=92230 read=19.4s gen=3
+  [full] PI_2017.10.04_Auto q2 in_len=92258 read=19.5s gen=4
+  [full] PI_2017.10.04_Auto q3 in_len=92243 read=19.6s gen=4
+  [full] q1-2023-bilibili-i q0 in_len=55619 read=10.1s gen=4
+  [full] q1-2023-bilibili-i q1 in_len=55627 read=10.0s gen=2
+  [full] q1-2023-bilibili-i q2 in_len=55637 read=10.0s gen=4
+  [full] q1-2023-bilibili-i q3 in_len=55620 read=10.0s gen=4
+  [full] Bergen-Brochure-en q0 in_len=89068 read=19.2s gen=11
+  [full] Bergen-Brochure-en q1 in_len=89074 read=18.9s gen=3
+  [full] Bergen-Brochure-en q2 in_len=89072 read=18.9s gen=2
+  [full] Bergen-Brochure-en q3 in_len=89070 read=18.9s gen=3
+  [full] 12-15-15-ISIS-and- q0 in_len=51928 read=9.2s gen=3
+  [full] 12-15-15-ISIS-and- q1 in_len=51903 read=9.2s gen=3
+  [full] 12-15-15-ISIS-and- q2 in_len=51939 read=9.4s gen=10
+  [full] 2310.07609v1       q0 in_len=19932 read=3.1s gen=4
+  [full] 2310.07609v1       q1 in_len=19919 read=3.1s gen=3
+  [full] 2310.07609v1       q2 in_len=19919 read=3.0s gen=3
+  [full] 2310.07609v1       q3 in_len=19917 read=3.0s gen=1
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 4232.40it/s]
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   2%|▏         | 17/731 [00:00<00:04, 163.15it/s]Loading weights:  12%|█▏        | 89/731 [00:00<00:01, 485.00it/s]Loading weights:  22%|██▏       | 161/731 [00:00<00:00, 587.36it/s]Loading weights:  32%|███▏      | 233/731 [00:00<00:00, 622.85it/s]Loading weights:  43%|████▎     | 312/731 [00:00<00:00, 681.72it/s]Loading weights:  62%|██████▏   | 450/731 [00:00<00:00, 907.10it/s]Loading weights:  85%|████████▌ | 622/731 [00:00<00:00, 1165.17it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 926.91it/s] 
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 5469.24it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+=== checkpoint custom_text_proj LoRA tensors ===
+   base_model.model.custom_text_proj.lora_A.weight              shape=(32, 1536) norm=7.4651
+   base_model.model.custom_text_proj.lora_B.weight              shape=(128, 32) norm=0.5856
+=== MODEL custom_text_proj LoRA params (BEFORE patch) ===
+   custom_text_proj.lora_A.default.weight                                 shape=(32, 1536) norm=6.9496
+   custom_text_proj.lora_B.default.weight                                 shape=(128, 32) norm=0.0000
+   lora_A: model-norm 6.9496 vs ckpt-norm 7.4651 | already-matches=False
+   lora_B: model-norm 0.0000 vs ckpt-norm 0.5856 | already-matches=False
+=== AFTER patch — verify model now matches checkpoint ===
+   custom_text_proj.lora_A.default.weight                                 matches_ckpt=True
+   custom_text_proj.lora_B.default.weight                                 matches_ckpt=True
+  [colq] measuringsuccesson q0 keep=1/25pg select=0.04s read=0.2s gen=1 (index=2.1s, 9.2MiB)
+  [colq] measuringsuccesson q1 keep=1/25pg select=0.04s read=0.2s gen=1 (index=2.1s, 9.2MiB)
+  [colq] measuringsuccesson q2 keep=1/25pg select=0.04s read=0.3s gen=3 (index=2.1s, 9.2MiB)
+  [colq] measuringsuccesson q3 keep=1/25pg select=0.04s read=0.3s gen=5 (index=2.1s, 9.2MiB)
+  [colq] 05-03-18-political q0 keep=1/17pg select=0.04s read=0.3s gen=4 (index=1.3s, 6.3MiB)
+  [colq] 05-03-18-political q1 keep=1/17pg select=0.04s read=0.4s gen=5 (index=1.3s, 6.3MiB)
+  [colq] 05-03-18-political q2 keep=1/17pg select=0.04s read=0.3s gen=4 (index=1.3s, 6.3MiB)
+  [colq] 05-03-18-political q3 keep=1/17pg select=0.04s read=0.3s gen=3 (index=1.3s, 6.3MiB)
+  [colq] AMAZON_2017_10K    q0 keep=2/47pg select=0.04s read=0.6s gen=4 (index=3.8s, 17.3MiB)
+  [colq] AMAZON_2017_10K    q1 keep=2/47pg select=0.04s read=0.6s gen=5 (index=3.8s, 17.3MiB)
+  [colq] AMAZON_2017_10K    q2 keep=2/47pg select=0.04s read=0.6s gen=6 (index=3.8s, 17.3MiB)
+  [colq] AMAZON_2017_10K    q3 keep=2/47pg select=0.04s read=0.6s gen=3 (index=3.8s, 17.3MiB)
+  [colq] PI_2017.10.04_Auto q0 keep=2/48pg select=0.04s read=0.6s gen=4 (index=3.8s, 17.7MiB)
+  [colq] PI_2017.10.04_Auto q1 keep=2/48pg select=0.04s read=0.5s gen=2 (index=3.8s, 17.7MiB)
+  [colq] PI_2017.10.04_Auto q2 keep=2/48pg select=0.04s read=0.6s gen=4 (index=3.8s, 17.7MiB)
+  [colq] PI_2017.10.04_Auto q3 keep=2/48pg select=0.04s read=0.6s gen=4 (index=3.8s, 17.7MiB)
+  [colq] q1-2023-bilibili-i q0 keep=1/27pg select=0.04s read=0.3s gen=3 (index=2.0s, 9.6MiB)
+  [colq] q1-2023-bilibili-i q1 keep=1/27pg select=0.04s read=0.3s gen=3 (index=2.0s, 9.6MiB)
+  [colq] q1-2023-bilibili-i q2 keep=1/27pg select=0.04s read=0.4s gen=4 (index=2.0s, 9.6MiB)
+  [colq] q1-2023-bilibili-i q3 keep=1/27pg select=0.04s read=0.4s gen=4 (index=2.0s, 9.6MiB)
+  [colq] Bergen-Brochure-en q0 keep=2/46pg select=0.04s read=0.6s gen=3 (index=3.8s, 16.8MiB)
+  [colq] Bergen-Brochure-en q1 keep=2/46pg select=0.04s read=0.5s gen=2 (index=3.8s, 16.8MiB)
+  [colq] Bergen-Brochure-en q2 keep=2/46pg select=0.04s read=0.5s gen=2 (index=3.8s, 16.8MiB)
+  [colq] Bergen-Brochure-en q3 keep=2/46pg select=0.04s read=0.6s gen=3 (index=3.8s, 16.8MiB)
+  [colq] 12-15-15-ISIS-and- q0 keep=1/27pg select=0.04s read=0.3s gen=4 (index=2.1s, 10.0MiB)
+  [colq] 12-15-15-ISIS-and- q1 keep=1/27pg select=0.04s read=0.3s gen=2 (index=2.1s, 10.0MiB)
+  [colq] 12-15-15-ISIS-and- q2 keep=1/27pg select=0.04s read=0.4s gen=7 (index=2.1s, 10.0MiB)
+  [colq] 2310.07609v1       q0 keep=1/10pg select=0.04s read=0.3s gen=3 (index=0.8s, 3.6MiB)
+  [colq] 2310.07609v1       q1 keep=1/10pg select=0.04s read=0.3s gen=3 (index=0.8s, 3.6MiB)
+  [colq] 2310.07609v1       q2 keep=1/10pg select=0.04s read=0.3s gen=3 (index=0.8s, 3.6MiB)
+  [colq] 2310.07609v1       q3 keep=1/10pg select=0.04s read=0.3s gen=3 (index=0.8s, 3.6MiB)
+====================================================================================================
+PAQ-KV SYSTEMS TABLE  (n_docs=8, qmax=4, r=0.05, wall=606.8s)
+  systems metric                                PAQ-KV    ColQwen2-fresh      full-context
+  ----------------------------------------------------------------------------------------
+  extra trained params (B)                         0.0             2.246               0.0
+  peak VRAM (GiB)                                44.54             21.84             44.56
+  REGIME 2: cold-start /doc (s)                 11.272             2.475               0.0
+  REGIME 1: select+score /q (s)                  0.192             0.041               0.0
+  REGIME 1: decode|read /q (s)                   0.847             0.421            11.588
+  REGIME 1: online latency /q (s)                1.039             0.462            11.588
+  harness-excluded /q (s)                        1.989               0.0               0.0
+  per-doc state (GiB)                           8.1519            0.0111               0.0
+  mean gen tokens /q                               5.3               3.5               4.1
+  ----------------------------------------------------------------------------------------
+  REGIME 3: s/query @ N=1                       12.311             2.936            11.588
+  REGIME 3: s/query @ N=2                        6.675             1.699            11.588
+  REGIME 3: s/query @ N=4                        3.857              1.08            11.588
+  REGIME 3: s/query @ N=8                        2.448             0.771            11.588
+  REGIME 3: s/query @ N=16                       1.744             0.616            11.588
+  crossovers: {"PAQ-KV_beats_ColQwen2-fresh": {"first_N_on_grid": null, "break_even_N_exact": null}, "PAQ-KV_beats_full-context": {"first_N_on_grid": 2, "break_even_N_exact": 1.07}}
+[written] research/paq_systems_paqkv.json
+====================================================================================================
+MAIN_EXIT=0

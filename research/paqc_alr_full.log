@@ -3271,3 +3271,4 @@ The `use_fast` parameter is deprecated and will be removed in a future version. 
 STAGE-A VERDICT: GO   [written] research/paq_alr/stage_a_verdict.json
 ====================================================================================================
 === [verdict] exit 0 2026-07-18T11:46:33Z ===
+FULL_DONE 2026-07-18T11:46:33Z; lock released

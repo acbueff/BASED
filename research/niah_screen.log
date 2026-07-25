@@ -1,0 +1,192 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:26,  8.66it/s]Loading weights:   3%|▎         | 23/750 [00:00<00:08, 85.40it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 124.35it/s]Loading weights:   9%|▊         | 65/750 [00:00<00:04, 155.97it/s]Loading weights:  11%|█         | 84/750 [00:00<00:04, 161.88it/s]Loading weights:  14%|█▍        | 105/750 [00:00<00:03, 175.95it/s]Loading weights:  17%|█▋        | 127/750 [00:00<00:03, 185.98it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:03, 189.76it/s]Loading weights:  23%|██▎       | 171/750 [00:01<00:02, 195.16it/s]Loading weights:  26%|██▌       | 194/750 [00:01<00:02, 204.43it/s]Loading weights:  29%|██▊       | 215/750 [00:01<00:02, 203.66it/s]Loading weights:  32%|███▏      | 237/750 [00:01<00:02, 207.15it/s]Loading weights:  35%|███▍      | 259/750 [00:01<00:02, 206.65it/s]Loading weights:  37%|███▋      | 281/750 [00:01<00:02, 204.45it/s]Loading weights:  40%|████      | 303/750 [00:01<00:02, 207.37it/s]Loading weights:  43%|████▎     | 325/750 [00:01<00:02, 202.33it/s]Loading weights:  46%|████▋     | 347/750 [00:01<00:01, 201.54it/s]Loading weights:  49%|████▉     | 369/750 [00:02<00:01, 201.92it/s]Loading weights:  52%|█████▏    | 391/750 [00:02<00:01, 203.16it/s]Loading weights:  68%|██████▊   | 510/750 [00:02<00:00, 482.16it/s]Loading weights:  84%|████████▍ | 633/750 [00:02<00:00, 697.59it/s]Loading weights:  99%|█████████▊| 739/750 [00:02<00:00, 800.45it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 305.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  nc_8K_mm-niah-454          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-454         nd=3 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-454         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-454        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-487          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-487         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-487         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-487        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-135          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-135         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-135         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-135        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-338          nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-338         nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-338         nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-338        nd=1 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-571          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-571         nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-571         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-571        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-547          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-547         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-547         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-547        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-472          nd=2 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-472         nd=2 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-472         nd=2 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-472        nd=2 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_8K_mm-niah-379          nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-379         nd=2 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-379         nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-379        nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-539          nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-539         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-539         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-539        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-429          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-429         nd=3 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-429         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-429        nd=3 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-30           nd=2 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-30          nd=2 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-30          nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-30         nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-565          nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-565         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-565         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-565        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-227          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-227         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-227         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-227        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-359          nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-359         nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-359         nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-359        nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-228          nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-228         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-228         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-228        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-187          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-187         nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-187         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-187        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-33           nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-33          nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-33          nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-33         nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-61           nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-61          nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-61          nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-61         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-234          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-234         nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-234         nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-234        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-385          nd=2 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-385         nd=2 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-385         nd=2 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-385        nd=2 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-190          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-190         nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-190         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-190        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-166          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-166         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-166         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-166        nd=3 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-403          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-403         nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-403         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-403        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-534          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-534         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-534         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-534        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-88           nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-88          nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-88          nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-88         nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-192          nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-192         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-192         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-192        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-425          nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-425         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-425         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-425        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-5            nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-5           nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-5           nd=1 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-5          nd=1 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-390          nd=2 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-390         nd=2 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-390         nd=2 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-390        nd=2 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-288          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-288         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-288         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-288        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-80           nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-80          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-80          nd=3 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-80         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-507          nd=3 full=1.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-507         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-507         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-507        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-580          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-580         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_64K_mm-niah-580         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-580        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-339          nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-339         nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-339         nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-339        nd=2 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-155          nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-155         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-155         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-155        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-77           nd=3 full=0.0 ora=0.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-77          nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-77          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_128K_mm-niah-77         nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_8K_mm-niah-110          nd=3 full=1.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_32K_mm-niah-110         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-110         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-110        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_8K_mm-niah-185          nd=3 full=0.0 ora=1.0 ret=1.0 rnd=0.0
+  nc_32K_mm-niah-185         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_64K_mm-niah-185         nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+  nc_128K_mm-niah-185        nd=3 full=0.0 ora=1.0 ret=0.0 rnd=0.0
+{
+  "n": 152,
+  "per_cell": {
+    "8K/full": 0.579,
+    "8K/oracle": 0.921,
+    "8K/retrieval": 0.632,
+    "8K/random": 0.0,
+    "32K/full": 0.316,
+    "32K/oracle": 0.921,
+    "32K/retrieval": 0.421,
+    "32K/random": 0.0,
+    "64K/full": 0.184,
+    "64K/oracle": 0.895,
+    "64K/retrieval": 0.211,
+    "64K/random": 0.0,
+    "128K/full": 0.105,
+    "128K/oracle": 0.868,
+    "128K/retrieval": 0.053,
+    "128K/random": 0.0
+  },
+  "verdict": "LICENSE_COVERAGE_SELECTOR",
+  "route": "build qattn coverage-mode selector (+ qTTT-port) here",
+  "full_8k": 0.5789473684210527,
+  "gate_G0_reader": true,
+  "oracle_minus_full_64_128": {
+    "delta": 0.7368421052631579,
+    "lb95": 0.631578947368421,
+    "ub95": 0.8289473684210527
+  },
+  "gate_G1_lossy": true,
+  "oracle_minus_bestpanel": {
+    "delta": 0.75,
+    "lb95": 0.6447368421052632,
+    "ub95": 0.8421052631578947
+  },
+  "gate_G2_nonsat": true
+}

@@ -1,0 +1,39 @@
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[note] .haste_gpu.lock absent — orchestrator owns GPU locking; this script never touches it.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<01:32,  8.11it/s]Loading weights:   0%|          | 2/750 [00:00<01:31,  8.17it/s]Loading weights:   2%|▏         | 16/750 [00:00<00:12, 59.77it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:05, 134.64it/s]Loading weights:   9%|▉         | 70/750 [00:00<00:03, 179.45it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 195.08it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:02, 226.89it/s]Loading weights:  20%|█▉        | 149/750 [00:00<00:02, 226.79it/s]Loading weights:  24%|██▍       | 180/750 [00:00<00:02, 247.55it/s]Loading weights:  27%|██▋       | 205/750 [00:01<00:02, 244.22it/s]Loading weights:  31%|███▏      | 235/750 [00:01<00:02, 256.21it/s]Loading weights:  35%|███▍      | 261/750 [00:01<00:01, 252.90it/s]Loading weights:  39%|███▊      | 290/750 [00:01<00:01, 259.19it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:01, 252.98it/s]Loading weights:  46%|████▌     | 345/750 [00:01<00:01, 259.07it/s]Loading weights:  49%|████▉     | 371/750 [00:01<00:01, 254.65it/s]Loading weights:  54%|█████▍    | 408/750 [00:01<00:01, 287.74it/s]Loading weights:  85%|████████▌ | 641/750 [00:01<00:00, 881.50it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 374.99it/s]
+[train] variant=alr lr=0.0001 units=1424 examples/epoch=2600 resume@epoch=0 unit_ptr=0
+/home/andbu/Documents/autoresearch/BASED/scripts/paqc_alr_train.py:1295: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  terms = {"gen": float(loss)}
+  [train e0] unit 1/1424 (seg 1) pages=9→win9 ctx=14477 | gen=2.953 | mem live=6.06 GiB peak=16.58 GiB (7s/unit)
+  [train e0] unit 2/1424 (seg 2) pages=14→win14 ctx=14117 | gen=3.225 | mem live=6.06 GiB peak=25.20 GiB (16s/unit)
+  [train e0] unit 3/1424 (seg 3) pages=9→win9 ctx=14054 | gen=3.038 | mem live=6.06 GiB peak=25.01 GiB (9s/unit)
+  [train e0] unit 4/1424 (seg 4) pages=12→win12 ctx=13955 | gen=2.955 | mem live=6.06 GiB peak=16.58 GiB (6s/unit)
+  [train e0] unit 5/1424 (seg 5) pages=20→win16 ctx=14236 | gen=3.238 | mem live=6.06 GiB peak=25.12 GiB (14s/unit)
+  [train e0] unit 6/1424 (seg 6) pages=20→win16 ctx=14207 | gen=3.096 | mem live=6.06 GiB peak=25.35 GiB (7s/unit)
+  [train e0] unit 7/1424 (seg 7) pages=15→win15 ctx=14084 | gen=2.892 | mem live=6.06 GiB peak=25.26 GiB (10s/unit)
+  [train e0] unit 8/1424 (seg 8) pages=4→win4 ctx=11469 | gen=2.786 | mem live=6.06 GiB peak=21.76 GiB (2s/unit)
+  [train e0] unit 9/1424 (seg 9) pages=7→win7 ctx=14418 | gen=2.681 | mem live=6.06 GiB peak=25.54 GiB (7s/unit)
+  [train e0] unit 10/1424 (seg 10) pages=20→win16 ctx=14219 | gen=2.525 | mem live=6.06 GiB peak=25.47 GiB (11s/unit)
+  [train e0] unit 11/1424 (seg 11) pages=17→win16 ctx=14203 | gen=2.379 | mem live=6.06 GiB peak=16.84 GiB (10s/unit)
+  [train e0] unit 12/1424 (seg 12) pages=18→win16 ctx=14203 | gen=2.393 | mem live=6.06 GiB peak=25.31 GiB (13s/unit)
+  [train e0] unit 13/1424 (seg 13) pages=20→win16 ctx=14443 | gen=2.361 | mem live=6.06 GiB peak=25.46 GiB (9s/unit)
+  [train e0] unit 14/1424 (seg 14) pages=17→win16 ctx=14491 | gen=2.282 | mem live=6.06 GiB peak=25.74 GiB (13s/unit)
+  [train e0] unit 15/1424 (seg 15) pages=5→win5 ctx=14657 | gen=2.258 | mem live=6.06 GiB peak=25.64 GiB (8s/unit)
+  [train e0] unit 16/1424 (seg 16) pages=6→win6 ctx=14830 | gen=2.258 | mem live=6.06 GiB peak=17.08 GiB (6s/unit)
+  [train e0] unit 17/1424 (seg 17) pages=9→win9 ctx=14045 | gen=2.146 | mem live=6.06 GiB peak=25.10 GiB (11s/unit)
+  [train e0] unit 18/1424 (seg 18) pages=12→win12 ctx=14735 | gen=2.062 | mem live=6.06 GiB peak=25.88 GiB (12s/unit)
+  [train e0] unit 19/1424 (seg 19) pages=9→win9 ctx=14378 | gen=2.016 | mem live=6.06 GiB peak=25.49 GiB (14s/unit)
+  [train e0] unit 20/1424 (seg 20) pages=10→win10 ctx=14069 | gen=1.984 | mem live=6.06 GiB peak=16.98 GiB (6s/unit)
+  [train e0] unit 21/1424 (seg 21) pages=8→win8 ctx=14492 | gen=1.908 | mem live=6.06 GiB peak=25.48 GiB (11s/unit)
+  [train e0] unit 22/1424 (seg 22) pages=6→win6 ctx=14580 | gen=1.875 | mem live=6.06 GiB peak=25.26 GiB (9s/unit)
+  [train e0] unit 23/1424 (seg 23) pages=9→win9 ctx=14351 | gen=1.868 | mem live=6.06 GiB peak=25.27 GiB (6s/unit)
+  [train e0] unit 24/1424 (seg 24) pages=8→win8 ctx=14108 | gen=1.796 | mem live=6.06 GiB peak=25.99 GiB (11s/unit)
+  [train e0] unit 25/1424 (seg 25) pages=12→win12 ctx=14399 | gen=1.771 | mem live=6.06 GiB peak=25.68 GiB (12s/unit)
+  [train e0] unit 26/1424 (seg 26) pages=11→win11 ctx=14076 | gen=1.723 | mem live=6.06 GiB peak=24.60 GiB (9s/unit)
+  [train e0] unit 27/1424 (seg 27) pages=20→win16 ctx=14453 | gen=1.705 | mem live=6.06 GiB peak=16.79 GiB (5s/unit)
+  [train e0] unit 28/1424 (seg 28) pages=20→win16 ctx=14235 | gen=1.686 | mem live=6.06 GiB peak=16.66 GiB (7s/unit)
+  [train e0] unit 29/1424 (seg 29) pages=11→win11 ctx=14766 | gen=1.667 | mem live=6.06 GiB peak=25.98 GiB (9s/unit)
+  [train e0] unit 30/1424 (seg 30) pages=20→win16 ctx=14219 | gen=1.649 | mem live=6.06 GiB peak=25.08 GiB (7s/unit)
+[train] --max-units 30 reached (unit_ptr=30); checkpointed + EXIT for a fresh-process relaunch (resume continues from here).
+=== mem-smoke4 exit 0 2026-07-18T01:56:05Z ===

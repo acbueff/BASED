@@ -1,0 +1,39 @@
+[eff] 16 docs, budget=0.05
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 9834.24it/s]
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:54,  4.28it/s]Loading weights:   2%|▏         | 18/750 [00:00<00:11, 64.78it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:04, 143.03it/s]Loading weights:   9%|▉         | 71/750 [00:00<00:04, 164.05it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 177.31it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 185.23it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 192.26it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:03, 195.63it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 197.73it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 198.64it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 199.12it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 200.83it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 201.28it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 201.75it/s]Loading weights:  42%|████▏     | 313/750 [00:01<00:02, 197.98it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 200.55it/s]Loading weights:  48%|████▊     | 358/750 [00:01<00:01, 201.95it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 205.31it/s]Loading weights:  64%|██████▎   | 477/750 [00:02<00:00, 423.03it/s]Loading weights:  94%|█████████▎| 703/750 [00:02<00:00, 953.84it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 320.08it/s]
+[eff] measuring PAQ ...
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 29852.70it/s]
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<01:21,  9.23it/s]Loading weights:   2%|▏         | 18/750 [00:00<00:11, 62.58it/s]Loading weights:   7%|▋         | 50/750 [00:00<00:04, 149.66it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:04, 167.12it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:03, 177.79it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:03, 185.07it/s]Loading weights:  18%|█▊        | 138/750 [00:00<00:03, 194.77it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:02, 199.73it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:02, 200.67it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:02, 200.35it/s]Loading weights:  30%|███       | 226/750 [00:01<00:02, 202.07it/s]Loading weights:  33%|███▎      | 248/750 [00:01<00:02, 202.19it/s]Loading weights:  36%|███▌      | 270/750 [00:01<00:02, 201.24it/s]Loading weights:  39%|███▉      | 292/750 [00:01<00:02, 199.95it/s]Loading weights:  42%|████▏     | 314/750 [00:01<00:02, 199.34it/s]Loading weights:  45%|████▍     | 336/750 [00:01<00:02, 200.55it/s]Loading weights:  48%|████▊     | 358/750 [00:01<00:01, 201.31it/s]Loading weights:  51%|█████     | 380/750 [00:02<00:01, 201.24it/s]Loading weights:  63%|██████▎   | 475/750 [00:02<00:00, 411.81it/s]Loading weights:  93%|█████████▎| 694/750 [00:02<00:00, 918.79it/s]Loading weights: 100%|██████████| 750/750 [00:02<00:00, 321.69it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[eff] measuring ColQwen2-fresh ...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 47127.01it/s]
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   0%|          | 3/731 [00:00<00:40, 17.93it/s]Loading weights:  15%|█▌        | 113/731 [00:00<00:01, 512.42it/s]Loading weights:  25%|██▌       | 185/731 [00:00<00:00, 593.63it/s]Loading weights:  36%|███▋      | 265/731 [00:00<00:00, 667.85it/s]Loading weights:  46%|████▌     | 338/731 [00:00<00:00, 686.72it/s]Loading weights:  69%|██████▉   | 508/731 [00:00<00:00, 1015.29it/s]Loading weights:  93%|█████████▎| 678/731 [00:00<00:00, 1223.27it/s]Loading weights: 100%|██████████| 731/731 [00:00<00:00, 897.64it/s] 
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 8311.22it/s]
+[1mColQwen2 LOAD REPORT[0m from: vidore/colqwen2-v1.0
+Key                                                                    | Status     | 
+-----------------------------------------------------------------------+------------+-
+base_model.language_model.model.custom_text_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.language_model.model.custom_text_proj.lora_B.default.weight | UNEXPECTED | 
+custom_text_proj.lora_B.default.weight                                 | MISSING    | 
+custom_text_proj.lora_A.default.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[eff] measuring full-context ...
+
+  efficiency metric                            PAQ  ColQwen2-fresh    full-context
+  --------------------------------------------------------------------------------
+  extra trained params (B)                     0.0           2.246             0.0
+  peak VRAM (GB)                             60.03           24.12           57.85
+  per-doc prep (s)                            3.46           2.997             0.0
+  per-query prep amortized (s)               0.522           0.452             0.0
+  per-query select/score (s)                0.0438          0.0408             0.0
+  per-query reread+generate (s)              0.581           0.583          15.805
+  per-query total (s)                        1.148           1.076          15.805
+  queries / sec                              0.871           0.929           0.063
+
+[eff] wrote research/paq_efficiency.json
+NOTE: PAQ adds 0 trained params + 0 embedding index (reuses the base VLM's own attention); ColQwen2 = a separate trained retriever + a page-embedding pass + stored multi-vector page embeddings.
+EFF_EXIT=0

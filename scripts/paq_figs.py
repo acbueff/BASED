@@ -312,48 +312,89 @@ def fig_panel_table(v, p, out):
 
 # ══════════════════════════════════════════════════════════════════════════════════════════════
 def fig_retrieval_reversal(v, p, out):
-    """@b=5% per cell: fresh (re-select) vs stale (commit-once) for BOTH scorers + CLIP.
-    Color follows the ENTITY (PAQ blue, ColQwen2 green, CLIP gray); stale = same hue, hatched."""
+    """@b=5% per cell: conventional paired-dot comparison of fresh vs commit-once.
+
+    Method is encoded by row/color; selection policy is encoded by marker fill.
+    This deliberately uses standard scientific-plot grammar rather than infographic-style bars.
+    """
+    from matplotlib.lines import Line2D
+
     b = str(v.get("gate_b", 0.05))
     cells = list(v.get("cells", {}))
-    bars = [("retrieval_fresh", "ColQwen2-fresh", "s_fresh", None),
-            ("retrieval_stale", "ColQwen2-stale (commit-once)", "s_fresh", "//"),
-            ("paq", "PAQ-fresh (ours)", "s_paq", None),
-            ("paq_stale", "PAQ-stale (commit-once)", "s_paq", "//"),
-            ("clip_fresh", "CLIP-fresh", "s_family", None)]
     data = []
     for cell in cells:
         pbm = v["cells"][cell].get("per_b_means", {}).get(b, {})
-        vals = [(lab, _num(pbm.get(arm)), colkey, hatch) for arm, lab, colkey, hatch in bars]
-        if any(x[1] is not None for x in vals):
-            data.append((cell, vals, _num(pbm.get("full"))))
+        vals = {
+            "colqwen": (_num(pbm.get("retrieval_stale")), _num(pbm.get("retrieval_fresh"))),
+            "paq": (_num(pbm.get("paq_stale")), _num(pbm.get("paq"))),
+            "clip": _num(pbm.get("clip_fresh")),
+            "full": _num(pbm.get("full")),
+        }
+        if any(x is not None for pair in (vals["colqwen"], vals["paq"]) for x in pair):
+            data.append((cell, vals))
     if not data:
         fig, ax = plt.subplots(figsize=(7.4, 3)); _theme(fig, p); _style_axes(ax, p)
         _pending(fig, ax, "pending retrieval arms (paq_retrieval_arms.py)")
         _save(fig, out, "fig_e_retrieval_reversal"); return
-    fig, axes = plt.subplots(1, len(data), figsize=(4.9 * len(data), 3.9), sharey=True)
+
+    fig, axes = plt.subplots(1, len(data), figsize=(4.5 * len(data), 3.25), sharex=True, sharey=True)
+    fig._paq_stamp = ""
     axes = axes if hasattr(axes, "__len__") else [axes]
-    fig.suptitle(f"Deployable retrieval comparison @ b={float(b)*100:.0f}% — PAQ loses to ColQwen2-fresh; "
-                 "reversibility (fresh > stale) holds for BOTH scorers", x=0.02, ha="left",
-                 fontweight="bold", color=p["ink"], fontsize=10)
-    for ax, (cell, vals, full) in zip(axes, data):
+    fig.suptitle(f"Query-specific re-selection versus commit-once "
+                 f"({float(b)*100:.0f}\\% evidence budget)",
+                 fontsize=10.5, fontweight="normal", color=p["ink"])
+    y_rows = {"colqwen": 2, "paq": 1, "clip": 0}
+    labels = ["CLIP", "PAQ page router", "ColQwen2"]
+    colors = {"colqwen": p["s_fresh"], "paq": p["s_paq"], "clip": p["s_family"]}
+
+    for ax, (cell, vals) in zip(axes, data):
         _style_axes(ax, p)
-        ys = list(range(len(vals)))[::-1]
-        for y, (lab, val, colkey, hatch) in zip(ys, vals):
-            if val is None:
+        for method in ("colqwen", "paq"):
+            stale, fresh = vals[method]
+            if stale is None or fresh is None:
                 continue
-            ax.barh(y, val, color=p[colkey], height=0.58, zorder=3, hatch=hatch,
-                    edgecolor=p["surface"], linewidth=1.0)
-            ax.annotate(f"{val:.3f}", (val, y), xytext=(6, 0), textcoords="offset points",
-                        va="center", fontsize=8.5, color=p["ink"], fontweight="bold")
-        if full is not None:
-            ax.axvline(full, color=p["muted"], lw=1.4, ls=(0, (1, 1)), zorder=2)
-            ax.annotate("full-context", (full, max(ys) + 0.45), fontsize=7.5, color=p["muted"],
-                        ha="center", va="bottom")
-        ax.set_yticks(ys); ax.set_yticklabels([x[0] for x in vals], fontsize=8.5, color=p["ink2"])
-        ax.set_title(CELL_LABEL.get(cell, cell), loc="left", color=p["ink"])
-        ax.set_xlabel("doc-VQA accuracy"); ax.grid(axis="x"); ax.margins(x=0.16)
-    fig.tight_layout(rect=(0, 0, 1, 0.90))
+            y = y_rows[method]
+            color = colors[method]
+            ax.plot([stale, fresh], [y, y], color=color, lw=1.5, zorder=2)
+            ax.scatter(stale, y, s=42, facecolor=p["surface"], edgecolor=color,
+                       linewidth=1.5, zorder=3)
+            ax.scatter(fresh, y, s=42, facecolor=color, edgecolor=color,
+                       linewidth=1.0, zorder=3)
+            ax.annotate(f"{stale:.3f}", (stale, y), xytext=(0, -11),
+                        textcoords="offset points", ha="center", va="top",
+                        fontsize=7.7, color=p["ink2"])
+            ax.annotate(f"{fresh:.3f}", (fresh, y), xytext=(0, 10),
+                        textcoords="offset points", ha="center", va="bottom",
+                        fontsize=7.7, color=p["ink"])
+
+        if vals["clip"] is not None:
+            ax.scatter(vals["clip"], y_rows["clip"], marker="D", s=34,
+                       facecolor=colors["clip"], edgecolor=colors["clip"], zorder=3)
+            ax.annotate(f'{vals["clip"]:.3f}', (vals["clip"], y_rows["clip"]),
+                        xytext=(0, 9), textcoords="offset points", ha="center",
+                        va="bottom", fontsize=7.7, color=p["ink2"])
+        if vals["full"] is not None:
+            ax.axvline(vals["full"], color=p["muted"], lw=1.0, ls="--", zorder=1)
+
+        ax.set_yticks([0, 1, 2])
+        ax.set_yticklabels(labels, fontsize=8.5, color=p["ink2"])
+        ax.set_title(CELL_LABEL.get(cell, cell), color=p["ink"], fontsize=9.5,
+                     fontweight="normal")
+        ax.set_xlabel("Document-VQA accuracy")
+        ax.set_xlim(0, 0.65)
+        ax.set_ylim(-0.45, 2.45)
+        ax.grid(axis="x", linewidth=0.5)
+
+    legend = [
+        Line2D([0], [0], marker="o", color=p["ink2"], markerfacecolor=p["ink2"],
+               markersize=5.5, lw=0, label="re-select per query"),
+        Line2D([0], [0], marker="o", color=p["ink2"], markerfacecolor=p["surface"],
+               markeredgewidth=1.2, markersize=5.5, lw=0, label="commit once"),
+        Line2D([0], [0], color=p["muted"], lw=1.0, ls="--", label="full context"),
+    ]
+    fig.legend(handles=legend, loc="lower center", ncol=3, frameon=False,
+               fontsize=7.8, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.10, 1, 0.91))
     _save(fig, out, "fig_e_retrieval_reversal")
 
 
@@ -564,80 +605,47 @@ def fig_paqkv_mask(p, out):
 
 
 def fig_reversibility(v, vrev, audit, p, out):
-    """(j) Reversibility: re-select vs commit-once schematic (top) + the isolation protocol forest (bottom):
-    paq - paq_stale and paq - gold_frequency_static per cell (confirmatory), the clean KV-fix re-run, and
-    the block-level paqkv - commit-once contrast from the mmlongdoc audit."""
-    fig = plt.figure(figsize=(9.8, 7.2)); _theme(fig, p)
-    fig._paq_stamp = "paq_verdict.json · paq_revcrop_verdict.json · paqc_mmlongdoc_audit_verdict.json"
-    gs = fig.add_gridspec(2, 1, height_ratios=[0.72, 1.0], hspace=0.30)
-    # ── top: schematic ──
-    axs = fig.add_subplot(gs[0]); axs.axis("off")
-    axs.set_title("Reversibility — the axis this program tests", loc="left", color=p["ink"],
-                  fontsize=11, fontweight="bold")
-    marks = {"win": ("✓", p["pos"]), "loss": ("✗", p["neg"])}
-    for x0, title, colkey, subs, outs, note in (
-            (0.02, "commit-once (stale)", "s_stale", ["S"] * 3, ["win", "loss", "loss"],
-             "one subset, committed after the first\nqueries, reused for every later question"),
-            (0.53, "re-select per query (PAQ — reversible)", "s_paq", ["S1", "S2", "S3"],
-             ["win", "win", "win"],
-             "each question re-selects its own subset\nfrom the SAME retained prefill")):
-        axs.text(x0, 0.92, title, transform=axs.transAxes, fontweight="bold", fontsize=9.2,
-                 color=p[colkey])
-        _schembox(axs, p, x0, 0.42, 0.115, 0.38, p["muted"])
-        axs.text(x0 + 0.0575, 0.61, "doc\nprefill", transform=axs.transAxes, ha="center", va="center",
-                 fontsize=7.6, color=p["ink2"])
-        for i, (sub, res) in enumerate(zip(subs, outs)):
-            yq = 0.72 - 0.24 * i
-            single = len(set(subs)) == 1
-            if not single or i == 1:
-                _schembox(axs, p, x0 + 0.16, (0.47 if single else yq - 0.065), 0.075, 0.13, p[colkey], lw=1.6)
-                axs.text(x0 + 0.1975, (0.535 if single else yq), sub, transform=axs.transAxes,
-                         ha="center", va="center", fontsize=8, fontweight="bold", color=p[colkey])
-            if not single:
-                _schemarrow(axs, p, x0 + 0.118, 0.61, x0 + 0.157, yq, lw=1.2)
-            g, c = marks[res]
-            axs.text(x0 + 0.27, yq, f"$q_{i + 1}$", transform=axs.transAxes, fontsize=8.6,
-                     color=p["ink2"], va="center")
-            _schemarrow(axs, p, x0 + 0.238, (0.535 if single else yq), x0 + 0.263, yq, lw=1.2)
-            axs.text(x0 + 0.31, yq, g + ("  (stale)" if res == "loss" else ""), transform=axs.transAxes,
-                     fontsize=9, color=c, va="center", fontweight="bold")
-        if len(set(subs)) == 1:
-            _schemarrow(axs, p, x0 + 0.118, 0.61, x0 + 0.157, 0.535, lw=1.2)
-        axs.text(x0, 0.06, note, transform=axs.transAxes, fontsize=7.4, color=p["muted"], style="italic")
-    # ── bottom: the isolation-protocol forest ──
-    axf = fig.add_subplot(gs[1]); _style_axes(axf, p)
+    """(j) Standard forest plot of the confirmatory and replication contrasts."""
+    fig, axf = plt.subplots(figsize=(8.8, 4.6))
+    fig._paq_stamp = ""
+    _style_axes(axf, p)
     rows = []
     for cell in v.get("cells", {}):
         st, sta = _iso_pair(v["cells"][cell].get("isolation"))
         cl = CELL_LABEL.get(cell, cell)
         if st:
-            rows.append((f"page level · confirmatory 80 docs\n{cl}: paq − paq_stale", st))
+            rows.append((f"{cl} (80 documents)\nre-select minus commit-once", st))
         if sta:
-            rows.append((f"page level · confirmatory 80 docs\n{cl}: paq − gold_freq_static", sta))
+            rows.append((f"{cl} (80 documents)\nre-select minus gold-informed static", sta))
     if vrev:
         ci = vrev.get("reversibility_CLEAN_LB95(paq-paq_stale)")
         if ci:
-            rows.append(("page level · CLEAN re-run after the KV-cache fix\n24 docs: paq − paq_stale", ci))
+            rows.append(("Clean-cache re-run (24 documents)\nre-select minus commit-once", ci))
     if audit:
         ci = (audit.get("supporting") or {}).get("reversibility_paqkv_minus_stale")
         if ci:
-            rows.append(("BELOW-PAGE level · MMLongBench-Doc 30-doc audit\npaqkv − commit-once (stale)", ci))
-    axf.axvline(0, color=p["axis"], lw=1.2, zorder=1)
+            rows.append(("Below-page replication (30 documents)\nPAQ-KV minus commit-once", ci))
+
+    axf.axvline(0, color=p["ink2"], lw=0.9, zorder=1)
     for i, (lab, ci) in enumerate(rows):
         y = len(rows) - 1 - i
         d, lo, hi = ci["delta"], ci["lb95"], ci["ub95"]
         col = p["pos"] if lo > 0 else p["muted"]
-        axf.plot([lo, hi], [y, y], color=col, lw=2.4, zorder=3, solid_capstyle="round")
-        axf.plot([d], [y], "o", color=col, ms=8, zorder=4, mec=p["surface"], mew=1.2)
-        axf.annotate(f"{d:+.3f}  [{lo:+.3f}, {hi:+.3f}]" + ("  LB95>0 ✓" if lo > 0 else ""),
-                     (hi, y), xytext=(8, 0), textcoords="offset points", va="center", fontsize=8.3,
-                     color=p["ink"], fontweight="bold" if lo > 0 else "normal")
+        axf.errorbar(d, y, xerr=[[d - lo], [hi - d]], fmt="o", color=col,
+                     ecolor=col, elinewidth=1.6, capsize=3, markersize=5.5,
+                     markeredgecolor=p["surface"], markeredgewidth=0.8, zorder=3)
+        axf.annotate(f"{d:+.3f} [{lo:+.3f}, {hi:+.3f}]", (hi, y),
+                     xytext=(7, 0), textcoords="offset points", va="center",
+                     fontsize=8.0, color=p["ink2"])
+
     axf.set_yticks(range(len(rows)))
-    axf.set_yticklabels([r[0] for r in reversed(rows)], fontsize=7.8, color=p["ink2"])
-    axf.set_xlabel("accuracy delta (doc-cluster paired bootstrap; two-sided 95% CI)")
-    axf.set_title("The isolation protocol: re-selection beats commit-once at page level AND block level",
-                  loc="left", color=p["ink"], fontsize=10, fontweight="bold")
-    axf.margins(x=0.22, y=0.12); axf.grid(axis="x")
+    axf.set_yticklabels([r[0] for r in reversed(rows)], fontsize=8.0, color=p["ink2"])
+    axf.set_xlabel("Difference in document-VQA accuracy")
+    axf.set_title("Effect of per-query re-selection", color=p["ink"],
+                  fontsize=10.5, fontweight="normal")
+    axf.set_xlim(-0.10, 0.63)
+    axf.set_ylim(-0.55, len(rows) - 0.45)
+    axf.grid(axis="x", linewidth=0.5)
     fig.tight_layout()
     _save(fig, out, "fig_j_reversibility")
 
@@ -740,10 +748,13 @@ def _save(fig, out, name):
     if stamp:
         fig.text(0.995, 0.004, stamp, ha="right", va="bottom", fontsize=6.2,
                  color="#898781", family="monospace")
-    path = os.path.join(out, f"{name}_{theme}.png")
-    fig.savefig(path, dpi=150, bbox_inches="tight")
+    pdf_path = os.path.join(out, f"{name}_{theme}.pdf")
+    png_path = os.path.join(out, f"{name}_{theme}.png")
+    fig.savefig(pdf_path, bbox_inches="tight")
+    fig.savefig(png_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"[written] {path}", flush=True)
+    print(f"[written] {pdf_path}", flush=True)
+    print(f"[written] {png_path}", flush=True)
 
 
 def build_all(verdict_path, results_path, out, paqt_path="research/paq_t_gate_verdict.json"):
